@@ -1,0 +1,18 @@
+{
+  "_id": "XgAeXele9mj9jPGe",
+  "_key": "!items!XgAeXele9mj9jPGe",
+  "name": "Duro de Matar",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 16000,
+  "system": {
+    "description": "<p>Quando fica moribundo, você estabiliza automaticamente no turno seguinte, sem precisar de teste.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

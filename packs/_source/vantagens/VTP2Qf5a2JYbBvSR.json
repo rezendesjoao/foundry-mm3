@@ -1,0 +1,18 @@
+{
+  "_id": "VTP2Qf5a2JYbBvSR",
+  "_key": "!items!VTP2Qf5a2JYbBvSR",
+  "name": "Desarmar Aprimorado",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 14000,
+  "system": {
+    "description": "<p>Você não sofre a penalidade de −2 no ataque ao tentar desarmar.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

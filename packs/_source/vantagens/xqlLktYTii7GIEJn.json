@@ -1,0 +1,18 @@
+{
+  "_id": "xqlLktYTii7GIEJn",
+  "_key": "!items!xqlLktYTii7GIEJn",
+  "name": "Ataque Poderoso",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 5000,
+  "system": {
+    "description": "<p>Troque precisão por efeito: até −5 no ataque em troca de até +5 na graduação do efeito (sem a vantagem, o limite é ±2). Na ficha, use a manobra Ataque Poderoso.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

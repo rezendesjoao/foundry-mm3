@@ -1,0 +1,18 @@
+{
+  "_id": "AJJYKwsYigRVGtku",
+  "_key": "!items!AJJYKwsYigRVGtku",
+  "name": "Liderança",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 26000,
+  "system": {
+    "description": "<p>Gaste um ponto heroico e uma ação padrão para remover de um aliado a condição tonto, fatigado ou atordoado.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

@@ -48,12 +48,26 @@ import {
   hasStatus,
   deleteStatus,
   setSpeed,
+  createMessage,
   processCharacterData,
   xml2json,
   parseXML
 } from "./helpers/common.mjs";
 
 import { MigrationMM3 } from "./migration.mjs";
+
+import {
+  applyAppearance,
+  clearFolds,
+  themeClasses,
+} from "./helpers/ui.mjs";
+
+// Referências explícitas: os atalhos globais destas APIs saem do Foundry na v15.
+const { renderTemplate } = foundry.applications.handlebars;
+const { readTextFromFile } = foundry.utils;
+const { Actors, Items } = foundry.documents.collections;
+const { ActorSheet, ItemSheet } = foundry.appv1.sheets;
+const Dialog = foundry.appv1.api.Dialog;
 
 import { parseInput, } from "./parse_simple_character.mjs";
 //import cheerio from 'cheerio';
@@ -599,6 +613,8 @@ Hooks.once('ready', async function () {
   const whatMenu = game.settings.get("mutants-and-masterminds-3e", "menu");
   $("div#interface").removeClass(listBg);
   $("div#interface").addClass(whatMenu);
+
+  document.body.classList.toggle("mm3-comic", game.settings.get("mutants-and-masterminds-3e", "comicui"));
 });
 
 
@@ -611,7 +627,10 @@ Hooks.on('renderActorDirectory', async function () {
     addHtml += `style='font-family:"${setting}"'`;
   }
 
-  $("section#actors footer.action-buttons").append(`<button class='import-all' ${addHtml}>${game.i18n.localize('MM3.IMPORTATIONS.Portfolio')}</button>`);
+  // O diretório pode ser redesenhado várias vezes: não duplicar os botões.
+  if($("section#actors footer.action-buttons button.import-all").length > 0) return;
+
+  $("section#actors footer.action-buttons").append(`<button type="button" class='import-all mm3-import-btn' ${addHtml}><i class="fa-solid fa-file-import"></i> ${game.i18n.localize('MM3.IMPORTATIONS.Portfolio')}</button>`);
 
   $("section#actors footer.action-buttons button.import-all").on( "click", async function() {
     const whatMenu = game.settings.get("mutants-and-masterminds-3e", "menu");
@@ -622,12 +641,8 @@ Hooks.on('renderActorDirectory', async function () {
     `;
 
     const dOptions = {
-      classes: ["mm3-import-all", whatMenu],
+      classes: ["mm3-import-all", ...themeClasses()],
     };
-
-    if(setting !== 'default') {
-      dOptions.classes.push(setting);
-    }
 
     let d = new Dialog({
       title: game.i18n.localize('MM3.IMPORTATIONS.Portfolio'),
@@ -686,7 +701,7 @@ function addJabImportButtonToActorDirectory(setting) {
     addHtml += `style='font-family:"${setting}"'`;
   }
 
-  $("section#actors footer.action-buttons").append(`<button class='import-simple' ${addHtml}>${game.i18n.localize("MM3.IMPORTATIONS.JabsBtn")}</button>`);
+  $("section#actors footer.action-buttons").append(`<button type="button" class='import-simple mm3-import-btn' ${addHtml}><i class="fa-solid fa-paste"></i> ${game.i18n.localize("MM3.IMPORTATIONS.JabsBtn")}</button>`);
 
   $("section#actors footer.action-buttons button.import-simple").on( "click", async function() {
     const whatMenu = game.settings.get("mutants-and-masterminds-3e", "menu");
@@ -704,12 +719,9 @@ function addJabImportButtonToActorDirectory(setting) {
     `;
 
     const dOptions = {
-      classes: ["mm3-import-all", whatMenu],
+      classes: ["mm3-import-all", ...themeClasses()],
+      width: 520,
     };
-
-    if(setting !== 'default') {
-      dOptions.classes.push(setting);
-    }
 
     let d = new Dialog({
       title: game.i18n.localize("MM3.IMPORTATIONS.JabsTitle"),
@@ -1142,10 +1154,18 @@ function convertExtras(power, simplePower){
   }
 }
 
-Hooks.on('deleteItem', doc => toggler.clearForId(doc.id));
-Hooks.on('deleteActor', doc => toggler.clearForId(doc.id));
+Hooks.on('deleteItem', doc => {
+  toggler.clearForId(doc.id);
+  clearFolds(doc.id);
+});
 
-Hooks.on('renderChatMessage', (message, html, data) => {
+Hooks.on('deleteActor', doc => {
+  toggler.clearForId(doc.id);
+  clearFolds(doc.id);
+});
+
+Hooks.on('renderChatMessageHTML', (message, element, data) => {
+  const html = $(element);
   const isInitiative = message?.flags?.core?.initiativeRoll ?? false;
   const toHide = $(html.find('div.toHide'));
   const btn = $(html.find('button.btnRoll'));
@@ -1264,12 +1284,7 @@ Hooks.on('renderChatMessage', (message, html, data) => {
         content: await renderTemplate('systems/mutants-and-masterminds-3e/templates/roll/std.html', pMsg),
         sound: CONFIG.sounds.dice
       };
-      const rMode = game.settings.get("core", "rollMode");
-      const msgDataSave = ChatMessage.applyRollMode(saveMsgData, rMode);
-
-      await ChatMessage.create(msgDataSave, {
-        rollMode:rMode
-      });
+      await createMessage(saveMsgData);
   });
 
   if(isInitiative) {
@@ -1393,7 +1408,7 @@ async function createMacro(bar, data, slot) {
   const what = data?.what ?? "";
   const id = data?.id ?? -1;
   const author = data?.author ?? 'personnage';
-  const command = type === 'pouvoir' ? `game.mm3.RollMacroPwr("${actorId}", "${sceneId}", "${tokenId}", "${id}", "${author}");` : `game.mm3.RollMacro("${actorId}", "${sceneId}", "${tokenId}", "${type}", "${what}", "${id}", "${author}", event);`;
+  const command = type === 'pouvoir' ? `game.mm3.RollMacroPwr("${actorId}", "${sceneId}", "${tokenId}", "${id}", "${author}", event);` : `game.mm3.RollMacro("${actorId}", "${sceneId}", "${tokenId}", "${type}", "${what}", "${id}", "${author}", event);`;
 
   let img = data.img;
   if(img === "") img = "systems/mutants-and-masterminds-3e/assets/icons/dice.svg";
@@ -1416,8 +1431,8 @@ async function RollMacro(actorId, sceneId, tokenId, type, what, id, author, even
 
   const dataStr = data?.strategie?.total ?? {attaque:0, effet:0};
   const strategie = {attaque:dataStr.attaque, effet:dataStr.effet};
-  const hasShift = event.shiftKey;
-  const hasAlt = event.altKey;
+  const hasShift = event?.shiftKey ?? false;
+  const hasAlt = event?.altKey ?? false;
 
   const atk = id === '-1' || id === -1 ? {noAtk:false} : game.mm3.getAtk(actor, id)?.data ?? "";
   let name = "";
@@ -1435,7 +1450,7 @@ async function RollMacro(actorId, sceneId, tokenId, type, what, id, author, even
       break;
 
     case 'competence':
-      if(what === 'combatcontact' || what === 'combatdistance' || what === 'expertise') {
+      if(what === 'combatcontact' || what === 'combatdistance' || what === 'expertise' || (what === 'new' && data[type][what]?.list?.[id])) {
         name = data[type][what].list[id].label;
         total = data[type][what].list[id].total;
       } else {
@@ -1461,7 +1476,7 @@ async function RollMacro(actorId, sceneId, tokenId, type, what, id, author, even
 
   let result = undefined;
 
- let token = canvas.tokens.placeables.filter(token => token.actor && token.actor.id === actor.id)[0];
+  let token = (canvas?.tokens?.placeables ?? []).filter(token => token.actor && token.actor.id === actor.id)[0];
 
   await Hooks.call('rollAttack', atk, token,strategie, hasAlt);
   const hasArea = atk?.area?.has ?? false;
@@ -1469,7 +1484,7 @@ async function RollMacro(actorId, sceneId, tokenId, type, what, id, author, even
   if(hasArea == true && game.waitForTemplatePlacementLater){ //the only way to wait for  mm3e-better-attacks to be finish targeting only runs if that module is installed
     await game.waitForTemplatePlacementLater();
   }
-  const tgt = game.user.targets.ids[0];
+  const tgt = canvas?.scene ? game.user.targets.ids[0] : undefined;
   if(type === 'attaque' && tgt !== undefined && atk.settings.noatk) {
     for(let t of game.user.targets.ids) {
       rollTgt(actor, name, {attaque:atk, strategie:strategie}, t);
@@ -1490,8 +1505,8 @@ async function RollMacro(actorId, sceneId, tokenId, type, what, id, author, even
 
 async function RollMacroPwr(actorId, sceneId, tokenId, id, author, event) {
   const actor = tokenId === 'null' ? game.actors.get(actorId) : game.scenes.get(sceneId).tokens.find(token => token.id === tokenId).actor;
-  const hasShift = event.shiftKey;
-  const hasAlt = event.altKey;
+  const hasShift = event?.shiftKey ?? false;
+  const hasAlt = event?.altKey ?? false;
 
   rollPwr(actor, id, {shift:hasShift, alt:hasAlt});
 };

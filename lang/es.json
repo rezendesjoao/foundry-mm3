@@ -66,7 +66,10 @@
       "PouvoirsTalentsEquipements":"Poderes, Dotes & Equipos",
       "Importations":"Importar",
       "Options":"Opciones",
-      "Modificateurs":"Modificadores"
+      "Modificateurs":"Modificadores",
+      "Principal":"Principal",
+      "TalentsEquipements":"Dotes y Equipos",
+      "Profil":"Perfil"
     },
     "BTN":{
       "Add":"Añadir",
@@ -79,7 +82,9 @@
       "DeleteVMod":"Eliminar una variante de efecto",
       "EditMod":"Editar modificadores",
       "DeleteMod":"Eliminar un modificador",
-      "Activer":"Activar"
+      "Activer":"Activar",
+      "AddAtk":"Añadir un ataque",
+      "Chat":"Enviar al chat"
     },
     "CARACTERISTIQUES":{
       "Force":"Fuerza",
@@ -120,7 +125,8 @@
     "PP":{
       "Total":"Puntos de poder totales",
       "Depart":"Puntos de poder iniciales",
-      "Gagner":"Puntos de poder obtenidos"
+      "Gagner":"Puntos de poder obtenidos",
+      "Short":"PP"
     },
     "DEFENSE":{
       "Label":"Defensa",
@@ -149,7 +155,8 @@
       "Changement":"Cambiando los límites de las maniobras",
       "Limite":"Límites de maniobras",
       "Save":"Salva los límites de las maniobras",
-      "Reset":"Restablecer maniobras"
+      "Reset":"Restablecer maniobras",
+      "EtatsHint":"Modificadores de ataque, defensa y efecto causados por condiciones. Se suman a los de las maniobras."
     },
     "BONUS":{
       "Attaque":"Bonificación de Ataque",
@@ -214,7 +221,11 @@
         "Prolonge":"Sostenido",
         "Continu":"Contínuo",
         "Permanent":"Permanente"
-      }
+      },
+      "Alternatif-short":"EA",
+      "Dynamique-short":"Dinámico",
+      "LieA":"Vinculado a",
+      "Lies":"Efectos vinculados"
     },
     "FILTRE":{
       "Tous":"Todos",
@@ -275,7 +286,17 @@
         "Manhattan": "Manhattan (3m)",
         "Equidistant": "Equidistante (1.5m)",
         "Pathfinder": "Pathfinder/3.5 (1.5m/3m/1.5m)"
-      }
+      },
+      "Theme":"Tema de las fichas",
+      "ThemeHint":"Automático sigue el esquema de colores de aplicaciones de Foundry.",
+      "ThemeAuto":"Automático",
+      "ThemeLight":"Claro",
+      "ThemeDark":"Oscuro",
+      "Accent":"Color de acento",
+      "AccentHint":"Color de las pestañas activas, barras y resaltados de las fichas. Déjalo vacío para usar el color del tema. Cada ficha también puede tener su propio color.",
+      "FontFoundry":"Fuente de Foundry",
+      "ComicUI":"Interfaz estilo cómic",
+      "ComicUIHint":"Muestra el logotipo y los banners ilustrados del aspecto original en la barra lateral de Foundry. Desactivado, el sistema queda neutro para cualquier ambientación."
     },
     "ROLL":{
       "AttSuccess":"El ataque golpea !",
@@ -330,7 +351,9 @@
       "JabsDescription":"Ingrese texto de una de las </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>builds de Jab</a>",
       "JabsBtn":"Importar personaje de builds de Jab",
       "JabsValider":"Importar texto de builds de Jab",
-      "JabsTitle":"Importe todos los archivos JSON descargados a una carpeta"
+      "JabsTitle":"Importe todos los archivos JSON descargados a una carpeta",
+      "ChoisirPortfolio":"Elige el portfolio de Hero Lab",
+      "Importer":"Importar"
     },
     "ACCESSIBILITE":{
       "Label":"Accesibilidad",
@@ -452,6 +475,23 @@
     "EffetsPrincipaux":"Efectos principales",
     "Cible":"Objetivo",
     "SaveEdit":"Guardar cambios",
-    "Annuler":"Deshacer"
+    "Annuler":"Deshacer",
+    "Puissance-short":"NP",
+    "Rang-short":"Rango",
+    "Autre-short":"Otros",
+    "Notes":"Notas",
+    "APPARENCE":{
+      "Label":"Apariencia",
+      "Accent":"Color de acento de esta ficha",
+      "AccentHint":"Solo se aplica a esta ficha. El color por defecto está en la configuración del sistema."
+    },
+    "COMPETENCE":{
+      "New":"Nueva habilidad"
+    },
+    "MIGRATION":{
+      "Start":"Actualizando el sistema Mutants & Masterminds 3E a la versión {version}. Espera a que termine y no reinicies el servidor.",
+      "Done":"Sistema Mutants & Masterminds 3E actualizado a la versión {version}."
+    },
+    "Modifie":"Incluye {value} de poderes, dotes, maniobras o heridas"
   }
 }

@@ -1,0 +1,800 @@
+// -----------------------------------------------------------------------------
+// Base: moldura da janela, tipografia, campos, botões e peças reutilizáveis.
+// -----------------------------------------------------------------------------
+
+@use "mixins" as *;
+
+// --- Moldura -----------------------------------------------------------------
+
+.mm3.window-app {
+    background: var(--mm3-bg);
+    color: var(--mm3-text);
+    border: 0;
+    border-radius: var(--mm3-radius-l);
+    box-shadow: var(--mm3-window-shadow);
+    font-family: var(--mm3-font-ui);
+    overflow: hidden;
+
+    .window-header {
+        flex: 0 0 34px;
+        align-items: center;
+        gap: 2px;
+        padding: 0 8px 0 14px;
+        background: var(--mm3-bg);
+        border: 0;
+        border-bottom: 1px solid var(--mm3-line);
+        color: var(--mm3-text-2);
+        font-family: var(--mm3-font-ui);
+        font-size: 12px;
+        line-height: 34px;
+        text-shadow: none;
+
+        .window-title {
+            margin: 0;
+            font-family: var(--mm3-font-ui);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: var(--mm3-text-2);
+            line-height: 34px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        a,
+        button {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 24px;
+            margin: 0;
+            padding: 0 7px;
+            border: 0;
+            border-radius: var(--mm3-radius-s);
+            background: transparent;
+            color: var(--mm3-text-3);
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1;
+            text-shadow: none;
+            transition: color 0.12s, background-color 0.12s;
+
+            &:hover {
+                color: var(--mm3-text);
+                background: var(--mm3-surface-3);
+                text-shadow: none;
+            }
+
+            i {
+                margin: 0;
+                font-size: 11px;
+            }
+        }
+
+        .document-id-link {
+            padding: 0 5px;
+            margin-left: 4px;
+            opacity: 0.6;
+        }
+    }
+
+    .window-content {
+        padding: 0;
+        background: var(--mm3-bg);
+        color: var(--mm3-text);
+        font-family: var(--mm3-font-ui);
+        font-size: 13px;
+        line-height: 1.4;
+        overflow: hidden;
+        @include scrollbar;
+    }
+
+    .window-resizable-handle {
+        right: 2px;
+        bottom: 2px;
+        width: 14px;
+        height: 14px;
+        background: transparent;
+        border: 0;
+        color: var(--mm3-text-3);
+        opacity: 0.55;
+
+        i {
+            font-size: 10px;
+        }
+    }
+
+    &.minimized .window-header {
+        border-bottom: 0;
+    }
+}
+
+// --- Elementos ---------------------------------------------------------------
+
+.mm3.window-app .window-content {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    * {
+        @include scrollbar;
+    }
+
+    form {
+        height: 100%;
+        margin: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        margin: 0;
+        border: 0;
+        font-family: var(--mm3-font-ui);
+        color: var(--mm3-text);
+        text-shadow: none;
+    }
+
+    a {
+        color: inherit;
+        text-shadow: none;
+        cursor: pointer;
+
+        &:hover {
+            text-shadow: none;
+        }
+    }
+
+    hr {
+        height: 0;
+        margin: 8px 0;
+        border: 0;
+        border-top: 1px solid var(--mm3-line);
+        background: none;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
+        width: 100%;
+        min-width: 0;
+        height: 28px;
+        margin: 0;
+        padding: 0 8px;
+        border: 1px solid transparent;
+        border-radius: var(--mm3-radius-s);
+        background: var(--mm3-surface-2);
+        color: var(--mm3-text);
+        font-family: var(--mm3-font-ui);
+        font-size: 13px;
+        line-height: 1.3;
+        text-align: left;
+        box-shadow: none;
+        transition: border-color 0.12s, box-shadow 0.12s, background-color 0.12s;
+
+        &::placeholder {
+            color: var(--mm3-text-3);
+            opacity: 0.8;
+        }
+
+        &:hover:not(:disabled):not(:focus) {
+            border-color: var(--mm3-line-strong);
+        }
+
+        &:focus {
+            @include focus-ring;
+            background: var(--mm3-surface);
+        }
+
+        &:disabled {
+            color: var(--mm3-text-2);
+            background: transparent;
+            border-color: var(--mm3-line);
+            cursor: default;
+        }
+    }
+
+    input[type="number"] {
+        padding: 0 2px;
+        text-align: center;
+        @include number;
+        -moz-appearance: textfield;
+
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    }
+
+    select {
+        padding: 0 22px 0 8px;
+        appearance: none;
+        background-image: linear-gradient(45deg, transparent 50%, var(--mm3-text-3) 50%), linear-gradient(135deg, var(--mm3-text-3) 50%, transparent 50%);
+        background-position: calc(100% - 12px) 50%, calc(100% - 8px) 50%;
+        background-size: 4px 4px, 4px 4px;
+        background-repeat: no-repeat;
+        cursor: pointer;
+
+        option {
+            background: var(--mm3-surface);
+            color: var(--mm3-text);
+        }
+    }
+
+    textarea {
+        height: auto;
+        min-height: 28px;
+        padding: 6px 8px;
+        resize: vertical;
+        line-height: 1.45;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        height: 16px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        accent-color: var(--mm3-accent);
+        cursor: pointer;
+
+        &::-webkit-slider-runnable-track {
+            height: 4px;
+            border: 0;
+            border-radius: 4px;
+            background: var(--mm3-surface-3);
+            box-shadow: none;
+        }
+
+        &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            margin-top: -5px;
+            border: 2px solid var(--mm3-surface);
+            border-radius: 50%;
+            background: var(--mm3-accent);
+            box-shadow: 0 0 0 1px var(--mm3-accent-line);
+        }
+
+        &::-moz-range-track {
+            height: 4px;
+            border: 0;
+            border-radius: 4px;
+            background: var(--mm3-surface-3);
+        }
+
+        &::-moz-range-thumb {
+            width: 10px;
+            height: 10px;
+            border: 2px solid var(--mm3-surface);
+            border-radius: 50%;
+            background: var(--mm3-accent);
+        }
+    }
+
+    input[type="color"] {
+        flex: 0 0 38px;
+        width: 38px;
+        min-width: 38px;
+        height: 28px;
+        padding: 3px;
+        border: 1px solid var(--mm3-line-strong);
+        border-radius: var(--mm3-radius-s);
+        background: var(--mm3-surface);
+        cursor: pointer;
+
+        &::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        &::-webkit-color-swatch {
+            border: 0;
+            border-radius: 3px;
+        }
+
+        &::-moz-color-swatch {
+            border: 0;
+            border-radius: 3px;
+        }
+    }
+
+    input[type="file"] {
+        height: auto;
+        padding: 6px;
+        border: 1px dashed var(--mm3-line-strong);
+        border-radius: var(--mm3-radius-s);
+        background: transparent;
+        color: var(--mm3-text-2);
+        font-family: var(--mm3-font-ui);
+        font-size: 12px;
+    }
+
+    button {
+        font-family: var(--mm3-font-ui);
+    }
+}
+
+// --- Peças reutilizáveis -----------------------------------------------------
+
+.mm3.window-app {
+    // Título de seção: rótulo pequeno, caixa alta, com ações à direita.
+    .mm3-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 20px;
+        margin: 0 0 8px;
+        @include label;
+
+        > .grow {
+            flex: 1;
+        }
+
+        .count {
+            font-weight: 500;
+            letter-spacing: 0;
+            text-transform: none;
+            color: var(--mm3-text-3);
+            @include number;
+
+            &.over {
+                color: var(--mm3-danger);
+                font-weight: 600;
+            }
+        }
+    }
+
+    .mm3-block + .mm3-block {
+        margin-top: 18px;
+    }
+
+    // Cartão.
+    .mm3-card {
+        background: var(--mm3-surface);
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+    }
+
+    // Botões.
+    .mm3-btn,
+    a.add,
+    a.item-create,
+    a.resetStrategie {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 26px;
+        padding: 0 10px;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius-s);
+        background: var(--mm3-surface);
+        color: var(--mm3-text-2);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+
+        i {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        &:hover {
+            color: var(--mm3-accent-ink);
+            border-color: var(--mm3-accent-line);
+            background: var(--mm3-accent-soft);
+        }
+
+        &.ghost {
+            border-color: transparent;
+            background: transparent;
+        }
+
+        &.wide {
+            display: flex;
+            width: 100%;
+            border-style: dashed;
+            background: transparent;
+            color: var(--mm3-text-3);
+
+            &:hover {
+                border-style: solid;
+            }
+        }
+    }
+
+    // Ícones de ação (editar, excluir, arrastar).
+    .mm3-icons,
+    .icons {
+        display: inline-flex;
+        align-items: center;
+        gap: 1px;
+    }
+
+    i.delete,
+    i.reorder,
+    i.editAtk,
+    i.item-edit,
+    i.item-delete,
+    i.create,
+    a.sendInfos,
+    a.rollPwr,
+    .mm3-iconbtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+        border-radius: var(--mm3-radius-s);
+        color: var(--mm3-text-3);
+        font-size: 11px;
+        cursor: pointer;
+        transition: color 0.12s, background-color 0.12s;
+
+        &:hover {
+            color: var(--mm3-text);
+            background: var(--mm3-surface-3);
+        }
+    }
+
+    i.delete:hover,
+    i.item-delete:hover {
+        color: var(--mm3-danger);
+        background: color-mix(in oklab, var(--mm3-danger) 14%, transparent);
+    }
+
+    // Botão "adicionar" só com ícone, usado nos títulos de seção.
+    a.add.mm3-iconbtn {
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--mm3-text-3);
+
+        i {
+            font-size: 11px;
+            opacity: 1;
+        }
+
+        &:hover {
+            background: var(--mm3-accent-soft);
+            color: var(--mm3-accent-ink);
+        }
+    }
+
+    i.reorder {
+        cursor: grab;
+    }
+
+    a.rollPwr:hover,
+    a.sendInfos:hover {
+        color: var(--mm3-accent-ink);
+        background: var(--mm3-accent-soft);
+    }
+
+    // Etiquetas.
+    .mm3-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 20px;
+        padding: 0 8px;
+        border-radius: 999px;
+        background: var(--mm3-surface-2);
+        color: var(--mm3-text-2);
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+
+        &.outline {
+            background: transparent;
+            box-shadow: inset 0 0 0 1px var(--mm3-line-strong);
+        }
+
+        &.accent {
+            background: var(--mm3-accent-soft);
+            color: var(--mm3-accent-ink);
+        }
+
+        &.alt {
+            background: color-mix(in oklab, var(--mm3-alt) 16%, transparent);
+            color: var(--mm3-alt);
+        }
+
+        &.dyn {
+            background: color-mix(in oklab, var(--mm3-dyn) 16%, transparent);
+            color: var(--mm3-dyn);
+        }
+
+        b {
+            font-weight: 650;
+            color: var(--mm3-text);
+            @include number;
+        }
+    }
+
+    a.mm3-chip,
+    span.switchIdentite {
+        cursor: pointer;
+        transition: color 0.12s, background-color 0.12s;
+
+        &:hover {
+            background: var(--mm3-accent-soft);
+            color: var(--mm3-accent-ink);
+        }
+    }
+
+    // Botões de alternância (seleção).
+    a.btn,
+    a.btnAbs,
+    a.special,
+    a.filtre {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 26px;
+        padding: 0 10px;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius-s);
+        background: var(--mm3-surface);
+        color: var(--mm3-text-2);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+
+        &:hover {
+            border-color: var(--mm3-line-strong);
+            color: var(--mm3-text);
+        }
+
+        &.selected {
+            border-color: var(--mm3-accent-line);
+            background: var(--mm3-accent-soft);
+            color: var(--mm3-accent-ink);
+            font-weight: 600;
+        }
+    }
+
+    // Rolagens: qualquer link de rolagem ganha destaque ao passar o mouse.
+    a.roll {
+        transition: color 0.12s, background-color 0.12s;
+    }
+
+    // Texto longo (editores e descrições).
+    .editor,
+    .mm3-prose {
+        font-family: var(--mm3-font-prose);
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--mm3-text);
+    }
+
+    .mm3-prose,
+    .editor-content {
+        p {
+            margin: 0 0 0.5em;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin: 0.8em 0 0.35em;
+            font-family: var(--mm3-font-prose);
+            font-weight: 650;
+            line-height: 1.25;
+            color: var(--mm3-text);
+            border: 0;
+
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+
+        h1 {
+            font-size: 17px;
+        }
+
+        h2 {
+            font-size: 15px;
+        }
+
+        h3,
+        h4 {
+            font-size: 13px;
+        }
+
+        ul,
+        ol {
+            margin: 0 0 0.5em;
+            padding-left: 1.3em;
+        }
+
+        li {
+            margin: 0.15em 0;
+        }
+
+        a {
+            color: var(--mm3-accent-ink);
+            text-decoration: underline;
+            text-decoration-color: var(--mm3-accent-line);
+            text-underline-offset: 2px;
+        }
+
+        blockquote {
+            margin: 0.5em 0;
+            padding: 2px 0 2px 12px;
+            border-left: 3px solid var(--mm3-line-strong);
+            color: var(--mm3-text-2);
+        }
+
+        table {
+            width: 100%;
+            margin: 0.5em 0;
+            border: 1px solid var(--mm3-line);
+            border-collapse: collapse;
+            background: transparent;
+            font-size: 12px;
+
+            th,
+            td {
+                padding: 5px 8px;
+                border: 1px solid var(--mm3-line);
+                text-align: left;
+                vertical-align: top;
+            }
+
+            th {
+                background: var(--mm3-surface-2);
+                font-weight: 600;
+                text-shadow: none;
+                color: var(--mm3-text-2);
+            }
+
+            tr:nth-child(even) {
+                background: transparent;
+            }
+        }
+
+        code {
+            padding: 1px 4px;
+            border-radius: 4px;
+            background: var(--mm3-surface-2);
+            font-size: 12px;
+        }
+    }
+
+    // Editor rico do Foundry dentro de um cartão.
+    .editor {
+        position: relative;
+        min-height: 96px;
+        height: 100%;
+        padding: 0;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        overflow: hidden;
+
+        .editor-content {
+            position: relative;
+            inset: auto;
+            height: 100%;
+            min-height: 94px;
+            // Espaço à direita para o botão de editar não cobrir o texto.
+            padding: 10px 42px 10px 12px;
+            overflow-y: auto;
+            font-family: var(--mm3-font-prose);
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--mm3-text);
+        }
+
+        a.editor-edit {
+            top: 6px;
+            right: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border: 1px solid var(--mm3-line);
+            border-radius: var(--mm3-radius-s);
+            background: var(--mm3-surface);
+            color: var(--mm3-text-3);
+            box-shadow: var(--mm3-shadow-sm);
+            font-size: 11px;
+
+            &:hover {
+                color: var(--mm3-accent-ink);
+                border-color: var(--mm3-accent-line);
+            }
+        }
+
+        &.prosemirror {
+            display: flex;
+            flex-direction: column;
+
+            .editor-container {
+                flex: 1;
+                min-height: 0;
+                margin: 0;
+
+                .editor-content {
+                    padding: 10px 12px;
+                }
+            }
+
+            menu.editor-menu {
+                position: static;
+                flex: 0 0 auto;
+                margin: 0;
+                padding: 4px 6px;
+                border: 0;
+                border-bottom: 1px solid var(--mm3-line);
+                border-radius: 0;
+                background: var(--mm3-surface-2);
+            }
+        }
+    }
+
+    // Seções recolhíveis nativas.
+    details > summary {
+        list-style: none;
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+    }
+
+    .caret {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 14px;
+        color: var(--mm3-text-3);
+        font-size: 9px;
+        transition: transform 0.15s;
+    }
+
+    details[open] > summary .caret {
+        transform: rotate(90deg);
+    }
+
+    .hidden {
+        display: none !important;
+    }
+}
+
+// "hide" some com o elemento nas fichas; no editor de ataque ele só oculta (ver _dialogs).
+.mm3.window-app:not(.dialog-edit) .hide {
+    display: none !important;
+}

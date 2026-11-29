@@ -1,0 +1,18 @@
+{
+  "_id": "nwkqWRUnKunOGNT7",
+  "_key": "!items!nwkqWRUnKunOGNT7",
+  "name": "De Pé",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 12000,
+  "system": {
+    "description": "<p>Você se levanta de caído como ação livre, sem precisar de teste.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

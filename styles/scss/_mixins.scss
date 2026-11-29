@@ -1,0 +1,41 @@
+// Mixins compartilhados pelas parciais.
+
+@mixin label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--mm3-text-3);
+}
+
+@mixin number {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+
+@mixin focus-ring {
+    outline: none;
+    border-color: var(--mm3-accent-line);
+    box-shadow: 0 0 0 3px var(--mm3-accent-soft);
+}
+
+@mixin scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mm3-line-strong) transparent;
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: var(--mm3-line-strong);
+        border-radius: 8px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+    }
+}

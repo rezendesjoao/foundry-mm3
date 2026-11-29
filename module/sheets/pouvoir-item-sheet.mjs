@@ -1,24 +1,27 @@
 import {
-  accessibility,
   prepareEffects,
-  updateEffects,
   loadEffectsContext,
   loadEffectsHTML,
   loadEffectsClose,
 } from "../helpers/common.mjs";
 
+import { sheetClasses } from "../helpers/ui.mjs";
+import { MM3ItemSheet } from "./base-item-sheet.mjs";
+
+const TextEditor = foundry.applications.ux.TextEditor.implementation;
+
 /**
- * @extends {ItemSheet}
+ * @extends {MM3ItemSheet}
  */
-export class PouvoirItemSheet extends ItemSheet {
+export class PouvoirItemSheet extends MM3ItemSheet {
 
   /** @inheritdoc */
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["mm3", "sheet", "item", "pouvoir"],
+      classes: sheetClasses(["mm3", "sheet", "item", "pouvoir"]),
       template: "systems/mutants-and-masterminds-3e/templates/pouvoir-item-sheet.html",
-      width: 1100,
-      height: 920,
+      width: 800,
+      height: 760,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "pouvoirs"}],
       dragDrop: [{dragSelector: [".draggable"], dropSelector: null}],
     });
@@ -31,21 +34,15 @@ export class PouvoirItemSheet extends ItemSheet {
     const context = super.getData();
 
     prepareEffects(this.item, context);
-
     loadEffectsContext(context);
-    context.systemData = context.data.system;
     this._prepareList(context);
 
+    // Custo exibido no cabeçalho: o que de fato entra na conta do personagem.
+    const system = context.systemData;
+    const reduced = system.special === 'alternatif' || (system.special === 'dynamique' && system.link !== '');
+    context.costShown = reduced ? system.cout.total : system.cout.totalTheorique;
+
     return context;
-  }
-
-  /**
-     * Return a light sheet if in "limited" state
-     * @override
-     */
-   get template() {
-
-    return this.options.template;
   }
 
   /* -------------------------------------------- */
@@ -53,8 +50,6 @@ export class PouvoirItemSheet extends ItemSheet {
   /** @inheritdoc */
   activateListeners(html) {
     super.activateListeners(html);
-
-    accessibility(this.item, html);
 
     // Everything below here is only needed if the sheet is editable
     if ( !this.isEditable ) return;
@@ -67,22 +62,6 @@ export class PouvoirItemSheet extends ItemSheet {
 
       if(value === 'permanent') this.item.update({[`system.activate`]:true});
       else this.item.update({[`system.activate`]:false});
-    });
-
-    html.find('.cout details summary').click(async ev => {
-      const target = $(ev.currentTarget);
-      const value = target.data("value") ? false : true;
-
-      this.item.update({[`system.cout.details`]:value});
-    });
-
-    html.find('.modificateurs details summary div.before').click(async ev => {
-      const target = $(ev.currentTarget);
-      const mod = target.data("mod");
-      const id = target.data("id");
-      const value = target.data("value") ? false : true;
-
-      this.item.update({[`system.${mod}.${id}.details`]:value});
     });
 
     html.find('a.add').click(async ev => {
@@ -106,45 +85,20 @@ export class PouvoirItemSheet extends ItemSheet {
 
       switch(type) {
         case 'descripteurs':
-
-          this.item.update({[`system.descripteurs.-=${id}`]:null});
-          break;
-
         case 'extras':
-          this.item.update({[`system.extras.-=${id}`]:null});
-          break;
-
         case 'defauts':
-          this.item.update({[`system.defauts.-=${id}`]:null});
+          this.item.update({[`system.${type}.-=${id}`]:null});
           break;
       }
     });
 
-    html.find('div.pouvoirs a.btn').click(async ev => {
+    html.find('div.modificateurs a.btn').click(async ev => {
       const target = $(ev.currentTarget);
       const mod = target.data('mod');
       const id = target.data('id');
       const type = target.data('type');
-      const value = target.data('value');
-      const data = this.item.system[mod][id].data.cout;
 
-      const update = {};
-
-      if(type === 'fixe' && !data.rang && value) {
-        update[`system.${mod}.${id}.data.cout.rang`] = true;
-        update[`system.${mod}.${id}.data.cout.fixe`] = false;
-
-        this.item.update(update);
-      } else this.item.update({[`system.${mod}.${id}.data.cout.${type}`]:false});
-
-      if(type === 'rang' && !data.fixe && value) {
-        update[`system.${mod}.${id}.data.cout.rang`] = false;
-        update[`system.${mod}.${id}.data.cout.fixe`] = true;
-
-        this.item.update(update);
-      } else this.item.update({[`system.${mod}.${id}.data.cout.${type}`]:false});
-
-      if(!value) this.item.update({[`system.${mod}.${id}.data.cout.${type}`]:true});
+      this._setCostType(`system.${mod}.${id}.data.cout`, type);
     });
 
     html.find('a.special').click(async ev => {
@@ -211,15 +165,7 @@ export class PouvoirItemSheet extends ItemSheet {
         list[t] = game.i18n.localize(tra[t]);
       }
 
-      const sortedList = Object.keys(list).sort((a, b) => {
-        if (list[a] < list[b]) {
-          return -1;
-        }
-        if (list[a] > list[b]) {
-          return 1;
-        }
-        return 0;
-      }).reduce((obj, key) => {
+      const sortedList = Object.keys(list).sort((a, b) => list[a].localeCompare(list[b])).reduce((obj, key) => {
         obj[key] = list[key];
         return obj;
       }, {});

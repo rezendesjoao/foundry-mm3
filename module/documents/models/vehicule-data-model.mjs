@@ -1,4 +1,4 @@
-import { isSurcharge } from '../../helpers/common-model-management.mjs';
+import { isSurcharge, powerCost, etatsModifiers } from '../../helpers/common-model-management.mjs';
 
 export class VehiculeDataModel extends foundry.abstract.TypeDataModel {
 	static defineSchema() {
@@ -208,6 +208,12 @@ export class VehiculeDataModel extends foundry.abstract.TypeDataModel {
             effet += strategie[s].effet;
         }
 
+        // A linha "Condições" da ficha também entra no total.
+        const etats = etatsModifiers(strategie);
+        attaque += etats.attaque;
+        defense += etats.defense;
+        effet += etats.effet;
+
         Object.defineProperty(strategie.total, 'attaque', {
             value: attaque ?? 0,
         });
@@ -336,7 +342,7 @@ export class VehiculeDataModel extends foundry.abstract.TypeDataModel {
     }
 
     #_cout() {
-        const pouvoir = this.items.filter(item => item.type === 'pouvoir').reduce((acc, item) => acc + ((item.system.special === 'dynamique' && item.system.link !== '') || item.system.special === 'alternatif') ? item.system.cout.total : item.system.cout.totalTheorique, 0);
+        const pouvoir = this.items.filter(item => item.type === 'pouvoir').reduce((acc, item) => acc + powerCost(item), 0);
         let cout = this.cout;
 
         Object.defineProperty(cout, 'pouvoir', {

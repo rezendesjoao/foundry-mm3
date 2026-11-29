@@ -1,0 +1,18 @@
+{
+  "_id": "lC80LcO0vP9xCJiq",
+  "_key": "!items!lC80LcO0vP9xCJiq",
+  "name": "Potencial Desconhecido",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 28000,
+  "system": {
+    "description": "<p>Quando usa esforço extra para aumentar um poder, você ganha +3 graduações em vez de +2.</p><p><em>Academia Heroica (Hero High, Revised Edition), p. 22.</em></p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

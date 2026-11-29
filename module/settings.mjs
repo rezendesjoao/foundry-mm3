@@ -3,12 +3,40 @@ import {
     listBg
   } from "./helpers/common.mjs";
 
+import { refreshAppearance } from "./helpers/ui.mjs";
+
+const SYSTEM = "mutants-and-masterminds-3e";
+
+/** Troca o ícone de pausa pelo vídeo escolhido (ou volta ao padrão do Foundry). */
+function applyPauseLogo(value) {
+    if(value !== 'default') {
+        $("#pause img").remove();
+        $("#pause figcaption").remove();
+
+        const pause = $("#pause video");
+        if(pause.length === 0) {
+            $("#pause").append(`<video width="300" height="200" loop autoplay="autoplay"><source src="systems/mutants-and-masterminds-3e/assets/pause/${value}.webm" type="video/webm" /></video>`);
+        } else {
+            $("#pause video").attr('src', `systems/mutants-and-masterminds-3e/assets/pause/${value}.webm`);
+            $("#pause video")[0].load();
+            $("#pause video")[0].play();
+        }
+    } else {
+        $("#pause video").remove();
+
+        if($("#pause img").length === 0) {
+            $("#pause").append(`<img src="icons/svg/clockwork.svg" class="fa-spin">`);
+            $("#pause").append(`<figcaption>${game.i18n.localize("GAME.Paused")}</figcaption>`);
+        }
+    }
+}
+
 export const RegisterSettings = function () {
     const version = game.version.split('.')[0];
     /* ------------------------------------ */
-    /* User settings                        */
+    /* Regras                               */
     /* ------------------------------------ */
-    game.settings.register("mutants-and-masterminds-3e", "typeroll", {
+    game.settings.register(SYSTEM, "typeroll", {
         name: "MM3.SETTING.Typejet",
         hint: "",
         scope: "world",
@@ -22,7 +50,7 @@ export const RegisterSettings = function () {
         }
     });
 
-    game.settings.register("mutants-and-masterminds-3e", "stackeddmg", {
+    game.settings.register(SYSTEM, "stackeddmg", {
         name: "MM3.SETTING.StackedDmg",
         hint: "MM3.SETTING.StackedDmgHint",
         scope: "world",
@@ -34,7 +62,7 @@ export const RegisterSettings = function () {
         }
     });
 
-    game.settings.register("mutants-and-masterminds-3e", "dcroll", {
+    game.settings.register(SYSTEM, "dcroll", {
         name: "MM3.SETTING.DCRoll",
         hint: "MM3.SETTING.DCRollHint",
         scope: "client",
@@ -47,7 +75,7 @@ export const RegisterSettings = function () {
         }
     });
 
-    game.settings.register("mutants-and-masterminds-3e", "speedcalculate", {
+    game.settings.register(SYSTEM, "speedcalculate", {
         name: "MM3.SETTING.SpeedAutocalc",
         hint: "MM3.SETTING.SpeedAutocalcHint",
         scope: "world",
@@ -59,7 +87,7 @@ export const RegisterSettings = function () {
         }
     });
 
-    game.settings.register("mutants-and-masterminds-3e", "measuresystem", {
+    game.settings.register(SYSTEM, "measuresystem", {
         name: "MM3.SETTING.MeasureSystem",
         hint: "MM3.SETTING.MeasureSystemHint",
         scope: "world",
@@ -72,12 +100,69 @@ export const RegisterSettings = function () {
         },
     });
 
-    game.settings.register("mutants-and-masterminds-3e", "pauselogo", {
+    /* ------------------------------------ */
+    /* Aparência                            */
+    /* ------------------------------------ */
+    game.settings.register(SYSTEM, "theme", {
+        name: "MM3.SETTING.Theme",
+        hint: "MM3.SETTING.ThemeHint",
+        scope: "client",
+        config: true,
+        default: "auto",
+        type: String,
+        choices:{
+            "auto":"MM3.SETTING.ThemeAuto",
+            "light":"MM3.SETTING.ThemeLight",
+            "dark":"MM3.SETTING.ThemeDark",
+        },
+        onChange: () => refreshAppearance()
+    });
+
+    game.settings.register(SYSTEM, "accent", {
+        name: "MM3.SETTING.Accent",
+        hint: "MM3.SETTING.AccentHint",
+        scope: "client",
+        config: true,
+        default: "",
+        type: new foundry.data.fields.ColorField({required: false, nullable: true, blank: true, initial: ""}),
+        onChange: () => refreshAppearance()
+    });
+
+    const mFont = foundry.utils.mergeObject({
+        "default":"MM3.Non",
+        "var(--font-primary)":"MM3.SETTING.FontFoundry",
+    }, listFont);
+
+    game.settings.register(SYSTEM, "font", {
+        name: "MM3.SETTING.ForceFont",
+        scope: "world",
+        config: true,
+        default: "default",
+        type: String,
+        choices:mFont,
+        onChange: value => {
+            foundry.utils.debouncedReload();
+        }
+    });
+
+    // Enfeites opcionais de interface herdados do visual original (quadrinhos).
+    // Desligados por padrão para o sistema servir a qualquer cenário.
+    game.settings.register(SYSTEM, "comicui", {
+        name: "MM3.SETTING.ComicUI",
+        hint: "MM3.SETTING.ComicUIHint",
+        scope: "client",
+        config: true,
+        default: false,
+        type: Boolean,
+        onChange: value => document.body.classList.toggle("mm3-comic", value)
+    });
+
+    game.settings.register(SYSTEM, "pauselogo", {
         name: "MM3.SETTING.Pause",
         hint: "MM3.SETTING.PauseHint",
         scope: "client",
         config: true,
-        default: "Pause_Icon_1",
+        default: "default",
         type: String,
         choices:{
             "default":"MM3.SETTING.Defaut",
@@ -85,34 +170,15 @@ export const RegisterSettings = function () {
             "Pause_Icon_2":"MM3.SETTING.Pause2",
             "Pause_Icon_3":"MM3.SETTING.Pause3",
         },
-        onChange: value => {
-            if(value !== 'default') {
-                $("#pause img").remove();
-                $("#pause figcaption").remove();
-
-                const pause = $("#pause video");
-                if(pause.length === 0) {
-                    $("#pause").append(`<video width="300" height="200" loop autoplay="autoplay"><source src="systems/mutants-and-masterminds-3e/assets/pause/${value}.webm" type="video/webm" /></video>`);
-                } else {
-                    $("#pause video").attr('src', `systems/mutants-and-masterminds-3e/assets/pause/${value}.webm`);
-                    $("#pause video")[0].load();
-                    $("#pause video")[0].play();
-                }
-            } else {
-                $("#pause video").remove();
-                $("#pause").append(`<img src="icons/svg/clockwork.svg" class="fa-spin">`);
-                $("#pause").append(`<figcaption>Game Paused</figcaption>`);
-
-            }
-        }
+        onChange: value => applyPauseLogo(value)
     });
 
-    game.settings.register("mutants-and-masterminds-3e", "menu", {
+    game.settings.register(SYSTEM, "menu", {
         name: "MM3.SETTING.Menu",
         hint: "MM3.SETTING.MenuHint",
         scope: "client",
         config: true,
-        default: "bleufonce",
+        default: "default",
         type: String,
         choices:{
             "default":"MM3.SETTING.Defaut",
@@ -127,25 +193,8 @@ export const RegisterSettings = function () {
         }
     });
 
-    const mFont = foundry.utils.mergeObject({
-        "default":"MM3.Non",
-        "var(--font-primary)":"MM3.SETTING.Defaut",
-    }, listFont);
-
-    game.settings.register("mutants-and-masterminds-3e", "font", {
-        name: "MM3.SETTING.ForceFont",
-        scope: "world",
-        config: true,
-        default: "default",
-        type: String,
-        choices:mFont,
-        onChange: value => {
-            foundry.utils.debouncedReload();
-        }
-    });
-
     if(version < 12) {
-        game.settings.register("mutants-and-masterminds-3e", "diagonalMovement", {
+        game.settings.register(SYSTEM, "diagonalMovement", {
             name: "MM3.SETTING.DiagonalMovement.Name",
             hint: "MM3.SETTING.DiagonalMovement.Hint",
             scope: "world",

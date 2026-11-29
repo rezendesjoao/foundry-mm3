@@ -1,0 +1,18 @@
+{
+  "_id": "TUb2W86qdRgUWNX2",
+  "_key": "!items!TUb2W86qdRgUWNX2",
+  "name": "Chosen One",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 10000,
+  "system": {
+    "description": "<p>Exige uma complicação de Destino. Quando o esforço extra serve diretamente a esse destino, você pode resistir à fadiga com um teste de Vontade (CD 15 para não ficar fatigado, CD 20 exausto, CD 25 incapacitado) em vez de gastar um ponto heroico.</p><p><em>† Livro de terceiros: Metahuman Martial Arts (Misfit Studios), p. 59.</em></p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

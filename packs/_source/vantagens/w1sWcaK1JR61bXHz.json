@@ -1,0 +1,18 @@
+{
+  "_id": "w1sWcaK1JR61bXHz",
+  "_key": "!items!w1sWcaK1JR61bXHz",
+  "name": "Benefício",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 9000,
+  "system": {
+    "description": "<p>Um privilégio social ou material — riqueza, patente, status, identidade alternativa — combinado com o mestre. Cada graduação amplia o benefício ou acrescenta outro.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

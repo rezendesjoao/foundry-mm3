@@ -1,0 +1,18 @@
+{
+  "_id": "Y0360dpFJAZfDeu7",
+  "_key": "!items!Y0360dpFJAZfDeu7",
+  "name": "Atraente",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 7000,
+  "system": {
+    "description": "<p>+2 de circunstância em Enganação e Persuasão contra quem acha você atraente; +5 na graduação 2.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

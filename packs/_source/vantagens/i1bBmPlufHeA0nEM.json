@@ -1,0 +1,18 @@
+{
+  "_id": "i1bBmPlufHeA0nEM",
+  "_key": "!items!i1bBmPlufHeA0nEM",
+  "name": "Ataque Acurado",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 3000,
+  "system": {
+    "description": "<p>Troque efeito por precisão: até −5 na graduação do efeito em troca de até +5 no ataque (sem a vantagem, o limite é ±2). Na ficha, use a manobra Ataque Acurado.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

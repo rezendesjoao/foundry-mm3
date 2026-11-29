@@ -1,0 +1,18 @@
+{
+  "_id": "xw1RPnLdSukNIZoD",
+  "_key": "!items!xw1RPnLdSukNIZoD",
+  "name": "Esquiva Fabulosa",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 19000,
+  "system": {
+    "description": "<p>Você não fica vulnerável quando é surpreendido ou pego desprevenido.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

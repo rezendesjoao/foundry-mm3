@@ -1,0 +1,18 @@
+{
+  "_id": "NyJSh5aNHgCPgYYN",
+  "_key": "!items!NyJSh5aNHgCPgYYN",
+  "name": "Esforço Extraordinário",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 18000,
+  "system": {
+    "description": "<p>Ao usar esforço extra, escolha dois benefícios em vez de um (pode ser o mesmo duas vezes), ao custo de dois níveis de fadiga.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

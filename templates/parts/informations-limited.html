@@ -1,10 +1,6 @@
 <div class="informations">
-    <div class="inner">
-        <img class="profile-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
-
-        <div class="block">
-            <span>{{localize "MM3.Description"}}</span>
-            {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
-        </div>
-    </div>    
+    <div class="mm3-block description">
+        <h3 class="mm3-title">{{localize "MM3.Description"}}</h3>
+        <div class="mm3-prose mm3-card padded">{{{systemData.description}}}</div>
+    </div>
 </div>

@@ -1,0 +1,18 @@
+{
+  "_id": "5FwSg8Njy68qEF9D",
+  "_key": "!items!5FwSg8Njy68qEF9D",
+  "name": "Quebrar Arma",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 29000,
+  "system": {
+    "description": "<p>Ao se defender com sucesso de um ataque armado corpo-a-corpo, você pode atacar a arma do oponente como reação.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

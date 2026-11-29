@@ -1,0 +1,18 @@
+{
+  "_id": "DHsALom1TaDBejVK",
+  "_key": "!items!DHsALom1TaDBejVK",
+  "name": "Ataque Preciso",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 6000,
+  "system": {
+    "description": "<p>Para cada graduação, escolha corpo-a-corpo ou à distância e cobertura ou camuflagem: você ignora as penalidades dessa combinação nos testes de ataque.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

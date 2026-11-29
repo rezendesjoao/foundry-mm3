@@ -1,8 +1,8 @@
 {
   "id": "mutants-and-masterminds-3e",
   "title": "Mutants and Masterminds 3E",
-  "description": "Fiche non officielle Mutants & Masterminds 3E",
-  "version": "#{VERSION}#",
+  "description": "Fiche non officielle Mutants & Masterminds 3E — unofficial sheet with a neutral, minimal look (fork of Zakarik/foundry-mm3).",
+  "version": "1.41.0",
   "esmodules": [
     "module/mm.mjs"
   ],
@@ -41,6 +41,42 @@
       "flags": {}
     }
   ],
+  "packs": [
+    {
+      "name": "personagens",
+      "label": "Personagens (PT-BR)",
+      "path": "packs/personagens",
+      "type": "Actor",
+      "system": "mutants-and-masterminds-3e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "vantagens",
+      "label": "Vantagens (PT-BR)",
+      "path": "packs/vantagens",
+      "type": "Item",
+      "system": "mutants-and-masterminds-3e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Mutants & Masterminds 3E",
+      "sorting": "m",
+      "packs": [
+        "personagens",
+        "vantagens"
+      ]
+    }
+  ],
   "authors": [
     {
       "name": "Zakarik",
@@ -58,9 +94,9 @@
     "units": "m"
   },
   "primaryTokenAttribute": "blessure",
-  "url": "#{URL}#",
-  "manifest": "#{MANIFEST}#",
-  "download": "#{DOWNLOAD}#",
-  "changelog": "https://raw.githubusercontent.com/Zakarik/foundry-knight/main/changelog.md",
-  "readme": "https://raw.githubusercontent.com/Zakarik/foundry-mm3/main/readme.md"
+  "url": "https://github.com/rezendesjoao/foundry-mm3",
+  "manifest": "https://github.com/rezendesjoao/foundry-mm3/releases/latest/download/system.json",
+  "download": "https://github.com/rezendesjoao/foundry-mm3/releases/latest/download/system.zip",
+  "changelog": "https://raw.githubusercontent.com/rezendesjoao/foundry-mm3/main/Changelog.md",
+  "readme": "https://raw.githubusercontent.com/rezendesjoao/foundry-mm3/main/README.md"
 }

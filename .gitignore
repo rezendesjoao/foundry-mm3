@@ -1,2 +1,7 @@
 
 sync.ffs_db
+node_modules/
+
+# Compêndios compilados (LevelDB): gerados por "npm run build:packs" a partir de packs/_source
+/packs/*/
+!/packs/_source/

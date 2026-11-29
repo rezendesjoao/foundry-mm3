@@ -1,0 +1,18 @@
+{
+  "_id": "SnBjP5ydO8KdomjS",
+  "_key": "!items!SnBjP5ydO8KdomjS",
+  "name": "Sorte",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 31000,
+  "system": {
+    "description": "<p>Uma vez por rodada, rerrole um teste gastando um uso desta vantagem no lugar de um ponto heroico. Há um uso por graduação (máximo: metade do NP) e eles voltam a cada sessão.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

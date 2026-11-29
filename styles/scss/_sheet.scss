@@ -1,0 +1,1786 @@
+// -----------------------------------------------------------------------------
+// Fichas de ator: barra lateral fixa (retrato, recursos, habilidades, defesas)
+// + área principal com cabeçalho, abas e conteúdo rolável.
+// -----------------------------------------------------------------------------
+
+@use "mixins" as *;
+
+.mm3.sheet.actor {
+    min-width: 720px;
+    min-height: 420px;
+}
+
+.mm3.sheet {
+    .mm3-layout {
+        display: grid;
+        grid-template-columns: 252px minmax(0, 1fr);
+        height: 100%;
+        overflow: hidden;
+    }
+
+    // --- Barra lateral --------------------------------------------------------
+
+    .mm3-side {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-height: 0;
+        padding: 16px;
+        border-right: 1px solid var(--mm3-line);
+        // Um toque da cor de destaque no topo dá identidade a cada ficha sem pesar.
+        background:
+            linear-gradient(180deg, color-mix(in oklab, var(--mm3-accent) 10%, transparent) 0, transparent 240px),
+            var(--mm3-surface-2);
+        overflow-y: auto;
+    }
+
+    .mm3-portrait {
+        position: relative;
+        flex: 0 0 156px;
+        border-radius: var(--mm3-radius-l);
+        // Fundo escuro fixo: os ícones padrão do Foundry são claros.
+        background: #25252c;
+        box-shadow: inset 0 0 0 1px var(--mm3-line);
+        overflow: hidden;
+
+        .profile-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            object-fit: cover;
+            object-position: 50% 15%;
+            cursor: pointer;
+            transition: transform 0.35s ease, filter 0.2s;
+        }
+
+        &:hover .profile-img {
+            transform: scale(1.03);
+            filter: brightness(1.04);
+        }
+    }
+
+    // Nível de poder: selo sobre o retrato.
+    .mm3-pl {
+        position: absolute;
+        left: 8px;
+        bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        height: 28px;
+        padding: 0 4px 0 9px;
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--mm3-text) 88%, transparent);
+        color: var(--mm3-bg);
+        backdrop-filter: blur(6px);
+        box-shadow: var(--mm3-shadow-sm);
+        cursor: text;
+
+        span {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.75;
+        }
+
+        input[type="number"] {
+            width: 30px;
+            height: 22px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: inherit;
+            font-size: 14px;
+            font-weight: 700;
+
+            &:hover:not(:focus),
+            &:focus {
+                border: 0;
+                background: color-mix(in oklab, var(--mm3-bg) 18%, transparent);
+                box-shadow: none;
+            }
+        }
+    }
+
+    // Pontos de poder: total + barra + detalhamento recolhível.
+    .totalpp {
+        flex: 0 0 auto;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+
+        summary {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: baseline;
+            column-gap: 8px;
+            row-gap: 7px;
+            padding: 9px 10px 10px;
+
+            .label {
+                @include label;
+            }
+
+            .values {
+                justify-self: end;
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--mm3-text-3);
+                @include number;
+
+                .score {
+                    font-size: 15px;
+                    font-weight: 700;
+                    color: var(--mm3-text);
+                }
+
+                .separation {
+                    margin: 0 3px;
+                    opacity: 0.6;
+                }
+            }
+
+            .caret {
+                align-self: center;
+            }
+
+            .bar {
+                grid-column: 1 / -1;
+                height: 4px;
+                border-radius: 4px;
+                background: var(--mm3-surface-3);
+                overflow: hidden;
+
+                span {
+                    display: block;
+                    height: 100%;
+                    border-radius: 4px;
+                    background: var(--mm3-accent);
+                    transition: width 0.3s ease;
+                }
+            }
+        }
+
+        &.over summary {
+            .values .score {
+                color: var(--mm3-danger);
+            }
+
+            .bar span {
+                background: var(--mm3-danger);
+            }
+        }
+
+        .lines {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 2px 10px 10px;
+
+            hr {
+                margin: 4px 0;
+            }
+        }
+
+        .line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-height: 22px;
+            font-size: 12px;
+            color: var(--mm3-text-2);
+
+            .score {
+                min-width: 34px;
+                font-weight: 600;
+                text-align: center;
+                color: var(--mm3-text);
+                @include number;
+            }
+
+            input[type="number"] {
+                width: 44px;
+                height: 22px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+        }
+    }
+
+    // Pontos heroicos e lesões (no cabeçalho).
+    .mm3-trackers {
+        flex: 0 0 auto;
+        display: flex;
+        gap: 8px;
+    }
+
+    .mm3-tracker {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        flex: 0 0 auto;
+        width: 118px;
+        padding: 5px 8px 6px;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        text-align: center;
+        cursor: text;
+        transition: border-color 0.12s;
+
+        &:hover,
+        &:focus-within {
+            border-color: var(--mm3-line-strong);
+        }
+
+        > span {
+            @include label;
+            font-size: 9.5px;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            height: 24px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+
+            &:hover:not(:focus),
+            &:focus {
+                border: 0;
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+
+        &.double {
+            width: 150px;
+        }
+
+        .pair {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+
+            input[type="number"] {
+                width: 40px;
+            }
+
+            .sep {
+                color: var(--mm3-text-3);
+            }
+        }
+    }
+
+    .mm3-side .mm3-block + .mm3-block {
+        margin-top: 2px;
+    }
+
+    .mm3-side .mm3-title {
+        margin-bottom: 7px;
+    }
+
+    // Campos soltos na barra lateral precisam de um fundo que contraste com ela.
+    .mm3-side .mm3-fields {
+        input[type="text"],
+        input[type="number"],
+        select {
+            border-color: var(--mm3-line);
+            background-color: var(--mm3-surface);
+        }
+    }
+
+    // Habilidades: grade 2 × 4 preenchida por coluna (FOR, VIG, AGI, DES | LUT, INT, PRO, PRE).
+    .mm3-abilities {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(4, auto);
+        grid-auto-flow: column;
+        gap: 6px;
+    }
+
+    .mm3-ability {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        overflow: hidden;
+
+        a.roll {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 5px 9px 2px;
+
+            .abbr {
+                @include label;
+                font-size: 10.5px;
+                color: var(--mm3-text-2);
+            }
+
+            .score {
+                font-size: 18px;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                line-height: 1;
+                color: var(--mm3-text);
+                @include number;
+            }
+
+            &:hover {
+                background: var(--mm3-accent-soft);
+
+                .abbr,
+                .score {
+                    color: var(--mm3-accent-ink);
+                }
+            }
+        }
+
+        .edit {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px;
+            padding: 1px 4px 4px;
+
+            input[type="number"] {
+                height: 19px;
+                border-radius: 5px;
+                font-size: 11.5px;
+                font-weight: 500;
+                color: var(--mm3-text-2);
+
+                &.misc[value="0"]:not(:focus) {
+                    color: var(--mm3-text-3);
+                    opacity: 0.7;
+                }
+            }
+        }
+    }
+
+    // Defesas.
+    .mm3-defenses {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        overflow: hidden;
+    }
+
+    .mm3-def {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 30px auto;
+        align-items: center;
+        gap: 6px;
+        min-height: 32px;
+        padding: 0 6px 0 0;
+
+        & + .mm3-def {
+            border-top: 1px solid var(--mm3-line);
+        }
+
+        a.roll {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-self: stretch;
+            min-width: 0;
+            padding: 3px 4px 3px 10px;
+
+            .name {
+                font-size: 12.5px;
+                font-weight: 550;
+                line-height: 1.2;
+                color: var(--mm3-text);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .dc {
+                font-size: 10px;
+                font-weight: 500;
+                line-height: 1.2;
+                color: var(--mm3-text-3);
+                @include number;
+            }
+
+            &:hover {
+                background: var(--mm3-accent-soft);
+
+                .name {
+                    color: var(--mm3-accent-ink);
+                }
+            }
+        }
+
+        .score.total {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-align: center;
+            color: var(--mm3-text);
+            @include number;
+        }
+
+        .formula {
+            display: grid;
+            grid-template-columns: 28px 22px 28px;
+            align-items: center;
+            gap: 2px;
+
+            input[type="number"] {
+                height: 20px;
+                border-radius: 5px;
+                font-size: 11.5px;
+                font-weight: 500;
+                color: var(--mm3-text-2);
+
+                &.misc[value="0"]:not(:focus) {
+                    color: var(--mm3-text-3);
+                    opacity: 0.7;
+                }
+            }
+
+            .carac {
+                font-size: 11px;
+                text-align: center;
+                color: var(--mm3-text-3);
+                @include number;
+            }
+        }
+    }
+
+    // Total que inclui algo além do que está escrito ao lado (poderes, vantagens,
+    // manobras, lesões): aparece na cor de destaque e a dica explica a diferença.
+    // Fica depois das regras de habilidade e defesa para não perder para elas.
+    .mm3-ability a.roll .score.modified,
+    .mm3-def .score.total.modified {
+        color: var(--mm3-accent-ink);
+    }
+
+    // --- Área principal -------------------------------------------------------
+
+    .mm3-main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        background: var(--mm3-bg);
+    }
+
+    .sheet-header {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 20px 10px;
+
+        .names {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        input.hero,
+        input[name="name"] {
+            height: 34px;
+            padding: 0 6px;
+            margin-left: -6px;
+            border-color: transparent;
+            background: transparent;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            color: var(--mm3-text);
+
+            &:focus {
+                background: var(--mm3-surface);
+            }
+        }
+
+        .identity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            input.identite {
+                flex: 0 1 260px;
+                height: 24px;
+                padding: 0 6px;
+                margin-left: -6px;
+                border-color: transparent;
+                background: transparent;
+                font-size: 13px;
+                color: var(--mm3-text-2);
+
+                &:focus {
+                    background: var(--mm3-surface);
+                }
+            }
+
+            .switchIdentite i {
+                font-size: 10px;
+                opacity: 0.8;
+            }
+        }
+    }
+
+    // Abas: texto simples com sublinhado na ativa.
+    nav.sheet-tabs {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 2px;
+        height: 36px;
+        margin: 0;
+        padding: 0 14px;
+        border: 0;
+        border-bottom: 1px solid var(--mm3-line);
+        background: transparent;
+
+        a.item {
+            position: relative;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 9px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            color: var(--mm3-text-3);
+            font-family: var(--mm3-font-ui);
+            font-size: 12.5px;
+            font-weight: 550;
+            letter-spacing: 0;
+            text-transform: none;
+            text-shadow: none;
+            white-space: nowrap;
+            transition: color 0.12s;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 9px;
+                right: 9px;
+                bottom: -1px;
+                height: 2px;
+                border-radius: 2px 2px 0 0;
+                background: transparent;
+                transition: background-color 0.12s;
+            }
+
+            &:hover {
+                color: var(--mm3-text);
+            }
+
+            &.active {
+                color: var(--mm3-text);
+
+                &::after {
+                    background: var(--mm3-accent);
+                }
+            }
+
+            .badge {
+                min-width: 17px;
+                height: 16px;
+                padding: 0 5px;
+                border-radius: 999px;
+                background: var(--mm3-surface-3);
+                color: var(--mm3-text-2);
+                font-size: 10px;
+                font-weight: 600;
+                line-height: 16px;
+                text-align: center;
+                @include number;
+            }
+        }
+
+        .grow {
+            flex: 1;
+        }
+
+        .mm3-help {
+            align-self: center;
+            color: var(--mm3-text-3);
+            font-size: 13px;
+            cursor: help;
+
+            &:hover {
+                color: var(--mm3-text);
+            }
+        }
+    }
+
+    .sheet-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
+
+        > .tab {
+            display: none;
+            height: 100%;
+            padding: 16px 20px 20px;
+            overflow-y: auto;
+
+            &.active {
+                display: block;
+            }
+        }
+    }
+
+    .mm3-cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+
+        > .col {
+            min-width: 0;
+        }
+
+        &.profile {
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        }
+    }
+
+    .mm3-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 8px;
+
+        .mm3-title {
+            margin: 0;
+        }
+
+        .grow {
+            flex: 1;
+        }
+    }
+
+    // --- Ataques --------------------------------------------------------------
+
+    .mm3-init {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        letter-spacing: 0;
+        text-transform: none;
+
+        .label {
+            @include label;
+        }
+
+        input[type="number"] {
+            width: 30px;
+            height: 20px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--mm3-text-2);
+        }
+
+        .carac {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--mm3-text-3);
+            @include number;
+        }
+
+        .score.total {
+            min-width: 30px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--mm3-surface-3);
+            font-size: 12.5px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--mm3-text);
+            @include number;
+        }
+    }
+
+    .mm3-atks {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 8px;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .mm3-atk {
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        overflow: hidden;
+        transition: border-color 0.12s, box-shadow 0.12s;
+
+        &:hover {
+            border-color: var(--mm3-line-strong);
+        }
+
+        .head {
+            display: flex;
+            align-items: stretch;
+            gap: 4px;
+            padding-right: 5px;
+
+            a.roll {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                min-width: 0;
+                padding: 8px 6px 6px 10px;
+
+                i {
+                    flex: 0 0 auto;
+                    font-size: 13px;
+                    color: var(--mm3-text-3);
+                    transition: color 0.12s, transform 0.2s;
+                }
+
+                .name {
+                    font-size: 13.5px;
+                    font-weight: 650;
+                    letter-spacing: -0.005em;
+                    line-height: 1.2;
+                    color: var(--mm3-text);
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                &:hover {
+                    .name,
+                    i {
+                        color: var(--mm3-accent-ink);
+                    }
+
+                    i {
+                        transform: rotate(-18deg);
+                    }
+                }
+            }
+
+            .icons {
+                align-self: center;
+                opacity: 0.55;
+                transition: opacity 0.12s;
+            }
+        }
+
+        &:hover .head .icons {
+            opacity: 1;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 4px 12px;
+            padding: 0 10px 8px;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+
+            .k {
+                @include label;
+                font-size: 9.5px;
+            }
+
+            .v,
+            input[type="number"] {
+                height: 22px;
+                font-size: 13px;
+                font-weight: 650;
+                line-height: 22px;
+                color: var(--mm3-text);
+                @include number;
+            }
+
+            input[type="number"] {
+                width: 38px;
+                border-radius: 5px;
+            }
+
+            &.save .v {
+                font-weight: 550;
+                white-space: nowrap;
+            }
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 4px;
+            margin-left: auto;
+            padding-bottom: 1px;
+
+            .mm3-chip {
+                height: 18px;
+                padding: 0 7px;
+                font-size: 10.5px;
+            }
+        }
+
+        textarea {
+            display: block;
+            min-height: 26px;
+            padding: 5px 10px;
+            border: 0;
+            border-top: 1px solid var(--mm3-line);
+            border-radius: 0;
+            background: transparent;
+            font-size: 12px;
+            color: var(--mm3-text-2);
+            resize: vertical;
+            field-sizing: content;
+
+            &:hover:not(:focus) {
+                border-color: var(--mm3-line);
+                background: var(--mm3-surface-2);
+            }
+
+            &:focus {
+                border-color: var(--mm3-line);
+                box-shadow: none;
+                background: var(--mm3-surface-2);
+            }
+        }
+    }
+
+    // --- Manobras -------------------------------------------------------------
+
+    .strategie {
+        summary.mm3-title {
+            margin-bottom: 0;
+            padding: 3px 0;
+            flex-wrap: wrap;
+
+            .totals {
+                display: inline-flex;
+                gap: 4px;
+                letter-spacing: 0;
+                text-transform: none;
+
+                .mm3-chip {
+                    height: 19px;
+                    padding: 0 7px;
+                    font-size: 10.5px;
+                    color: var(--mm3-text-3);
+
+                    b {
+                        color: var(--mm3-text-2);
+                    }
+
+                    &.accent {
+                        color: var(--mm3-accent-ink);
+
+                        b {
+                            color: var(--mm3-accent-ink);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .mm3-maneuvers {
+        display: flex;
+        flex-direction: column;
+        margin-top: 8px;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+
+        .maneuver {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 118px 112px;
+            align-items: center;
+            gap: 10px;
+            min-height: 34px;
+            padding: 4px 10px;
+
+            & + .maneuver {
+                border-top: 1px solid var(--mm3-line);
+            }
+
+            > .label {
+                font-size: 12.5px;
+                font-weight: 550;
+                color: var(--mm3-text);
+            }
+
+            .range {
+                display: grid;
+                grid-template-columns: auto 1fr auto;
+                align-items: center;
+                gap: 5px;
+
+                a.str {
+                    min-width: 14px;
+                    font-size: 10.5px;
+                    font-weight: 600;
+                    text-align: center;
+                    color: var(--mm3-text-3);
+                    @include number;
+
+                    &:hover {
+                        color: var(--mm3-accent-ink);
+                    }
+                }
+            }
+
+            .effect {
+                display: flex;
+                flex-direction: column;
+                gap: 1px;
+                font-size: 10.5px;
+                line-height: 1.25;
+                color: var(--mm3-text-3);
+                white-space: nowrap;
+
+                b {
+                    display: inline-block;
+                    min-width: 18px;
+                    font-weight: 650;
+                    color: var(--mm3-text-2);
+                    @include number;
+                }
+            }
+
+            &.states {
+                grid-template-columns: minmax(0, 1fr) auto auto;
+                padding-top: 7px;
+                padding-bottom: 7px;
+
+                .inputs {
+                    display: flex;
+                    gap: 6px;
+
+                    label {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        gap: 2px;
+
+                        span {
+                            @include label;
+                            font-size: 9px;
+                        }
+
+                        input[type="number"] {
+                            width: 44px;
+                            height: 22px;
+                            border-radius: 5px;
+                            font-size: 12px;
+                            font-weight: 600;
+                        }
+                    }
+                }
+
+                a.resetStrategie {
+                    align-self: end;
+                    width: 26px;
+                    height: 22px;
+                    padding: 0;
+                }
+            }
+        }
+    }
+
+    // --- Velocidade -----------------------------------------------------------
+
+    .mm3-speeds {
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        overflow: hidden;
+
+        .inlist {
+            display: grid;
+            grid-template-columns: 22px minmax(60px, 1fr) 38px 90px 46px 20px;
+            align-items: center;
+            gap: 4px;
+            min-height: 30px;
+            padding: 0 6px;
+
+            & + .inlist {
+                border-top: 1px solid var(--mm3-line);
+            }
+
+            &.head {
+                min-height: 24px;
+                background: var(--mm3-surface-2);
+
+                span {
+                    @include label;
+                    font-size: 9px;
+                    letter-spacing: 0.04em;
+                    text-align: center;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+
+            a.selectspeed {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 16px;
+                height: 16px;
+                margin: 0 auto;
+                border: 1.5px solid var(--mm3-line-strong);
+                border-radius: 50%;
+                color: transparent;
+                font-size: 8px;
+                transition: border-color 0.12s, background-color 0.12s;
+
+                &:hover {
+                    border-color: var(--mm3-accent);
+                }
+            }
+
+            &.selected {
+                a.selectspeed {
+                    border-color: var(--mm3-accent);
+                    background: var(--mm3-accent);
+                    color: var(--mm3-surface);
+                }
+
+                .label {
+                    color: var(--mm3-text);
+                    font-weight: 600;
+                }
+            }
+
+            .label {
+                font-size: 12.5px;
+                font-weight: 500;
+                color: var(--mm3-text-2);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            input[type="text"] {
+                height: 22px;
+                font-size: 12.5px;
+            }
+
+            input[type="number"] {
+                height: 22px;
+                border-radius: 5px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .score {
+                font-size: 12px;
+                text-align: center;
+                color: var(--mm3-text-2);
+                @include number;
+            }
+        }
+    }
+
+    .etats textarea {
+        min-height: 62px;
+        font-size: 12.5px;
+        field-sizing: content;
+    }
+
+    // --- Perícias -------------------------------------------------------------
+
+    .mm3-skills {
+        margin-bottom: 8px;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        overflow: hidden;
+
+        .row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 32px 36px 34px 34px 18px;
+            align-items: center;
+            gap: 3px;
+            min-height: 27px;
+            padding: 0 4px 0 0;
+            border-top: 1px solid var(--mm3-line);
+
+            &.head {
+                min-height: 24px;
+                border-top: 0;
+                background: var(--mm3-surface-2);
+
+                // Espaçamento menor que o dos outros rótulos: três títulos em
+                // colunas de 34 px encostavam um no outro.
+                span {
+                    @include label;
+                    font-size: 9.5px;
+                    letter-spacing: 0.03em;
+                    text-align: center;
+                }
+            }
+
+            a.roll {
+                display: flex;
+                align-items: center;
+                align-self: stretch;
+                gap: 6px;
+                min-width: 0;
+                padding: 0 4px 0 10px;
+
+                .name {
+                    font-size: 12.5px;
+                    font-weight: 500;
+                    color: var(--mm3-text);
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                i {
+                    flex: 0 0 auto;
+                    font-size: 10px;
+                    color: var(--mm3-text-3);
+                }
+
+                input[type="text"] {
+                    height: 21px;
+                    padding: 0 5px;
+                    border-color: transparent;
+                    background: transparent;
+                    font-size: 12.5px;
+                    font-weight: 500;
+
+                    &:focus {
+                        background: var(--mm3-surface);
+                    }
+                }
+
+                &:hover {
+                    background: var(--mm3-accent-soft);
+
+                    .name,
+                    i {
+                        color: var(--mm3-accent-ink);
+                    }
+                }
+            }
+
+            &.sub a.roll {
+                gap: 3px;
+                padding-left: 14px;
+
+                input[type="text"] {
+                    padding: 0 3px;
+                }
+            }
+
+            .carac {
+                font-size: 10px;
+                font-weight: 600;
+                letter-spacing: 0.05em;
+                text-align: center;
+                text-transform: uppercase;
+                color: var(--mm3-text-3);
+            }
+
+            select {
+                height: 21px;
+                padding: 0 2px;
+                border-radius: 5px;
+                background-image: none;
+                font-size: 10px;
+                font-weight: 600;
+                text-align: center;
+                text-transform: uppercase;
+                color: var(--mm3-text-2);
+            }
+
+            .score.total {
+                font-size: 13px;
+                font-weight: 700;
+                text-align: center;
+                color: var(--mm3-text);
+                @include number;
+            }
+
+            input[type="number"] {
+                height: 21px;
+                border-radius: 5px;
+                font-size: 12px;
+                font-weight: 500;
+                color: var(--mm3-text-2);
+
+                &.misc[value="0"]:not(:focus) {
+                    color: var(--mm3-text-3);
+                    opacity: 0.7;
+                }
+            }
+
+            .icons {
+                flex-direction: column;
+                gap: 0;
+
+                i {
+                    width: 18px;
+                    height: 13px;
+                    font-size: 9px;
+                    opacity: 0;
+                }
+            }
+
+            &:hover .icons i {
+                opacity: 1;
+            }
+        }
+
+        .group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 26px;
+            padding: 0 4px 0 10px;
+            border-top: 1px solid var(--mm3-line);
+
+            .name {
+                font-size: 12.5px;
+                font-weight: 500;
+                color: var(--mm3-text-2);
+            }
+        }
+    }
+
+    // --- Poderes --------------------------------------------------------------
+
+    .lPouvoirs {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .mm3-pwrgroup {
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius-l);
+        background: var(--mm3-surface-2);
+        padding: 0 5px 5px;
+
+        > header {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            padding: 8px 9px 7px;
+
+            .kind {
+                @include label;
+            }
+
+            .name {
+                font-size: 12.5px;
+                font-weight: 650;
+                color: var(--mm3-text);
+            }
+
+            .grow {
+                flex: 1;
+            }
+
+            .cost {
+                font-size: 11.5px;
+                color: var(--mm3-text-3);
+                @include number;
+
+                b {
+                    font-weight: 700;
+                    color: var(--mm3-text);
+                }
+            }
+        }
+
+        .mm3-pwr + .mm3-pwr {
+            margin-top: 4px;
+        }
+    }
+
+    .mm3-pwr {
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        transition: border-color 0.12s;
+
+        &:hover {
+            border-color: var(--mm3-line-strong);
+        }
+
+        &.alternatif {
+            box-shadow: inset 3px 0 0 var(--mm3-alt);
+        }
+
+        &.dynamique {
+            box-shadow: inset 3px 0 0 var(--mm3-dyn);
+        }
+
+        summary {
+            display: grid;
+            grid-template-columns: 14px minmax(0, 1fr) auto auto auto;
+            align-items: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 6px 6px 6px 10px;
+
+            .title {
+                display: flex;
+                flex-direction: column;
+                gap: 1px;
+                min-width: 0;
+
+                .line {
+                    display: flex;
+                    align-items: center;
+                    gap: 7px;
+                    min-width: 0;
+                }
+
+                .name {
+                    font-size: 13.5px;
+                    font-weight: 650;
+                    letter-spacing: -0.005em;
+                    line-height: 1.25;
+                    color: var(--mm3-text);
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                .mm3-chip {
+                    flex: 0 0 auto;
+                    height: 17px;
+                    padding: 0 6px;
+                    font-size: 9.5px;
+                    font-weight: 700;
+                    letter-spacing: 0.05em;
+                    text-transform: uppercase;
+                }
+
+                .effect {
+                    font-size: 12px;
+                    line-height: 1.35;
+                    color: var(--mm3-text-2);
+                    display: -webkit-box;
+                    -webkit-box-orient: vertical;
+                    -webkit-line-clamp: 2;
+                    overflow: hidden;
+                }
+            }
+
+            a.pwrActivate {
+                height: 22px;
+                padding: 0 8px;
+                font-size: 11px;
+
+                i {
+                    font-size: 9px;
+                }
+            }
+
+            .cost {
+                font-size: 11.5px;
+                white-space: nowrap;
+                color: var(--mm3-text-3);
+                @include number;
+
+                b {
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--mm3-text);
+                }
+            }
+
+            .icons {
+                opacity: 0.55;
+                transition: opacity 0.12s;
+            }
+        }
+
+        &:hover summary .icons {
+            opacity: 1;
+        }
+
+        details[open] > summary .title .effect {
+            -webkit-line-clamp: unset;
+        }
+
+        .body {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 4px 12px 12px 32px;
+
+            .meta,
+            .mods {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .mods .mm3-chip {
+                height: auto;
+                min-height: 20px;
+                padding: 2px 8px;
+                white-space: normal;
+
+                i {
+                    font-size: 8px;
+                }
+
+                &.extra i {
+                    color: var(--mm3-ok);
+                }
+
+                &.flaw i {
+                    color: var(--mm3-danger);
+                }
+            }
+
+            .controls {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 12px;
+
+                .control {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 3px;
+                    min-width: 150px;
+
+                    > span:first-child {
+                        @include label;
+                        font-size: 9.5px;
+                    }
+
+                    select,
+                    input {
+                        height: 24px;
+                        font-size: 12px;
+                    }
+
+                    input.rangDyn {
+                        width: 60px;
+                    }
+
+                    .note {
+                        font-size: 11px;
+                        color: var(--mm3-text-3);
+                    }
+                }
+            }
+
+            .details {
+                font-size: 12.5px;
+                color: var(--mm3-text-2);
+            }
+        }
+    }
+
+    // --- Vantagens e equipamentos ---------------------------------------------
+
+    .mm3-talents {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        align-items: start;
+        margin-bottom: 8px;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .talent.summary {
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        transition: border-color 0.12s;
+
+        &:hover {
+            border-color: var(--mm3-line-strong);
+        }
+
+        summary {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 32px;
+            padding: 3px 4px 3px 9px;
+
+            .name {
+                flex: 0 1 auto;
+                min-width: 0;
+                font-size: 12.5px;
+                font-weight: 550;
+                color: var(--mm3-text);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .rank {
+                min-width: 20px;
+                height: 18px;
+                padding: 0 6px;
+                border-radius: 999px;
+                background: var(--mm3-surface-3);
+                font-size: 11px;
+                font-weight: 700;
+                line-height: 18px;
+                text-align: center;
+                color: var(--mm3-text-2);
+                @include number;
+            }
+
+            .icons {
+                margin-left: auto;
+                opacity: 0;
+                transition: opacity 0.12s;
+            }
+        }
+
+        &:hover summary .icons,
+        details[open] summary .icons {
+            opacity: 1;
+        }
+
+        // Aberta, a vantagem mostra o nome inteiro.
+        details[open] summary .name {
+            white-space: normal;
+        }
+
+        .text {
+            padding: 2px 12px 10px 30px;
+            font-size: 12.5px;
+            color: var(--mm3-text-2);
+
+            &:empty {
+                display: none;
+            }
+        }
+    }
+
+    // --- Perfil ---------------------------------------------------------------
+
+    .informations .editor {
+        min-height: 150px;
+    }
+
+    .mm3-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 10px;
+
+        label,
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+
+            > span:first-child {
+                @include label;
+                font-size: 9.5px;
+            }
+        }
+
+        &.wide {
+            grid-template-columns: 1fr;
+            max-width: 460px;
+        }
+
+        .inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .hint {
+                font-size: 11.5px;
+                line-height: 1.35;
+                color: var(--mm3-text-3);
+            }
+        }
+    }
+
+    .complications {
+        .subblock {
+            overflow: hidden;
+
+            & + .subblock {
+                margin-top: 6px;
+            }
+
+            summary.header {
+                display: grid;
+                grid-template-columns: 14px minmax(0, 1fr) auto;
+                align-items: center;
+                gap: 6px;
+                min-height: 32px;
+                padding: 2px 4px 2px 9px;
+
+                input[type="text"] {
+                    height: 24px;
+                    padding: 0 5px;
+                    border-color: transparent;
+                    background: transparent;
+                    font-size: 12.5px;
+                    font-weight: 600;
+
+                    &:focus {
+                        background: var(--mm3-surface-2);
+                    }
+                }
+
+                .icons {
+                    opacity: 0.5;
+                }
+            }
+
+            &:hover summary.header .icons {
+                opacity: 1;
+            }
+
+            .editor {
+                min-height: 60px;
+                border: 0;
+                border-top: 1px solid var(--mm3-line);
+                border-radius: 0;
+
+                .editor-content {
+                    min-height: 58px;
+                    font-size: 12.5px;
+                    color: var(--mm3-text-2);
+                }
+            }
+        }
+    }
+
+    // --- Opções ---------------------------------------------------------------
+
+    .mm3-options {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        max-width: 620px;
+
+        .mm3-block + .mm3-block {
+            margin-top: 0;
+        }
+    }
+
+    .mm3-toggles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .mm3-limits {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        overflow: hidden;
+
+        > * {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-height: 32px;
+            padding: 3px 8px;
+            border-top: 1px solid var(--mm3-line);
+        }
+
+        .head {
+            min-height: 24px;
+            border-top: 0;
+            background: var(--mm3-surface-2);
+            @include label;
+            font-size: 9.5px;
+        }
+
+        .label {
+            justify-content: flex-start;
+            font-size: 12.5px;
+            font-weight: 550;
+            color: var(--mm3-text);
+        }
+
+        .bLimite {
+            font-size: 12px;
+            color: var(--mm3-text-3);
+            @include number;
+
+            input[type="number"] {
+                width: 36px;
+                height: 22px;
+                border-radius: 5px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .score.total {
+                font-weight: 700;
+                color: var(--mm3-text);
+            }
+        }
+    }
+
+    .importations .encart {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .warning {
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: var(--mm3-text-3);
+        }
+    }
+}

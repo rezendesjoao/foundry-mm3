@@ -1,0 +1,1588 @@
+{
+  "_id": "Z0E7rtvwyuti48BK",
+  "_key": "!actors!Z0E7rtvwyuti48BK",
+  "name": "Satoru Gojo",
+  "type": "personnage",
+  "img": "systems/mutants-and-masterminds-3e/assets/portraits/satoru-gojo.svg",
+  "system": {
+    "identite": {
+      "name": "Feiticeiro de grau especial",
+      "secret": false
+    },
+    "puissance": 16,
+    "pp": {
+      "base": 456,
+      "gain": 0,
+      "divers": 0
+    },
+    "heroisme": 0,
+    "genre": "Masculino",
+    "age": "28",
+    "taille": "1.90m",
+    "poids": "",
+    "yeux": "Azuis (Seis Olhos)",
+    "cheveux": "Branco",
+    "description": "<p><em>Jujutsu Kaisen · feiticeiro de grau especial, professor · NP 16 · 456 PP (ficha de PdM)</em></p><strong>Ideia da ficha:</strong> nada chega nele. O Infinito é Imunidade 80, a mesma construção que o DC Adventures usa no Mordru. O que a obra usa para vencê-lo virou complicação, então derrotá-lo pede as mesmas saídas do mangá.<h3>Como joga</h3><p>Com o <strong>Infinito</strong> ligado ele ignora quase tudo que testa Resistência; o mestre aciona as complicações para abrir os furos. O arranjo <strong>Ilimitado</strong> usa um efeito por vez: Vermelho num alvo, Azul e Roxo em área, Vazio Ilimitado como cartada final.</p>",
+    "historique": "<h3>Detalhes de fidelidade</h3><ul><li><strong>Acerto garantido.</strong> Área com alcance de Percepção dispensa ataque e não dá teste de Esquiva (Livro Base, p. 132-133).</li><li><strong>Choque de domínios.</strong> É a regra de contra-atacar efeitos (p. 94): teste oposto de graduação, e com ponto heroico vira reação.</li><li><strong>Kokusen.</strong> É o acerto crítico: +5 no dano ou um efeito a mais.</li><li><strong>Vermelho arremessa.</strong> Use o Knockback opcional (Deluxe Gamemaster's Guide, p. 233).</li></ul><h3>Variante</h3><p>Gojo de 2006: NP 13, Infinito com duração de Concentração, só o Azul, sem Técnica Reversa nem domínio.</p><h3>De onde veio</h3><ul><li>Livro Base: Imunidade 80 e Sustentado (p. 110), Direção Limitada para atração e repulsão (p. 117).</li><li>DC Adventures Heroes &amp; Villains 2, p. 70: Mordru, \"Immunity 80 (All Toughness effects)\".</li><li>Power Profiles: Azul é \"Singularity\" a 4/grad., Vermelho é \"Gravitic Blast\", o teleporte é \"Gravity Warp\" (p. 74-75); alternativa \"Untouchable\" (p. 174).</li><li>Cosmic Handbook, p. 60: Aflição 16 em área de percepção por 64 PP, régua do domínio.</li><li>Mecha &amp; Manga (2ª edição), p. 12: faixa \"Épico\", NP 16-20.</li></ul><p><em>As páginas são as do PDF.</em></p>",
+    "etats": "",
+    "caracteristique": {
+      "force": {
+        "base": 7
+      },
+      "endurance": {
+        "base": 8
+      },
+      "agilite": {
+        "base": 8
+      },
+      "dexterite": {
+        "base": 5
+      },
+      "combativite": {
+        "base": 12
+      },
+      "intelligence": {
+        "base": 5
+      },
+      "sensibilite": {
+        "base": 8
+      },
+      "presence": {
+        "base": 5
+      }
+    },
+    "defense": {
+      "esquive": {
+        "base": 10
+      },
+      "parade": {
+        "base": 6
+      },
+      "vigueur": {
+        "base": 6
+      },
+      "volonte": {
+        "base": 8
+      },
+      "robustesse": {
+        "base": 0
+      }
+    },
+    "initiative": {
+      "base": 0
+    },
+    "competence": {
+      "acrobaties": {
+        "rang": 4
+      },
+      "athletisme": {
+        "rang": 4
+      },
+      "duperie": {
+        "rang": 8
+      },
+      "intimidation": {
+        "rang": 8
+      },
+      "perspicacite": {
+        "rang": 6
+      },
+      "perception": {
+        "rang": 10
+      },
+      "persuasion": {
+        "rang": 5
+      },
+      "combatcontact": {
+        "list": {
+          "1": {
+            "_id": "RHWz62r1oQDYgV1h",
+            "label": "Desarmado",
+            "rang": 6,
+            "autre": 0,
+            "carac": 0,
+            "total": 0
+          }
+        }
+      },
+      "combatdistance": {
+        "list": {
+          "1": {
+            "_id": "puBu0aikNbXWOcbt",
+            "label": "Ilimitado",
+            "rang": 9,
+            "autre": 0,
+            "carac": 0,
+            "total": 0
+          }
+        }
+      },
+      "expertise": {
+        "list": {
+          "1": {
+            "_id": "fmpj0e39K0xCcgFV",
+            "label": "Jujutsu",
+            "rang": 12,
+            "autre": 0,
+            "carac": 0,
+            "total": 0,
+            "car": "int",
+            "carCanChange": true
+          }
+        }
+      }
+    },
+    "pwr": {},
+    "attaque": {
+      "1": {
+        "_id": "2PDXrBylmdkje82S",
+        "label": "Punhos Reforçados",
+        "type": "combatcontact",
+        "text": "Dano 7 baseado em Força · crítico 18-20 (Kokusen: +5 no dano ou um efeito a mais)",
+        "attaque": 0,
+        "critique": 18,
+        "effet": 0,
+        "isDmg": true,
+        "isAffliction": false,
+        "links": {
+          "skill": "RHWz62r1oQDYgV1h",
+          "pwr": "l8PqAUFbAto5jZBS",
+          "aby": "",
+          "ability": "force"
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 0
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "robustesse",
+            "defense": 10
+          },
+          "passive": {
+            "type": "parade"
+          }
+        },
+        "settings": {
+          "noatk": false,
+          "nocrit": false
+        },
+        "area": {
+          "has": false,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 0
+        }
+      },
+      "2": {
+        "_id": "BD1GAoM9fSAsPS8h",
+        "label": "Reversão: Vermelho",
+        "type": "combatdistance",
+        "text": "À distância · arremessa o alvo (Knockback opcional)",
+        "attaque": 0,
+        "critique": 20,
+        "effet": 0,
+        "isDmg": true,
+        "isAffliction": false,
+        "links": {
+          "skill": "puBu0aikNbXWOcbt",
+          "pwr": "l8F4GiKvz9IXM9sO",
+          "aby": "",
+          "ability": ""
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 0
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "robustesse",
+            "defense": 10
+          },
+          "passive": {
+            "type": "esquive"
+          }
+        },
+        "settings": {
+          "noatk": false,
+          "nocrit": false
+        },
+        "area": {
+          "has": false,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 0
+        }
+      },
+      "3": {
+        "_id": "8GSpOuap2Cfms7Oi",
+        "label": "Lapso: Azul",
+        "type": "other",
+        "text": "Explosão de 15 m, à distância · arrasta e esmaga com Força 16 · Esquiva reduz à metade",
+        "attaque": 0,
+        "critique": 20,
+        "effet": 0,
+        "isDmg": true,
+        "isAffliction": false,
+        "links": {
+          "skill": "",
+          "pwr": "S3jmUyrFPtt2x4st",
+          "aby": "",
+          "ability": ""
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 0
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "robustesse",
+            "defense": 10
+          },
+          "passive": {
+            "type": "parade"
+          }
+        },
+        "settings": {
+          "noatk": true,
+          "nocrit": true
+        },
+        "area": {
+          "has": true,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 0
+        }
+      },
+      "4": {
+        "_id": "J2Yp1CVYdgTv0zXD",
+        "label": "Vazio Roxo",
+        "type": "other",
+        "text": "Linha de 60 m · Esquiva reduz à metade",
+        "attaque": 0,
+        "critique": 20,
+        "effet": 0,
+        "isDmg": true,
+        "isAffliction": false,
+        "links": {
+          "skill": "",
+          "pwr": "rD8sVZWqfhRQBMmr",
+          "aby": "",
+          "ability": ""
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 0
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "robustesse",
+            "defense": 10
+          },
+          "passive": {
+            "type": "parade"
+          }
+        },
+        "settings": {
+          "noatk": true,
+          "nocrit": true
+        },
+        "area": {
+          "has": true,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 0
+        }
+      },
+      "5": {
+        "_id": "BXhYDDYRW9H1DCSQ",
+        "label": "Vazio Ilimitado",
+        "type": "other",
+        "text": "Expansão de Domínio · explosão onde ele enxergar · sem teste de Esquiva · Cumulativa",
+        "attaque": 0,
+        "critique": 20,
+        "effet": 0,
+        "isDmg": false,
+        "isAffliction": true,
+        "links": {
+          "skill": "",
+          "pwr": "YgllJ5eYCN2qQvQc",
+          "aby": "",
+          "ability": ""
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 0
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "robustesse",
+            "defense": 10
+          },
+          "passive": {
+            "type": "parade"
+          }
+        },
+        "settings": {
+          "noatk": true,
+          "nocrit": true
+        },
+        "area": {
+          "has": false,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 0,
+              "status": [
+                "stun"
+              ]
+            },
+            {
+              "value": 0,
+              "status": [
+                "neutralized"
+              ]
+            },
+            {
+              "value": 0,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 0
+        }
+      }
+    },
+    "complications": {
+      "1": {
+        "label": "Motivação: a próxima geração",
+        "description": "<p>Criar feiticeiros que o alcancem.</p>"
+      },
+      "2": {
+        "label": "Excesso de confiança",
+        "description": "<p>Brinca com o inimigo antes de resolver.</p>"
+      },
+      "3": {
+        "label": "Furos no Infinito",
+        "description": "<p>Acerto garantido de domínio, Amplificação de Domínio, ferramenta que anula técnica (Lança Invertida do Céu) e cortes que atingem o próprio espaço ignoram a Imunidade.</p>"
+      },
+      "4": {
+        "label": "Técnica queimada",
+        "description": "<p>Depois de expandir o domínio, o mestre pode desligar o arranjo e o Infinito até ele gastar uma ação se curando.</p>"
+      },
+      "5": {
+        "label": "Inocentes na área",
+        "description": "<p>Não solta Roxo nem domínio com civis por perto.</p>"
+      },
+      "6": {
+        "label": "Relacionamentos e inimigos",
+        "description": "<p>Suguru Geto e os alunos. Inimigos: Sukuna, Kenjaku, a cúpula.</p>"
+      },
+      "7": {
+        "label": "Reino-Prisão",
+        "description": "<p>Dispositivo de trama, sem ficha (Manual dos Mecanismos, p. 60).</p>"
+      }
+    },
+    "strategie": {
+      "limite": {
+        "attaquepuissance": {
+          "atk": {
+            "base": -5
+          },
+          "eff": {
+            "base": 5
+          }
+        }
+      }
+    },
+    "vitesse": {
+      "list": {
+        "base": {
+          "autotrade": "base",
+          "rang": 0,
+          "round": 0,
+          "kmh": 0,
+          "selected": true
+        },
+        "course": {
+          "autotrade": "course",
+          "rang": 1,
+          "round": 0,
+          "kmh": 0,
+          "selected": false
+        },
+        "natation": {
+          "autotrade": "natation",
+          "rang": -2,
+          "round": 0,
+          "kmh": 0,
+          "selected": false
+        },
+        "v4": {
+          "canDel": true,
+          "label": "Velocidade",
+          "rang": 5,
+          "round": 0,
+          "kmh": 0,
+          "selected": false
+        },
+        "v5": {
+          "canDel": true,
+          "label": "Voo",
+          "rang": 5,
+          "round": 0,
+          "kmh": 0,
+          "selected": false
+        },
+        "v6": {
+          "canDel": true,
+          "label": "Teleporte",
+          "rang": 6,
+          "round": 0,
+          "kmh": 0,
+          "selected": false
+        }
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Satoru Gojo",
+    "displayName": 30,
+    "actorLink": true,
+    "disposition": 1,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "systems/mutants-and-masterminds-3e/assets/portraits/satoru-gojo.svg"
+    },
+    "bar1": {
+      "attribute": "blessure"
+    }
+  },
+  "items": [
+    {
+      "_id": "e7YBXEYpYBbVdlIB",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.e7YBXEYpYBbVdlIB",
+      "name": "Infinito",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 1000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "defense",
+        "action": "libre",
+        "portee": "personnelle",
+        "duree": "prolonge",
+        "effetsprincipaux": "Imunidade 80 (tudo que é resistido por Resistência) + Imunidade 5 (agarrar e amarras), Sustentado",
+        "notes": "<p>O espaço entre ele e qualquer ameaça se divide sem fim: o golpe desacelera e nunca chega.</p>",
+        "effets": "<p>Os furos estão nas complicações: acerto garantido de domínio, Amplificação de Domínio, ferramentas que anulam técnica e cortes que atingem o próprio espaço.</p>",
+        "link": "",
+        "descripteurs": {
+          "0": "jujutsu",
+          "1": "espaço"
+        },
+        "extras": {
+          "1": {
+            "name": "Sustentado",
+            "data": {
+              "description": "<p>Precisa estar ligado: cai se ele for atordoado ou ficar sem ação livre.</p>",
+              "cout": {
+                "fixe": true,
+                "rang": false,
+                "value": 0
+              }
+            }
+          }
+        },
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 85,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "avwFmat4p4ROocKp",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.avwFmat4p4ROocKp",
+      "name": "Seis Olhos",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 2000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "sensoriels",
+        "action": "aucune",
+        "portee": "personnelle",
+        "duree": "permanent",
+        "effetsprincipaux": "Sentidos 18",
+        "notes": "<p>Percepção de energia amaldiçoada acurada, aguçada, analítica, radial, estendida 2, rápida 2, que penetra camuflagem; visão contra-ataca ilusão; sentido de perigo e de distância.</p>",
+        "effets": "",
+        "link": "",
+        "descripteurs": {
+          "0": "jujutsu",
+          "1": "herança"
+        },
+        "extras": {},
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 18,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "qgtGmM1f6Y85BpZG",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.qgtGmM1f6Y85BpZG",
+      "name": "Técnica Reversa",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 3000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "generaux",
+        "action": "aucune",
+        "portee": "personnelle",
+        "duree": "permanent",
+        "effetsprincipaux": "Regeneração 12",
+        "notes": "<p>Converte energia amaldiçoada em energia positiva para se refazer. Só funciona nele.</p>",
+        "effets": "",
+        "link": "",
+        "descripteurs": {
+          "0": "jujutsu",
+          "1": "energia positiva"
+        },
+        "extras": {},
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 12,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "FzTPPJAQvHZo4ISK",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.FzTPPJAQvHZo4ISK",
+      "name": "Corpo Reforçado",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 4000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "defense",
+        "action": "aucune",
+        "portee": "personnelle",
+        "duree": "permanent",
+        "effetsprincipaux": "Proteção 4",
+        "notes": "<p>Energia amaldiçoada reforça o corpo. A ficha já soma +4 na Resistência.</p>",
+        "effets": "",
+        "link": "",
+        "descripteurs": {
+          "0": "jujutsu"
+        },
+        "extras": {},
+        "defauts": {},
+        "effectsVarianteSelected": "e0",
+        "listEffectsVariantes": {
+          "e0": "Corpo Reforçado"
+        },
+        "cout": {
+          "rang": 4,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": [
+        {
+          "_id": "kLAnKd5S4yMYkE5Y",
+          "_key": "!actors.items.effects!Z0E7rtvwyuti48BK.FzTPPJAQvHZo4ISK.kLAnKd5S4yMYkE5Y",
+          "name": "Corpo Reforçado",
+          "img": null,
+          "changes": [
+            {
+              "key": "system.defense.robustesse.ranks.FzTPPJAQvHZo4ISK",
+              "mode": 2,
+              "value": "1",
+              "priority": null
+            }
+          ],
+          "disabled": false,
+          "transfer": true,
+          "flags": {
+            "mutants-and-masterminds-3e": {
+              "variante": "e0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_id": "l8PqAUFbAto5jZBS",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.l8PqAUFbAto5jZBS",
+      "name": "Punhos Reforçados",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 5000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "attaque",
+        "action": "simple",
+        "portee": "contact",
+        "duree": "instantane",
+        "effetsprincipaux": "Dano 7 baseado em Força",
+        "notes": "<p>Soma-se à Força: Dano 14 no total. O acerto crítico é o Kokusen.</p>",
+        "effets": "",
+        "link": "FzTPPJAQvHZo4ISK",
+        "descripteurs": {
+          "0": "jujutsu"
+        },
+        "extras": {},
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 7,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "6J3nUg7drStA9lnq",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.6J3nUg7drStA9lnq",
+      "name": "Dobrar o Espaço",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 6000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "mouvement",
+        "action": "mouvement",
+        "portee": "rang",
+        "duree": "instantane",
+        "effetsprincipaux": "Teleporte 6 (500 m; Estendido até 120 km)",
+        "notes": "<p>Comprime a distância com o Azul e reaparece do outro lado.</p>",
+        "effets": "",
+        "link": "",
+        "descripteurs": {
+          "0": "jujutsu",
+          "1": "espaço"
+        },
+        "extras": {
+          "1": {
+            "name": "Estendido",
+            "data": {
+              "description": "<p>Com duas ações de movimento alcança distâncias muito maiores.</p>",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 1
+              }
+            }
+          },
+          "2": {
+            "name": "Mudar a Direção",
+            "data": {
+              "description": "",
+              "cout": {
+                "fixe": true,
+                "rang": false,
+                "value": 1
+              }
+            }
+          },
+          "3": {
+            "name": "Mudar a Velocidade",
+            "data": {
+              "description": "",
+              "cout": {
+                "fixe": true,
+                "rang": false,
+                "value": 1
+              }
+            }
+          },
+          "4": {
+            "name": "Massa Aumentada 3",
+            "data": {
+              "description": "<p>Leva junto quem ele estiver tocando.</p>",
+              "cout": {
+                "fixe": true,
+                "rang": false,
+                "value": 3
+              }
+            }
+          }
+        },
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 6,
+          "parrang": 2,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "JruzlVgMqIiKMmiA",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.JruzlVgMqIiKMmiA",
+      "name": "Voo",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 7000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "mouvement",
+        "action": "libre",
+        "portee": "personnelle",
+        "duree": "prolonge",
+        "effetsprincipaux": "Voo 5",
+        "notes": "",
+        "effets": "",
+        "link": "6J3nUg7drStA9lnq",
+        "descripteurs": {
+          "0": "jujutsu"
+        },
+        "extras": {},
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 5,
+          "parrang": 2,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "2M44hULHEYJ8wOgu",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.2M44hULHEYJ8wOgu",
+      "name": "Velocidade",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 8000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "mouvement",
+        "action": "libre",
+        "portee": "personnelle",
+        "duree": "prolonge",
+        "effetsprincipaux": "Velocidade 5",
+        "notes": "",
+        "effets": "",
+        "link": "6J3nUg7drStA9lnq",
+        "descripteurs": {
+          "0": "jujutsu"
+        },
+        "extras": {},
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 5,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "YgllJ5eYCN2qQvQc",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.YgllJ5eYCN2qQvQc",
+      "name": "Vazio Ilimitado",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 9000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "attaque",
+        "action": "simple",
+        "portee": "perception",
+        "duree": "instantane",
+        "effetsprincipaux": "Aflição 16 por Vontade (tonto, atordoado, incapacitado), Cumulativa, Área (Explosão), Alcance de Percepção",
+        "notes": "<p>Expansão de Domínio. Quem está dentro recebe informação infinita e simplesmente para.</p>",
+        "effets": "<p>Depois de expandir o domínio, a complicação Técnica queimada pode desligar o arranjo e o Infinito.</p>",
+        "link": "",
+        "descripteurs": {
+          "0": "jujutsu",
+          "1": "domínio",
+          "2": "mental"
+        },
+        "extras": {
+          "1": {
+            "name": "Cumulativa",
+            "data": {
+              "description": "",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 1
+              }
+            }
+          },
+          "2": {
+            "name": "Área (Explosão)",
+            "data": {
+              "description": "",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 1
+              }
+            }
+          },
+          "3": {
+            "name": "Alcance de Percepção",
+            "data": {
+              "description": "<p>Acerto garantido: sem ataque e sem teste de Esquiva.</p>",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 2
+              }
+            }
+          }
+        },
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 16,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "rD8sVZWqfhRQBMmr",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.rD8sVZWqfhRQBMmr",
+      "name": "Vazio Roxo",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 10000,
+      "system": {
+        "activate": true,
+        "special": "alternatif",
+        "type": "attaque",
+        "action": "simple",
+        "portee": "contact",
+        "duree": "instantane",
+        "effetsprincipaux": "Dano 16, Área (Linha de 60 m)",
+        "notes": "<p>Azul e Vermelho colididos: apaga o que estiver na linha.</p>",
+        "effets": "",
+        "link": "YgllJ5eYCN2qQvQc",
+        "descripteurs": {
+          "0": "jujutsu",
+          "1": "massa imaginária"
+        },
+        "extras": {
+          "1": {
+            "name": "Área (Linha de 60 m)",
+            "data": {
+              "description": "",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 4
+              }
+            }
+          }
+        },
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 16,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "S3jmUyrFPtt2x4st",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.S3jmUyrFPtt2x4st",
+      "name": "Lapso: Azul",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 11000,
+      "system": {
+        "activate": true,
+        "special": "alternatif",
+        "type": "controle",
+        "action": "simple",
+        "portee": "distance",
+        "duree": "instantane",
+        "effetsprincipaux": "Mover Objeto 16, Área (Explosão de 15 m), Dano, Direção Limitada (puxa para o centro)",
+        "notes": "<p>Um ponto de atração que arrasta e esmaga tudo ao redor com Força 16.</p>",
+        "effets": "",
+        "link": "YgllJ5eYCN2qQvQc",
+        "descripteurs": {
+          "0": "jujutsu",
+          "1": "atração"
+        },
+        "extras": {
+          "1": {
+            "name": "Área (Explosão de 15 m)",
+            "data": {
+              "description": "",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 2
+              }
+            }
+          },
+          "2": {
+            "name": "Dano",
+            "data": {
+              "description": "",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 1
+              }
+            }
+          }
+        },
+        "defauts": {
+          "1": {
+            "name": "Direção Limitada",
+            "data": {
+              "description": "<p>Só puxa para o centro.</p>",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 1
+              }
+            }
+          }
+        },
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 16,
+          "parrang": 2,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "l8F4GiKvz9IXM9sO",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.l8F4GiKvz9IXM9sO",
+      "name": "Reversão: Vermelho",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 12000,
+      "system": {
+        "activate": true,
+        "special": "alternatif",
+        "type": "attaque",
+        "action": "simple",
+        "portee": "distance",
+        "duree": "instantane",
+        "effetsprincipaux": "Dano 18 à Distância",
+        "notes": "<p>A técnica invertida: repele com força explosiva e arremessa o alvo.</p>",
+        "effets": "",
+        "link": "YgllJ5eYCN2qQvQc",
+        "descripteurs": {
+          "0": "jujutsu",
+          "1": "repulsão"
+        },
+        "extras": {},
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 18,
+          "parrang": 2,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "zlr10Nwgcg6gwP3J",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.zlr10Nwgcg6gwP3J",
+      "name": "Mestre do Próprio Domínio",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 13000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "generaux",
+        "action": "aucune",
+        "portee": "personnelle",
+        "duree": "permanent",
+        "effetsprincipaux": "Imunidade 1 (próprios poderes) + Característica 1",
+        "notes": "<p>Ele não sofre os efeitos das próprias técnicas, e quem ele estiver tocando fica isento do domínio.</p>",
+        "effets": "",
+        "link": "",
+        "descripteurs": {
+          "0": "jujutsu"
+        },
+        "extras": {},
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 2,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "tcktEEQyMQAhArWC",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.tcktEEQyMQAhArWC",
+      "name": "Ação em Movimento",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 14000,
+      "system": {
+        "description": "<p>Ao se mover, você pode agir em qualquer ponto do trajeto: mova-se, use a ação padrão e continue, sem passar do seu deslocamento total.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "CI8LnC6DzTz8RpRV",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.CI8LnC6DzTz8RpRV",
+      "name": "Ataque Dominó",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 15000,
+      "system": {
+        "description": "<p>Ao incapacitar um capanga com um ataque, ataque de imediato outro capanga ao alcance. Na graduação 2, você pode se mover entre um ataque e outro.</p>",
+        "equipement": false,
+        "rang": 2,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "xueP6vbNHNvcyELB",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.xueP6vbNHNvcyELB",
+      "name": "Ataque Poderoso",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 16000,
+      "system": {
+        "description": "<p>Troque precisão por efeito: até −5 no ataque em troca de até +5 na graduação do efeito (sem a vantagem, o limite é ±2). Na ficha, use a manobra Ataque Poderoso.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "O2ntxyHSNHCqiSFc",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.O2ntxyHSNHCqiSFc",
+      "name": "Ataque Preciso (corpo-a-corpo, camuflagem)",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 17000,
+      "system": {
+        "description": "<p>Para cada graduação, escolha corpo-a-corpo ou à distância e cobertura ou camuflagem: você ignora as penalidades dessa combinação nos testes de ataque.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "iuv2bRMlXbCg86fl",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.iuv2bRMlXbCg86fl",
+      "name": "Atraente",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 18000,
+      "system": {
+        "description": "<p>+2 de circunstância em Enganação e Persuasão contra quem acha você atraente; +5 na graduação 2.</p>",
+        "equipement": false,
+        "rang": 2,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "02n1ypzZtURCWqkw",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.02n1ypzZtURCWqkw",
+      "name": "Avaliação",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 19000,
+      "system": {
+        "description": "<p>Com um teste de Intuição contra a Enganação do alvo, você estima as capacidades de combate dele em relação às suas.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "CH9gKKVysxATVVmu",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.CH9gKKVysxATVVmu",
+      "name": "Benefício (Riqueza 3; chefe do clã Gojo)",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 20000,
+      "system": {
+        "description": "<p>Um privilégio social ou material — riqueza, patente, status, identidade alternativa — combinado com o mestre. Cada graduação amplia o benefício ou acrescenta outro.</p>",
+        "equipement": false,
+        "rang": 4,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "60GjWY5NhLDempdu",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.60GjWY5NhLDempdu",
+      "name": "Crítico Aprimorado (desarmado)",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 21000,
+      "system": {
+        "description": "<p>Para cada graduação, a margem de crítico de um ataque específico aumenta em 1 (de 20 para 19–20 e assim por diante, até 16–20).</p>",
+        "equipement": false,
+        "rang": 2,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "sWOssOIsVbwKhyq1",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.sWOssOIsVbwKhyq1",
+      "name": "De Pé",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 22000,
+      "system": {
+        "description": "<p>Você se levanta de caído como ação livre, sem precisar de teste.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "9Kaamdq46yFHGtc9",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.9Kaamdq46yFHGtc9",
+      "name": "Destemido",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 23000,
+      "system": {
+        "description": "<p>Você é imune a efeitos de medo, venham eles de perícias, vantagens ou poderes.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "uxnv6k8clQoo7TmA",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.uxnv6k8clQoo7TmA",
+      "name": "Esquiva Fabulosa",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 24000,
+      "system": {
+        "description": "<p>Você não fica vulnerável quando é surpreendido ou pego desprevenido.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "lJNSCWGS6UWAFE3n",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.lJNSCWGS6UWAFE3n",
+      "name": "Evasão",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 25000,
+      "system": {
+        "description": "<p>+2 de circunstância nos testes de Esquiva para evitar efeitos de área; +5 na graduação 2.</p>",
+        "equipement": false,
+        "rang": 2,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "LtbY5hgSnoldn2QE",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.LtbY5hgSnoldn2QE",
+      "name": "Iniciativa Aprimorada",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 26000,
+      "system": {
+        "description": "<p>+4 nos testes de iniciativa por graduação. A ficha já soma o bônus.</p>",
+        "equipement": false,
+        "rang": 2,
+        "listEffectsVariantes": {
+          "e0": "Iniciativa Aprimorada"
+        }
+      },
+      "effects": [
+        {
+          "_id": "jhU0MAtFGeEbzIAA",
+          "_key": "!actors.items.effects!Z0E7rtvwyuti48BK.LtbY5hgSnoldn2QE.jhU0MAtFGeEbzIAA",
+          "name": "Iniciativa Aprimorada",
+          "img": null,
+          "changes": [
+            {
+              "key": "system.initiative.ranks.LtbY5hgSnoldn2QE",
+              "mode": 2,
+              "value": "4",
+              "priority": null
+            }
+          ],
+          "disabled": false,
+          "transfer": true,
+          "flags": {
+            "mutants-and-masterminds-3e": {
+              "variante": "e0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_id": "8DFIJIqnuheddRKs",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.8DFIJIqnuheddRKs",
+      "name": "Inspirar",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 27000,
+      "system": {
+        "description": "<p>Gaste um ponto heroico e uma ação padrão: os aliados que possam interagir com você recebem +1 por graduação (máximo +5) em todos os testes até o início do seu próximo turno.</p>",
+        "equipement": false,
+        "rang": 2,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "6ksfr2FY5g0DHazS",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.6ksfr2FY5g0DHazS",
+      "name": "Maneiro",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 28000,
+      "system": {
+        "description": "<p>+5 de circunstância em uma perícia baseada em Presença (Enganação, Intimidação, Persuasão ou uma Especialidade com PRE) ao lidar com adolescentes; adultos não se impressionam. Cada graduação cobre mais uma perícia.</p><p><em>Academia Heroica (Hero High, Revised Edition), p. 21.</em></p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "zXcFjwZ0sCRG2qFZ",
+      "_key": "!actors.items!Z0E7rtvwyuti48BK.zXcFjwZ0sCRG2qFZ",
+      "name": "Zombar",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 29000,
+      "system": {
+        "description": "<p>Você pode desmoralizar um oponente usando Enganação no lugar de Intimidação.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "mutants-and-masterminds-3e": {
+      "accent": "#38bdf8"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

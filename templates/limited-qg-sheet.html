@@ -1,20 +1,12 @@
-<form class="{{cssClass}}" autocomplete="off">
+<form class="{{cssClass}} mm3-limited" autocomplete="off">
     <header class="sheet-header">
-        <input name="name" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Hero"}}" />
-
-        <img class="logo-img" src="systems/mutants-and-masterminds-3e/assets/logo.webp" />
+        <img class="profile-img" src="{{data.img}}" alt="{{data.name}}" />
+        <div class="names">
+            <span class="hero">{{data.name}}</span>
+            <span class="identite">{{localize "TYPES.Actor.qg"}}</span>
+        </div>
     </header>
-
     <section class="sheet-body">
-        <div class="informations">
-            <div class="inner">
-                <img class="profile-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
-
-                <div class="block">
-                    <span>{{localize "MM3.Description"}}</span>
-                    {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
-                </div>
-            </div>
-        </div>      
+{{> systems/mutants-and-masterminds-3e/templates/parts/informations-limited.html}}
     </section>
 </form>

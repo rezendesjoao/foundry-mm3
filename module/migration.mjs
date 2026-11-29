@@ -15,10 +15,18 @@ export class MigrationMM3 {
             return;
         }
 
+        // Um mundo novo não tem nada para migrar: só registra a versão, sem avisos.
+        const previous = game.settings.get("mutants-and-masterminds-3e", "systemVersion");
+        const isFresh = (!previous || previous === "0") && game.actors.size === 0 && game.items.size === 0;
+
+        if (isFresh && !options?.force) {
+            await game.settings.set("mutants-and-masterminds-3e", "systemVersion", game.system.version);
+            return;
+        }
+
         // Warn the users
-        ui.notifications.info(
-            `Mise à jour du système Mutants & Masterminds 3E à la version ${game.system.version}.` +
-                ` Patientez jusqu'à la fin de la mise à jour, ne redémarrez pas le serveur.`,
+        const warning = ui.notifications.info(
+            game.i18n.format("MM3.MIGRATION.Start", { version: game.system.version }),
             { permanent: true }
         );
 
@@ -41,19 +49,19 @@ export class MigrationMM3 {
             try {
                const update = MigrationMM3._migrationItems(item, options);
                 if (!foundry.utils.isEmpty(update)) {
-                    console.log(`KNIGHT : Migration de l'item ${item.name}[${item._id}]`);
+                    console.log(`Mutants & Masterminds 3E : Migration de l'item ${item.name}[${item._id}]`);
                     await item.update(update);
                 }
             } catch (err) {
-                err.message = `KNIGHT : Echec de la migration de l'item ${item.name}[${item._id}]`;
+                err.message = `Mutants & Masterminds 3E : Echec de la migration de l'item ${item.name}[${item._id}]`;
                 console.error(err);
             }
         }
 
         await game.settings.set("mutants-and-masterminds-3e", "systemVersion", game.system.version);
-        ui.notifications.info(`Migration du système de Mutants & Masterminds 3E à la version ${game.system.version} terminé!`, {
-            permanent: true,
-        });
+
+        try { ui.notifications.remove(warning); } catch (err) { /* versões sem remoção de avisos */ }
+        ui.notifications.info(game.i18n.format("MM3.MIGRATION.Done", { version: game.system.version }));
     }
 
     static async _migrationActor(actor, options = { force:false }) {
@@ -622,7 +630,8 @@ export class MigrationMM3 {
             }
         }
 
-        if (options?.force || MigrationMM3.needUpdate("1.39.13")) {
+        // Só personagens têm perícias; veículos e QGs não passam por esta etapa.
+        if (actor.type === 'personnage' && (options?.force || MigrationMM3.needUpdate("1.39.13"))) {
             const cmp = data.competence;
             const cmpCC = cmp.combatcontact.list;
             const cmpCD = cmp.combatdistance.list;

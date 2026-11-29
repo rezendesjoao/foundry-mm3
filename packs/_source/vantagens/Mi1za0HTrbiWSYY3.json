@@ -1,0 +1,18 @@
+{
+  "_id": "Mi1za0HTrbiWSYY3",
+  "_key": "!items!Mi1za0HTrbiWSYY3",
+  "name": "Saque Rápido",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 30000,
+  "system": {
+    "description": "<p>Você saca uma arma como ação livre.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

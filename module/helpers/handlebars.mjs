@@ -276,17 +276,18 @@ export const RegisterHandlebars = function () {
         return CONFIG.MM3.caracteristiquesshort;
     });
 
+    // A opção vazia usa a fonte da ficha; "var(--font-primary)" usa a do Foundry.
     Handlebars.registerHelper('listfont', function() {
         return foundry.utils.mergeObject({
-            'Kalam':'-',
-            'var(--font-primary)':'MM3.SETTING.Defaut',
+            '':'MM3.SETTING.Defaut',
+            'var(--font-primary)':'MM3.SETTING.FontFoundry',
         }, listFont);
     });
 
     Handlebars.registerHelper('listfontother', function() {
         return foundry.utils.mergeObject({
-            '':'-',
-            'var(--font-primary)':'MM3.SETTING.Defaut',
+            '':'MM3.SETTING.Defaut',
+            'var(--font-primary)':'MM3.SETTING.FontFoundry',
         }, listFont);
     });
 
@@ -294,18 +295,15 @@ export const RegisterHandlebars = function () {
         return CONFIG.MM3.ModType;
     });
 
-    Handlebars.registerHelper('listpwr', function(pwr, id, choisir=false) {
-        let empty = {};
-        let data = {};
-
-        if(choisir) empty[''] = `${game.i18n.localize('MM3.POUVOIR.Principal')} : ${game.i18n.localize('MM3.Choisir')}`;
-        else empty[''] = `${game.i18n.localize('MM3.POUVOIR.Principal')}`;
+    // Poderes que podem servir de principal para o poder `id` (a opção vazia = poder independente).
+    Handlebars.registerHelper('listpwr', function(pwr, id) {
+        const data = {'':'—'};
 
         for(let p in pwr) {
-            if(id !== p) data[p] = `${game.i18n.localize('MM3.POUVOIR.Principal')} : ${pwr[p]}`;
+            if(id !== p) data[p] = pwr[p];
         }
 
-        return foundry.utils.mergeObject(empty, data);
+        return data;
     });
     Handlebars.registerHelper('log', function(element) {
         console.log(element)

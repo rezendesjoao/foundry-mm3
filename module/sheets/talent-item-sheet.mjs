@@ -1,22 +1,24 @@
 import {
   loadEffectsContext,
-  accessibility,
   loadEffectsHTML,
   loadEffectsClose
 } from "../helpers/common.mjs";
 
+import { sheetClasses } from "../helpers/ui.mjs";
+import { MM3ItemSheet } from "./base-item-sheet.mjs";
+
 /**
- * @extends {ItemSheet}
+ * @extends {MM3ItemSheet}
  */
-export class TalentItemSheet extends ItemSheet {
+export class TalentItemSheet extends MM3ItemSheet {
 
   /** @inheritdoc */
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ["mm3", "sheet", "item", "talent"],
+      classes: sheetClasses(["mm3", "sheet", "item", "talent"]),
       template: "systems/mutants-and-masterminds-3e/templates/talent-item-sheet.html",
-      width: 850,
-      height: 580,
+      width: 560,
+      height: 520,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "talent"}],
       dragDrop: [{dragSelector: ".draggable", dropSelector: null}],
     });
@@ -27,19 +29,10 @@ export class TalentItemSheet extends ItemSheet {
   /** @inheritdoc */
   getData() {
     const context = super.getData();
+
     loadEffectsContext(context);
-    context.systemData = context.data.system;
 
     return context;
-  }
-
-  /**
-     * Return a light sheet if in "limited" state
-     * @override
-     */
-   get template() {
-
-    return this.options.template;
   }
 
   /* -------------------------------------------- */
@@ -48,14 +41,12 @@ export class TalentItemSheet extends ItemSheet {
   activateListeners(html) {
     super.activateListeners(html);
 
-    accessibility(this.item, html);
-
     // Everything below here is only needed if the sheet is editable
     if ( !this.isEditable ) return;
 
     loadEffectsHTML(html, this.item, true, true);
 
-    html.find('a.btn').click(async ev => {
+    html.find('div.talent a.btn').click(async ev => {
       const target = $(ev.currentTarget);
       const type = target.data('type');
       const value = target.data('value') ? false : true;

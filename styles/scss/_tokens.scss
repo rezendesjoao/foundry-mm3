@@ -1,0 +1,110 @@
+// -----------------------------------------------------------------------------
+// Design tokens
+// Um único conjunto de variáveis CSS alimenta todas as janelas do sistema.
+// As cores acompanham o contêiner temático mais próximo (.themed.theme-light /
+// .themed.theme-dark do Foundry) e a cor de destaque pode ser trocada por
+// usuário ou por personagem (--mm3-accent-user, definida por JS).
+// -----------------------------------------------------------------------------
+
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("../assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+$font-stack: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+@mixin light {
+    --mm3-bg: #f5f5f7;
+    --mm3-surface: #ffffff;
+    --mm3-surface-2: #eeeef1;
+    --mm3-surface-3: #e3e3e8;
+    --mm3-line: #e0e0e6;
+    --mm3-line-strong: #c9c9d2;
+    --mm3-text: #16161a;
+    --mm3-text-2: #4c4c57;
+    --mm3-text-3: #81818e;
+    --mm3-accent-base: #4a56d6;
+    --mm3-danger: #cf3a40;
+    --mm3-warn: #b4690e;
+    --mm3-ok: #23875c;
+    --mm3-alt: #b4690e;
+    --mm3-dyn: #7c4dd8;
+    --mm3-shadow-sm: 0 1px 2px rgba(18, 18, 28, 0.06);
+    --mm3-shadow: 0 1px 2px rgba(18, 18, 28, 0.05), 0 6px 18px rgba(18, 18, 28, 0.06);
+    --mm3-window-shadow: 0 0 0 1px rgba(18, 18, 28, 0.12), 0 24px 60px rgba(18, 18, 28, 0.3);
+}
+
+@mixin dark {
+    --mm3-bg: #121215;
+    --mm3-surface: #1b1b20;
+    --mm3-surface-2: #17171b;
+    --mm3-surface-3: #27272e;
+    --mm3-line: #2a2a32;
+    --mm3-line-strong: #3b3b46;
+    --mm3-text: #ececf2;
+    --mm3-text-2: #b4b4c0;
+    --mm3-text-3: #80808e;
+    --mm3-accent-base: #8a93ff;
+    --mm3-danger: #ff6b70;
+    --mm3-warn: #f0a94a;
+    --mm3-ok: #4cc38a;
+    --mm3-alt: #f0a94a;
+    --mm3-dyn: #b494ff;
+    --mm3-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --mm3-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.3);
+    --mm3-window-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+// As cores herdam do contêiner temático mais próximo, como no próprio Foundry.
+:root,
+body.theme-light,
+.themed.theme-light {
+    @include light;
+}
+
+body.theme-dark,
+.themed.theme-dark {
+    @include dark;
+}
+
+// Tokens derivados e não-cromáticos, declarados em cada raiz do sistema.
+.mm3.window-app,
+.mm3-roll,
+.mm3-rollpwr,
+.mm3-msgdata {
+    --mm3-accent: var(--mm3-accent-user, var(--mm3-accent-base));
+    // Tinta legível derivada do destaque (texto/ícones) e fundos suaves.
+    --mm3-accent-ink: color-mix(in oklab, var(--mm3-accent) 72%, var(--mm3-text));
+    --mm3-accent-soft: color-mix(in oklab, var(--mm3-accent) 13%, transparent);
+    --mm3-accent-line: color-mix(in oklab, var(--mm3-accent) 45%, transparent);
+
+    --mm3-font: #{$font-stack};
+    --mm3-font-ui: var(--mm3-font-user, var(--mm3-font));
+    --mm3-font-prose: var(--mm3-font-prose-user, var(--mm3-font-ui));
+
+    --mm3-radius-s: 6px;
+    --mm3-radius: 8px;
+    --mm3-radius-l: 12px;
+    --mm3-gap: 14px;
+}
+
+.mm3.window-app.theme-light {
+    color-scheme: light;
+}
+
+.mm3.window-app.theme-dark {
+    color-scheme: dark;
+}

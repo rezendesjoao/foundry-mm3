@@ -1,0 +1,18 @@
+{
+  "_id": "oq9FEHaJ3YAIEThG",
+  "_key": "!items!oq9FEHaJ3YAIEThG",
+  "name": "Iniciativa Aprimorada",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 23000,
+  "system": {
+    "description": "<p>+4 nos testes de iniciativa por graduação. A ficha já soma o bônus.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

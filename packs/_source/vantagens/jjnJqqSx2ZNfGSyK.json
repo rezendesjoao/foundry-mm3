@@ -1,0 +1,18 @@
+{
+  "_id": "jjnJqqSx2ZNfGSyK",
+  "_key": "!items!jjnJqqSx2ZNfGSyK",
+  "name": "Inspirar",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 24000,
+  "system": {
+    "description": "<p>Gaste um ponto heroico e uma ação padrão: os aliados que possam interagir com você recebem +1 por graduação (máximo +5) em todos os testes até o início do seu próximo turno.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

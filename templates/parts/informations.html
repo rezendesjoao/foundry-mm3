@@ -1,33 +1,71 @@
 <div class="tab informations" data-group="primary" data-tab="informations">
-    <div class="inner">
-        <img class="profile-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
+    <div class="mm3-cols profile">
+        <div class="col">
+            <div class="mm3-block">
+                <h3 class="mm3-title">{{localize "MM3.Description"}}</h3>
+                {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
+            </div>
 
-        <div class="block">
-            <span>{{localize "MM3.Description"}}</span>
-            {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
+            <div class="mm3-block">
+                <h3 class="mm3-title">{{localize "MM3.Historique"}}</h3>
+                {{editor systemData.historique target="system.historique" button=true owner=owner editable=editable}}
+            </div>
         </div>
 
-        <div class="complications twoBlock">
-            <span>{{localize "MM3.Complications"}}</span>
-            {{#each systemData.complications as | key complication |}}
-            <div class="subblock reorder" data-type="complications" data-sort="{{complication}}">
-                <div class="header js-toggler" data-type="complications" data-sort="{{complication}}">
-                    <span class="deploy "><i class="minus"></i></span>
-                    <input type="text" name="system.complications.{{complication}}.label" value="{{key.label}}" />
-                    <i class="fa-solid fa-trash-xmark delete" data-id="{{complication}}" data-type="complications"></i>
+        <div class="col">
+            <div class="mm3-block">
+                <h3 class="mm3-title">{{localize "MM3.Details"}}</h3>
+                <div class="mm3-fields">
+                    <label>
+                        <span>{{localize "MM3.Genre"}}</span>
+                        <input name="system.genre" type="text" value="{{systemData.genre}}" />
+                    </label>
+                    <label>
+                        <span>{{localize "MM3.Age"}}</span>
+                        <input name="system.age" type="text" value="{{systemData.age}}" />
+                    </label>
+                    <label>
+                        <span>{{localize "MM3.TailleP"}}</span>
+                        <input name="system.taille" type="text" value="{{systemData.taille}}" />
+                    </label>
+                    <label>
+                        <span>{{localize "MM3.Poids"}}</span>
+                        <input name="system.poids" type="text" value="{{systemData.poids}}" />
+                    </label>
+                    <label>
+                        <span>{{localize "MM3.Yeux"}}</span>
+                        <input name="system.yeux" type="text" value="{{systemData.yeux}}" />
+                    </label>
+                    <label>
+                        <span>{{localize "MM3.Cheveux"}}</span>
+                        <input name="system.cheveux" type="text" value="{{systemData.cheveux}}" />
+                    </label>
                 </div>
-                {{editor key.description target=(mm3concat 'system.complications' complication 'description') button=true owner=owner editable=@root/editable}}
-            </div>                
-            {{/each}}
+            </div>
 
-            <a class="add" data-type="complications">
-                {{localize "MM3.BTN.Add"}}
-            </a>
+            <div class="mm3-block complications">
+                <h3 class="mm3-title">
+                    {{localize "MM3.Complications"}}
+                    <span class="grow"></span>
+                    <a class="add mm3-iconbtn" data-type="complications" data-tooltip="{{localize "MM3.BTN.Add"}}"><i class="fa-solid fa-plus"></i></a>
+                </h3>
+
+                {{#each systemData.complications as | key complication |}}
+                <div class="subblock mm3-card" data-type="complications" data-sort="{{complication}}">
+                    <details data-fold="cpl-{{complication}}" open>
+                        <summary class="header">
+                            <i class="fa-solid fa-chevron-right caret"></i>
+                            <input type="text" name="system.complications.{{complication}}.label" value="{{key.label}}" placeholder="{{localize "MM3.Nom"}}" />
+                            <span class="icons">
+                                <i class="fa-solid fa-grip-vertical reorder" data-type="complications" data-sort="{{complication}}"></i>
+                                <i class="fa-solid fa-trash delete" data-id="{{complication}}" data-type="complications"></i>
+                            </span>
+                        </summary>
+                        {{editor key.description target=(mm3concat 'system.complications' complication 'description') button=true owner=@root.owner editable=@root.editable}}
+                    </details>
+                </div>
+                {{/each}}
+            </div>
         </div>
-    
-        <div class="block twoBlock">
-            <span>{{localize "MM3.Historique"}}</span>
-            {{editor systemData.historique target="system.historique" button=true owner=owner editable=editable}}
-        </div>
-    </div>    
+    </div>
 </div>

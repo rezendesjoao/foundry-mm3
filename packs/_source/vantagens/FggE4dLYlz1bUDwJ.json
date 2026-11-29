@@ -1,0 +1,18 @@
+{
+  "_id": "FggE4dLYlz1bUDwJ",
+  "_key": "!items!FggE4dLYlz1bUDwJ",
+  "name": "Equipamento",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 17000,
+  "system": {
+    "description": "<p>Cada graduação concede 5 pontos de equipamento para gastar em itens mundanos.</p>",
+    "equipement": true,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

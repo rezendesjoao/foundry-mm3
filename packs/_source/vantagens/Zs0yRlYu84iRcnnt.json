@@ -1,0 +1,18 @@
+{
+  "_id": "Zs0yRlYu84iRcnnt",
+  "_key": "!items!Zs0yRlYu84iRcnnt",
+  "name": "Avaliação",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 8000,
+  "system": {
+    "description": "<p>Com um teste de Intuição contra a Enganação do alvo, você estima as capacidades de combate dele em relação às suas.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,390 @@
+// -----------------------------------------------------------------------------
+// Diálogos: confirmações, pedido de CD/modificador, importações e o editor
+// avançado de ataque.
+// -----------------------------------------------------------------------------
+
+@use "mixins" as *;
+
+.mm3.window-app.dialog,
+.mm3.window-app.dialog-edit,
+.mm3.window-app.mm3-import-all {
+    min-width: 300px;
+
+    .window-content {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px;
+        overflow-y: auto;
+    }
+
+    .dialog-content {
+        flex: 1 1 auto;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--mm3-text);
+
+        p {
+            margin: 0;
+        }
+
+        p a,
+        label a {
+            color: var(--mm3-accent-ink);
+            text-decoration: underline;
+        }
+    }
+
+    .dialog-buttons {
+        flex: 0 0 auto;
+        display: flex;
+        gap: 8px;
+        margin: 0;
+
+        button {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 32px;
+            margin: 0;
+            padding: 0 12px;
+            border: 1px solid var(--mm3-line-strong);
+            border-radius: var(--mm3-radius-s);
+            background: var(--mm3-surface);
+            color: var(--mm3-text);
+            font-family: var(--mm3-font-ui);
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1;
+            text-shadow: none;
+            box-shadow: none;
+            cursor: pointer;
+            transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+
+            i {
+                margin: 0;
+                font-size: 11px;
+                opacity: 0.8;
+            }
+
+            &:hover,
+            &:focus-visible {
+                border-color: var(--mm3-accent-line);
+                background: var(--mm3-accent-soft);
+                color: var(--mm3-accent-ink);
+                box-shadow: none;
+                outline: none;
+            }
+
+            &.default,
+            &.bright {
+                border-color: var(--mm3-accent-line);
+                background: var(--mm3-accent-soft);
+                color: var(--mm3-accent-ink);
+            }
+        }
+    }
+}
+
+// Confirmação de exclusão.
+.mm3.window-app.mm3-dialog-delete .dialog-content {
+    padding: 4px 2px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+// Pedido de CD e/ou modificador antes de uma rolagem.
+.mm3.window-app.mm3-dialog .dialog-content,
+.mm3.window-app.mm3-dialog-mod .dialog-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 84px;
+    align-items: center;
+    gap: 10px;
+
+    span {
+        font-size: 13px;
+        color: var(--mm3-text-2);
+    }
+
+    input[type="number"] {
+        height: 32px;
+        font-size: 15px;
+        font-weight: 700;
+    }
+}
+
+// Importações.
+.mm3.window-app.mm3-import-all .dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    label {
+        font-size: 13px;
+        color: var(--mm3-text-2);
+    }
+
+    textarea {
+        min-height: 300px;
+        font-size: 12px;
+    }
+}
+
+// --- Editor avançado de ataque ----------------------------------------------
+
+.mm3.window-app.dialog-edit {
+    .dialog-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    section.header {
+        input.label {
+            height: 36px;
+            padding: 0 10px;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+        }
+    }
+
+    // Grade de duas colunas: cada botão de alternância fica ao lado do seu campo.
+    section.body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+
+        // No editor, "hide" reserva o espaço da célula e "hidden" remove o campo.
+        .hide {
+            visibility: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .dualcol {
+            grid-column: 1 / -1;
+        }
+
+        a.btn {
+            height: 30px;
+            justify-content: space-between;
+            padding: 0 10px;
+            white-space: normal;
+            line-height: 1.15;
+            text-align: left;
+
+            i {
+                font-size: 12px;
+                opacity: 0;
+            }
+
+            &.selected i {
+                opacity: 1;
+            }
+        }
+
+        select {
+            height: 30px;
+        }
+
+        > label {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 56px;
+            align-items: center;
+            gap: 8px;
+
+            span {
+                font-size: 12px;
+                line-height: 1.25;
+                color: var(--mm3-text-2);
+            }
+
+            input[type="number"] {
+                height: 30px;
+                font-weight: 600;
+            }
+        }
+    }
+
+    // Blocos de dano/aflição: salvamento e consequências por grau de falha.
+    div.repeat {
+        grid-column: 1 / -1;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
+        background: var(--mm3-surface);
+        overflow: hidden;
+
+        > header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 34px;
+            padding: 0 10px;
+            background: var(--mm3-surface-2);
+
+            .deploy {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 20px;
+                height: 20px;
+                border-radius: var(--mm3-radius-s);
+                color: var(--mm3-text-3);
+                cursor: pointer;
+
+                &:hover {
+                    color: var(--mm3-text);
+                    background: var(--mm3-surface-3);
+                }
+
+                // Seta desenhada em CSS: para baixo quando aberto, para a direita quando fechado.
+                i {
+                    display: block;
+                    width: 6px;
+                    height: 6px;
+                    border-right: 1.5px solid currentColor;
+                    border-bottom: 1.5px solid currentColor;
+                    transition: transform 0.15s;
+
+                    &.minus {
+                        transform: translateY(-2px) rotate(45deg);
+                    }
+
+                    &.plus {
+                        transform: translateX(-2px) rotate(-45deg);
+                    }
+                }
+            }
+
+            .main {
+                @include label;
+                font-size: 10.5px;
+                color: var(--mm3-text-2);
+            }
+        }
+
+        .innerData {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border-top: 1px solid var(--mm3-line);
+
+            label {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 56px;
+                align-items: center;
+                gap: 8px;
+
+                span {
+                    font-size: 12px;
+                    color: var(--mm3-text-2);
+                }
+
+                input[type="number"] {
+                    height: 28px;
+                    font-weight: 600;
+                }
+            }
+        }
+
+        .data {
+            grid-template-columns: 1fr;
+            border-top: 1px solid var(--mm3-line);
+
+            .line {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                align-items: center;
+                gap: 6px 10px;
+                padding: 10px;
+
+                & + .line {
+                    border-top: 1px solid var(--mm3-line);
+                }
+
+                > .header {
+                    font-size: 12.5px;
+                    font-weight: 600;
+                    color: var(--mm3-text);
+                }
+
+                .value {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+
+                    span {
+                        font-size: 11.5px;
+                        color: var(--mm3-text-3);
+                    }
+
+                    input[type="number"] {
+                        width: 48px;
+                        height: 24px;
+                        font-size: 12px;
+                        font-weight: 600;
+                    }
+                }
+
+                .status {
+                    grid-column: 1 / -1;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 4px;
+
+                    &:empty {
+                        display: none;
+                    }
+
+                    span {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 2px;
+                        height: 22px;
+                        padding: 0 3px 0 9px;
+                        border-radius: 999px;
+                        background: var(--mm3-accent-soft);
+                        color: var(--mm3-accent-ink);
+                        font-size: 11.5px;
+                        font-weight: 500;
+
+                        i.delete {
+                            width: 18px;
+                            height: 18px;
+                            border-radius: 50%;
+                            color: inherit;
+                            font-size: 9px;
+                            opacity: 0.7;
+                        }
+                    }
+                }
+
+                .add {
+                    grid-column: 1 / -1;
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) auto;
+                    gap: 6px;
+
+                    select {
+                        height: 26px;
+                        font-size: 12px;
+                    }
+
+                    a.btn {
+                        height: 26px;
+                    }
+                }
+            }
+        }
+    }
+}

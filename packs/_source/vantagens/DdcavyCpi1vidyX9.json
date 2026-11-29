@@ -1,0 +1,18 @@
+{
+  "_id": "DdcavyCpi1vidyX9",
+  "_key": "!items!DdcavyCpi1vidyX9",
+  "name": "Imobilizar Aprimorado",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 22000,
+  "system": {
+    "description": "<p>Seu agarrão é difícil de romper: o oponente sofre −5 de circunstância nos testes para escapar.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

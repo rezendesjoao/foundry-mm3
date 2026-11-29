@@ -1,3 +1,45 @@
+## Version 1.41.0 (fork: ficha neutra)
+
+Primeira versão do fork. As regras e a automação continuam as do sistema original; mudam a aparência, a organização da ficha e uma série de correções.
+
+### Aparência
+- Novo visual neutro para todas as janelas do sistema: fichas de personagem, veículo e QG, fichas de item, diálogos e cartões de rolagem no chat.
+- Barra lateral fixa com retrato, nível de poder, pontos de poder, habilidades e defesas.
+- Abas reorganizadas: Principal, Poderes, Vantagens & Equipamentos, Perfil e Opções. A importação do Hero Lab passou para Opções.
+- Poderes em lista, com arranjos e efeitos ligados agrupados e o custo real de cada um.
+- Tema claro e escuro (configuração "Tema das fichas"; o automático segue o Foundry).
+- Cor de destaque por usuário (configurações) e por ficha (aba Opções).
+- Seções recolhíveis lembram se estavam abertas, por ficha.
+- Fonte Inter embutida. As fontes do Google usadas em Acessibilidade só são baixadas quando escolhidas.
+- O logotipo, as faixas ilustradas, o vídeo de pausa e a cor do menu lateral passaram a ser opcionais e vêm desligados.
+
+### Compêndios
+- "Personagens (PT-BR)": Tamaki Amajiki (NP 10), Satoru Gojo (NP 16) e Reinhard van Astrea (NP 20).
+- "Vantagens (PT-BR)": 34 vantagens com lembretes de mesa.
+- Gerador de fichas em `tools/fichas`, com conferência automática da soma de pontos.
+
+### Correções
+- Rolagens pela ficha e por macros falhavam com o canvas desativado ou sem cena ativa.
+- Ataque rolado sem alvo não mostrava a CD do salvamento (o cálculo resultava em valor inválido).
+- Ataques sem rolagem (área e percepção) com alvo usavam a graduação errada na CD quando não estavam ligados a um poder; efeitos de área agora pedem primeiro a Esquiva.
+- Um 20 natural no salvamento não era reconhecido.
+- A linha "Condições" das manobras não entrava no total de ataque, defesa e efeito, e "Redefinir manobras" não zerava a defesa.
+- Custo dos poderes de veículos e QGs: a soma considerava apenas o último poder.
+- Um efeito dinâmico principal era contado como 2 PP em vez do custo cheio.
+- Excluir um poder não removia a graduação dinâmica guardada na ficha.
+- A migração falhava em veículos e QGs e se repetia a cada carregamento quando o sistema rodava direto do repositório.
+- Reordenar ataques, complicações e perícias só funcionava soltando exatamente sobre o ícone; agora vale a linha toda. Perícias livres também podem ser reordenadas.
+- Arrastar a rolagem de um poder para a barra de macros criava um atalho do item em vez da rolagem, e a macro de poder falhava ao ser executada.
+- Altura e peso eram preenchidos com 1,80 m e 90 kg em toda ficha nova.
+- O detalhamento dos pontos de poder fechava sozinho a cada edição.
+- Mensagens de depuração deixadas no console a cada cálculo da ficha.
+- Ícone padrão do QG não carregava em servidores Linux (diferença de maiúsculas no nome do arquivo).
+- Traduções: chaves ausentes na janela de importação (inglês, espanhol, italiano, português), "Arranjo" em italiano e vários termos do português alinhados ao Livro Base.
+
+### Compatibilidade
+- Atalhos globais que o Foundry remove na versão 15 (`ActorSheet`, `ItemSheet`, `renderTemplate`, `Dialog` e outros) foram trocados pelos caminhos atuais; o gancho de mensagens do chat e a criação de mensagens usam a API nova.
+- As fichas ainda usam a estrutura de aplicativos V1, que o Foundry mantém até a versão 16.
+
 ## Version 1.40.8
 ### Bugfix
 - Correction d'un bug suite à une mise à jour récente de FoundryVTT, qui pouvait cesser de faire les calculs de la fiche.

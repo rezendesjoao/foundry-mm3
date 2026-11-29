@@ -2,6 +2,15 @@ import {
   editAtk,
 } from "./editAtk.mjs";
 
+import {
+  applyAppearance,
+  themeClasses,
+} from "./ui.mjs";
+
+// Referências explícitas: os atalhos globais destas APIs saem do Foundry na v15.
+const { renderTemplate } = foundry.applications.handlebars;
+const Dialog = foundry.appv1.api.Dialog;
+
 export const listFont = {
   "Arial":"Arial",
   "Arial Narrow":"Arial Narrow",
@@ -1815,8 +1824,79 @@ export function getDices() {
   return {dices:dices, formula:formula, critique:critique};
 }
 
+/**
+ * Cria uma mensagem de chat respeitando a visibilidade escolhida pelo usuário
+ * (pública, só para o mestre, às cegas...). A API mudou no Foundry v14.
+ */
+export async function createMessage(data) {
+  if(typeof ChatMessage.applyMode === 'function') return ChatMessage.create(ChatMessage.applyMode(data));
+
+  const rollMode = game.settings.get("core", "rollMode");
+
+  return ChatMessage.create(ChatMessage.applyRollMode(data, rollMode), {rollMode:rollMode});
+}
+
 export function isStackedDmg() {
   return game.settings.get("mutants-and-masterminds-3e", "stackeddmg");
+}
+
+/**
+ * Graduação e CD do salvamento de um ataque para um tipo de efeito ('dmg', 'affliction' ou 'other').
+ * Com poder ou habilidade vinculados (e um único tipo de efeito) vale a graduação derivada do vínculo;
+ * sem vínculo — ou quando o ataque causa dano e aflição ao mesmo tempo — vale a digitada na ficha.
+ */
+export function atkSave(atk, kind, strEffet = 0, {half = false} = {}) {
+  const linked = (atk?.links?.pwr ?? '') !== '' || (atk?.links?.ability ?? '') !== '';
+  const both = Boolean(atk?.isDmg) && Boolean(atk?.isAffliction);
+  const save = atk?.save?.[kind] ?? {};
+  const base = Number(save.defense ?? (kind === 'affliction' ? 10 : 15)) || 0;
+  const eff = Number(strEffet ?? 0) || 0;
+
+  let rank = (kind === 'other' || (linked && !both)) ? Number(atk?.effet ?? 0) : Number(save.effet ?? 0);
+  if(!Number.isFinite(rank)) rank = 0;
+
+  return {
+    rank:rank,
+    dc:half ? Math.max(Math.floor((rank / 2) + eff + base), 1) : rank + eff + base,
+    type:save.type ?? (kind === 'affliction' ? 'volonte' : 'robustesse'),
+  };
+}
+
+/** Salvamentos que um ataque exige, já com rótulo e CD, para exibir no chat. */
+export function atkSaves(atk, strEffet = 0) {
+  const kinds = [];
+
+  if(atk?.isDmg) kinds.push('dmg');
+  if(atk?.isAffliction) kinds.push('affliction');
+  if(kinds.length === 0) kinds.push('other');
+
+  return kinds.map(kind => {
+    const save = atkSave(atk, kind, strEffet);
+
+    return {
+      kind:kind,
+      type:save.type,
+      rank:save.rank,
+      dc:save.dc,
+      label:game.i18n.localize(CONFIG.MM3.defenses[save.type] ?? 'MM3.DEFENSE.Label'),
+    };
+  });
+}
+
+/** Graduação usada na CD de Esquiva de um efeito de área. */
+function atkAreaRank(atk) {
+  if(atk?.isDmg) return atkSave(atk, 'dmg').rank;
+  if(atk?.isAffliction) return atkSave(atk, 'affliction').rank;
+  return atkSave(atk, 'other').rank;
+}
+
+/** CD de Esquiva de um efeito de área (ou null se o ataque não é de área). */
+function areaInfo(atk, str = {}) {
+  if(!(atk?.area?.has ?? false)) return null;
+
+  return {
+    dc:10+(parseInt(atk?.area?.esquive ?? 0) || 0)+atkAreaRank(atk)+(Number(str?.effet ?? 0) || 0),
+  };
 }
 
 export function getFullCarac(carac){
@@ -1859,117 +1939,37 @@ export function getFullCarac(carac){
     return result;
 }
 
-export function accessibility(actor, html) {
-  const setting = game.settings.get("mutants-and-masterminds-3e", "font");
-  const options = actor?.system?.accessibility ?? null;
-  const font = options !== null ? options?.font ?? null : null;
-  const fontOther = options !== null ? options?.fontOther ?? '' : '';
-  const resized = ['Arial', "Poppins", "Roboto Mono", "Tektur", "Josefin Sans", "Goldman", "Prompt", "Russo One", "Righteous", "Quantico", "Secular One"];
+/**
+ * Aplica tema, cor de destaque e fontes à janela (ou ao cartão de chat) que contém `html`.
+ * As fontes escolhidas em Acessibilidade viram variáveis CSS em vez de estilos por elemento.
+ */
+export function accessibility(doc, html) {
+  const root = html?.[0] ?? html;
+  if(!root?.closest) return;
 
-  if(setting === 'default') {
-    if(font !== null) {
-      html.find('div.editor-content').css('font-family', font);
-    }
+  const app = root.closest('.window-app');
 
-    if(fontOther !== null || fontOther !== 'null') {
-      html.find('input[type="text"]').css('font-family', fontOther);
-      html.find('h4').css('font-family', fontOther);
-      html.find('select').css('font-family', fontOther);
-      html.find('a').css('font-family', fontOther);
-      html.find('span').css('font-family', fontOther);
+  applyAppearance(app ?? root, doc, {theme:app !== null});
 
-
-
-      if(resized.includes(fontOther)) html.find('a.item').css('font-size', '11px');
-    }
-  } else {
-    html.find('div.editor-content').css('font-family', setting);
-    html.find('input[type="text"]').css('font-family', setting);
-    html.find('h4').css('font-family', setting);
-    html.find('select').css('font-family', setting);
-    html.find('a').css('font-family', setting);
-    html.find('span').css('font-family', setting);
-    html.find('.accessibilityFont').remove();
-
-    if(resized.includes(setting)) html.find('a.item').css('font-size', '11px');
+  // Com a fonte forçada pelo mundo, a escolha por ficha não se aplica.
+  if(game.settings.get("mutants-and-masterminds-3e", "font") !== 'default') {
+    root.querySelectorAll('.accessibilityFont').forEach(el => el.remove());
   }
-
-  $(html.find('a.selected')).prepend(`<i class="fa-solid fa-hexagon-check"></i>`);
-  $(html.find('nav.tabs a.active')).prepend(`<i class="fa-solid fa-hexagon-check"></i>`);
-  html.find('nav.tabs a').click(ev => {
-    const target = $(ev.currentTarget);
-
-    $(html.find('nav.tabs a i')).remove();
-    target.prepend(`<i class="fa-solid fa-hexagon-check"></i>`);
-  });
 }
 
 export async function deletePrompt(actor, label) {
-  const setting = game.settings.get("mutants-and-masterminds-3e", "font");
-  const options = actor?.system?.accessibility ?? null;
-  const fontOther = options !== null ? options?.fontOther ?? '' : '';
-  const resized = ['Arial', "Poppins", "Roboto Mono", "Tektur", "Josefin Sans", "Goldman", "Prompt", "Russo One", "Righteous", "Quantico", "Secular One"];
-
-  let usedFont = "";
-  let usedSizeFont = "";
-
-  if(setting === 'default') {
-    if(fontOther !== null || fontOther !== 'null') {
-      usedFont = fontOther;
-      if(resized.includes(fontOther)) 'adaptedFont';
-    }
-  } else {
-    usedFont = setting;
-    if(resized.includes(setting)) usedSizeFont = 'adaptedFont';
-  }
-
-  let classes = ['dialog', 'mm3-dialog-delete'];
-
-  classes.push(usedFont.replace(' ', ""));
-  classes.push(usedSizeFont);
-
-  const confirmation = await Dialog.confirm({
+  return Dialog.confirm({
     title:game.i18n.localize("MM3.DIALOG.AskDelete"),
-    content:`${label}`,
+    content:`<p>${Handlebars.escapeExpression(label ?? '')}</p>`,
+    render:html => applyAppearance(html.closest('.window-app'), actor),
     options:{
-      classes:classes
+      classes:['dialog', 'mm3-dialog-delete', ...themeClasses()]
     }
-  });
-
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve(
-        confirmation
-      );
-    }, 0);
   });
 }
 
 export function modPromptClasses(actor) {
-  const setting = game.settings.get("mutants-and-masterminds-3e", "font");
-  const options = actor?.system?.accessibility ?? null;
-  const fontOther = options !== null ? options?.fontOther ?? '' : '';
-  const resized = ['Arial', "Poppins", "Roboto Mono", "Tektur", "Josefin Sans", "Goldman", "Prompt", "Russo One", "Righteous", "Quantico", "Secular One"];
-
-  let usedFont = "";
-  let usedSizeFont = "";
-
-  if(setting === 'default') {
-    if(fontOther !== null || fontOther !== 'null') {
-      usedFont = fontOther;
-      if(resized.includes(fontOther)) 'adaptedFont';
-    }
-  } else {
-    usedFont = setting;
-    if(resized.includes(setting)) usedSizeFont = 'adaptedFont';
-  }
-
-  let classes = ['dialog', 'mm3-dialog-mod'];
-
-  classes.push(usedFont.replace(' ', ""));
-  classes.push(usedSizeFont);
-
-  return classes;
+  return ['dialog', 'mm3-dialog-mod', ...themeClasses()];
 }
 
 export function setCombinedEffects(token, statusId, active) {
@@ -2022,8 +2022,8 @@ export async function dialogAsk(data={}) {
     const askDD = data?.dd ?? false;
     const askMod = data?.mod ?? false;
     const askNiveauDialogOptions = {
-      classes: ["dialog", "mm3-dialog"],
-      width:450,
+      classes: ["dialog", "mm3-dialog", ...themeClasses()],
+      width:420,
     };
 
     let title = '';
@@ -2073,7 +2073,6 @@ export async function rollStd(actor, name, score, dataKey={}) {
   const dicesFormula = optDices.formula;
   const shift = dataKey?.shift ?? false;
   const ruleDC = game.settings.get("mutants-and-masterminds-3e", "dcroll");
-  const rMode = game.settings.get("core", "rollMode");
   const useShift = (ruleDC === "shift" && shift) || (ruleDC !== "shift" && !shift) ? true : false;
   const alt = dataKey?.alt ?? false;
   let total = score;
@@ -2138,11 +2137,7 @@ export async function rollStd(actor, name, score, dataKey={}) {
     content: await renderTemplate('systems/mutants-and-masterminds-3e/templates/roll/std.html', pRoll),
     sound: CONFIG.sounds.dice
   };
-  const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);
-
-  await ChatMessage.create(msgData, {
-    rollMode:rMode
-  });
+  await createMessage(rollMsgData);
 }
 
 //ROLL VS DD
@@ -2166,7 +2161,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   const typeAtk = data?.typeAtk ?? false;
   const saveTotal = Number(save.total);
   const saveDices = saveTotal-score;
-  const isCritique = saveDices === optDices.critique ? true : false;
+  const isCritique = saveDices === Number(optDices.critique) ? true : false;
   const margeBrut = vs-saveTotal;
   const hasMarge = margeBrut > 0 && !isCritique ? true : false;
   const marge = margeBrut > 0 && !isCritique ? Math.ceil(margeBrut / 5) : false;
@@ -2205,32 +2200,21 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
       const saveType = dataAtk.save;
       const btn = [];
 
-      if(isDmg && isAffliction) {
+      if(isDmg) {
         btn.push({
           typeAtk:'dmg',
           target:tgt,
           saveType:dataAtk.save.dmg.type,
-          vs:Number(dataAtk.save.dmg.effet)+Number(dataStr.effet)+Number(dataAtk.save.dmg.defense),
-        },
-        {
-          typeAtk:'affliction',
-          target:tgt,
-          saveType:dataAtk.save.affliction.type,
-          vs:Number(dataAtk.save.affliction.effet)+Number(dataStr.effet)+Number(dataAtk.save.affliction.defense),
+          vs:atkSave(dataAtk, 'dmg', dataStr.effet).dc,
         });
-      } else if(isDmg) {
-        btn.push({
-          typeAtk:'dmg',
-          target:tgt,
-          saveType:dataAtk.save.dmg.type,
-          vs:dataAtk.links.pwr === '' ? Number(dataAtk.save.dmg.effet)+Number(dataStr.effet)+Number(dataAtk.save.dmg.defense) : Number(dataAtk.effet)+Number(dataStr.effet)+Number(dataAtk.save.dmg.defense),
-        });
-      } else if(isAffliction) {
+      }
+
+      if(isAffliction) {
         btn.push({
           typeAtk:'affliction',
           target:tgt,
           saveType:dataAtk.save.affliction.type,
-          vs:dataAtk.links.pwr === '' ? Number(dataAtk.save.affliction.effet)+Number(dataStr.effet)+Number(dataAtk.save.affliction.defense) : Number(dataAtk.effet)+Number(dataStr.effet)+Number(dataAtk.save.affliction.defense),
+          vs:atkSave(dataAtk, 'affliction', dataStr.effet).dc,
         });
       }
 
@@ -2288,13 +2272,13 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
         } else valueDmg = dataAtk.repeat.dmg[marge-1].value;
 
       } else if(marge > dataAtk.repeat.dmg.length) {
-        status = dataAtk.repeat.dmg[dataAtk.repeat.affliction.length-1].status;
+        status = dataAtk.repeat.dmg[dataAtk.repeat.dmg.length-1].status;
 
         if(isStacked) {
           for(let n = 0;n < marge;n++) {
             valueDmg += dataAtk.repeat.dmg?.[n]?.value ?? 0;
           }
-        } else valueDmg = dataAtk.repeat.dmg[dataAtk.repeat.affliction.length-1].value;
+        } else valueDmg = dataAtk.repeat.dmg[dataAtk.repeat.dmg.length-1].value;
       }
 
       for(let s of status) {
@@ -2341,9 +2325,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
         typeAtk:'dmg',
         target:tgt,
         saveType:saveType,
-        vs:dataAtk.links.pwr === ''
-        ? Math.max(Math.floor((Number(dataAtk.save.dmg.effet) / 2) + Number(dataStr.effet) + Number(dataAtk.save.dmg.defense)), 1)
-        : Math.max(Math.floor((Number(dataAtk.effet) / 2) + Number(dataStr.effet) + Number(dataAtk.save.dmg.defense)), 1),
+        vs:atkSave(dataAtk, 'dmg', dataStr.effet, {half:true}).dc,
       });
     }
 
@@ -2352,9 +2334,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
         typeAtk:'affliction',
         target:tgt,
         saveType:saveAffliction,
-        vs: dataAtk.links.pwr === ''
-          ? Math.max(Math.floor((Number(dataAtk.save.affliction.effet) / 2) + Number(dataStr.effet) + Number(dataAtk.save.affliction.defense)), 1)
-          : Math.max(Math.floor((Number(dataAtk.effet) / 2) + Number(dataStr.effet) + Number(dataAtk.save.affliction.defense)), 1),
+        vs:atkSave(dataAtk, 'affliction', dataStr.effet, {half:true}).dc,
       });
     }
 
@@ -2375,12 +2355,7 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
     sound: CONFIG.sounds.dice
   };
   saveMsgData.flags = flags;
-  const rMode = game.settings.get("core", "rollMode");
-  const msgDataSave = ChatMessage.applyRollMode(saveMsgData, rMode);
-
-  await ChatMessage.create(msgDataSave, {
-    rollMode:rMode
-  });
+  await createMessage(saveMsgData);
 }
 
 //ROLL ATTAQUE AVEC CIBLE
@@ -2472,7 +2447,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
         typeAtk:'area',
         target:tgt,
         saveType:'esquive',
-        vs:10+Number(areaBase)+Number(dataCbt.effet)+Number(dataStr.effet),
+        vs:10+Number(areaBase)+atkAreaRank(dataCbt)+Number(dataStr.effet),
       });
     } else if(isDmg && isAffliction) {
       if(tokenActor.type === 'vehicule') {
@@ -2513,14 +2488,14 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
         typeAtk:'dmg',
         target:tgt,
         saveType:saveType,
-        vs:dataCbt.links.pwr === "" && dataCbt.links.ability === "" ? Number(dataCbt.save.dmg.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense) : Number(dataCbt.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense),
+        vs:atkSave(dataCbt, 'dmg', dataStr.effet).dc,
       });
     } else if(isAffliction && (tokenActor.type !== 'vehicule' || (tokenActor.type === 'vehicule' && saveAffliction === 'robustesse'))) {
       btn.push({
         typeAtk:'affliction',
         target:tgt,
         saveType:saveAffliction,
-        vs:dataCbt.links.pwr === "" && dataCbt.links.ability === ""  ? Number(dataCbt.save.affliction.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense) : Number(dataCbt.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense),
+        vs:atkSave(dataCbt, 'affliction', dataStr.effet).dc,
       });
     }
 
@@ -2568,12 +2543,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
     content: await renderTemplate('systems/mutants-and-masterminds-3e/templates/roll/std.html', pRoll),
     sound: CONFIG.sounds.dice
   };
-  const rMode = game.settings.get("core", "rollMode");
-  const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);
-
-  await ChatMessage.create(msgData, {
-    rollMode:rMode
-  });
+  await createMessage(rollMsgData);
 
   return result;
 }
@@ -2595,31 +2565,32 @@ export async function rollTgt(actor, name, data, tgt) {
 
   let btn = [];
 
+  // Efeito de área: primeiro a Esquiva (metade do efeito se passar); o salvamento vem depois dela.
   if(isArea) {
     btn.push({
       typeAtk:'area',
       target:tgt,
       saveType:'esquive',
-      vs:dataCbt.pwr === "" ? Number(areaBase)+Number(dataStr.effet) : 10+Number(areaBase)+Number(dataCbt.effet)+Number(dataStr.effet),
+      vs:10+Number(areaBase)+atkAreaRank(dataCbt)+Number(dataStr.effet),
     });
-  }
+  } else {
+    if(isDmg) {
+      btn.push({
+        typeAtk:'dmg',
+        target:tgt,
+        saveType:saveType,
+        vs:atkSave(dataCbt, 'dmg', dataStr.effet).dc,
+      });
+    }
 
-  if(isDmg) {
-    btn.push({
-      typeAtk:'dmg',
-      target:tgt,
-      saveType:saveType,
-      vs:dataCbt.pwr === "" ? Number(dataCbt.save.dmg.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense) : Number(dataCbt.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense),
-    });
-  }
-
-  if(isAffliction) {
-    btn.push({
-      typeAtk:'affliction',
-      target:tgt,
-      saveType:saveAffliction,
-      vs:dataCbt.pwr === "" ? Number(dataCbt.save.affliction.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense) : Number(dataCbt.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense),
-    });
+    if(isAffliction) {
+      btn.push({
+        typeAtk:'affliction',
+        target:tgt,
+        saveType:saveAffliction,
+        vs:atkSave(dataCbt, 'affliction', dataStr.effet).dc,
+      });
+    }
   }
 
   pRoll = {
@@ -2645,12 +2616,7 @@ export async function rollTgt(actor, name, data, tgt) {
     sound: CONFIG.sounds.dice
   };
 
-  const rMode = game.settings.get("core", "rollMode");
-  const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);
-
-  await ChatMessage.create(msgData, {
-    rollMode:rMode
-  });
+  await createMessage(rollMsgData);
 }
 
 //ROLL SANS JET D'ATTAQUE
@@ -2658,21 +2624,14 @@ export async function rollWAtk(actor, name, data) {
   const dataCbt = data.attaque;
   const dataStr = data.strategie;
 
+  const saves = atkSaves(dataCbt, dataStr.effet);
   const pRoll = {
     flavor:name === "" ? " - " : `${name}`,
-    effet:'',
+    effet:saves.map(save => save.dc).join(' / '),
+    saves:saves,
+    area:areaInfo(dataCbt, dataStr),
     text:dataCbt.text
   };
-
-  if(dataCbt.isDmg && dataCbt.links.pwr === '') pRoll.effet += Number(dataCbt.save.dmg.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense);
-  else if(dataCbt.isDmg && !dataCbt.isAffliction) pRoll.effet += Number(dataCbt.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense);
-  else if(dataCbt.isDmg) pRoll.effet += Number(dataCbt.save.dmg.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense);
-
-  if(pRoll.effet !== '') pRoll.effet += ` / `
-
-  if(dataCbt.isAffliction && dataCbt.links.pwr === '') pRoll.effet += Number(dataCbt.save.affliction.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense);
-  else if(dataCbt.isAffliction && !dataCbt.isDmg) pRoll.effet += Number(dataCbt.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense);
-  else if(dataCbt.isAffliction) pRoll.effet += Number(dataCbt.save.affliction.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense);
 
   const rollMsgData = {
     user: game.user.id,
@@ -2686,12 +2645,7 @@ export async function rollWAtk(actor, name, data) {
     sound: CONFIG.sounds.dice
   };
 
-  const rMode = game.settings.get("core", "rollMode");
-  const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);
-
-  await ChatMessage.create(msgData, {
-    rollMode:rMode
-  });
+  await createMessage(rollMsgData);
 }
 
 //ROLL ATTAQUE
@@ -2729,7 +2683,9 @@ export async function rollAtk(actor, name, score, data, dataKey={}) {
     formula:formula,
     result:roll.total,
     isCritique:resultDie >= dataCbt.critique && !noCrit ? true : false,
-    effet:Number(dataCbt.effet)+Number(dataStr.effet)+Number(dataCbt.basedef),
+    effet:atkSaves(dataCbt, dataStr.effet).map(save => save.dc).join(' / '),
+    saves:atkSaves(dataCbt, dataStr.effet),
+    area:areaInfo(dataCbt, dataStr),
     text:dataCbt.text
   };
 
@@ -2746,19 +2702,14 @@ export async function rollAtk(actor, name, score, data, dataKey={}) {
     sound: CONFIG.sounds.dice
   };
 
-  const rMode = game.settings.get("core", "rollMode");
-  const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);
-
-  await ChatMessage.create(msgData, {
-    rollMode:rMode
-  });
+  await createMessage(rollMsgData);
 }
 
 //ROLL POUVOIR
 export async function rollPwr(actor, id, dataKey={}) {
   const optDices = game.settings.get("mutants-and-masterminds-3e", "typeroll");
   const pwr = actor.items.filter(item => item.id === id)[0];
-  let token = canvas.tokens.placeables.find(t=>t.actor.id == actor.id);
+  let token = (canvas?.tokens?.placeables ?? []).find(t=>t.actor?.id == actor.id);
   await Hooks.call('rollPower', pwr, token)
   const type = pwr.system.special;
 
@@ -2814,12 +2765,7 @@ export async function rollPwr(actor, id, dataKey={}) {
     sound: CONFIG.sounds.dice
   };
 
-  const rMode = game.settings.get("core", "rollMode");
-  const msgData = ChatMessage.applyRollMode(rollMsgData, rMode);
-
-  await ChatMessage.create(msgData, {
-    rollMode:rMode
-  });
+  await createMessage(rollMsgData);
 }
 
 export async function sendInChat(actor, itm) {
@@ -2857,10 +2803,7 @@ export async function sendInChat(actor, itm) {
     sound: CONFIG.sounds.dice
   };
 
-  const rMode = game.settings.get("core", "rollMode");
-  await ChatMessage.create(msgData, {
-    rollMode:rMode
-  });
+  await createMessage(msgData);
 }
 
 const metric = {
@@ -2963,7 +2906,6 @@ export function commonHTML(html, origin, data={}) {
   const hasAtk = data?.hasAtk ?? false;
   const hasPwr = data?.hasPwr ?? false;
   const hasStr = data?.hasStr ?? false;
-  const hasPP = data?.hasPP ?? false;
   const hasSpd = data?.hasSpd ?? false;
   const hasRoll = data?.hasRoll ?? false;
   const hasAdd = data?.hasAdd ?? false;
@@ -2981,10 +2923,10 @@ export function commonHTML(html, origin, data={}) {
       const id = header.data("item-id");
       const item = origin.items.get(id);
 
-      confirm = await deletePrompt(origin, item.name);
+      const confirm = await deletePrompt(origin, item.name);
       if(!confirm) return;
 
-      origin.update({[`system.pwr.-=${id}}`]:null});
+      if(origin.system?.pwr?.[id] !== undefined) await origin.update({[`system.pwr.-=${id}`]:null});
 
       item.delete();
       header.slideUp(200, () => origin.render(false));
@@ -3069,6 +3011,7 @@ export function commonHTML(html, origin, data={}) {
         },
         'etats':{
           'attaque':0,
+          'defense':0,
           'effet':0,
         },
       };
@@ -3084,15 +3027,6 @@ export function commonHTML(html, origin, data={}) {
       update[type] = value;
 
       origin.update(update);
-    });
-  }
-
-  if(hasPP) {
-    html.find('div.totalpp summary').click(async ev => {
-      const target = $(ev.currentTarget);
-      const value = target.data('value') ? false : true;
-
-      origin.update({[`system.${data.ppName}.opened`]:value})
     });
   }
 
@@ -3121,12 +3055,12 @@ export function commonHTML(html, origin, data={}) {
       const isArea = atk?.area?.has ?? false;
       let total = Number(target.data('total'));
 
-      let token = canvas.tokens.placeables.filter(token => token.actor === origin)[0];
+      let token = (canvas?.tokens?.placeables ?? []).filter(token => token.actor === origin)[0];
       await Hooks.call('rollAttack', atk, token)
       if(isArea == true && game.waitForTemplatePlacementLater){ //the only way to wait for  mm3e-better-attacks to be finish targeting only runs if that module is installed
         await game.waitForTemplatePlacementLater();
       }
-      const tgt = game.user.targets.ids[0];
+      const tgt = canvas?.scene ? game.user.targets.ids[0] : undefined;
 
       if(type === 'attaque' && tgt !== undefined && atk.settings.noatk) {
         for(let t of game.user.targets.ids) {

@@ -1,0 +1,18 @@
+{
+  "_id": "ChFsGNGc2xGLpFim",
+  "_key": "!items!ChFsGNGc2xGLpFim",
+  "name": "Interpor-se",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 25000,
+  "system": {
+    "description": "<p>Uma vez por rodada, quando um aliado adjacente é atingido por um ataque, você pode trocar de lugar com ele e receber o ataque.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

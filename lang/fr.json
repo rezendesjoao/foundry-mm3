@@ -66,7 +66,10 @@
       "PouvoirsTalentsEquipements":"Pouvoirs, Talents & Équipements",
       "Importations":"Importations",
       "Options":"Options",
-      "Modificateurs":"Modificateurs"
+      "Modificateurs":"Modificateurs",
+      "Principal":"Principal",
+      "TalentsEquipements":"Talents & Équipements",
+      "Profil":"Profil"
     },
     "BTN":{
       "Add":"Ajouter",
@@ -79,7 +82,9 @@
       "DeleteVMod":"Supprimer la variante d'effet",
       "EditMod":"Editer les modificateurs",
       "DeleteMod":"Supprimer le modificateur",
-      "Activer":"Activé"
+      "Activer":"Activé",
+      "AddAtk":"Ajouter une attaque",
+      "Chat":"Envoyer dans le chat"
     },
     "CARACTERISTIQUES":{
       "Force":"Force",
@@ -120,7 +125,8 @@
     "PP":{
       "Total":"Total de points de pouvoir",
       "Depart":"Points de pouvoir de départ",
-      "Gagner":"Points de pouvoir gagnés"
+      "Gagner":"Points de pouvoir gagnés",
+      "Short":"PP"
     },
     "DEFENSE":{
       "Label":"Défense",
@@ -149,7 +155,8 @@
       "Changement":"Changement des limites des stratégies",
       "Limite":"Limite des stratégies",
       "Save":"Enregistrer les limites des stratégies",
-      "Reset":"Remise à zéro des stratégies"
+      "Reset":"Remise à zéro des stratégies",
+      "EtatsHint":"Modificateurs d'attaque, de défense et d'effet dus aux états. Ils s'ajoutent à ceux des stratégies."
     },
     "BONUS":{
       "Attaque":"Bonus d'attaque",
@@ -214,7 +221,11 @@
         "Prolonge":"Prolongé",
         "Continu":"Continu",
         "Permanent":"Permanent"
-      }
+      },
+      "Alternatif-short":"EA",
+      "Dynamique-short":"Dynamique",
+      "LieA":"Lié à",
+      "Lies":"Effets liés"
     },
     "FILTRE":{
       "Tous":"Tous",
@@ -275,7 +286,17 @@
         "Manhattan": "Manhattan (3m)",
         "Equidistant": "Équidistant (1.5m)",
         "Pathfinder": "Pathfinder/3.5 (1.5m/3m/1.5m)"
-      }
+      },
+      "Theme":"Thème des fiches",
+      "ThemeHint":"Automatique suit le jeu de couleurs des applications de Foundry.",
+      "ThemeAuto":"Automatique",
+      "ThemeLight":"Clair",
+      "ThemeDark":"Sombre",
+      "Accent":"Couleur d'accent",
+      "AccentHint":"Couleur des onglets actifs, des barres et des mises en évidence des fiches. Laissez vide pour utiliser la couleur du thème. Chaque fiche peut aussi avoir sa propre couleur.",
+      "FontFoundry":"Police de Foundry",
+      "ComicUI":"Interface façon comics",
+      "ComicUIHint":"Affiche le logo et les bannières illustrées de l'apparence d'origine dans la barre latérale de Foundry. Désactivé, le système reste neutre pour tout univers."
     },
     "ROLL":{
       "AttSuccess":"L'Attaque touche !",
@@ -452,6 +473,23 @@
     "EffetsPrincipaux":"Effets principaux",
     "Cible":"Cible",
     "SaveEdit":"Enregistrer les modifications",
-    "Annuler":"Annuler"
+    "Annuler":"Annuler",
+    "Puissance-short":"NP",
+    "Rang-short":"Rang",
+    "Autre-short":"Autre",
+    "Notes":"Notes",
+    "APPARENCE":{
+      "Label":"Apparence",
+      "Accent":"Couleur d'accent de cette fiche",
+      "AccentHint":"S'applique uniquement à cette fiche. La couleur par défaut se règle dans les paramètres du système."
+    },
+    "COMPETENCE":{
+      "New":"Nouvelle compétence"
+    },
+    "MIGRATION":{
+      "Start":"Mise à jour du système Mutants & Masterminds 3E à la version {version}. Patientez jusqu'à la fin de la mise à jour, ne redémarrez pas le serveur.",
+      "Done":"Migration du système Mutants & Masterminds 3E à la version {version} terminée !"
+    },
+    "Modifie":"Inclut {value} dû aux pouvoirs, talents, stratégies ou blessures"
   }
 }

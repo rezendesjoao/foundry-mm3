@@ -1,0 +1,25 @@
+        <div class="mm3-block accessibility">
+            <h3 class="mm3-title">{{localize "MM3.APPARENCE.Label"}}</h3>
+            <div class="mm3-fields wide">
+                <div class="field accent">
+                    <span>{{localize "MM3.APPARENCE.Accent"}}</span>
+                    <div class="inline">
+                        <input type="color" class="mm3-accent-input" value="{{appearance.accent}}" />
+                        <a class="mm3-btn ghost mm3-accent-reset {{#unless appearance.hasAccent}}hide{{/unless}}"><i class="fa-solid fa-rotate-left"></i>{{localize "MM3.SETTING.Defaut"}}</a>
+                        <span class="hint">{{localize "MM3.APPARENCE.AccentHint"}}</span>
+                    </div>
+                </div>
+                <label class="field accessibilityFont">
+                    <span>{{localize "MM3.ACCESSIBILITE.Font"}}</span>
+                    <select name="system.accessibility.font">
+                        {{selectOptions (listfont) selected=systemData.accessibility.font localize=true}}
+                    </select>
+                </label>
+                <label class="field accessibilityFont">
+                    <span>{{localize "MM3.ACCESSIBILITE.FontOther"}}</span>
+                    <select name="system.accessibility.fontOther">
+                        {{selectOptions (listfontother) selected=systemData.accessibility.fontOther localize=true}}
+                    </select>
+                </label>
+            </div>
+        </div>

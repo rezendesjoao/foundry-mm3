@@ -1,0 +1,1102 @@
+{
+  "_id": "HLsy0SlQAVEodPWM",
+  "_key": "!actors!HLsy0SlQAVEodPWM",
+  "name": "Tamaki Amajiki",
+  "type": "personnage",
+  "img": "systems/mutants-and-masterminds-3e/assets/portraits/tamaki-amajiki.svg",
+  "system": {
+    "identite": {
+      "name": "Suneater · 3º ano da U.A.",
+      "secret": false
+    },
+    "puissance": 10,
+    "pp": {
+      "base": 150,
+      "gain": 0,
+      "divers": 0
+    },
+    "heroisme": 1,
+    "genre": "Masculino",
+    "age": "18",
+    "taille": "1.77m",
+    "poids": "",
+    "yeux": "Índigo",
+    "cheveux": "Índigo escuro",
+    "description": "<p><em>My Hero Academia · 3º ano da U.A., um dos Três Grandes · NP 10 · 150 PP</em></p><strong>Ideia da ficha:</strong> o poder dele é o que comeu hoje. Por isso o Manifestar é um efeito Variável que só troca de configuração na refeição, e cada dia ele monta um <strong>cardápio de 50 PP</strong>.<h3>Como joga</h3><p>No poder <strong>Manifestar</strong> (aba Poderes) escolha o cardápio do dia: a ficha recalcula Força, Resistência e defesas na hora. Os ataques da aba Principal já usam a Força do cardápio ativo.</p><p>Sem refeição não há manifestação: desative o poder e ele volta aos números de um aluno comum.</p>",
+    "historique": "<h3>Truques que saem da ficha</h3><ul><li><strong>Prato Extra.</strong> A falha Lento permite gastar 1 ponto heroico para reconfigurar no meio da luta (Livro Base, p. 128). É a cena dos cristais do Hojo: troque pés e asas (6 PP) por Impenetrável 6 na Resistência.</li><li><strong>A timidez paga a virada.</strong> Complicação acionada rende ponto heroico, e ponto heroico paga o Prato Extra.</li><li><strong>Sol Devorado.</strong> Quimera Kraken com Potencial Desconhecido (+3 graduações no esforço extra) dá Dano 13 em área. Com Esforço Extraordinário o mestre pode liberar até 16, e ele desaba depois.</li><li><strong>Canhão em equipe.</strong> A Nejire entra com Ataque em Equipe. Com Better Mousetrap†, aplique <em>Priming</em> (−1/grad., carrega 1 graduação por ação) e gaste os 10 PP devolvidos em Penetrante 10.</li></ul><h3>De onde veio</h3><ul><li>Livro Base: Variável e o \"menu\" de pontos (p. 127-128), Estômago de Ferro (p. 98).</li><li>Power Profiles: \"Animal Mimicry\" a 6/grad., Natural Weapons, Wings, Wall-Walker (p. 17-18); \"Vampiric Mimicry\", que exige consumir parte do alvo (p. 136).</li><li>Threat Report, p. 118: ficha publicada com Variável Contínuo + Lento.</li><li>Réguas: Mutano NP 10/150 com Variável 9 (DC Adventures Heroes &amp; Villains 1, p. 51); aluno padrão NP 8/120 (Academia Heroica).</li><li>† Super Powered Bestiary, p. 33-34: ficha de polvo com tinta e neurotoxina, para novos pratos.</li></ul><p><em>† livro de terceiros. As páginas são as do PDF.</em></p>",
+    "etats": "",
+    "caracteristique": {
+      "force": {
+        "base": 1
+      },
+      "endurance": {
+        "base": 3
+      },
+      "agilite": {
+        "base": 3
+      },
+      "dexterite": {
+        "base": 2
+      },
+      "combativite": {
+        "base": 4
+      },
+      "intelligence": {
+        "base": 1
+      },
+      "sensibilite": {
+        "base": 3
+      },
+      "presence": {
+        "base": -1
+      }
+    },
+    "defense": {
+      "esquive": {
+        "base": 6
+      },
+      "parade": {
+        "base": 5
+      },
+      "vigueur": {
+        "base": 6
+      },
+      "volonte": {
+        "base": 5
+      },
+      "robustesse": {
+        "base": 0
+      }
+    },
+    "initiative": {
+      "base": 0
+    },
+    "competence": {
+      "acrobaties": {
+        "rang": 4
+      },
+      "athletisme": {
+        "rang": 6
+      },
+      "discretion": {
+        "rang": 6
+      },
+      "perspicacite": {
+        "rang": 5
+      },
+      "perception": {
+        "rang": 7
+      },
+      "combatcontact": {
+        "list": {
+          "1": {
+            "_id": "UUp8QLhFPeErX2YR",
+            "label": "Manifestações",
+            "rang": 6,
+            "autre": 0,
+            "carac": 0,
+            "total": 0
+          }
+        }
+      },
+      "combatdistance": {
+        "list": {}
+      },
+      "expertise": {
+        "list": {
+          "1": {
+            "_id": "EndVVaCfz6OsuLKC",
+            "label": "Gastronomia",
+            "rang": 6,
+            "autre": 0,
+            "carac": 0,
+            "total": 0,
+            "car": "int",
+            "carCanChange": true
+          },
+          "2": {
+            "_id": "47QLOYVsHGNWRa42",
+            "label": "Zoologia",
+            "rang": 6,
+            "autre": 0,
+            "carac": 0,
+            "total": 0,
+            "car": "int",
+            "carCanChange": true
+          }
+        }
+      }
+    },
+    "pwr": {},
+    "attaque": {
+      "1": {
+        "_id": "AJFrVip6ayLIzhYq",
+        "label": "Açoite de Tentáculos",
+        "type": "combatcontact",
+        "text": "Dano 2 baseado em Força · Multiataque 10 · alcance até 30 m (Alongamento 4)",
+        "attaque": 0,
+        "critique": 20,
+        "effet": 0,
+        "isDmg": true,
+        "isAffliction": false,
+        "links": {
+          "skill": "UUp8QLhFPeErX2YR",
+          "pwr": "",
+          "aby": "",
+          "ability": "force"
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 0
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "robustesse",
+            "defense": 10
+          },
+          "passive": {
+            "type": "parade"
+          }
+        },
+        "settings": {
+          "noatk": false,
+          "nocrit": false
+        },
+        "area": {
+          "has": false,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 2
+        }
+      },
+      "2": {
+        "_id": "9BgaSMOYGLrsfkzL",
+        "label": "Pinça de Caranguejo",
+        "type": "combatcontact",
+        "text": "Dano 2 baseado em Força · Penetrante 10",
+        "attaque": 0,
+        "critique": 20,
+        "effet": 0,
+        "isDmg": true,
+        "isAffliction": false,
+        "links": {
+          "skill": "UUp8QLhFPeErX2YR",
+          "pwr": "",
+          "aby": "",
+          "ability": "force"
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 0
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "robustesse",
+            "defense": 10
+          },
+          "passive": {
+            "type": "parade"
+          }
+        },
+        "settings": {
+          "noatk": false,
+          "nocrit": false
+        },
+        "area": {
+          "has": false,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 2
+        }
+      },
+      "3": {
+        "_id": "3rX5UbidAsUOBna0",
+        "label": "Agarrar",
+        "type": "combatcontact",
+        "text": "Agarrar Rápido depois de um acerto · Imobilizar Aprimorado: −5 para escapar · os tentáculos somam até o teto do NP",
+        "attaque": 0,
+        "critique": 20,
+        "effet": 0,
+        "isDmg": false,
+        "isAffliction": false,
+        "links": {
+          "skill": "UUp8QLhFPeErX2YR",
+          "pwr": "",
+          "aby": "",
+          "ability": "force"
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 0
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "esquive",
+            "defense": 10
+          },
+          "passive": {
+            "type": "parade"
+          }
+        },
+        "settings": {
+          "noatk": false,
+          "nocrit": false
+        },
+        "area": {
+          "has": false,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 0
+        }
+      },
+      "4": {
+        "_id": "b0cYQ7gbufphopJ9",
+        "label": "Quimera Kraken",
+        "type": "other",
+        "text": "Área (Explosão) · Cansativo: 1 nível de fadiga · Esquiva reduz à metade",
+        "attaque": 0,
+        "critique": 20,
+        "effet": 0,
+        "isDmg": true,
+        "isAffliction": false,
+        "links": {
+          "skill": "",
+          "pwr": "",
+          "aby": "",
+          "ability": ""
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 10
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "robustesse",
+            "defense": 10
+          },
+          "passive": {
+            "type": "parade"
+          }
+        },
+        "settings": {
+          "noatk": true,
+          "nocrit": true
+        },
+        "area": {
+          "has": true,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 0
+        }
+      },
+      "5": {
+        "_id": "RzHODOXkv3SfE3TF",
+        "label": "Canhão de Plasma (cardápio C)",
+        "type": "other",
+        "text": "Só com o cardápio C · Área (Linha de 60 m) · Esquiva reduz à metade",
+        "attaque": 0,
+        "critique": 20,
+        "effet": 0,
+        "isDmg": true,
+        "isAffliction": false,
+        "links": {
+          "skill": "",
+          "pwr": "",
+          "aby": "",
+          "ability": ""
+        },
+        "save": {
+          "dmg": {
+            "type": "robustesse",
+            "defense": 15,
+            "effet": 10
+          },
+          "affliction": {
+            "type": "volonte",
+            "defense": 10,
+            "effet": 0
+          },
+          "other": {
+            "type": "robustesse",
+            "defense": 10
+          },
+          "passive": {
+            "type": "parade"
+          }
+        },
+        "settings": {
+          "noatk": true,
+          "nocrit": true
+        },
+        "area": {
+          "has": true,
+          "esquive": 0
+        },
+        "repeat": {
+          "affliction": [
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            },
+            {
+              "value": 0,
+              "status": []
+            }
+          ],
+          "dmg": [
+            {
+              "value": 1,
+              "status": []
+            },
+            {
+              "value": 1,
+              "status": [
+                "dazed"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "chanceling"
+              ]
+            },
+            {
+              "value": 1,
+              "status": [
+                "neutralized"
+              ]
+            }
+          ]
+        },
+        "mod": {
+          "atk": 0,
+          "eff": 0
+        }
+      }
+    },
+    "complications": {
+      "1": {
+        "label": "Motivação: reconhecimento",
+        "description": "<p>Ser o herói que o Mirio enxerga nele.</p>"
+      },
+      "2": {
+        "label": "Coração de vidro",
+        "description": "<p>Plateia e elogios o travam; quando a ansiedade vence, ele vira para a parede.</p>"
+      },
+      "3": {
+        "label": "Dieta",
+        "description": "<p>Não comeu, não manifesta; digeriu, perdeu; pouca comida, traço fraco.</p>"
+      },
+      "4": {
+        "label": "Relacionamentos",
+        "description": "<p>Mirio Togata, Nejire Hado, Fat Gum e Kirishima.</p>"
+      },
+      "5": {
+        "label": "Responsabilidade: aluno da U.A.",
+        "description": "<p>Responde à escola e às regras da licença provisória.</p>"
+      }
+    },
+    "strategie": {
+      "limite": {
+        "attaquepuissance": {
+          "atk": {
+            "base": -5
+          },
+          "eff": {
+            "base": 5
+          }
+        }
+      }
+    },
+    "vitesse": {
+      "list": {
+        "base": {
+          "autotrade": "base",
+          "rang": 0,
+          "round": 0,
+          "kmh": 0,
+          "selected": true
+        },
+        "course": {
+          "autotrade": "course",
+          "rang": 1,
+          "round": 0,
+          "kmh": 0,
+          "selected": false
+        },
+        "natation": {
+          "autotrade": "natation",
+          "rang": -2,
+          "round": 0,
+          "kmh": 0,
+          "selected": false
+        }
+      }
+    }
+  },
+  "prototypeToken": {
+    "name": "Tamaki Amajiki",
+    "displayName": 30,
+    "actorLink": true,
+    "disposition": 1,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "systems/mutants-and-masterminds-3e/assets/portraits/tamaki-amajiki.svg"
+    },
+    "bar1": {
+      "attribute": "blessure"
+    }
+  },
+  "items": [
+    {
+      "_id": "jINb5zmPLo2EPuPO",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.jINb5zmPLo2EPuPO",
+      "name": "Manifestar",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 1000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "generaux",
+        "action": "simple",
+        "portee": "personnelle",
+        "duree": "continu",
+        "effetsprincipaux": "Variável 10 (50 PP em traços físicos do que comeu)",
+        "notes": "<p>Ele manifesta no próprio corpo as características de tudo o que comeu. Escolha o cardápio do dia na variante do poder; a ficha aplica os bônus de Força, Resistência e defesas.</p>",
+        "effets": "<table><thead><tr><th>Cardápio (50 PP)</th><th>O que ele manifesta</th></tr></thead><tbody><tr><td><strong>A · Bentô de Osaka</strong><br>takoyaki, amêijoa, frango, caranguejo</td><td>Dedos de polvo: Alongamento 4 (30 m) + Membros Extras 4 [8] · Força Aumentada 7, FOR 8 [14] · Concha: Proteção 8, Sustentado [8] · Pés de galo: Salto 2 + Escalar Paredes [4] · Asas: Voo 2 [2] · Armas naturais [14]</td></tr><tr><td><strong>B · Quimera Centauro</strong><br>cavalo, polvo, amêijoa</td><td>Crescimento 3 [6] · Velocidade 5 [5] · Força Aumentada 4, FOR 8 [8] · Proteção 7, Sustentado [7] · tentáculos [8] · asas [2] · Armas naturais [14]. Fica com Resistência 13 e Esquiva/Aparar 7</td></tr><tr><td><strong>C · Canhão de Plasma</strong><br>tudo de uma vez</td><td>Dano 10, Área (Linha de 60 m) [50]. Resistência 3: precisa dos colegas na frente</td></tr></tbody></table><p><strong>Armas naturais</strong> (arranjo, 14 PP): <em>Açoite de Tentáculos</em>, Dano 2 baseado em Força, Multiataque 10 · EA <em>Pinça de Caranguejo</em>, Dano 2 baseado em Força, Penetrante 10 · EA <em>Quimera Kraken</em>, Dano 10, Área (Explosão), Cansativo.</p>",
+        "link": "",
+        "descripteurs": {
+          "0": "individualidade",
+          "1": "biológico"
+        },
+        "extras": {
+          "1": {
+            "name": "Contínuo",
+            "data": {
+              "description": "<p>A configuração continua valendo sem concentração.</p>",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 1
+              }
+            }
+          }
+        },
+        "defauts": {
+          "1": {
+            "name": "Lento",
+            "data": {
+              "description": "<p>Só reconfigura comendo uma refeição. Com 1 ponto heroico troca no meio da luta (Prato Extra).</p>",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 1
+              }
+            }
+          },
+          "2": {
+            "name": "Limitado",
+            "data": {
+              "description": "<p>Só traços do que comeu e ainda não digeriu.</p>",
+              "cout": {
+                "fixe": false,
+                "rang": true,
+                "value": 1
+              }
+            }
+          }
+        },
+        "effectsVarianteSelected": "e0",
+        "listEffectsVariantes": {
+          "e0": "A · Bentô de Osaka",
+          "e1": "B · Quimera Centauro",
+          "e2": "C · Canhão de Plasma"
+        },
+        "cout": {
+          "rang": 10,
+          "parrang": 7,
+          "divers": 0
+        }
+      },
+      "effects": [
+        {
+          "_id": "TfETKpBZtcXRCnZD",
+          "_key": "!actors.items.effects!HLsy0SlQAVEodPWM.jINb5zmPLo2EPuPO.TfETKpBZtcXRCnZD",
+          "name": "A · Bentô de Osaka",
+          "img": null,
+          "changes": [
+            {
+              "key": "system.caracteristique.force.bonuses",
+              "mode": 2,
+              "value": "7",
+              "priority": null
+            },
+            {
+              "key": "system.defense.robustesse.bonuses",
+              "mode": 2,
+              "value": "8",
+              "priority": null
+            }
+          ],
+          "disabled": false,
+          "transfer": true,
+          "flags": {
+            "mutants-and-masterminds-3e": {
+              "variante": "e0"
+            }
+          }
+        },
+        {
+          "_id": "KWqJh6DOTb74z3uH",
+          "_key": "!actors.items.effects!HLsy0SlQAVEodPWM.jINb5zmPLo2EPuPO.KWqJh6DOTb74z3uH",
+          "name": "B · Quimera Centauro",
+          "img": null,
+          "changes": [
+            {
+              "key": "system.caracteristique.force.bonuses",
+              "mode": 2,
+              "value": "7",
+              "priority": null
+            },
+            {
+              "key": "system.caracteristique.endurance.bonuses",
+              "mode": 2,
+              "value": "3",
+              "priority": null
+            },
+            {
+              "key": "system.defense.robustesse.bonuses",
+              "mode": 2,
+              "value": "7",
+              "priority": null
+            },
+            {
+              "key": "system.defense.esquive.bonuses",
+              "mode": 2,
+              "value": "-2",
+              "priority": null
+            },
+            {
+              "key": "system.defense.parade.bonuses",
+              "mode": 2,
+              "value": "-2",
+              "priority": null
+            }
+          ],
+          "disabled": true,
+          "transfer": true,
+          "flags": {
+            "mutants-and-masterminds-3e": {
+              "variante": "e1"
+            }
+          }
+        },
+        {
+          "_id": "nb4GLvzCZmC8c0ZB",
+          "_key": "!actors.items.effects!HLsy0SlQAVEodPWM.jINb5zmPLo2EPuPO.nb4GLvzCZmC8c0ZB",
+          "name": "C · Canhão de Plasma",
+          "img": null,
+          "changes": [],
+          "disabled": true,
+          "transfer": true,
+          "flags": {
+            "mutants-and-masterminds-3e": {
+              "variante": "e2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_id": "KTSC0SMPWIMVQxmx",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.KTSC0SMPWIMVQxmx",
+      "name": "Estômago de Ferro",
+      "type": "pouvoir",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg",
+      "sort": 2000,
+      "system": {
+        "activate": true,
+        "special": "standard",
+        "type": "generaux",
+        "action": "aucune",
+        "portee": "personnelle",
+        "duree": "permanent",
+        "effetsprincipaux": "Característica 1",
+        "notes": "<p>Come praticamente qualquer coisa sem passar mal — inclusive o que ninguém chamaria de comida.</p>",
+        "effets": "",
+        "link": "",
+        "descripteurs": {
+          "0": "individualidade"
+        },
+        "extras": {},
+        "defauts": {},
+        "effectsVarianteSelected": "",
+        "listEffectsVariantes": {},
+        "cout": {
+          "rang": 1,
+          "parrang": 1,
+          "divers": 0
+        }
+      },
+      "effects": []
+    },
+    {
+      "_id": "L5l38gZQ8s2vWscH",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.L5l38gZQ8s2vWscH",
+      "name": "Ação em Movimento",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 3000,
+      "system": {
+        "description": "<p>Ao se mover, você pode agir em qualquer ponto do trajeto: mova-se, use a ação padrão e continue, sem passar do seu deslocamento total.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "Sn9fOyUKrupvwYvl",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.Sn9fOyUKrupvwYvl",
+      "name": "Agarrar Rápido",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 4000,
+      "system": {
+        "description": "<p>Quando acerta um ataque desarmado, você pode tentar agarrar o alvo imediatamente, como ação livre.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "GKot1vHnS5HYJb2Q",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.GKot1vHnS5HYJb2Q",
+      "name": "Ataque Dominó",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 5000,
+      "system": {
+        "description": "<p>Ao incapacitar um capanga com um ataque, ataque de imediato outro capanga ao alcance. Na graduação 2, você pode se mover entre um ataque e outro.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "PmNvuyNDBcQQus91",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.PmNvuyNDBcQQus91",
+      "name": "Ataque Poderoso",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 6000,
+      "system": {
+        "description": "<p>Troque precisão por efeito: até −5 no ataque em troca de até +5 na graduação do efeito (sem a vantagem, o limite é ±2). Na ficha, use a manobra Ataque Poderoso.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "5WTFvBDSVv26bzBC",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.5WTFvBDSVv26bzBC",
+      "name": "Avaliação",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 7000,
+      "system": {
+        "description": "<p>Com um teste de Intuição contra a Enganação do alvo, você estima as capacidades de combate dele em relação às suas.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "JRf6ALQQXHbX3IeE",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.JRf6ALQQXHbX3IeE",
+      "name": "Equipamento",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 8000,
+      "system": {
+        "description": "<p>Cada graduação concede 5 pontos de equipamento para gastar em itens mundanos.</p><p>Comunicador e marmita de emergência.</p>",
+        "equipement": true,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "9vddDzGOJjbLToBZ",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.9vddDzGOJjbLToBZ",
+      "name": "Esforço Extraordinário",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 9000,
+      "system": {
+        "description": "<p>Ao usar esforço extra, escolha dois benefícios em vez de um (pode ser o mesmo duas vezes), ao custo de dois níveis de fadiga.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "ZmVAr20UCfvs8ZHc",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.ZmVAr20UCfvs8ZHc",
+      "name": "Imobilizar Aprimorado",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 10000,
+      "system": {
+        "description": "<p>Seu agarrão é difícil de romper: o oponente sofre −5 de circunstância nos testes para escapar.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "WuxN9JX7YiT60Trh",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.WuxN9JX7YiT60Trh",
+      "name": "Iniciativa Aprimorada",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 11000,
+      "system": {
+        "description": "<p>+4 nos testes de iniciativa por graduação. A ficha já soma o bônus.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {
+          "e0": "Iniciativa Aprimorada"
+        }
+      },
+      "effects": [
+        {
+          "_id": "W79tLhnzXKOBL8TP",
+          "_key": "!actors.items.effects!HLsy0SlQAVEodPWM.WuxN9JX7YiT60Trh.W79tLhnzXKOBL8TP",
+          "name": "Iniciativa Aprimorada",
+          "img": null,
+          "changes": [
+            {
+              "key": "system.initiative.ranks.WuxN9JX7YiT60Trh",
+              "mode": 2,
+              "value": "4",
+              "priority": null
+            }
+          ],
+          "disabled": false,
+          "transfer": true,
+          "flags": {
+            "mutants-and-masterminds-3e": {
+              "variante": "e0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_id": "tcmEcC9MUC4WMxXP",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.tcmEcC9MUC4WMxXP",
+      "name": "Interpor-se",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 12000,
+      "system": {
+        "description": "<p>Uma vez por rodada, quando um aliado adjacente é atingido por um ataque, você pode trocar de lugar com ele e receber o ataque.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "W7yhIz7uNFHTGr4A",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.W7yhIz7uNFHTGr4A",
+      "name": "Potencial Desconhecido",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 13000,
+      "system": {
+        "description": "<p>Quando usa esforço extra para aumentar um poder, você ganha +3 graduações em vez de +2.</p><p><em>Academia Heroica (Hero High, Revised Edition), p. 22.</em></p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "486tE9z0G2BU8mWz",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.486tE9z0G2BU8mWz",
+      "name": "Trabalho em Equipe",
+      "type": "talent",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+      "sort": 14000,
+      "system": {
+        "description": "<p>+5 de circunstância nos testes para ajudar aliados, inclusive em ataques e testes em equipe.</p>",
+        "equipement": false,
+        "rang": 1,
+        "listEffectsVariantes": {}
+      },
+      "effects": []
+    },
+    {
+      "_id": "HDpXvKwEdlyHeqwn",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.HDpXvKwEdlyHeqwn",
+      "name": "Comunicador",
+      "type": "equipement",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/equipement.svg",
+      "sort": 15000,
+      "system": {
+        "description": "<p>Rádio de curto alcance da agência.</p>",
+        "cout": 1
+      },
+      "effects": []
+    },
+    {
+      "_id": "yvnXXp5A5AnIMtHP",
+      "_key": "!actors.items!HLsy0SlQAVEodPWM.yvnXXp5A5AnIMtHP",
+      "name": "Marmita de emergência",
+      "type": "equipement",
+      "img": "systems/mutants-and-masterminds-3e/assets/icons/equipement.svg",
+      "sort": 16000,
+      "system": {
+        "description": "<p>Uma refeição pronta para reconfigurar o Manifestar no meio do serviço (gasta 1 ponto heroico por causa da falha Lento).</p>",
+        "cout": 1
+      },
+      "effects": []
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "mutants-and-masterminds-3e": {
+      "accent": "#8b5cf6"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

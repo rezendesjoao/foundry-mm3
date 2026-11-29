@@ -1,0 +1,18 @@
+{
+  "_id": "pEHrudeKmDDAbW3Z",
+  "_key": "!items!pEHrudeKmDDAbW3Z",
+  "name": "Crítico Aprimorado",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 11000,
+  "system": {
+    "description": "<p>Para cada graduação, a margem de crítico de um ataque específico aumenta em 1 (de 20 para 19–20 e assim por diante, até 16–20).</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

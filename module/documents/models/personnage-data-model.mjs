@@ -1,4 +1,4 @@
-import { isSurcharge } from '../../helpers/common-model-management.mjs';
+import { isSurcharge, powerCost, etatsModifiers } from '../../helpers/common-model-management.mjs';
 import { getFullCarac } from '../../helpers/common.mjs';
 
 export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
@@ -584,6 +584,12 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
             effet += strategie[s].effet;
         }
 
+        // A linha "Condições" da ficha também entra no total.
+        const etats = etatsModifiers(strategie);
+        attaque += etats.attaque;
+        defense += etats.defense;
+        effet += etats.effet;
+
         Object.defineProperty(strategie.total, 'attaque', {
             value: attaque ?? 0,
         });
@@ -738,8 +744,6 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
         let defense = this.defense;
         let ppDef = 0;
 
-        console.error(effects);
-
         for(let d of CONFIG.MM3.LIST.Defenses) {
             let currentDefense = defense[d];
             const ranks = currentDefense.ranks;
@@ -861,14 +865,7 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
     }
 
     #_pp() {
-        const pouvoir = this.items.filter(item => item.type === 'pouvoir').reduce((acc, item) => {
-            const coutToAdd = (item.system.special === 'dynamique' || item.system.special === 'alternatif')
-                ? item.system.cout.total
-                : item.system.cout.totalTheorique;
-
-            return acc + coutToAdd;
-        }, 0);
-        //const pouvoir = this.items.filter(item => item.type === 'pouvoir').reduce((acc, item) => acc + ((item.system.special === 'dynamique' && item.system.link !== '') || item.system.special === 'alternatif') ? item.system.cout.totalTheorique : item.system.cout.total, 0);
+        const pouvoir = this.items.filter(item => item.type === 'pouvoir').reduce((acc, item) => acc + powerCost(item), 0);
         const talent = this.items.filter(item => item.type === 'talent').reduce((acc, item) => acc + item.system.rang, 0);
         let pp = this.pp;
 

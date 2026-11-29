@@ -1,0 +1,18 @@
+{
+  "_id": "TIlUblvYCBWZwatF",
+  "_key": "!items!TIlUblvYCBWZwatF",
+  "name": "Ataque Dominó",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 4000,
+  "system": {
+    "description": "<p>Ao incapacitar um capanga com um ataque, ataque de imediato outro capanga ao alcance. Na graduação 2, você pode se mover entre um ataque e outro.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_id": "LDgSZH4h1Lz0Mlkc",
+  "_key": "!items!LDgSZH4h1Lz0Mlkc",
+  "name": "Destemido",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 15000,
+  "system": {
+    "description": "<p>Você é imune a efeitos de medo, venham eles de perícias, vantagens ou poderes.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Emblema abstrato "Suneater": um sol com uma mordida. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="78%">
+      <stop offset="0" stop-color="#2a1d52"/>
+      <stop offset="0.55" stop-color="#17102f"/>
+      <stop offset="1" stop-color="#090613"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="42%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.55" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+    <mask id="bite">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="350" cy="152" r="46" fill="#000"/>
+      <circle cx="312" cy="126" r="32" fill="#000"/>
+      <circle cx="374" cy="192" r="32" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 236)" fill="none" stroke="#c4b5fd" stroke-linecap="round" stroke-opacity="0.28" stroke-width="5">
+    <path d="M0 -176V-146"/>
+    <path d="M-124 -124L-103 -103"/>
+    <path d="M-176 0H-146"/>
+    <path d="M-124 124L-103 103"/>
+    <path d="M0 176V146"/>
+    <path d="M124 124L103 103"/>
+  </g>
+  <circle cx="256" cy="236" r="112" fill="url(#sun)" mask="url(#bite)"/>
+</svg>

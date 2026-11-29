@@ -1,0 +1,18 @@
+{
+  "_id": "Yzi92XAXmywXVF5z",
+  "_key": "!items!Yzi92XAXmywXVF5z",
+  "name": "Agarrar Rápido",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 2000,
+  "system": {
+    "description": "<p>Quando acerta um ataque desarmado, você pode tentar agarrar o alvo imediatamente, como ação livre.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_id": "kfiZ0Ese1giOiChw",
+  "_key": "!items!kfiZ0Ese1giOiChw",
+  "name": "Iaijutsu",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 21000,
+  "system": {
+    "description": "<p>Escolha uma arma. Na rodada em que ela é sacada pela primeira vez no encontro, você pode usar o teste de Combate Corpo-a-Corpo com essa arma no lugar da rolagem normal de iniciativa.</p><p><em>† Livro de terceiros: Metahuman Martial Arts (Misfit Studios), p. 77.</em></p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

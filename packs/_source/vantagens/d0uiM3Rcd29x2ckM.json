@@ -1,0 +1,18 @@
+{
+  "_id": "d0uiM3Rcd29x2ckM",
+  "_key": "!items!d0uiM3Rcd29x2ckM",
+  "name": "Maneiro",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 27000,
+  "system": {
+    "description": "<p>+5 de circunstância em uma perícia baseada em Presença (Enganação, Intimidação, Persuasão ou uma Especialidade com PRE) ao lidar com adolescentes; adultos não se impressionam. Cada graduação cobre mais uma perícia.</p><p><em>Academia Heroica (Hero High, Revised Edition), p. 21.</em></p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_id": "eGU2Di3ZuUUAcxui",
+  "_key": "!items!eGU2Di3ZuUUAcxui",
+  "name": "Ação em Movimento",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 1000,
+  "system": {
+    "description": "<p>Ao se mover, você pode agir em qualquer ponto do trajeto: mova-se, use a ação padrão e continue, sem passar do seu deslocamento total.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

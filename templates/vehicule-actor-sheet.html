@@ -1,297 +1,159 @@
-<form class="{{cssClass}}" autocomplete="off">
-    <header class="sheet-header">
-        <input name="name" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Hero"}}" />
-
-        <img class="logo-img" src="systems/mutants-and-masterminds-3e/assets/logo.webp" />
-    </header>
-    <div class="totalpp">
-        <details {{#if systemData.cout.opened}}open{{/if}}>
-            <summary data-value="{{systemData.cout.opened}}">
-                <span class="label">{{localize "MM3.Couttotal"}}:</span>
-                <span class="max">{{systemData.cout.total}}</span>
-            </summary>
-            <div class="line">
-                <span class="label">{{localize "MM3.TailleQV"}}</span>
-                <span class="score">{{systemData.cout.taille}}</span>
-            </div>
-            <div class="line">
-                <span class="label">+ {{localize "MM3.CARACTERISTIQUES.Force"}}</span>
-                <span class="score">{{systemData.cout.force}}</span>
-            </div>
-            <div class="line">
-                <span class="label">+ {{localize "MM3.Vitesse"}}</span>
-                <span class="score">{{systemData.cout.vitesse}}</span>
-            </div>
-            <div class="line">
-                <span class="label">+ {{localize "MM3.DEFENSE.Robustesse"}}</span>
-                <span class="score">{{systemData.cout.robustesse}}</span>
-            </div>
-            <div class="line">
-                <span class="label">+ {{localize "MM3.DEFENSE.Label"}}</span>
-                <span class="score">{{systemData.cout.defense}}</span>
-            </div>
-            <div class="line">
-                <span class="label">+ {{localize "MM3.Pouvoirs"}}</span>
-                <span class="score">{{systemData.cout.pouvoir}}</span>
-            </div>
-            <div class="line">
-                <span class="label">+ {{localize "MM3.Particularites"}}</span>
-                <span class="score">{{systemData.cout.particularite}}</span>
-            </div>
-            <div class="line">
-                <span class="label">+ {{localize "MM3.Divers"}}</span>
-                <input type="number" name="system.cout.divers" value="{{systemData.cout.divers}}" min="0"/>
-            </div>
-        </details>
-
-        <div class="btnOC">
-            <a class="closeAll">{{localize "MM3.SPECIAL.ReplierTout"}}</a>
-            <a class="openAll">{{localize "MM3.SPECIAL.DeplierTout"}}</a>
+<form class="{{cssClass}} mm3-layout" autocomplete="off">
+    <aside class="mm3-side">
+        <div class="mm3-portrait">
+            <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
         </div>
-    </div>
 
-    <section class="sheet-body">
-        {{!-- Sheet Tab Navigation --}}
-         <nav class="sheet-tabs tabs" data-group="primary">
-            <a class="item" data-tab="informations">{{localize "MM3.TABS.Informations"}}</a>
+        <div class="totalpp">
+            <details data-fold="pp">
+                <summary data-tooltip="{{localize "MM3.Couttotal"}}">
+                    <span class="label">{{localize "MM3.Couttotal"}}</span>
+                    <span class="values"><span class="score">{{systemData.cout.total}}</span></span>
+                    <i class="fa-solid fa-chevron-right caret"></i>
+                </summary>
+                <div class="lines">
+                    <div class="line">
+                        <span class="label">{{localize "MM3.TailleQV"}}</span>
+                        <span class="score">{{systemData.cout.taille}}</span>
+                    </div>
+                    <div class="line">
+                        <span class="label">{{localize "MM3.CARACTERISTIQUES.Force"}}</span>
+                        <span class="score">{{systemData.cout.force}}</span>
+                    </div>
+                    <div class="line">
+                        <span class="label">{{localize "MM3.Vitesse"}}</span>
+                        <span class="score">{{systemData.cout.vitesse}}</span>
+                    </div>
+                    <div class="line">
+                        <span class="label">{{localize "MM3.DEFENSE.Robustesse"}}</span>
+                        <span class="score">{{systemData.cout.robustesse}}</span>
+                    </div>
+                    <div class="line">
+                        <span class="label">{{localize "MM3.DEFENSE.Label"}}</span>
+                        <span class="score">{{systemData.cout.defense}}</span>
+                    </div>
+                    <div class="line">
+                        <span class="label">{{localize "MM3.Pouvoirs"}}</span>
+                        <span class="score">{{systemData.cout.pouvoir}}</span>
+                    </div>
+                    <div class="line">
+                        <span class="label">{{localize "MM3.Particularites"}}</span>
+                        <span class="score">{{systemData.cout.particularite}}</span>
+                    </div>
+                    <label class="line">
+                        <span class="label">{{localize "MM3.Divers"}}</span>
+                        <input type="number" name="system.cout.divers" value="{{systemData.cout.divers}}" min="0" />
+                    </label>
+                </div>
+            </details>
+        </div>
+
+        <section class="mm3-block carac">
+            <h3 class="mm3-title">
+                {{localize "MM3.Caracteristiques"}}
+                <span class="grow"></span>
+                <span class="legend">{{localize "MM3.Base"}} · {{localize "MM3.Rang-short"}} · {{localize "MM3.Autre-short"}}</span>
+            </h3>
+            <div class="mm3-defenses">
+                {{#each systemData.caracteristique as | key carac |}}
+                <div class="mm3-def">
+                    {{#if (isValue carac 'vitesse')}}
+                    <span class="roll static">
+                        <span class="name">{{translate 'vehicule' carac}}</span>
+                    </span>
+                    {{else}}
+                    <a class="roll draggable" data-author="vehicule" data-what="{{carac}}" data-type="caracteristique" data-name="{{translate 'vehicule' carac}}" data-total="{{key.total}}">
+                        <span class="name">{{translate 'vehicule' carac}}</span>
+                    </a>
+                    {{/if}}
+                    <span class="score total">{{key.total}}</span>
+                    <div class="formula vehicle">
+                        <span class="carac" data-tooltip="{{localize "MM3.Base"}}">{{key.base}}</span>
+                        <input type="number" name="system.caracteristique.{{carac}}.rang" value="{{key.rang}}" data-tooltip="{{localize "MM3.Rang"}}" />
+                        <input type="number" class="misc" name="system.caracteristique.{{carac}}.divers" value="{{key.divers}}" data-tooltip="{{localize "MM3.Divers"}}" />
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </section>
+
+        <section class="mm3-block">
+            <div class="mm3-fields wide">
+                <label class="taille">
+                    <span>{{localize "MM3.TailleQV"}}</span>
+                    <select name="system.taille">
+                        {{selectOptions systemData.listTailles selected=systemData.taille localize=true}}
+                    </select>
+                </label>
+                <label class="vitesse">
+                    <span>{{localize "MM3.Coutvitesse"}}</span>
+                    <input type="number" name="system.cout.vitesse" value="{{systemData.cout.vitesse}}" min="0" />
+                </label>
+            </div>
+        </section>
+    </aside>
+
+    <div class="mm3-main">
+        <header class="sheet-header">
+            <div class="names">
+                <input name="name" class="hero" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" />
+                <span class="kind">{{localize "TYPES.Actor.vehicule"}}</span>
+            </div>
+        </header>
+
+        <nav class="sheet-tabs tabs" data-group="primary">
             <a class="item" data-tab="details">{{localize "MM3.Details"}}</a>
-            <a class="item" data-tab="pouvoirs">{{localize "MM3.Pouvoirs"}}</a>
+            <a class="item" data-tab="pouvoirs">{{localize "MM3.Pouvoirs"}}<span class="badge">{{counts.pouvoirs}}</span></a>
+            <a class="item" data-tab="informations">{{localize "MM3.Description"}}</a>
             <a class="item" data-tab="options">{{localize "MM3.TABS.Options"}}</a>
+            <span class="grow"></span>
+            <i class="fa-regular fa-circle-question mm3-help" data-tooltip-html="{{#if (hasOptShift)}}<p>{{localize "MM3.ASTUCE.Shift"}}</p>{{/if}}<p>{{localize "MM3.ASTUCE.Alt"}}</p>" data-tooltip-direction="LEFT"></i>
         </nav>
 
-        <div class="tab informations" data-group="primary" data-tab="informations">
-            <div class="inner">
-                <img class="profile-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
+        <section class="sheet-body">
+            <div class="tab details" data-group="primary" data-tab="details">
+                <div class="mm3-cols">
+                    <div class="col">
+{{> systems/mutants-and-masterminds-3e/templates/parts/attaque.html}}
+{{> systems/mutants-and-masterminds-3e/templates/parts/vitesse.html}}
+                    </div>
+                    <div class="col">
+{{> systems/mutants-and-masterminds-3e/templates/parts/strategie.html}}
+                        <div class="mm3-block particularite">
+                            <h3 class="mm3-title">
+                                {{localize "MM3.Particularites"}}
+                                <span class="grow"></span>
+                                <label class="inline-cost">
+                                    <span>{{localize "MM3.Cout"}}</span>
+                                    <input type="number" name="system.cout.particularite" value="{{systemData.cout.particularite}}" min="0" />
+                                </label>
+                            </h3>
+                            {{editor systemData.particularite target="system.particularite" button=true owner=owner editable=editable}}
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                <div class="block">
-                    <span>{{localize "MM3.Description"}}</span>
+            <div class="tab pouvoirs" data-group="primary" data-tab="pouvoirs" data-fold-scope>
+                <div class="mm3-toolbar">
+                    <h3 class="mm3-title">{{localize "MM3.Pouvoirs"}} <span class="count">{{systemData.cout.pouvoir}} {{localize "MM3.PP.Short"}}</span></h3>
+                    <span class="grow"></span>
+                    <a class="mm3-btn ghost openAll" data-fold-all="open"><i class="fa-solid fa-angles-down"></i>{{localize "MM3.SPECIAL.DeplierTout"}}</a>
+                    <a class="mm3-btn ghost closeAll" data-fold-all="close"><i class="fa-solid fa-angles-up"></i>{{localize "MM3.SPECIAL.ReplierTout"}}</a>
+                </div>
+                <div class="listpouvoir lPouvoirs item-list">
+{{> systems/mutants-and-masterminds-3e/templates/parts/listPouvoirs.html}}
+                </div>
+            </div>
+
+            <div class="tab informations" data-group="primary" data-tab="informations">
+                <div class="mm3-block description grow">
+                    <h3 class="mm3-title">{{localize "MM3.Description"}}</h3>
                     {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
                 </div>
             </div>
-        </div>
 
-        <div class="tab details" data-group="primary" data-tab="details">
-            <div class="inner">
-                <div class="carac">
-                    <span class="title">{{localize "MM3.Caracteristiques"}}</span>
-
-                    <span class="header">{{localize "MM3.Nom"}}</span>
-                    <span class="header">{{localize "MM3.Total"}}</span>
-                    <span class="header">{{localize "MM3.Base"}}</span>
-                    <span class="header">{{localize "MM3.Rang"}}</span>
-                    <span class="header">{{localize "MM3.Divers"}}</span>
-
-                    {{#each systemData.caracteristique as | key carac |}}
-
-                        {{#if (isValue carac 'vitesse')}}
-                        <span class="label">{{translate 'vehicule' carac}}</span>
-                        {{else}}
-                        <a class="roll draggable" data-author="vehicule" data-what="{{carac}}" data-type="caracteristique" data-name="{{translate 'vehicule' carac}}" data-total="{{key.total}}">
-                            {{translate 'vehicule' carac}}
-                        </a>
-                        {{/if}}
-                        <span class="score">{{key.total}}</span>
-                        <span class="score">{{key.base}}</span>
-                        <input type="number" name="system.caracteristique.{{carac}}.rang" value="{{key.rang}}" />
-                        <input type="number" name="system.caracteristique.{{carac}}.divers" value="{{key.divers}}" />
-                    {{/each}}
-                </div>
-
-                <div class="col">
-                    <div class="vitesse">
-                        <span class="header">{{localize "MM3.Coutvitesse"}}</span>
-                        <input type="number" name="system.cout.vitesse" value="{{systemData.cout.vitesse}}" min="0" />
-                    </div>
-                    <div class="taille">
-                        <span class="header">{{localize "MM3.TailleQV"}}</span>
-                        <select name="system.taille">
-                            {{selectOptions systemData.listTailles selected=systemData.taille localize=true}}
-                        </select>
-                    </div>
-                </div>
-
-                <div class="particularite">
-                    <span class="header">{{localize "MM3.Particularites"}}</span>
-                    <span class="label">{{localize "MM3.Cout"}} :</span>
-                    <input type="number" name="system.cout.particularite" value="{{systemData.cout.particularite}}" min="0" />
-                    {{editor systemData.particularite target="system.particularite" button=true owner=owner editable=editable}}
-                </div>
-
-                <div class="col">
-                    {{> systems/mutants-and-masterminds-3e/templates/parts/attaque.html}}
-                    {{> systems/mutants-and-masterminds-3e/templates/parts/vitesse.html}}
-                </div>
-
-                <div class="col">
-                    {{> systems/mutants-and-masterminds-3e/templates/parts/strategie.html}}
-                </div>
-            </div>
-        </div>
-
-        <div class="tab pouvoirs" data-group="primary" data-tab="pouvoirs">
-            <div class="listpouvoir lPouvoirs inner">
-{{> systems/mutants-and-masterminds-3e/templates/parts/listPouvoirs.html}}
-            </div>
-        </div>
-
-        <div class="tab options" data-group="primary" data-tab="options">
-            <div class="inner">
-                <div class="block accessibility">
-                    <span>{{localize "MM3.ACCESSIBILITE.Label"}}</span>
-                    <div class="innerBlock accessibilityFont">
-                        <label>
-                            <span>{{localize "MM3.ACCESSIBILITE.Font"}}</span>
-                            <select name="system.accessibility.font">
-                                {{selectOptions (listfont) selected=systemData.accessibility.font localize=true}}
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="innerBlock accessibilityFont">
-                        <label>
-                            <span>{{localize "MM3.ACCESSIBILITE.FontOther"}}</span>
-                            <select name="system.accessibility.fontOther">
-                                {{selectOptions (listfontother) selected=systemData.accessibility.fontOther localize=true}}
-                            </select>
-                        </label>
-                    </div>
-                </div>
-
-                {{#if (isOwner this)}}
-                    {{#if (isTrusted)}}
-                    <div class="block limite">
-                        <span class="title">{{localize "MM3.STRATEGIE.Limite"}}</span>
-                        <div class="strategie">
-                            <span class="header">{{localize "MM3.Nom"}}</span>
-                            <span class="header">{{localize "MM3.ATTAQUE.Label"}}</span>
-                            <span class="header">{{localize "MM3.DEFENSE.Label"}}</span>
-                            <span class="header">{{localize "MM3.EFFET.Label"}}</span>
-
-                            <span class="label">
-                                {{localize "MM3.STRATEGIE.Attaqueoutrance"}}
-                            </span>
-                            <div class="bLimite">
-                                <input
-                                    data-type="attaqueoutrance" data-value="atk"
-                                    type="number" name="system.strategie.limite.attaqueoutrance.atk.base" value="{{systemData.strategie.limite.attaqueoutrance.atk.base}}"
-                                    title="{{localize "MM3.BONUS.Attaque"}}"
-                                    min="0"
-                                />
-                                <span class="separator">+</span>
-                                <span class="score">{{systemData.strategie.limite.attaqueoutrance.atk.bonuses}}</span>
-                                <span class="separator">=</span>
-                                <span class="score total">{{systemData.strategie.limite.attaqueoutrance.attaque}}</span>
-                            </div>
-                            <div class="bLimite">
-                                <input
-                                    data-type="attaqueoutrance" data-value="def"
-                                    type="number" name="system.strategie.limite.attaqueoutrance.def.base" value="{{systemData.strategie.limite.attaqueoutrance.def.base}}"
-                                    title="{{localize "MM3.MALUS.Defense"}}"
-                                    max="0"
-                                />
-                                <span class="separator">+</span>
-                                <span class="score">{{systemData.strategie.limite.attaqueoutrance.def.bonuses}}</span>
-                                <span class="separator">=</span>
-                                <span class="score total">{{systemData.strategie.limite.attaqueoutrance.defense}}</span>
-                            </div>
-                            <div class="bLimite"></div>
-
-                            <span class="label">
-                                {{localize "MM3.STRATEGIE.Attaquedefensive"}}
-                            </span>
-                            <div class="bLimite">
-                                <input
-                                    data-type="attaquedefensive" data-value="atk"
-                                    type="number" name="system.strategie.limite.attaquedefensive.atk.base" value="{{systemData.strategie.limite.attaquedefensive.atk.base}}"
-                                    title="{{localize "MM3.MALUS.Attaque"}}"
-                                    max="0"
-                                />
-                                <span class="separator">+</span>
-                                <span class="score">{{systemData.strategie.limite.attaquedefensive.atk.bonuses}}</span>
-                                <span class="separator">=</span>
-                                <span class="score total">{{systemData.strategie.limite.attaquedefensive.attaque}}</span>
-                            </div>
-                            <div class="bLimite">
-                                <input
-                                    data-type="attaquedefensive" data-value="def"
-                                    type="number" name="system.strategie.limite.attaquedefensive.def.base" value="{{systemData.strategie.limite.attaquedefensive.def.base}}"
-                                    title="{{localize "MM3.BONUS.Defense"}}"
-                                    min="0"
-                                />
-                                <span class="separator">+</span>
-                                <span class="score">{{systemData.strategie.limite.attaquedefensive.def.bonuses}}</span>
-                                <span class="separator">=</span>
-                                <span class="score total">{{systemData.strategie.limite.attaquedefensive.defense}}</span>
-                            </div>
-                            <div class="bLimite"></div>
-
-                            <span class="label">
-                                {{localize "MM3.STRATEGIE.Attaqueprecision"}}
-                            </span>
-                            <div class="bLimite">
-                                <input
-                                    data-type="attaqueprecision" data-value="atk"
-                                    type="number" name="system.strategie.limite.attaqueprecision.atk.base" value="{{systemData.strategie.limite.attaqueprecision.atk.base}}"
-                                    title="{{localize "MM3.BONUS.Attaque"}}"
-                                    min="0"
-                                />
-                                <span class="separator">+</span>
-                                <span class="score">{{systemData.strategie.limite.attaqueprecision.atk.bonuses}}</span>
-                                <span class="separator">=</span>
-                                <span class="score total">{{systemData.strategie.limite.attaqueprecision.attaque}}</span>
-                            </div>
-
-                            <div class="bLimite"></div>
-
-                            <div class="bLimite">
-                                <input
-                                    data-type="attaqueprecision"data-value="eff"
-                                    type="number" name="system.strategie.limite.attaqueprecision.eff.base" value="{{systemData.strategie.limite.attaqueprecision.eff.base}}"
-                                    title="{{localize "MM3.MALUS.Effet"}}"
-                                    max="0"
-                                />
-                                <span class="separator">+</span>
-                                <span class="score">{{systemData.strategie.limite.attaqueprecision.eff.bonuses}}</span>
-                                <span class="separator">=</span>
-                                <span class="score total">{{systemData.strategie.limite.attaqueprecision.effet}}</span>
-                            </div>
-
-                            <span class="label">
-                                {{localize "MM3.STRATEGIE.Attaquepuissance"}}
-                            </span>
-
-                            <div class="bLimite">
-                                <input
-                                    data-type="attaquepuissance" data-value="atk"
-                                    type="number" name="system.strategie.limite.attaquepuissance.atk.base" value="{{systemData.strategie.limite.attaquepuissance.atk.base}}"
-                                    title="{{localize "MM3.MALUS.Attaque"}}"
-                                    max="0"
-                                />
-                                <span class="separator">+</span>
-                                <span class="score">{{systemData.strategie.limite.attaquepuissance.atk.bonuses}}</span>
-                                <span class="separator">=</span>
-                                <span class="score total">{{systemData.strategie.limite.attaquepuissance.attaque}}</span>
-                            </div>
-                            <div class="bLimite"></div>
-                            <div class="bLimite">
-                                <input
-                                    data-type="attaquepuissance"data-value="eff"
-                                    type="number" name="system.strategie.limite.attaquepuissance.eff.base" value="{{systemData.strategie.limite.attaquepuissance.eff.base}}"
-                                    title="{{localize "MM3.BONUS.Effet"}}"
-                                    min="0"
-                                />
-                                <span class="separator">+</span>
-                                <span class="score">{{systemData.strategie.limite.attaquepuissance.eff.bonuses}}</span>
-                                <span class="separator">=</span>
-                                <span class="score total">{{systemData.strategie.limite.attaquepuissance.effet}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    {{/if}}
-                {{/if}}
-            </div>
-        </div>
-    </section>
-
-{{> systems/mutants-and-masterminds-3e/templates/parts/bottom.html}}
+{{> systems/mutants-and-masterminds-3e/templates/parts/options.html}}
+        </section>
+    </div>
 </form>

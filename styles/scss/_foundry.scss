@@ -1,0 +1,74 @@
+// -----------------------------------------------------------------------------
+// Ajustes na interface do Foundry fora das fichas.
+// Tudo o que tem cara de quadrinhos é opcional (configurações do sistema).
+// -----------------------------------------------------------------------------
+
+$bgs: "bleuclair", "violetclair", "violet", "bleufonce";
+$imgs: "combat", "scenes", "actors", "items", "journal", "tables", "cards", "playlists", "compendium";
+
+// Cor de fundo do menu lateral ("Cor do menu lateral").
+div#interface {
+    @each $bg in $bgs {
+        &.#{$bg} {
+            aside#sidebar div#sidebar-content > section,
+            aside#sidebar nav#sidebar-tabs menu button,
+            div#chat-notifications textarea#chat-message,
+            aside#players div#players-active,
+            div#sidebar,
+            aside#players.app {
+                background: url("../assets/menu/#{$bg}.png") repeat;
+            }
+        }
+    }
+}
+
+// Estilo quadrinhos ("Interface em estilo quadrinhos"): logotipo e faixas ilustradas.
+body.mm3-comic {
+    img#logo {
+        content: url("../assets/logo.webp");
+        width: 115px;
+        height: 39px;
+    }
+
+    @each $img in $imgs {
+        section##{$img} > header:first-of-type::before {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 53px;
+            background: url("../assets/banners/#{$img}_Banner.png");
+            background-size: contain;
+        }
+    }
+}
+
+// Vídeo de pausa opcional ("Trocar o ícone de pausa").
+#pause video {
+    position: absolute;
+    top: -50px;
+    left: calc(50% - 150px);
+    min-width: 200px;
+    min-height: 200px;
+    border: 0;
+    box-shadow: none;
+}
+
+#pause:has(video) {
+    background: none;
+}
+
+// Campo numérico das lesões no HUD do token.
+.placeable-hud input[type="number"] {
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    border: 1px solid var(--color-border-dark-3);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 15px var(--color-shadow-dark);
+    color: var(--color-text-light-2);
+    font-size: var(--font-size-28);
+    font-weight: bold;
+    line-height: 40px;
+    pointer-events: all;
+}

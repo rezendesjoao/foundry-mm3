@@ -1,0 +1,321 @@
+// -----------------------------------------------------------------------------
+// Cartões no chat: rolagens, testes de efeito de poder e descrições enviadas.
+// As cores acompanham o tema do próprio chat.
+// -----------------------------------------------------------------------------
+
+@use "mixins" as *;
+
+.mm3-roll,
+.mm3-rollpwr,
+.mm3-msgdata {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 2px 0 0;
+    padding: 10px 10px 8px;
+    border: 1px solid var(--mm3-line);
+    border-radius: var(--mm3-radius);
+    background: var(--mm3-surface);
+    color: var(--mm3-text);
+    font-family: var(--mm3-font-ui);
+    font-size: 13px;
+    line-height: 1.4;
+
+    .dice-result {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    h4 {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        font-family: var(--mm3-font-ui);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.35;
+        text-align: center;
+        color: var(--mm3-text);
+
+        &.flavor {
+            font-size: 14.5px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        &.header {
+            margin-top: 6px;
+            text-align: left;
+            @include label;
+        }
+
+        &.formula {
+            font-size: 11.5px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: var(--mm3-text-3);
+            @include number;
+
+            &.tgtName {
+                color: var(--mm3-text-2);
+
+                i {
+                    margin-right: 2px;
+                    font-size: 10px;
+                    opacity: 0.7;
+                }
+            }
+        }
+
+        &.result {
+            align-self: center;
+            min-width: 64px;
+            margin: 2px 0;
+            padding: 4px 14px;
+            border-radius: var(--mm3-radius);
+            background: var(--mm3-surface-2);
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            @include number;
+
+            &.critique {
+                min-width: 0;
+                padding: 2px 10px;
+                border-radius: 999px;
+                background: color-mix(in oklab, var(--mm3-warn) 18%, transparent);
+                color: var(--mm3-warn);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+        }
+
+        &.attack {
+            font-size: 13px;
+            font-weight: 600;
+
+            &.success {
+                color: var(--mm3-ok);
+            }
+
+            &.failure {
+                color: var(--mm3-danger);
+            }
+
+            &.marge {
+                font-size: 12px;
+                font-weight: 500;
+                color: var(--mm3-text-2);
+            }
+        }
+
+        &.rank {
+            font-size: 11.5px;
+            color: var(--mm3-text-3);
+        }
+
+        &.bottom {
+            display: none;
+        }
+    }
+
+    // Detalhe dos dados (abre ao clicar no cartão).
+    .dice-tooltip {
+        margin: 0;
+        padding: 0;
+        font-family: var(--mm3-font-ui);
+
+        .tooltip-part {
+            margin: 0;
+            padding: 6px 8px;
+            border: 0;
+            border-radius: var(--mm3-radius-s);
+            background: var(--mm3-surface-2);
+        }
+
+        .part-header {
+            margin: 0 0 4px;
+            border: 0;
+            font-size: 11.5px;
+            color: var(--mm3-text-2);
+
+            .part-total {
+                flex: 0 0 auto;
+                padding: 0 6px;
+                border: 0;
+                border-radius: 999px;
+                background: var(--mm3-surface-3);
+                font-weight: 700;
+                color: var(--mm3-text);
+            }
+        }
+
+        &.dataAttack {
+            display: block;
+
+            .inner {
+                display: flex;
+                justify-content: center;
+
+                span {
+                    padding: 1px 9px;
+                    border-radius: 999px;
+                    background: var(--mm3-surface-2);
+                    font-size: 11.5px;
+                    font-weight: 500;
+                    color: var(--mm3-text-2);
+                    @include number;
+                }
+            }
+        }
+    }
+
+    // CDs de salvamento de um ataque.
+    .mm3-saves {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 2px;
+
+        .save {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 4px 10px;
+            border-radius: var(--mm3-radius-s);
+            background: var(--mm3-surface-2);
+
+            .k {
+                font-size: 12px;
+                color: var(--mm3-text-2);
+            }
+
+            b {
+                font-size: 15px;
+                font-weight: 700;
+                color: var(--mm3-text);
+                @include number;
+            }
+        }
+    }
+
+    div.btn {
+        display: flex;
+        gap: 6px;
+        margin-top: 2px;
+
+        button {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 30px;
+            margin: 0;
+            padding: 0 10px;
+            border: 1px solid var(--mm3-accent-line);
+            border-radius: var(--mm3-radius-s);
+            background: var(--mm3-accent-soft);
+            color: var(--mm3-accent-ink);
+            font-family: var(--mm3-font-ui);
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1;
+            text-shadow: none;
+            box-shadow: none;
+            cursor: pointer;
+            transition: background-color 0.12s, border-color 0.12s;
+
+            i {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            &:hover {
+                border-color: var(--mm3-accent);
+                background: color-mix(in oklab, var(--mm3-accent) 22%, transparent);
+                box-shadow: none;
+            }
+        }
+    }
+
+    span.text {
+        display: block;
+        margin-top: 4px;
+        padding-top: 7px;
+        border-top: 1px solid var(--mm3-line);
+        font-family: var(--mm3-font-prose);
+        font-size: 12.5px;
+        line-height: 1.5;
+        text-align: left;
+        color: var(--mm3-text-2);
+
+        p {
+            margin: 0 0 0.45em;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        table {
+            width: 100%;
+            margin: 0.4em 0;
+            border-collapse: collapse;
+            font-size: 11.5px;
+
+            th,
+            td {
+                padding: 3px 5px;
+                border: 1px solid var(--mm3-line);
+                text-align: left;
+                vertical-align: top;
+            }
+        }
+
+        &:empty {
+            display: none;
+        }
+    }
+}
+
+.mm3-rollpwr {
+    .data,
+    .descripteurs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+
+        span {
+            padding: 1px 8px;
+            border-radius: 999px;
+            background: var(--mm3-surface-2);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--mm3-text-2);
+        }
+    }
+
+    .descripteurs span {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px var(--mm3-line-strong);
+    }
+}
+
+.mm3-msgdata {
+    gap: 4px;
+}
+
+// Rolagem de iniciativa (cartão do próprio Foundry, marcado pelo sistema).
+.chat-message .dice-roll.mm3-roll:not(:has(.dice-result > .flavor)) {
+    padding: 10px;
+}

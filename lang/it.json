@@ -66,7 +66,10 @@
       "PouvoirsTalentsEquipements":"Poteri, Vantaggi & Equipaggiamenti",
       "Importations":"Importa",
       "Options":"Opzioni",
-      "Modificateurs":"Modificatori"
+      "Modificateurs":"Modificatori",
+      "Principal":"Principale",
+      "TalentsEquipements":"Vantaggi & Equipaggiamento",
+      "Profil":"Profilo"
     },
     "BTN":{
       "Add":"Aggiungi",
@@ -79,7 +82,9 @@
       "DeleteVMod":"Cancella una variante di effetto",
       "EditMod":"Cambia modificatori",
       "DeleteMod":"Elimina modificatore",
-      "Activer":"Attiva"
+      "Activer":"Attiva",
+      "AddAtk":"Aggiungi un attacco",
+      "Chat":"Invia in chat"
     },
     "CARACTERISTIQUES":{
       "Force":"Forza",
@@ -120,7 +125,8 @@
     "PP":{
       "Total":"Punti Potere Totali",
       "Depart":"Punti Potere Iniziali",
-      "Gagner":"Punti Potere Acquisiti"
+      "Gagner":"Punti Potere Acquisiti",
+      "Short":"PP"
     },
     "DEFENSE":{
       "Label":"Difesa",
@@ -149,7 +155,8 @@
       "Changement":"Modificando i limiti delle manovre",
       "Limite":"Limiti delle manovre",
       "Save":"Salva limiti delle manovre",
-      "Reset":"Resetta le manovre"
+      "Reset":"Resetta le manovre",
+      "EtatsHint":"Modificatori di attacco, difesa ed effetto causati dalle condizioni. Si sommano a quelli delle manovre."
     },
     "BONUS":{
       "Attaque":"Bonus d'Attacco",
@@ -214,7 +221,12 @@
         "Prolonge":"Sostenuto",
         "Continu":"Continuo",
         "Permanent":"Permanente"
-      }
+      },
+      "Eventail":"Vettore",
+      "Alternatif-short":"EA",
+      "Dynamique-short":"Dinamico",
+      "LieA":"Collegato a",
+      "Lies":"Effetti collegati"
     },
     "FILTRE":{
       "Tous":"Tutti",
@@ -275,7 +287,17 @@
         "Manhattan": "Manhattan (3m)",
         "Equidistant": "Equidistante (1.5m)",
         "Pathfinder": "Pathfinder/3.5 (1.5m/3m/1.5m)"
-      }
+      },
+      "Theme":"Tema delle schede",
+      "ThemeHint":"Automatico segue lo schema di colori delle applicazioni di Foundry.",
+      "ThemeAuto":"Automatico",
+      "ThemeLight":"Chiaro",
+      "ThemeDark":"Scuro",
+      "Accent":"Colore d'accento",
+      "AccentHint":"Colore delle schede attive, delle barre e delle evidenziazioni. Lascia vuoto per usare il colore del tema. Ogni scheda può avere anche il proprio colore.",
+      "FontFoundry":"Carattere di Foundry",
+      "ComicUI":"Interfaccia in stile fumetto",
+      "ComicUIHint":"Mostra il logo e i banner illustrati dell'aspetto originale nella barra laterale di Foundry. Disattivato, il sistema resta neutro per qualsiasi ambientazione."
     },
     "ROLL":{
       "AttSuccess":"L'attacco colpisce !",
@@ -330,7 +352,9 @@
       "JabsDescription":"Inserisci il testo di una </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>Build di Jab</a>",
       "JabsBtn":"Importa PG dalle build di Jab",
       "JabsValider":"Importa testo dalle build di Jab",
-      "JabsTitle":"Importa tutti i file JSON scaricati in una cartella"
+      "JabsTitle":"Importa tutti i file JSON scaricati in una cartella",
+      "ChoisirPortfolio":"Scegli il portfolio di Hero Lab",
+      "Importer":"Importa"
     },
     "ACCESSIBILITE":{
       "Label":"Accessibilità",
@@ -452,6 +476,23 @@
     "EffetsPrincipaux":"Effetti principali",
     "Cible":"Bersaglio",
     "SaveEdit":"Salvare le modifiche",
-    "Annuler":"Disfare"
+    "Annuler":"Disfare",
+    "Puissance-short":"LP",
+    "Rang-short":"Grado",
+    "Autre-short":"Altro",
+    "Notes":"Note",
+    "APPARENCE":{
+      "Label":"Aspetto",
+      "Accent":"Colore d'accento di questa scheda",
+      "AccentHint":"Vale solo per questa scheda. Il colore predefinito si trova nelle impostazioni del sistema."
+    },
+    "COMPETENCE":{
+      "New":"Nuova abilità"
+    },
+    "MIGRATION":{
+      "Start":"Aggiornamento del sistema Mutants & Masterminds 3E alla versione {version}. Attendi il termine e non riavviare il server.",
+      "Done":"Sistema Mutants & Masterminds 3E aggiornato alla versione {version}."
+    },
+    "Modifie":"Include {value} da poteri, vantaggi, manovre o ferite"
   }
 }

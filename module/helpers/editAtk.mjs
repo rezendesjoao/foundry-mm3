@@ -1,4 +1,9 @@
 import toggler from './toggler.js';
+import { applyAppearance, themeClasses } from './ui.mjs';
+
+// Referências explícitas: os atalhos globais destas APIs saem do Foundry na v15.
+const { renderTemplate } = foundry.applications.handlebars;
+const Dialog = foundry.appv1.api.Dialog;
 
 export class editAtk {
     /*
@@ -387,9 +392,9 @@ export class editAtk {
             default:'one',
             render:html => this.#render(html)
         }, {
-            classes:['dialog-edit'],
-            height:500,
-            width:500,
+            classes:['dialog-edit', ...themeClasses()],
+            height:560,
+            width:520,
             resizable:true,
         }).render(true);
     }
@@ -533,6 +538,7 @@ export class editAtk {
     }
 
     #render(html) {
+        applyAppearance(html.closest('.window-app'), this.actor);
         toggler.init(this.actor.id, html);
 
         this.#statusDelete(html, html, '.repeat ');

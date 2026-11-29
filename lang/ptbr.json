@@ -62,16 +62,19 @@
     },
     "TABS":{
       "Informations":"Informações",
-      "CaracComp":"Atributos e Habilidades",
+      "CaracComp":"Habilidades & Perícias",
       "PouvoirsTalentsEquipements":"Poderes, Vantagens & Equipamentos",
       "Importations":"Importar",
       "Options":"Opções",
-      "Modificateurs":"Modificadores"
+      "Modificateurs":"Modificadores",
+      "Principal":"Principal",
+      "TalentsEquipements":"Vantagens & Equipamentos",
+      "Profil":"Perfil"
     },
     "BTN":{
       "Add":"Adicionar",
       "AddPwr":"Adicionar um poder",
-      "AddCmp":"Adicionar uma habilidade",
+      "AddCmp":"Adicionar uma perícia",
       "AddTl":"Adicionar uma vantagem",
       "AddEq":"Adicionar um equipamento",
       "AddMod":"Adicione um modificador",
@@ -79,7 +82,9 @@
       "DeleteVMod":"Excluir uma variante de efeito",
       "EditMod":"Editar modificadores",
       "DeleteMod":"Excluir um modificador",
-      "Activer":"Ativar"
+      "Activer":"Ativar",
+      "AddAtk":"Adicionar um ataque",
+      "Chat":"Enviar para o chat"
     },
     "CARACTERISTIQUES":{
       "Force":"Força",
@@ -97,7 +102,7 @@
       "Intelligence":"Intelecto",
       "Intelligence-short":"Int",
       "Presence":"Presença",
-      "Presence-short":"Prs"
+      "Presence-short":"Pre"
     },
     "COMPETENCES":{
       "Acrobaties":"Acrobacia",
@@ -120,7 +125,8 @@
     "PP":{
       "Total":"Total de Pontos de Poder",
       "Depart":"Pontos de Poder Iniciais",
-      "Gagner":"Pontos de Poder Ganhos"
+      "Gagner":"Pontos de Poder Ganhos",
+      "Short":"PP"
     },
     "DEFENSE":{
       "Label":"Defesa",
@@ -149,7 +155,8 @@
       "Changement":"Trocando os limites das manobras",
       "Limite":"Limites das manobras",
       "Save":"Salvar os limites das manobras",
-      "Reset":"Redefinir manobras"
+      "Reset":"Redefinir manobras",
+      "EtatsHint":"Modificadores de ataque, defesa e efeito causados por condições. Somam-se aos das manobras."
     },
     "BONUS":{
       "Attaque":"Bônus de Ataque",
@@ -167,8 +174,8 @@
     },
     "MOD":{
       "Label-short":"Mod.",
-      "Attaque":"Modificador  de Ataque",
-      "Defense":"Modificador  de Defesa",
+      "Attaque":"Modificador de Ataque",
+      "Defense":"Modificador de Defesa",
       "Effet":"Modificador de Efeito"
     },
     "POUVOIR":{
@@ -214,7 +221,11 @@
         "Prolonge":"Sustentado",
         "Continu":"Contínuo",
         "Permanent":"Permanente"
-      }
+      },
+      "Alternatif-short":"EA",
+      "Dynamique-short":"Dinâmico",
+      "LieA":"Vinculado a",
+      "Lies":"Efeitos ligados"
     },
     "FILTRE":{
       "Tous":"Todos",
@@ -256,7 +267,7 @@
       "Pause1":"Ícone de pausa 1",
       "Pause2":"Ícone de pausa 2",
       "Pause3":"Ícone de pausa 3",
-      "Menu":"Alterar a cor do menu",
+      "Menu":"Cor do menu lateral do Foundry",
       "MenuHint":"Esta cor afetará o menu à direita e o menu dos jogadores.",
       "Defaut":"Padrão",
       "BleuClair":"Azul claro",
@@ -268,20 +279,30 @@
       "Metric":"Métrico",
       "Imperial":"Imperial",
       "StackedDmg":"Usar a regra de dano cumulativo do Valiant",
-      "StackedDmgHint":"Permite que você aplique a regra de dano comulativo opcional apresentada no Valiant, bem como dano letal/não letal.",
+      "StackedDmgHint":"Permite aplicar a regra opcional de dano cumulativo apresentada no Valiant, bem como dano letal/não letal.",
       "DiagonalMovement":{
         "Name": "Movimento diagonal",
         "Hint": "Configura qual regra de movimento diagonal será usada no sistema.",
         "Manhattan": "Manhattan (3m)",
         "Equidistant": "Equidistante (1.5m)",
         "Pathfinder": "Pathfinder/3.5 (1.5m/3m/1.5m)"
-      }
+      },
+      "Theme":"Tema das fichas",
+      "ThemeHint":"Automático acompanha o esquema de cores de aplicativos do Foundry.",
+      "ThemeAuto":"Automático",
+      "ThemeLight":"Claro",
+      "ThemeDark":"Escuro",
+      "Accent":"Cor de destaque",
+      "AccentHint":"Cor das abas ativas, barras e realces das fichas. Deixe vazio para usar a cor do tema. Cada ficha também pode ter a sua própria cor.",
+      "FontFoundry":"Fonte do Foundry",
+      "ComicUI":"Interface em estilo quadrinhos",
+      "ComicUIHint":"Mostra o logotipo e as faixas ilustradas do visual original na barra lateral do Foundry. Desligado, o sistema fica neutro para qualquer cenário."
     },
     "ROLL":{
-      "AttSuccess":"O ataque acerta !",
-      "AttFail":"O ataque erra  !",
-      "Success":"A rolagem sucede !",
-      "Fail":"A rolagem falha !",
+      "AttSuccess":"O ataque acerta!",
+      "AttFail":"O ataque erra!",
+      "Success":"Sucesso!",
+      "Fail":"Falha!",
       "DegreReussite":"Grau de sucesso",
       "DegresReussite":"Graus de sucesso",
       "DegreEchec":"Grau de falha",
@@ -322,7 +343,7 @@
     },
     "IMPORTATIONS":{
       "Herolab":"Importar do Hero Lab",
-      "Warningherolab":"Aviso, se existem outros dados na ficha, eles serão mantidos ou  substituídos, de forma apropriada. O personagem será, então, uma mistura dos dados existentes e dos novos, não tendo forma de prever o que será substituído ou retido.",
+      "Warningherolab":"Aviso: se já existem dados na ficha, eles serão mantidos ou substituídos conforme o caso. O personagem será uma mistura dos dados existentes e dos novos, sem como prever o que será substituído ou mantido.",
       "Portfolio": "Importar um portfólio",
       "ChoosePortfolio": "Escolha o Portfólio do Herolab",
       "Import": "Importar",
@@ -330,7 +351,9 @@
       "JabsDescription":"Insira o texto de uma das </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>builds do Jab</a>",
       "JabsBtn":"Importar personagem das builds do Jab",
       "JabsValider":"Importar texto das builds do Jab",
-      "JabsTitle":"Importe todos os arquivos JSON baixados em uma pasta"
+      "JabsTitle":"Importar personagem das builds do Jab",
+      "ChoisirPortfolio":"Escolha o portfólio do Hero Lab",
+      "Importer":"Importar"
     },
     "ACCESSIBILITE":{
       "Label":"Acessibilidade",
@@ -357,7 +380,7 @@
     "SPECIAL":{
       "DeplierTout":"Abrir todos",
       "ReplierTout":"Fechar todos",
-      "CompLie":"Ligado a uma habilidade",
+      "CompLie":"Ligado a uma perícia",
       "PwrLie":"Ligado a um poder",
       "AbyLie":"Ligado a uma habilidade"
     },
@@ -395,17 +418,17 @@
     "Cheveux":"Cabelo",
     "Puissance":"Nível de Poder",
     "Caracteristiques":"Habilidades",
-    "Caracteristique":"Habilidad",
+    "Caracteristique":"Habilidade",
     "Pouvoirs":"Poderes",
     "Talents":"Vantagens",
     "Equipements":"Equipamentos",
     "Competences":"Perícias",
     "Competence":"Perícia",
-    "Attaques":"Ataque",
+    "Attaques":"Ataques",
     "Strategies":"Manobras",
     "Defenses":"Defesas",
     "Description":"Descrição",
-    "Historique":"Antecedente",
+    "Historique":"Antecedentes",
     "Complications":"Motivações & Complicações",
     "Total":"Total",
     "Carac":"Habil.",
@@ -415,7 +438,7 @@
     "Divers":"Diversos",
     "Autre":"Outros",
     "Etats":"Notas & Condições",
-    "Heroisme":"Pontos Heróicos",
+    "Heroisme":"Pontos Heroicos",
     "Blessures":"Lesões",
     "BlessuresStacked":"Lesões letais/não letais",
     "BlessuresL":"Lesões letais",
@@ -446,12 +469,29 @@
     "Vitesse":"Velocidade",
     "Particularites":"Características",
     "Editadvanced":"Editar configurações avançadas",
-    "Adefinir":"À definir",
+    "Adefinir":"A definir",
     "Non":"Não",
     "Mod":"Modificador",
     "EffetsPrincipaux":"Efeitos Principais",
     "Cible":"Alvo",
     "SaveEdit":"Salvar alterações",
-    "Annuler":"Desfazer"
+    "Annuler":"Cancelar",
+    "Puissance-short":"NP",
+    "Rang-short":"Grad.",
+    "Autre-short":"Out.",
+    "Notes":"Notas",
+    "APPARENCE":{
+      "Label":"Aparência",
+      "Accent":"Cor de destaque desta ficha",
+      "AccentHint":"Vale só para esta ficha. A cor padrão fica nas configurações do sistema."
+    },
+    "COMPETENCE":{
+      "New":"Nova perícia"
+    },
+    "MIGRATION":{
+      "Start":"Atualizando o sistema Mutants & Masterminds 3E para a versão {version}. Aguarde o fim da atualização e não reinicie o servidor.",
+      "Done":"Sistema Mutants & Masterminds 3E atualizado para a versão {version}."
+    },
+    "Modifie":"Inclui {value} de poderes, vantagens, manobras ou lesões"
   }
 }

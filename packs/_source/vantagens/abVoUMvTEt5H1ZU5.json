@@ -1,0 +1,18 @@
+{
+  "_id": "abVoUMvTEt5H1ZU5",
+  "_key": "!items!abVoUMvTEt5H1ZU5",
+  "name": "Defesa Aprimorada",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 13000,
+  "system": {
+    "description": "<p>Ao usar a ação defender, você recebe +2 no teste da defesa ativa.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

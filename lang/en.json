@@ -66,7 +66,10 @@
       "PouvoirsTalentsEquipements":"Powers, Advantages & Equipment",
       "Importations":"Import",
       "Options":"Options",
-      "Modificateurs":"Modifiers"
+      "Modificateurs":"Modifiers",
+      "Principal":"Main",
+      "TalentsEquipements":"Advantages & Equipment",
+      "Profil":"Profile"
     },
     "BTN":{
       "Add":"Add",
@@ -79,7 +82,9 @@
       "DeleteVMod":"Delete an effect variant",
       "EditMod":"Edit modifiers",
       "DeleteMod":"Delete a modifier",
-      "Activer":"Activate"
+      "Activer":"Activate",
+      "AddAtk":"Add an attack",
+      "Chat":"Send to chat"
     },
     "CARACTERISTIQUES":{
       "Force":"Strength",
@@ -120,7 +125,8 @@
     "PP":{
       "Total":"Power Point Totals",
       "Depart":"Starting Power Points",
-      "Gagner":"Earned Power Points"
+      "Gagner":"Earned Power Points",
+      "Short":"PP"
     },
     "DEFENSE":{
       "Label":"Defense",
@@ -149,7 +155,8 @@
       "Changement":"Changing maneuver limits",
       "Limite":"Maneuver limits",
       "Save":"Save maneuver limits",
-      "Reset":"Reset maneuvers"
+      "Reset":"Reset maneuvers",
+      "EtatsHint":"Attack, defense and effect modifiers caused by conditions. They add to the maneuver modifiers."
     },
     "BONUS":{
       "Attaque":"Attack Bonuses",
@@ -214,7 +221,11 @@
         "Prolonge":"Sustained",
         "Continu":"Continuous",
         "Permanent":"Permanent"
-      }
+      },
+      "Alternatif-short":"AE",
+      "Dynamique-short":"Dynamic",
+      "LieA":"Linked to",
+      "Lies":"Linked effects"
     },
     "FILTRE":{
       "Tous":"All",
@@ -275,7 +286,17 @@
         "Manhattan": "Manhattan (3m)",
         "Equidistant": "Equidistant (1.5m)",
         "Pathfinder": "Pathfinder/3.5 (1.5m/3m/1.5m)"
-      }
+      },
+      "Theme":"Sheet theme",
+      "ThemeHint":"Automatic follows Foundry's application color scheme.",
+      "ThemeAuto":"Automatic",
+      "ThemeLight":"Light",
+      "ThemeDark":"Dark",
+      "Accent":"Accent color",
+      "AccentHint":"Color of active tabs, bars and highlights on sheets. Leave empty to use the theme color. Each sheet can also have its own color.",
+      "FontFoundry":"Foundry font",
+      "ComicUI":"Comic-style interface",
+      "ComicUIHint":"Shows the logo and illustrated banners of the original look in Foundry's sidebar. When off, the system stays neutral for any setting."
     },
     "ROLL":{
       "AttSuccess":"The attack hits !",
@@ -330,7 +351,9 @@
       "JabsDescription":"Enter plain text from one of Jab's builds found at </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>Jab's builds</a>",
       "JabsBtn":"Import Character from Jab's Builds",
       "JabsValider":"Import Text From Jab's Build",
-      "JabsTitle":"Import all downloaded JSON files in a folder"
+      "JabsTitle":"Import all downloaded JSON files in a folder",
+      "ChoisirPortfolio":"Choose the Hero Lab portfolio",
+      "Importer":"Import"
     },
     "ACCESSIBILITE":{
       "Label":"Accessibility",
@@ -452,6 +475,23 @@
     "EffetsPrincipaux":"Main Effects",
     "Cible":"Target",
     "SaveEdit":"Save changes",
-    "Annuler":"Undo"
+    "Annuler":"Undo",
+    "Puissance-short":"PL",
+    "Rang-short":"Rank",
+    "Autre-short":"Other",
+    "Notes":"Notes",
+    "APPARENCE":{
+      "Label":"Appearance",
+      "Accent":"Accent color for this sheet",
+      "AccentHint":"Applies to this sheet only. The default color is in the system settings."
+    },
+    "COMPETENCE":{
+      "New":"New skill"
+    },
+    "MIGRATION":{
+      "Start":"Updating the Mutants & Masterminds 3E system to version {version}. Please wait until it finishes and do not restart the server.",
+      "Done":"Mutants & Masterminds 3E system updated to version {version}."
+    },
+    "Modifie":"Includes {value} from powers, advantages, maneuvers or injuries"
   }
 }

@@ -1,0 +1,18 @@
+{
+  "_id": "xk3sEUV1OKUw6HRG",
+  "_key": "!items!xk3sEUV1OKUw6HRG",
+  "name": "Zombar",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 34000,
+  "system": {
+    "description": "<p>Você pode desmoralizar um oponente usando Enganação no lugar de Intimidação.</p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

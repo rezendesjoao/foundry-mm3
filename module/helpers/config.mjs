@@ -7,6 +7,18 @@ export const MM3 = {};
 MM3.LIST = {
     Base:['affiliation', 'base', 'genre', 'age', 'taille', 'poids', 'yeux', 'cheveux', 'etats'],
     Caracteristiques:['force', 'agilite', 'combativite', 'sensibilite', 'endurance', 'dexterite', 'intelligence', 'presence'],
+    // Ordem de exibição na ficha (a da ficha oficial: FOR, VIG, AGI, DES / LUT, INT, PRO, PRE).
+    CaracOrder:['force', 'endurance', 'agilite', 'dexterite', 'combativite', 'intelligence', 'sensibilite', 'presence'],
+    CaracShort:{
+        force:'for',
+        agilite:'agi',
+        combativite:'cbt',
+        sensibilite:'sns',
+        endurance:'end',
+        dexterite:'dex',
+        intelligence:'int',
+        presence:'prs',
+    },
     VehiculeCaracteristiques:['force', 'vitesse', 'defense', 'robustesse'],
     Competences:['combatcontact', 'combatdistance', 'expertise', 'acrobaties', 'athletisme', 'duperie', 'perspicacite', 'intimidation', 'investigation', 'perception', 'persuasion', 'habilete', 'discretion', 'technologie', 'soins', 'vehicules', 'new'],
     DataCompetences:{
