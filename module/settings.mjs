@@ -103,19 +103,14 @@ export const RegisterSettings = function () {
     /* ------------------------------------ */
     /* Aparência                            */
     /* ------------------------------------ */
+    // As fichas são sempre claras. A configuração continua registrada (oculta) só para que
+    // mundos e macros antigos que a leem não quebrem; o valor é ignorado.
     game.settings.register(SYSTEM, "theme", {
         name: "MM3.SETTING.Theme",
-        hint: "MM3.SETTING.ThemeHint",
         scope: "client",
-        config: true,
-        default: "auto",
+        config: false,
+        default: "light",
         type: String,
-        choices:{
-            "auto":"MM3.SETTING.ThemeAuto",
-            "light":"MM3.SETTING.ThemeLight",
-            "dark":"MM3.SETTING.ThemeDark",
-        },
-        onChange: () => refreshAppearance()
     });
 
     game.settings.register(SYSTEM, "accent", {

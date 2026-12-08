@@ -2887,21 +2887,6 @@ $impact10: polygon(65.5% 2.4%, 71.2% 20.9%, 90.5% 20.6%, 84.2% 38.9%, 100% 50%, 
     }
 }
 
-// Tema escuro: os brancos fixos viram a superfície do painel.
-.mm3.sheet.theme-dark form.hx {
-    .hx-stat .burst::before {
-        background: var(--mm3-surface);
-    }
-
-    .hx-stat input[type="number"] {
-        color: var(--mm3-text);
-    }
-
-    .hx-banner::after {
-        background: radial-gradient(rgba(0, 0, 0, 0.32) 1.1px, transparent 1.6px) 0 0 / 7px 7px;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .mm3.sheet form.hx * {
         transition: none !important;

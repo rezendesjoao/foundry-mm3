@@ -16,34 +16,21 @@ const LEGACY_DEFAULT_FONTS = new Set(["", "Kalam", "default", null, undefined, "
 /* -------------------------------------------- */
 
 /**
- * Resolve o tema ("light" | "dark") das janelas do sistema.
- * "auto" acompanha o esquema de cores de aplicativos escolhido no Foundry.
+ * Tema das janelas do sistema. As fichas são sempre claras, mesmo com a interface
+ * do Foundry no modo escuro: o modo escuro foi desligado de propósito.
  */
 export function resolveTheme() {
-  let choice = "auto";
-  try { choice = game.settings.get(SYSTEM, "theme"); } catch (e) { /* configuração ainda não registrada */ }
-  if (choice === "light" || choice === "dark") return choice;
-
-  let scheme = "";
-  try { scheme = game.settings.get("core", "uiConfig")?.colorScheme?.applications ?? ""; } catch (e) { /* versões sem uiConfig */ }
-  if (scheme === "light" || scheme === "dark") return scheme;
-
-  if (document.body.classList.contains("theme-dark")) return "dark";
-  if (document.body.classList.contains("theme-light")) return "light";
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 /** Classes de tema para janelas criadas na hora (diálogos). */
 export function themeClasses() {
-  return ["mm3", "themed", `theme-${resolveTheme()}`];
+  return ["mm3", "themed", "theme-light"];
 }
 
-/**
- * Classes de uma ficha. O Foundry força o tema claro nas janelas antigas (AppV1)
- * a menos que "theme-dark" já esteja presente quando a janela é criada.
- */
+/** Classes de uma ficha: sempre no tema claro. */
 export function sheetClasses(classes) {
-  return resolveTheme() === "dark" ? [...classes, "themed", "theme-dark"] : classes;
+  return [...classes, "themed", "theme-light"];
 }
 
 /** Dados de aparência usados pela aba de opções. */
@@ -141,10 +128,8 @@ export function applyAppearance(element, doc = null, { theme = true } = {}) {
   if (!el?.style) return;
 
   if (theme) {
-    const dark = resolveTheme() === "dark";
-    el.classList.add("themed");
-    el.classList.toggle("theme-dark", dark);
-    el.classList.toggle("theme-light", !dark);
+    el.classList.add("themed", "theme-light");
+    el.classList.remove("theme-dark");
   }
 
   const accent = getAccent(doc);

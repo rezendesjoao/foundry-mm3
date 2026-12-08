@@ -1,3 +1,8 @@
+## Version 1.43.1 (fork: sempre no tema claro)
+
+### Aparência
+- Modo escuro desligado de vez: fichas, editores, diálogos e cartões do chat ficam sempre no tema claro, mesmo com a interface do Foundry no modo escuro. A opção "Tema das fichas" saiu das configurações.
+
 ## Version 1.43.0 (fork: Dark Shadow no compêndio)
 
 ### Compêndio "Personagens (PT-BR)"
