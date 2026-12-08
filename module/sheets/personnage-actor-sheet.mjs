@@ -6,6 +6,13 @@ import {
 } from "../helpers/common.mjs";
 
 import { sheetClasses } from "../helpers/ui.mjs";
+import {
+  decorateAbilities,
+  prepareDefenses,
+  decorateSkills,
+  decorateTalents,
+  abilityRadar,
+} from "../helpers/hero.mjs";
 import { MM3ActorSheet } from "./base-actor-sheet.mjs";
 
 const { readTextFromFile } = foundry.utils;
@@ -17,13 +24,15 @@ export class PersonnageActorSheet extends MM3ActorSheet {
 
   static LIMITED_TEMPLATE = "systems/mutants-and-masterminds-3e/templates/limited-personnage-sheet.html";
 
+  static ALWAYS_EDIT = false;
+
   /** @inheritdoc */
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: sheetClasses(["mm3", "sheet", "actor", "personnage"]),
       template: "systems/mutants-and-masterminds-3e/templates/personnage-actor-sheet.html",
-      width: 940,
-      height: 760,
+      width: 1000,
+      height: 820,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "caracteristiques"}],
       dragDrop: [{dragSelector: [".draggable", ".item", ".reorder"], dropSelector: null}],
     });
@@ -44,6 +53,17 @@ export class PersonnageActorSheet extends MM3ActorSheet {
 
     const pp = context.systemData.pp;
     context.ppPercent = pp.total > 0 ? Math.clamp(Math.round((pp.used / pp.total) * 100), 0, 100) : (pp.used > 0 ? 100 : 0);
+
+    // Ficha de herói: dicas, "como funciona" de ataques e poderes, gráfico e modos.
+    decorateAbilities(context.abilities);
+    prepareDefenses(context);
+    decorateSkills(context.systemData.competence.list);
+    decorateTalents(context.actor.talents, context.actor.equipements);
+    context.hx = {
+      ...context.hx,
+      radar: abilityRadar(context.abilities),
+      ppLeft: (Number(pp.total) || 0) - (Number(pp.used) || 0),
+    };
 
     return context;
   }

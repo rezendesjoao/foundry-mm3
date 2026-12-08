@@ -1891,7 +1891,7 @@ function atkAreaRank(atk) {
 }
 
 /** CD de Esquiva de um efeito de área (ou null se o ataque não é de área). */
-function areaInfo(atk, str = {}) {
+export function areaInfo(atk, str = {}) {
   if(!(atk?.area?.has ?? false)) return null;
 
   return {
@@ -2749,7 +2749,11 @@ export async function rollPwr(actor, id, dataKey={}) {
     duree:pwr.system.duree,
     descripteurs:Object.keys(pwr.system.descripteurs).length === 0 ? false : pwr.system.descripteurs,
     description:pwr.system.notes,
-    effet:pwr.system.effets
+    effet:pwr.system.effets,
+    // Cartão no estilo herói: tipo (cor), graduação e resumo do efeito.
+    type:pwr.system.type,
+    rank:rang,
+    summary:pwr.system.effetsprincipaux,
   };
 
   const rollMsgData = {
@@ -2788,7 +2792,8 @@ export async function sendInChat(actor, itm) {
     flavor:`${itm.name}`,
     labelrank:`${labelrank}`,
     rank:`${rank}`,
-    description:`${itm.system.description}`
+    description:`${itm.system.description}`,
+    kind:itm.type,
   };
 
   const msgData = {

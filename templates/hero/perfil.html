@@ -1,0 +1,60 @@
+<div class="tab informations hx-tab" data-group="primary" data-tab="informations">
+    <div class="hx-cols profile">
+        <div class="hx-stack">
+            <section class="hx-panel hx-analysis">
+                <h3 class="hx-title"><span>{{localize "MM3.HX.PROFILE.Analysis"}}</span></h3>
+                <p class="hx-hint lead">{{localize "MM3.HX.PROFILE.AnalysisHint"}}</p>
+                <div class="hx-radar">{{{hx.radar}}}</div>
+            </section>
+
+            <section class="hx-panel">
+                <h3 class="hx-title"><span>{{localize "MM3.Details"}}</span></h3>
+                <div class="mm3-fields hx-fields">
+                    <label><span>{{localize "MM3.Genre"}}</span><input name="system.genre" type="text" value="{{systemData.genre}}" /></label>
+                    <label><span>{{localize "MM3.Age"}}</span><input name="system.age" type="text" value="{{systemData.age}}" /></label>
+                    <label><span>{{localize "MM3.TailleP"}}</span><input name="system.taille" type="text" value="{{systemData.taille}}" /></label>
+                    <label><span>{{localize "MM3.Poids"}}</span><input name="system.poids" type="text" value="{{systemData.poids}}" /></label>
+                    <label><span>{{localize "MM3.Yeux"}}</span><input name="system.yeux" type="text" value="{{systemData.yeux}}" /></label>
+                    <label><span>{{localize "MM3.Cheveux"}}</span><input name="system.cheveux" type="text" value="{{systemData.cheveux}}" /></label>
+                </div>
+            </section>
+        </div>
+
+        <div class="hx-stack">
+            <section class="hx-panel">
+                <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
+                {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
+            </section>
+
+            <section class="hx-panel">
+                <h3 class="hx-title"><span>{{localize "MM3.Historique"}}</span></h3>
+                {{editor systemData.historique target="system.historique" button=true owner=owner editable=editable}}
+            </section>
+
+            <section class="hx-panel complications">
+                <h3 class="hx-title">
+                    <span>{{localize "MM3.Complications"}}</span>
+                    <span class="grow"></span>
+                    <a class="add hx-add icon" data-type="complications" data-tooltip="{{localize "MM3.BTN.Add"}}"><i class="fa-solid fa-plus"></i></a>
+                </h3>
+                <p class="hx-hint lead">{{localize "MM3.HX.PROFILE.Complications"}}</p>
+
+                {{#each systemData.complications as | key complication |}}
+                <div class="subblock hx-cpl" data-type="complications" data-sort="{{complication}}">
+                    <details data-fold="cpl-{{complication}}" open>
+                        <summary class="header">
+                            <i class="fa-solid fa-chevron-right caret"></i>
+                            <input type="text" name="system.complications.{{complication}}.label" value="{{key.label}}" placeholder="{{localize "MM3.Nom"}}" />
+                            <span class="icons">
+                                <i class="fa-solid fa-grip-vertical reorder" data-type="complications" data-sort="{{complication}}"></i>
+                                <i class="fa-solid fa-trash delete" data-id="{{complication}}" data-type="complications"></i>
+                            </span>
+                        </summary>
+                        {{editor key.description target=(mm3concat 'system.complications' complication 'description') button=true owner=@root.owner editable=@root.editable}}
+                    </details>
+                </div>
+                {{/each}}
+            </section>
+        </div>
+    </div>
+</div>

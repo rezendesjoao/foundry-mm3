@@ -1,0 +1,48 @@
+        <aside class="hx-side">
+            <section class="hx-panel hx-abilities-panel">
+                <h3 class="hx-title"><span>{{localize "MM3.Caracteristiques"}}</span></h3>
+                <p class="hx-hint lead">{{localize "MM3.HX.ABILITY.Intro"}}</p>
+                <div class="hx-abilities">
+                    {{#each abilities}}
+                    <div class="mm3-ability hx-ab ab-{{key}}">
+                        <a class="roll draggable" data-type="caracteristique" data-what="{{key}}" data-name="{{label}}" data-total="{{total}}" data-tooltip="{{label}}: {{hint}}{{#if bonus}} · {{bonusTip}}{{/if}}">
+                            <i class="fa-solid {{icon}} ic"></i>
+                            <span class="txt">
+                                <span class="name">{{label}}</span>
+                                <span class="hx-hint">{{hint}}</span>
+                            </span>
+                            <span class="score {{#if bonus}}modified{{/if}}">{{total}}</span>
+                        </a>
+                        <div class="hx-edit-row">
+                            <label><span>{{localize "MM3.Base"}}</span><input type="number" name="system.caracteristique.{{key}}.base" value="{{base}}" /></label>
+                            <label><span>{{localize "MM3.Divers"}}</span><input type="number" class="misc" name="system.caracteristique.{{key}}.divers" value="{{divers}}" /></label>
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+            </section>
+
+            <section class="hx-panel hx-defenses-panel">
+                <h3 class="hx-title"><span>{{localize "MM3.Defenses"}}</span></h3>
+                <p class="hx-hint lead">{{localize "MM3.HX.DEFENSE.Intro"}}</p>
+                <div class="hx-defenses">
+                    {{#each defenses}}
+                    <div class="mm3-def hx-def def-{{key}}">
+                        <a class="roll draggable" data-what="{{key}}" data-type="defense" data-name="{{label}}" data-total="{{total}}" data-tooltip="{{label}}: {{hint}}{{#if dcTip}} · {{dcTip}}{{/if}}{{#if extra}} · {{extraTip}}{{/if}}">
+                            <i class="fa-solid {{icon}} ic"></i>
+                            <span class="txt">
+                                <span class="name">{{label}}{{#if dc}} <em class="dc">{{localize "MM3.ROLL.DD"}} {{dc}}</em>{{/if}}</span>
+                                <span class="hx-hint">{{hint}}</span>
+                            </span>
+                            <span class="score {{#if extra}}modified{{/if}}">{{total}}</span>
+                        </a>
+                        <div class="hx-edit-row">
+                            <label><span>{{localize "MM3.Points"}}</span><input type="number" name="system.defense.{{key}}.base" value="{{base}}" /></label>
+                            <span class="carac" data-tooltip="{{carLabel}}"><span>{{carLabel}}</span><b>+{{carac}}</b></span>
+                            <label><span>{{localize "MM3.Divers"}}</span><input type="number" class="misc" name="system.defense.{{key}}.divers" value="{{divers}}" /></label>
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+            </section>
+        </aside>

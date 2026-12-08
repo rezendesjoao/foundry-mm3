@@ -1174,7 +1174,11 @@ Hooks.on('renderChatMessageHTML', (message, element, data) => {
   const isExistBlessure = btnBlessure.length > 0 ? true : false;
   const user = game.user;
 
-  accessibility(null, html)
+  // O cartão usa a cor de destaque (e as fontes) do personagem que rolou.
+  let speaker = null;
+  try { speaker = ChatMessage.implementation.getSpeakerActor(message?.speaker ?? {}); } catch (e) { /* sem orador */ }
+
+  accessibility(speaker ?? null, html)
 
   if(isExist && !user.isGM) {
     html.find('button.btnRoll').each(function() {

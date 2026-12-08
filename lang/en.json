@@ -492,6 +492,245 @@
       "Start":"Updating the Mutants & Masterminds 3E system to version {version}. Please wait until it finishes and do not restart the server.",
       "Done":"Mutants & Masterminds 3E system updated to version {version}."
     },
-    "Modifie":"Includes {value} from powers, advantages, maneuvers or injuries"
+    "Modifie":"Includes {value} from powers, advantages, maneuvers or injuries",
+    "HX":{
+      "Licence":"Hero License",
+      "HeroName":"Hero name",
+      "CivilName":"Civilian identity",
+      "Edit":"Edit",
+      "Delete":"Delete",
+      "NPHint":"Power Level (PL): the cap on your bonuses. Attack + effect and defense + resistance can't exceed 2 × PL.",
+      "HeroPointsHint":"Hero Points: spend one to reroll, shake off a condition or perform a power stunt.",
+      "InjuryHint":"Injuries: each one gives −1 to your Toughness checks until you recover.",
+      "PPHint":"Power Points (PP) spent / available. Click to see where they went.",
+      "PP":{
+        "Left":"PP left",
+        "Over":"PP over the limit!",
+        "Hint":"Each ability rank costs 2 PP; defenses, skills (per 2 ranks) and advantages cost 1 PP; powers have their own cost."
+      },
+      "TABS":{
+        "Combat":"Combat",
+        "Advantages":"Advantages"
+      },
+      "HINTS":{
+        "Label":"Tips",
+        "Toggle":"Turns the newcomer explanations on or off."
+      },
+      "MODE":{
+        "Edit":"Edit",
+        "Play":"Play",
+        "Hint":"Edit shows the build fields (points, ranks, bonuses). Play hides them and keeps the sheet clean for the session."
+      },
+      "ABILITY":{
+        "Intro":"Click to roll d20 + value.",
+        "force":"melee damage and raw strength",
+        "endurance":"health and grit; base of Fortitude and Toughness",
+        "agilite":"reflexes; base of Dodge and Initiative",
+        "dexterite":"precision and aim; ranged attacks",
+        "combativite":"close combat; base of Parry",
+        "intelligence":"reasoning, memory and knowledge",
+        "sensibilite":"attention and intuition; base of Will",
+        "presence":"charisma and force of personality"
+      },
+      "DEFENSE":{
+        "Intro":"Dodge and Parry keep you from being hit; you roll the others to withstand an effect.",
+        "esquive":"avoids ranged and area attacks",
+        "parade":"blocks close attacks",
+        "vigueur":"resists poison, disease and effects on the body",
+        "robustesse":"withstands damage when you're hit",
+        "volonte":"resists effects on the mind",
+        "DC":"attackers need {dc} or more on their attack check"
+      },
+      "SKILL":{
+        "acrobaties":"balance, leaps and flips",
+        "athletisme":"running, swimming, climbing and jumping",
+        "duperie":"lying, bluffing and feinting",
+        "perspicacite":"spotting lies and intentions",
+        "intimidation":"scaring and coercing",
+        "investigation":"finding clues and analyzing scenes",
+        "perception":"noticing things with your senses",
+        "persuasion":"convincing and negotiating",
+        "habilete":"sleight of hand and pickpocketing",
+        "discretion":"hiding and moving quietly",
+        "technologie":"operating and fixing devices",
+        "soins":"first aid and medicine",
+        "vehicules":"piloting and driving",
+        "combatcontact":"attack bonus with a close strike or weapon",
+        "combatdistance":"attack bonus with a ranged shot or weapon",
+        "expertise":"knowledge of a specific field"
+      },
+      "SKILLS":{
+        "Intro":"Total = ability + ranks. Click the name to roll d20 + total. Faded ones have no ranks.",
+        "EmptyGroup":"None yet: use + to add one."
+      },
+      "TYPE":{
+        "attaque":"hurts or hinders a target",
+        "defense":"protects you",
+        "mouvement":"takes you from place to place",
+        "generaux":"assorted effects",
+        "sensoriels":"enhances or grants senses",
+        "controle":"changes the environment, objects or people"
+      },
+      "ACTION":{
+        "simple":"uses your main action this turn",
+        "mouvement":"uses your move action",
+        "libre":"quick: doesn't use your action",
+        "reaction":"happens in response to something, even off your turn",
+        "aucune":"needs no action: it just works"
+      },
+      "RANGE":{
+        "personnelle":"only works on you",
+        "contact":"you must reach or touch the target",
+        "distance":"hits faraway targets; the farther, the harder",
+        "perception":"hits any target you can perceive, no attack check",
+        "rang":"distance depends on the rank"
+      },
+      "DURATION":{
+        "instantane":"happens once and it's over",
+        "concentration":"lasts while you spend a standard action each turn",
+        "prolonge":"lasts while you spend a free action each turn",
+        "continu":"stays on until you turn it off",
+        "permanent":"always on; can't be turned off"
+      },
+      "POWER":{
+        "Intro":"Each power is an effect with a rank (the big number): the higher, the stronger. Open a card to see how it works, what improves it, what limits it and what it cost.",
+        "KeyAction":"what it takes in your turn",
+        "KeyRange":"how far it reaches",
+        "KeyDuration":"how long it lasts",
+        "KeyRank":"how strong it is",
+        "How":"How it works",
+        "Cost":"Cost",
+        "Rank":"Rank",
+        "PerRank":"{cost} PP per rank",
+        "RanksPer":"1 PP per {n} ranks,",
+        "Ranks":"× {rank} ranks",
+        "Fixed":"{value} flat",
+        "AltCost":"Alternate Effect: costs only 1 PP (alone it would cost {cost})",
+        "DynCost":"Dynamic Effect: costs 2 PP (alone it would cost {cost})",
+        "Extras":"Extras — improve the power",
+        "Flaws":"Flaws — limit the power",
+        "DescriptorsHint":"Descriptors tell where a power comes from and what it's made of (fire, magic, mutation...). They matter for weaknesses and immunities.",
+        "Alt":"swaps places with the main power: only one works at a time, and switching is a free action.",
+        "Dyn":"you can split ranks among the array's dynamic effects at the same time.",
+        "Array":"Array: one effect works at a time. Switching effects is a free action, once per turn.",
+        "Linked":"Linked effects: they always work together, at the same time.",
+        "Active":"On",
+        "Inactive":"Off",
+        "ActivateHint":"Turns this power's automatic bonuses on the sheet on or off.",
+        "UsedBy":"Used in attack",
+        "Empty":"No powers yet. Drag one from a compendium or create a new one."
+      },
+      "ATTACK":{
+        "Intro":"Click Roll: d20 + attack bonus against the target's defense. On a hit, the target rolls its resistance against the DC shown.",
+        "Roll":"Roll",
+        "RollHint":"Rolls the attack. With targets marked on the map, the sheet compares it to their defense.",
+        "ToHit":"To hit",
+        "VsDefense":"vs {defense}",
+        "Auto":"Hits automatically",
+        "AutoHint":"no attack check",
+        "Resist":"Target resists with",
+        "ResistShort":"resists with",
+        "Area":"Area attack: hits everyone in the area with no attack check; anyone who passes a Dodge check takes half.",
+        "AreaShort":"Area",
+        "AreaDodge":"Dodge for half:",
+        "Crit":"Critical: roll {crit} or more on the die",
+        "Empty":"No attacks yet. Add one and link it to a power or skill.",
+        "KIND":{
+          "dmg":"Damage",
+          "affliction":"Affliction",
+          "both":"Damage + Affliction",
+          "other":"Effect"
+        }
+      },
+      "INIT":{
+        "Short":"sets the turn order",
+        "Hint":"Initiative: d20 + this value at the start of combat; highest acts first."
+      },
+      "SPEED":{
+        "Hint":"Mark the movement in use. Distance per round comes from the rank.",
+        "Select":"Use this movement"
+      },
+      "MANEUVERS":{
+        "Hint":"Before attacking, trade bonuses between attack, defense and effect. Reset everything with the undo button.",
+        "attaqueoutrance":"more attack, less defense",
+        "attaquedefensive":"less attack, more defense",
+        "attaqueprecision":"more attack, less effect",
+        "attaquepuissance":"less attack, more effect"
+      },
+      "CONDITIONS":"Note conditions (dazed, prone...) and scene reminders.",
+      "ADV":{
+        "Intro":"Advantages are special talents and tricks. Each rank costs 1 PP.",
+        "EqIntro":"Equipment uses equipment points: each rank of the Equipment advantage grants 5.",
+        "Empty":"No advantages yet.",
+        "EqEmpty":"No equipment yet."
+      },
+      "EDITOR":{
+        "EffectPlaceholder":"Effect summary (e.g. Damage 10, Area)",
+        "EffectsTab":"Bonuses the sheet applies by itself while this item is on",
+        "Kind":"Effect kind",
+        "SPECIAL":{
+          "standard":"A regular power that counts its full cost.",
+          "alternatif":"Swaps places with another power in the array. Costs only 1 PP.",
+          "dynamique":"Shares ranks with other effects at the same time. Costs 2 PP."
+        },
+        "HowIntro":"Choose how the power is used. The explanation under each field follows your choice.",
+        "TermRank":"ranks",
+        "PerRank":"PP per rank",
+        "PerRanks":"PP per {n} ranks",
+        "TermFixed":"flat",
+        "RankHint":"how strong the effect is",
+        "BaseHint":"the effect's cost in the book (e.g. Damage 1, Flight 2, Affliction 1)",
+        "ModRankHint":"per-rank extras minus per-rank flaws",
+        "MiscHint":"flat PP adjustment, if needed",
+        "ModFixedHint":"flat extras and flaws",
+        "DescriptionHint":"What shows on the power's card in the sheet.",
+        "DetailsHint":"Extra rules, tables and notes.",
+        "ExtrasHint":"Extras improve the power and raise its cost: per rank (added to every rank) or flat (added once).",
+        "FlawsHint":"Flaws limit the power and lower its cost the same way: per rank or flat.",
+        "NoExtras":"No extras. Drag a modifier here or use +.",
+        "NoFlaws":"No flaws. Drag a modifier here or use +.",
+        "EffectsHint":"Automatic bonuses: while the power is on, the sheet adds these values (e.g. +5 Strength). Variants keep different setups to pick from on the sheet.",
+        "TalentRankHint":"Advantage ranks; each one costs 1 PP.",
+        "EquipmentToggleHint":"Mark it if this is the Equipment advantage: each rank grants 5 equipment points.",
+        "EquipmentCostHint":"Cost in equipment points.",
+        "ModifierIntro":"A modifier is a ready-made extra or flaw to drag into a power.",
+        "ModifierCostHint":"Per rank: changes the cost of every rank. Flat: adds or removes it once."
+      },
+      "VEHICLE":{
+        "Tagline":"Strength, Defense and Toughness come from its size",
+        "Traits":"Traits",
+        "Intro":"Click to roll. The base comes from size; add the ranks you bought.",
+        "force":"how much it carries and the damage in a crash",
+        "vitesse":"movement rank",
+        "defense":"how hard the vehicle is to hit",
+        "robustesse":"withstands damage",
+        "BaseHint":"value granted by size",
+        "SizeHint":"Size sets the characteristics' base and part of the cost.",
+        "CostHint":"Total cost in PP. Click to see the parts.",
+        "CostOpen":"see the parts",
+        "Features":"Special features (armor, systems, compartments). Each costs 1 PP."
+      },
+      "QG":{
+        "Tagline":"The team's base of operations",
+        "Base":"Structure",
+        "Intro":"The structure says how much the headquarters can take and how much room it has.",
+        "robustesse":"how tough the walls and doors are",
+        "SizeHint":"Size: how much room the headquarters has.",
+        "Features":"Headquarters features (lab, infirmary, garage...). Each costs 1 PP."
+      },
+      "CHAT":{
+        "Target":"Target",
+        "Resist":"Target resists with",
+        "Details":"click to see the dice",
+        "Effect":"Effect",
+        "Notes":"Notes",
+        "Rank":"Rank"
+      },
+      "PROFILE":{
+        "Analysis":"Hero Analysis",
+        "AnalysisHint":"The eight abilities in one chart: the farther from the center, the higher.",
+        "Complications":"Complications are the hero's troubles (secrets, rivals, weaknesses). When they get in the way, you earn Hero Points."
+      }
+    }
   }
 }

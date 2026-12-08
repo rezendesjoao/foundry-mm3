@@ -1,5 +1,6 @@
 import { accessibility } from "../helpers/common.mjs";
 import { initFolds } from "../helpers/ui.mjs";
+import { readModes, activateModes } from "../helpers/hero.mjs";
 
 const { ItemSheet } = foundry.appv1.sheets;
 
@@ -14,6 +15,7 @@ export class MM3ItemSheet extends ItemSheet {
     const context = super.getData();
 
     context.systemData = context.data.system;
+    context.hx = readModes(this.item, this.isEditable, {alwaysEdit: true});
 
     return context;
   }
@@ -24,6 +26,7 @@ export class MM3ItemSheet extends ItemSheet {
 
     initFolds(this, html);
     accessibility(this.item, html);
+    activateModes(html, this.item);
   }
 
   /**

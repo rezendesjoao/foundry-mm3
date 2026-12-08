@@ -1,0 +1,102 @@
+<div class="tab competences hx-tab" data-group="primary" data-tab="competences">
+    <section class="hx-panel comp">
+        <h3 class="hx-title">
+            <span>{{localize "MM3.Competences"}}</span>
+            <b class="count">{{systemData.pp.competences}} {{localize "MM3.PP.Short"}}</b>
+            <span class="grow"></span>
+            <span class="hx-legend hx-edit">
+                <span>{{localize "MM3.Total"}}</span>
+                <span data-tooltip="{{localize "MM3.Rang"}}">{{localize "MM3.Rang-short"}}</span>
+                <span data-tooltip="{{localize "MM3.Autre"}}">{{localize "MM3.Autre-short"}}</span>
+            </span>
+        </h3>
+        <p class="hx-hint lead">{{localize "MM3.HX.SKILLS.Intro"}}</p>
+
+        <div class="mm3-skills hx-skills">
+            {{#each systemData.competence.list as | key comp |}}
+                {{#if key.canAdd}}
+                <div class="hx-skill group">
+                    <div class="group-head">
+                        <span class="txt">
+                            <span class="name">{{key.label}}</span>
+                            {{#if key.hint}}<span class="hx-hint">{{key.hint}}</span>{{/if}}
+                        </span>
+                        <span class="hx-abbr">{{key.carLabel}}</span>
+                        <a class="add hx-add icon" data-type="competence" data-what="{{comp}}" data-tooltip="{{localize "MM3.BTN.Add"}}"><i class="fa-solid fa-plus"></i></a>
+                    </div>
+                    {{#each key.list as | kscomp subcomp |}}
+                    <div class="row sub list {{#if kscomp.untrained}}untrained{{/if}}" data-type="competence" data-comp="{{comp}}" data-sort="{{subcomp}}">
+                        <a class="roll twoRoll draggable" data-what="{{comp}}" data-id="{{subcomp}}" data-type="competence" data-name="{{kscomp.label}}" data-total="{{kscomp.total}}">
+                            <i class="fa-solid fa-dice-d20"></i>
+                            <input type="text" name="system.competence.{{comp}}.list.{{subcomp}}.label" value="{{kscomp.label}}" placeholder="{{localize "MM3.Nom"}}" />
+                        </a>
+                        {{#if kscomp.carCanChange}}
+                        <select class="hx-edit" name="system.competence.{{comp}}.list.{{subcomp}}.car">
+                            {{selectOptions (listcarac) selected=kscomp.car localize=true}}
+                        </select>
+                        <span class="hx-abbr hx-play">{{translate 'caracteristiquesshort' kscomp.car}}</span>
+                        {{else}}
+                        <span class="hx-abbr">{{translate 'caracteristiquesshort' key.car}}</span>
+                        {{/if}}
+                        <span class="score total">{{numberFormat kscomp.total decimals=0 sign=true}}</span>
+                        <input class="hx-edit" type="number" name="system.competence.{{comp}}.list.{{subcomp}}.rang" value="{{kscomp.rang}}" />
+                        <input class="hx-edit misc" type="number" name="system.competence.{{comp}}.list.{{subcomp}}.autre" value="{{kscomp.autre}}" />
+                        <div class="icons">
+                            <i class="fa-solid fa-grip-vertical reorder" data-type="competence" data-comp="{{comp}}" data-sort="{{subcomp}}"></i>
+                            <i class="fa-solid fa-trash delete" data-id="{{subcomp}}" data-type="competence" data-what="{{comp}}"></i>
+                        </div>
+                    </div>
+                    {{else}}
+                    <p class="hx-empty mini">{{localize "MM3.HX.SKILLS.EmptyGroup"}}</p>
+                    {{/each}}
+                </div>
+                {{else}}
+                    {{#if key.new}}
+                    <div class="hx-skill customs">
+                        {{#each key.list as | kscomp subcomp |}}
+                        <div class="row sub custom list {{#if kscomp.untrained}}untrained{{/if}}" data-type="competence" data-comp="{{comp}}" data-sort="{{subcomp}}">
+                            <a class="roll twoRoll draggable" data-what="{{comp}}" data-id="{{subcomp}}" data-type="competence" data-name="{{kscomp.label}}" data-total="{{kscomp.total}}">
+                                <i class="fa-solid fa-dice-d20"></i>
+                                <input type="text" name="system.competence.{{comp}}.list.{{subcomp}}.label" value="{{kscomp.label}}" placeholder="{{localize "MM3.Nom"}}" />
+                            </a>
+                            <select class="hx-edit" name="system.competence.{{comp}}.list.{{subcomp}}.car">
+                                {{selectOptions (listcarac) selected=kscomp.car localize=true}}
+                            </select>
+                            <span class="hx-abbr hx-play">{{translate 'caracteristiquesshort' kscomp.car}}</span>
+                            <span class="score total">{{numberFormat kscomp.total decimals=0 sign=true}}</span>
+                            <input class="hx-edit" type="number" name="system.competence.{{comp}}.list.{{subcomp}}.rang" value="{{kscomp.rang}}" />
+                            <input class="hx-edit misc" type="number" name="system.competence.{{comp}}.list.{{subcomp}}.autre" value="{{kscomp.autre}}" />
+                            <div class="icons">
+                                <i class="fa-solid fa-grip-vertical reorder" data-type="competence" data-comp="{{comp}}" data-sort="{{subcomp}}"></i>
+                                <i class="fa-solid fa-trash delete" data-id="{{subcomp}}" data-type="competence" data-what="{{comp}}"></i>
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                    {{else}}
+                    <div class="hx-skill">
+                        <div class="row list {{#if key.untrained}}untrained{{/if}}">
+                            <a class="roll twoRoll draggable" data-what="{{comp}}" data-type="competence" data-name="{{key.label}}" data-total="{{key.total}}">
+                                <i class="fa-solid fa-dice-d20"></i>
+                                <span class="txt">
+                                    <span class="name">{{key.label}}</span>
+                                    {{#if key.hint}}<span class="hx-hint">{{key.hint}}</span>{{/if}}
+                                </span>
+                            </a>
+                            <span class="hx-abbr">{{key.carLabel}}</span>
+                            <span class="score total">{{numberFormat key.total decimals=0 sign=true}}</span>
+                            <input class="hx-edit" type="number" name="system.competence.{{comp}}.rang" value="{{key.rang}}" />
+                            <input class="hx-edit misc" type="number" name="system.competence.{{comp}}.autre" value="{{key.autre}}" />
+                            <div class="icons"></div>
+                        </div>
+                    </div>
+                    {{/if}}
+                {{/if}}
+            {{/each}}
+        </div>
+
+        <a class="add hx-add wide" data-type="competence" data-what="new">
+            <i class="fa-solid fa-plus"></i>{{localize "MM3.BTN.AddCmp"}}
+        </a>
+    </section>
+</div>

@@ -1,28 +1,29 @@
-<div class="dice-roll mm3-roll">
+<div class="dice-roll mm3-roll hx-chat{{#if isCombat}} is-combat{{/if}}{{#if isCritique}} is-crit{{/if}}{{#if vs}} is-check{{/if}}">
     <div class="dice-result">
         {{#if flavor}}
         <h4 class="dice-total flavor">{{flavor}}</h4>
         {{/if}}
         {{#if tgtName}}
-            <h4 class="dice-total formula tgtName"><i class="fa-solid fa-crosshairs"></i> {{localize "MM3.Cible"}}: {{tgtName}}</h4>
+        <h4 class="dice-total formula tgtName"><i class="fa-solid fa-crosshairs"></i> {{localize "MM3.HX.CHAT.Target"}}: <b>{{tgtName}}</b></h4>
         {{/if}}
-        {{#if formula}}
-            <h4 class="dice-total formula">{{formula}}</h4>
+
+        {{#if (ne result undefined)}}
+        <div class="hx-total" data-tooltip="{{localize "MM3.HX.CHAT.Details"}}">
+            <h4 class="dice-total result">{{result}}</h4>
+            <span class="side">
+                {{#if formula}}<h4 class="dice-total formula">{{formula}}</h4>{{/if}}
+                {{#if isCritique}}<h4 class="dice-total result critique">{{localize "MM3.ROLL.Critique"}}!</h4>{{/if}}
+            </span>
+        </div>
+        {{else}}
+            {{#if formula}}<h4 class="dice-total formula">{{formula}}</h4>{{/if}}
         {{/if}}
         {{#if tooltip}} {{{tooltip}}} {{/if}}
-        {{#if (ne result undefined)}}
-        <h4 class="dice-total result">
-            {{result}}
-        </h4>
-        {{/if}}
-        {{#if isCritique}}
-        <h4 class="dice-total result critique">
-            {{localize "MM3.ROLL.Critique"}}!
-        </h4>
-        {{/if}}
+
         {{#if isCombat}}
             {{#if (ne result undefined)}}
-            <h4 class="dice-total attack {{#if isSuccess}}success{{else}}failure{{/if}}">
+            <h4 class="dice-total attack verdict {{#if isSuccess}}success{{else}}failure{{/if}}">
+                <i class="fa-solid {{#if isSuccess}}fa-burst{{else}}fa-xmark{{/if}}"></i>
                 {{#if isSuccess}}
                     {{localize "MM3.ROLL.AttSuccess"}}
                 {{else}}
@@ -44,17 +45,19 @@
                 </div>
                 {{/if}}
 
+                {{#if btn}}<span class="hx-chat-k">{{localize "MM3.HX.CHAT.Resist"}}</span>{{/if}}
                 {{#each btn as | key dBtn |}}
                     <div class="btn">
                         <button type="button" class="btnRoll" data-type="{{key.typeAtk}}" data-target="{{key.target}}" data-savetype="{{key.saveType}}" data-vs="{{key.vs}}" data-dAtk="{{@root/dataAtk}}" data-dStr="{{@root/dataStr}}">
-                            <i class="fa-solid fa-dice-d20"></i>{{translate 'jetdefenses' key.saveType}}
+                            <i class="fa-solid fa-dice-d20"></i>{{translate 'jetdefenses' key.saveType}}<b class="dc">{{localize "MM3.ROLL.DD"}} {{key.vs}}</b>
                         </button>
                     </div>
                 {{/each}}
             {{/if}}
         {{/if}}
         {{#if vs}}
-            <h4 class="dice-total attack {{#if isSuccess}}success{{else}}failure{{/if}}">
+            <h4 class="dice-total attack verdict {{#if isSuccess}}success{{else}}failure{{/if}}">
+                <i class="fa-solid {{#if isSuccess}}fa-check{{else}}fa-xmark{{/if}}"></i>
                 {{#if isSuccess}}
                     {{localize "MM3.ROLL.Success"}}
                 {{else}}
@@ -71,26 +74,28 @@
                 {{singularOrPlural resultMarge successOrFail}}: {{resultMarge}}
             </h4>
             {{/if}}
+            {{#if btn}}<span class="hx-chat-k">{{localize "MM3.HX.CHAT.Resist"}}</span>{{/if}}
             {{#each btn as | key dBtn |}}
                 <div class="btn">
                     <button type="button" class="btnRoll" data-type="{{key.typeAtk}}" data-target="{{key.target}}" data-savetype="{{key.saveType}}" data-vs="{{key.vs}}" data-dAtk="{{@root/dataAtk}}" data-dStr="{{@root/dataStr}}">
-                        <i class="fa-solid fa-dice-d20"></i>{{translate 'jetdefenses' key.saveType}}
+                        <i class="fa-solid fa-dice-d20"></i>{{translate 'jetdefenses' key.saveType}}<b class="dc">{{localize "MM3.ROLL.DD"}} {{key.vs}}</b>
                     </button>
                 </div>
             {{/each}}
         {{/if}}
         {{#if saves}}
             <div class="mm3-saves">
+                <span class="hx-chat-k">{{localize "MM3.HX.CHAT.Resist"}}</span>
                 {{#if area}}
-                <span class="save">
-                    <span class="k">{{localize "MM3.ROLL.Effetzone"}} · {{localize "MM3.DEFENSE.DDEsquive"}}</span>
-                    <b>{{area.dc}}</b>
+                <span class="save area">
+                    <span class="k"><i class="fa-solid fa-burst"></i>{{localize "MM3.ROLL.Effetzone"}} · {{localize "MM3.DEFENSE.Esquive"}}</span>
+                    <b>{{localize "MM3.ROLL.DD"}} {{area.dc}}</b>
                 </span>
                 {{/if}}
                 {{#each saves}}
                 <span class="save">
-                    <span class="k">{{localize "MM3.ROLL.DD"}} {{label}}</span>
-                    <b>{{dc}}</b>
+                    <span class="k"><i class="fa-solid fa-shield-halved"></i>{{label}}</span>
+                    <b>{{localize "MM3.ROLL.DD"}} {{dc}}</b>
                 </span>
                 {{/each}}
             </div>

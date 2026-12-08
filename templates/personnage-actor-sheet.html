@@ -1,62 +1,27 @@
-<form class="{{cssClass}} mm3-layout" autocomplete="off">
-{{> systems/mutants-and-masterminds-3e/templates/parts/sidebar.html}}
+<form class="{{cssClass}} hx {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
+{{> systems/mutants-and-masterminds-3e/templates/hero/banner.html}}
 
-    <div class="mm3-main">
-        <header class="sheet-header">
-            <div class="names">
-                <input name="name" class="hero" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Hero"}}" />
-                <div class="identity">
-                    <input name="system.identite.name" class="identite" type="text" value="{{systemData.identite.name}}" placeholder="{{localize "MM3.Identite"}}" />
-                    {{#if systemData.identite.secret}}
-                    <span class="switchIdentite mm3-chip" data-value="true" data-tooltip="{{localize "MM3.TYPEIDENTITE.CliquePublique"}}">
-                        <i class="fa-solid fa-user-secret"></i>{{localize "MM3.TYPEIDENTITE.Secrete"}}
-                    </span>
-                    {{else}}
-                    <span class="switchIdentite mm3-chip" data-value="false" data-tooltip="{{localize "MM3.TYPEIDENTITE.CliqueSecrete"}}">
-                        <i class="fa-solid fa-user"></i>{{localize "MM3.TYPEIDENTITE.Publique"}}
-                    </span>
-                    {{/if}}
-                </div>
-            </div>
-            <div class="mm3-trackers">
-                <label class="mm3-tracker">
-                    <input type="number" name="system.heroisme" value="{{systemData.heroisme}}" min="0" />
-                    <span>{{localize "MM3.Heroisme"}}</span>
-                </label>
-                {{#if systemData.stackeddmg}}
-                <div class="mm3-tracker double">
-                    <div class="pair">
-                        <input type="number" name="system.blessure" value="{{systemData.blessure}}" min="0" data-tooltip="{{localize "MM3.BlessuresL"}}" />
-                        <span class="sep">/</span>
-                        <input type="number" name="system.blessureNL" value="{{systemData.blessureNL}}" min="0" data-tooltip="{{localize "MM3.BlessuresNL"}}" />
-                    </div>
-                    <span>{{localize "MM3.BlessuresStacked"}}</span>
-                </div>
-                {{else}}
-                <label class="mm3-tracker">
-                    <input type="number" name="system.blessure" value="{{systemData.blessure}}" min="0" />
-                    <span>{{localize "MM3.Blessures"}}</span>
-                </label>
-                {{/if}}
-            </div>
-        </header>
+    <div class="hx-body">
+{{> systems/mutants-and-masterminds-3e/templates/hero/side.html}}
 
-        <nav class="sheet-tabs tabs" data-group="primary">
-            <a class="item" data-tab="caracteristiques">{{localize "MM3.TABS.Principal"}}</a>
-            <a class="item" data-tab="pouvoirs">{{localize "MM3.Pouvoirs"}}<span class="badge">{{counts.pouvoirs}}</span></a>
-            <a class="item" data-tab="talents">{{localize "MM3.TABS.TalentsEquipements"}}<span class="badge">{{counts.talents}}</span></a>
-            <a class="item" data-tab="informations">{{localize "MM3.TABS.Profil"}}</a>
-            <a class="item" data-tab="options">{{localize "MM3.TABS.Options"}}</a>
-            <span class="grow"></span>
-            <i class="fa-regular fa-circle-question mm3-help" data-tooltip-html="{{#if (hasOptShift)}}<p>{{localize "MM3.ASTUCE.Shift"}}</p>{{/if}}<p>{{localize "MM3.ASTUCE.Alt"}}</p>" data-tooltip-direction="LEFT"></i>
-        </nav>
+        <div class="hx-main">
+            <nav class="sheet-tabs tabs hx-tabs" data-group="primary">
+                <a class="item" data-tab="caracteristiques"><i class="fa-solid fa-hand-fist"></i><span>{{localize "MM3.HX.TABS.Combat"}}</span></a>
+                <a class="item" data-tab="competences"><i class="fa-solid fa-list-check"></i><span>{{localize "MM3.Competences"}}</span></a>
+                <a class="item" data-tab="pouvoirs"><i class="fa-solid fa-bolt"></i><span>{{localize "MM3.Pouvoirs"}}</span><b class="badge">{{counts.pouvoirs}}</b></a>
+                <a class="item" data-tab="talents" data-tooltip="{{localize "MM3.TABS.TalentsEquipements"}}"><i class="fa-solid fa-star"></i><span>{{localize "MM3.HX.TABS.Advantages"}}</span><b class="badge">{{counts.talents}}</b></a>
+                <a class="item" data-tab="informations"><i class="fa-solid fa-id-card"></i><span>{{localize "MM3.TABS.Profil"}}</span></a>
+                <a class="item icon-only" data-tab="options" data-tooltip="{{localize "MM3.TABS.Options"}}" aria-label="{{localize "MM3.TABS.Options"}}"><i class="fa-solid fa-gear"></i></a>
+            </nav>
 
-        <section class="sheet-body">
-{{> systems/mutants-and-masterminds-3e/templates/parts/caracteristiques.html}}
-{{> systems/mutants-and-masterminds-3e/templates/parts/pouvoirs.html}}
-{{> systems/mutants-and-masterminds-3e/templates/parts/talents.html}}
-{{> systems/mutants-and-masterminds-3e/templates/parts/informations.html}}
+            <section class="sheet-body">
+{{> systems/mutants-and-masterminds-3e/templates/hero/combate.html}}
+{{> systems/mutants-and-masterminds-3e/templates/hero/pericias.html}}
+{{> systems/mutants-and-masterminds-3e/templates/hero/poderes.html}}
+{{> systems/mutants-and-masterminds-3e/templates/hero/vantagens.html}}
+{{> systems/mutants-and-masterminds-3e/templates/hero/perfil.html}}
 {{> systems/mutants-and-masterminds-3e/templates/parts/options.html}}
-        </section>
+            </section>
+        </div>
     </div>
 </form>

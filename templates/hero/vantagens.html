@@ -1,0 +1,78 @@
+<div class="tab talents hx-tab" data-group="primary" data-tab="talents" data-fold-scope>
+    <section class="lTalents item-list hx-panel">
+        <div class="hx-toolbar">
+            <h3 class="hx-title">
+                <span>{{localize "MM3.Talents"}}</span>
+                <b class="count">{{systemData.pp.talents}} {{localize "MM3.PP.Short"}}</b>
+            </h3>
+            <span class="grow"></span>
+            <a class="hx-btn ghost openAll" data-fold-all="open"><i class="fa-solid fa-angles-down"></i>{{localize "MM3.SPECIAL.DeplierTout"}}</a>
+            <a class="hx-btn ghost closeAll" data-fold-all="close"><i class="fa-solid fa-angles-up"></i>{{localize "MM3.SPECIAL.ReplierTout"}}</a>
+        </div>
+        <p class="hx-hint lead">{{localize "MM3.HX.ADV.Intro"}}</p>
+
+        <div class="mm3-talents hx-cards">
+            {{#each actor.talents as | key pwr |}}
+            <div class="talent summary item hx-card" data-item-id="{{key._id}}">
+                <details data-fold="tal-{{key._id}}">
+                    <summary>
+                        <i class="fa-solid fa-star ic"></i>
+                        <span class="txt">
+                            <span class="name">{{key.name}}</span>
+                            {{#if key.hxPreview}}<span class="preview">{{key.hxPreview}}</span>{{/if}}
+                        </span>
+                        {{#if (gt key.system.rang 1)}}<span class="rank" data-tooltip="{{localize "MM3.Rang"}}">{{key.system.rang}}</span>{{/if}}
+                        <span class="icons">
+                            <a class="sendInfos" data-tooltip="{{localize "MM3.BTN.Chat"}}"><i class="fa-solid fa-comment"></i></a>
+                            <i class="fa-solid fa-pen-to-square item-edit" data-tooltip="{{localize "MM3.HX.Edit"}}"></i>
+                            <i class="fa-solid fa-trash item-delete" data-tooltip="{{localize "MM3.HX.Delete"}}"></i>
+                        </span>
+                    </summary>
+                    <div class="text mm3-prose">{{{key.system.description}}}</div>
+                </details>
+            </div>
+            {{else}}
+            <p class="hx-empty"><i class="fa-solid fa-star"></i>{{localize "MM3.HX.ADV.Empty"}}</p>
+            {{/each}}
+        </div>
+
+        <a class="item-create hx-add wide" data-type="talent"><i class="fa-solid fa-plus"></i>{{localize "MM3.BTN.AddTl"}}</a>
+    </section>
+
+    <section class="lEquipements item-list hx-panel">
+        <div class="hx-toolbar">
+            <h3 class="hx-title">
+                <span>{{localize "MM3.Equipements"}}</span>
+                <b class="count {{#if (isHigherThan systemData.ptsEquipements.use systemData.ptsEquipements.max)}}over{{/if}}" data-tooltip="{{localize "MM3.Pointsequipementsused"}}">{{systemData.ptsEquipements.use}} / {{systemData.ptsEquipements.max}}</b>
+            </h3>
+        </div>
+        <p class="hx-hint lead">{{localize "MM3.HX.ADV.EqIntro"}}</p>
+
+        <div class="mm3-talents hx-cards">
+            {{#each actor.equipements as | key pwr |}}
+            <div class="talent summary item hx-card eq" data-item-id="{{key._id}}">
+                <details data-fold="eqp-{{key._id}}">
+                    <summary>
+                        <i class="fa-solid fa-toolbox ic"></i>
+                        <span class="txt">
+                            <span class="name">{{key.name}}</span>
+                            {{#if key.hxPreview}}<span class="preview">{{key.hxPreview}}</span>{{/if}}
+                        </span>
+                        <span class="rank" data-tooltip="{{localize "MM3.Cout"}}">{{key.system.cout}}</span>
+                        <span class="icons">
+                            <a class="sendInfos" data-tooltip="{{localize "MM3.BTN.Chat"}}"><i class="fa-solid fa-comment"></i></a>
+                            <i class="fa-solid fa-pen-to-square item-edit" data-tooltip="{{localize "MM3.HX.Edit"}}"></i>
+                            <i class="fa-solid fa-trash item-delete" data-tooltip="{{localize "MM3.HX.Delete"}}"></i>
+                        </span>
+                    </summary>
+                    <div class="text mm3-prose">{{{key.system.description}}}</div>
+                </details>
+            </div>
+            {{else}}
+            <p class="hx-empty"><i class="fa-solid fa-toolbox"></i>{{localize "MM3.HX.ADV.EqEmpty"}}</p>
+            {{/each}}
+        </div>
+
+        <a class="item-create hx-add wide" data-type="equipement"><i class="fa-solid fa-plus"></i>{{localize "MM3.BTN.AddEq"}}</a>
+    </section>
+</div>

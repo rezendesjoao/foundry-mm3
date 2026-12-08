@@ -1,81 +1,121 @@
-<form class="{{cssClass}} mm3-itemsheet {{systemData.special}}" autocomplete="off">
-    <header class="sheet-header">
-        <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
-        <div class="names">
-            <input name="name" class="hero" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" />
-            <input class="systemEffect" name="system.effetsprincipaux" type="text" value="{{systemData.effetsprincipaux}}" placeholder="{{localize "MM3.EffetsPrincipaux"}}" />
+<form class="{{cssClass}} hx hx-item hx-power t-{{hxp.type}} {{systemData.special}} {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
+    <header class="hx-banner compact">
+        <div class="hx-portrait">
+            <div class="frame">
+                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
+            </div>
         </div>
-        <div class="mm3-cost" data-tooltip="{{localize "MM3.Couttotal"}}">
-            <b>{{costShown}}</b>
-            <span>{{localize "MM3.PP.Short"}}</span>
+
+        <div class="hx-id">
+            <div class="hx-kicker">
+                <span class="tag"><i class="fa-solid fa-bolt"></i>{{localize "TYPES.Item.pouvoir"}}</span>
+                <span class="hx-pill type" data-tooltip="{{hxp.typeHint}}"><i class="fa-solid {{hxp.typeIcon}}"></i>{{hxp.typeLabel}}</span>
+                {{#if (isValue systemData.special 'alternatif')}}<span class="hx-tag alt">{{localize "MM3.POUVOIR.Alternatif"}}</span>{{/if}}
+                {{#if (isValue systemData.special 'dynamique')}}<span class="hx-tag dyn">{{localize "MM3.POUVOIR.Dynamique"}}</span>{{/if}}
+            </div>
+            <input name="name" class="hx-name" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
+            <input class="hx-civil systemEffect" name="system.effetsprincipaux" type="text" value="{{systemData.effetsprincipaux}}" placeholder="{{localize "MM3.HX.EDITOR.EffectPlaceholder"}}" />
+        </div>
+
+        <div class="hx-badges">
+            <span class="hx-rankbadge" data-tooltip="{{localize "MM3.Rang"}}">
+                <small>{{localize "MM3.HX.POWER.Rank"}}</small>
+                <b>{{systemData.cout.rang}}</b>
+            </span>
+            <span class="hx-costbox" data-tooltip="{{hxp.costLine}}">
+                <b>{{costShown}}</b>
+                <small>{{localize "MM3.PP.Short"}}</small>
+            </span>
+        </div>
+
+        <div class="hx-tools">
+            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+            </a>
         </div>
     </header>
 
-    <nav class="sheet-tabs tabs" data-group="primary">
-        <a class="item" data-tab="pouvoirs">{{localize "TYPES.Item.pouvoir"}}</a>
-        <a class="item" data-tab="effects">{{localize "MM3.TABS.Modificateurs"}}</a>
+    <nav class="sheet-tabs tabs hx-tabs" data-group="primary">
+        <a class="item" data-tab="pouvoirs"><i class="fa-solid fa-bolt"></i><span>{{localize "TYPES.Item.pouvoir"}}</span></a>
+        <a class="item" data-tab="effects" data-tooltip="{{localize "MM3.HX.EDITOR.EffectsTab"}}"><i class="fa-solid fa-wand-magic-sparkles"></i><span>{{localize "MM3.TABS.Modificateurs"}}</span></a>
     </nav>
 
     <section class="sheet-body">
-        <div class="tab pouvoirs" data-group="primary" data-tab="pouvoirs">
-            <div class="mm3-cols power">
-                <div class="col">
-                    <div class="mm3-block">
-                        <div class="special mm3-segmented">
-                            <a class="special {{#if (isValue systemData.special 'standard')}}selected{{else}}unselected{{/if}}" data-type="standard">
-                                {{localize "MM3.POUVOIR.Standard"}}
-                            </a>
-                            <a class="special {{#if (isValue systemData.special 'alternatif')}}selected{{else}}unselected{{/if}}" data-type="alternatif">
-                                {{localize "MM3.POUVOIR.Alternatif"}}
-                            </a>
-                            <a class="special {{#if (isValue systemData.special 'dynamique')}}selected{{else}}unselected{{/if}}" data-type="dynamique">
-                                {{localize "MM3.POUVOIR.Dynamique"}}
-                            </a>
-                        </div>
-                    </div>
+        <div class="tab pouvoirs hx-tab" data-group="primary" data-tab="pouvoirs">
+            <section class="hx-panel hx-special">
+                <h3 class="hx-title"><span>{{localize "MM3.HX.EDITOR.Kind"}}</span></h3>
+                <div class="special hx-choice">
+                    {{#each hxp.special as | sp |}}
+                    <a class="special {{#if sp.selected}}selected{{else}}unselected{{/if}}" data-type="{{sp.key}}">
+                        <i class="fa-solid {{sp.icon}}"></i>
+                        <span class="txt">
+                            <b>{{sp.label}}</b>
+                            <span class="hx-hint">{{sp.hint}}</span>
+                        </span>
+                    </a>
+                    {{/each}}
+                </div>
+            </section>
 
-                    <div class="mm3-block">
-                        <div class="mm3-fields data">
-                            <label>
-                                <span>{{localize "MM3.Type"}}</span>
-                                <select name="system.type">
-                                    {{selectOptions systemData.listTypes selected=systemData.type localize=true}}
-                                </select>
-                            </label>
-                            <label>
-                                <span>{{localize "MM3.POUVOIR.ACTION.Label"}}</span>
-                                <select name="system.action">
-                                    {{selectOptions systemData.listActions selected=systemData.action localize=true}}
-                                </select>
-                            </label>
-                            <label>
-                                <span>{{localize "MM3.POUVOIR.PORTEE.Label"}}</span>
-                                <select name="system.portee">
-                                    {{selectOptions systemData.listPortees selected=systemData.portee localize=true}}
-                                </select>
-                            </label>
-                            <label>
-                                <span>{{localize "MM3.POUVOIR.DUREE.Label"}}</span>
-                                <select name="system.duree" class="duration">
-                                    {{selectOptions systemData.listDurees selected=systemData.duree localize=true}}
-                                </select>
-                            </label>
-                        </div>
-                    </div>
+            <div class="hx-cols power">
+                <div class="hx-stack">
+                    <section class="hx-panel hx-howedit">
+                        <h3 class="hx-title"><span>{{localize "MM3.HX.POWER.How"}}</span></h3>
+                        <p class="hx-hint lead">{{localize "MM3.HX.EDITOR.HowIntro"}}</p>
+                        <label class="hx-field">
+                            <span class="k"><i class="fa-solid {{hxp.typeIcon}}"></i>{{localize "MM3.Type"}}</span>
+                            <select name="system.type">
+                                {{selectOptions systemData.listTypes selected=systemData.type localize=true}}
+                            </select>
+                            <span class="hx-hint">{{hxp.typeHint}}</span>
+                        </label>
+                        <label class="hx-field">
+                            <span class="k"><i class="fa-solid {{hxp.action.icon}}"></i>{{localize "MM3.POUVOIR.ACTION.Label"}}</span>
+                            <select name="system.action">
+                                {{selectOptions systemData.listActions selected=systemData.action localize=true}}
+                            </select>
+                            <span class="hx-hint">{{hxp.action.hint}}</span>
+                        </label>
+                        <label class="hx-field">
+                            <span class="k"><i class="fa-solid {{hxp.range.icon}}"></i>{{localize "MM3.POUVOIR.PORTEE.Label"}}</span>
+                            <select name="system.portee">
+                                {{selectOptions systemData.listPortees selected=systemData.portee localize=true}}
+                            </select>
+                            <span class="hx-hint">{{hxp.range.hint}}</span>
+                        </label>
+                        <label class="hx-field">
+                            <span class="k"><i class="fa-solid {{hxp.duration.icon}}"></i>{{localize "MM3.POUVOIR.DUREE.Label"}}</span>
+                            <select name="system.duree" class="duration">
+                                {{selectOptions systemData.listDurees selected=systemData.duree localize=true}}
+                            </select>
+                            <span class="hx-hint">{{hxp.duration.hint}}</span>
+                        </label>
+                    </section>
 
-                    <div class="mm3-block cout">
-                        <h3 class="mm3-title">{{localize "MM3.Cout"}}</h3>
-                        <div class="mm3-costgrid">
+                    <section class="hx-panel cout hx-costpanel">
+                        <h3 class="hx-title"><span>{{localize "MM3.Cout"}}</span></h3>
+
+                        <div class="hx-formula" data-tooltip="{{hxp.costLine}}">
+                            <span class="term"><b>{{systemData.cout.rang}}</b><small>{{localize "MM3.HX.EDITOR.TermRank"}}</small></span>
+                            <span class="op">×</span>
+                            <span class="term"><b>{{hxp.perRank}}</b><small>{{hxp.perRankLabel}}</small></span>
+                            <span class="op">+</span>
+                            <span class="term"><b>{{hxp.fixed}}</b><small>{{localize "MM3.HX.EDITOR.TermFixed"}}</small></span>
+                            <span class="op">=</span>
+                            <span class="term total"><b>{{systemData.cout.totalTheorique}}</b><small>{{localize "MM3.PP.Short"}}</small></span>
+                        </div>
+
+                        <div class="mm3-costgrid hx-costgrid">
                             <label class="line">
-                                <span class="label">{{localize "MM3.Rang"}}</span>
+                                <span class="label">{{localize "MM3.Rang"}}<em class="hx-hint">{{localize "MM3.HX.EDITOR.RankHint"}}</em></span>
                                 <input type="number" name="system.cout.rang" value="{{systemData.cout.rang}}" />
                             </label>
                             <label class="line">
-                                <span class="label">{{localize "MM3.PPParrang"}} ({{localize "MM3.Base"}})</span>
+                                <span class="label">{{localize "MM3.PPParrang"}} ({{localize "MM3.Base"}})<em class="hx-hint">{{localize "MM3.HX.EDITOR.BaseHint"}}</em></span>
                                 <input type="number" name="system.cout.parrang" value="{{systemData.cout.parrang}}" />
                             </label>
                             <div class="line">
-                                <span class="label">{{localize "MM3.Extras"}} / {{localize "MM3.Defauts"}} ({{localize "MM3.Parrang"}})</span>
+                                <span class="label">{{localize "MM3.Extras"}} / {{localize "MM3.Defauts"}} ({{localize "MM3.Parrang"}})<em class="hx-hint">{{localize "MM3.HX.EDITOR.ModRankHint"}}</em></span>
                                 <span class="score">{{numberFormat systemData.cout.modrang decimals=0 sign=true}}</span>
                             </div>
                             <div class="line strong">
@@ -83,11 +123,11 @@
                                 <span class="score">{{systemData.cout.parrangtotal}}</span>
                             </div>
                             <label class="line">
-                                <span class="label">{{localize "MM3.Divers"}}</span>
+                                <span class="label">{{localize "MM3.Divers"}}<em class="hx-hint">{{localize "MM3.HX.EDITOR.MiscHint"}}</em></span>
                                 <input type="number" name="system.cout.divers" value="{{systemData.cout.divers}}" />
                             </label>
                             <div class="line">
-                                <span class="label">{{localize "MM3.Extras"}} / {{localize "MM3.Defauts"}} ({{localize "MM3.Fixe"}})</span>
+                                <span class="label">{{localize "MM3.Extras"}} / {{localize "MM3.Defauts"}} ({{localize "MM3.Fixe"}})<em class="hx-hint">{{localize "MM3.HX.EDITOR.ModFixedHint"}}</em></span>
                                 <span class="score">{{numberFormat systemData.cout.modfixe decimals=0 sign=true}}</span>
                             </div>
 
@@ -120,17 +160,19 @@
                             </div>
                             {{/if}}
                         </div>
-                    </div>
+                        {{#if hxp.costNote}}<p class="hx-note">{{hxp.costNote}}</p>{{/if}}
+                    </section>
                 </div>
 
-                <div class="col">
-                    <div class="mm3-block descripteurs">
-                        <h3 class="mm3-title">
-                            {{localize "MM3.POUVOIR.Descripteurs"}}
+                <div class="hx-stack">
+                    <section class="hx-panel descripteurs">
+                        <h3 class="hx-title">
+                            <span>{{localize "MM3.POUVOIR.Descripteurs"}}</span>
                             <span class="grow"></span>
-                            <a class="add mm3-iconbtn" data-type="descripteurs" data-tooltip="{{localize "MM3.BTN.Add"}}"><i class="fa-solid fa-plus"></i></a>
+                            <a class="add hx-add icon" data-type="descripteurs" data-tooltip="{{localize "MM3.BTN.Add"}}"><i class="fa-solid fa-plus"></i></a>
                         </h3>
-                        <div class="mm3-tags">
+                        <p class="hx-hint lead">{{localize "MM3.HX.POWER.DescriptorsHint"}}</p>
+                        <div class="mm3-tags hx-tags">
                             {{#each systemData.descripteurs as | key desc|}}
                             <div class="tag">
                                 <input type="text" name="system.descripteurs.{{desc}}" value="{{key}}" placeholder="…" />
@@ -138,33 +180,36 @@
                             </div>
                             {{/each}}
                         </div>
-                    </div>
+                    </section>
 
-                    <div class="mm3-block description">
-                        <h3 class="mm3-title">{{localize "MM3.Description"}}</h3>
+                    <section class="hx-panel description">
+                        <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
+                        <p class="hx-hint lead">{{localize "MM3.HX.EDITOR.DescriptionHint"}}</p>
                         {{editor systemData.notes target="system.notes" button=true owner=owner editable=editable}}
-                    </div>
+                    </section>
 
-                    <div class="mm3-block description">
-                        <h3 class="mm3-title">{{localize "MM3.Details"}}</h3>
+                    <section class="hx-panel description">
+                        <h3 class="hx-title"><span>{{localize "MM3.Details"}}</span></h3>
+                        <p class="hx-hint lead">{{localize "MM3.HX.EDITOR.DetailsHint"}}</p>
                         {{editor systemData.effets target="system.effets" button=true owner=owner editable=editable}}
-                    </div>
+                    </section>
                 </div>
             </div>
 
-            <div class="modificateurs mm3-cols even">
-                <div class="extras col">
-                    <h3 class="mm3-title">
-                        {{localize "MM3.Extras"}}
+            <div class="modificateurs hx-cols even hx-modcols">
+                <section class="extras hx-panel hx-modpanel">
+                    <h3 class="hx-title">
+                        <span>{{localize "MM3.Extras"}}</span>
                         <span class="grow"></span>
-                        <i class="fa-solid fa-plus create" data-mod="extras" data-tooltip="{{localize "MM3.BTN.Add"}}"></i>
+                        <i class="fa-solid fa-plus create hx-add icon" data-mod="extras" data-tooltip="{{localize "MM3.BTN.Add"}}"></i>
                     </h3>
+                    <p class="hx-hint lead">{{localize "MM3.HX.EDITOR.ExtrasHint"}}</p>
                     {{#each systemData.extras as | key ext |}}
-                    <details class="mm3-mod" data-fold="extras-{{ext}}" data-type="extras" data-id="{{ext}}">
+                    <details class="mm3-mod hx-moditem" data-fold="extras-{{ext}}" data-type="extras" data-id="{{ext}}">
                         <summary>
                             <i class="fa-solid fa-chevron-right caret"></i>
                             <input name="system.extras.{{ext}}.name" type="text" value="{{key.name}}" placeholder="{{localize "MM3.Nom"}}" />
-                            {{#if key.data.cout.value}}<span class="mm3-chip">+{{key.data.cout.value}}{{#unless key.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</span>{{/if}}
+                            {{#if key.data.cout.value}}<span class="hx-pill">+{{key.data.cout.value}}{{#unless key.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</span>{{/if}}
                             <i class="fa-solid fa-trash delete" data-id="{{ext}}" data-type="extras"></i>
                         </summary>
 
@@ -186,21 +231,24 @@
                             </div>
                         </section>
                     </details>
+                    {{else}}
+                    <p class="hx-empty mini">{{localize "MM3.HX.EDITOR.NoExtras"}}</p>
                     {{/each}}
-                </div>
+                </section>
 
-                <div class="defauts col">
-                    <h3 class="mm3-title">
-                        {{localize "MM3.Defauts"}}
+                <section class="defauts hx-panel hx-modpanel">
+                    <h3 class="hx-title">
+                        <span>{{localize "MM3.Defauts"}}</span>
                         <span class="grow"></span>
-                        <i class="fa-solid fa-plus create" data-mod="defauts" data-tooltip="{{localize "MM3.BTN.Add"}}"></i>
+                        <i class="fa-solid fa-plus create hx-add icon" data-mod="defauts" data-tooltip="{{localize "MM3.BTN.Add"}}"></i>
                     </h3>
+                    <p class="hx-hint lead">{{localize "MM3.HX.EDITOR.FlawsHint"}}</p>
                     {{#each systemData.defauts as | key ext |}}
-                    <details class="mm3-mod" data-fold="defauts-{{ext}}" data-type="defauts" data-id="{{ext}}">
+                    <details class="mm3-mod hx-moditem" data-fold="defauts-{{ext}}" data-type="defauts" data-id="{{ext}}">
                         <summary>
                             <i class="fa-solid fa-chevron-right caret"></i>
                             <input name="system.defauts.{{ext}}.name" type="text" value="{{key.name}}" placeholder="{{localize "MM3.Nom"}}" />
-                            {{#if key.data.cout.value}}<span class="mm3-chip">−{{key.data.cout.value}}{{#unless key.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</span>{{/if}}
+                            {{#if key.data.cout.value}}<span class="hx-pill">−{{key.data.cout.value}}{{#unless key.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</span>{{/if}}
                             <i class="fa-solid fa-trash delete" data-id="{{ext}}" data-type="defauts"></i>
                         </summary>
 
@@ -222,21 +270,26 @@
                             </div>
                         </section>
                     </details>
+                    {{else}}
+                    <p class="hx-empty mini">{{localize "MM3.HX.EDITOR.NoFlaws"}}</p>
                     {{/each}}
-                </div>
+                </section>
             </div>
         </div>
 
-        <div class="tab tabeffects" data-group="primary" data-tab="effects">
-            <div class="mm3-toolbar">
-                <h3 class="mm3-title">{{localize "MM3.EFFECTS.VariantesEffets"}}</h3>
-                <span class="grow"></span>
-                <a type="action" class="btn btnEdit {{#if systemData.edit}}selected{{/if}}">
-                    <i class="fa-solid fa-pen"></i>{{localize 'MM3.BTN.EditMod'}}
-                </a>
-                <i class="fa-solid fa-plus clickable addVMod mm3-iconbtn" data-tooltip="{{localize 'MM3.BTN.AddVMod'}}"></i>
-            </div>
-            {{> systems/mutants-and-masterminds-3e/templates/parts/effects.html}}
+        <div class="tab tabeffects hx-tab" data-group="primary" data-tab="effects">
+            <section class="hx-panel">
+                <div class="hx-toolbar">
+                    <h3 class="hx-title"><span>{{localize "MM3.EFFECTS.VariantesEffets"}}</span></h3>
+                    <span class="grow"></span>
+                    <a type="action" class="btn btnEdit {{#if systemData.edit}}selected{{/if}}">
+                        <i class="fa-solid fa-pen"></i>{{localize 'MM3.BTN.EditMod'}}
+                    </a>
+                    <i class="fa-solid fa-plus clickable addVMod hx-add icon" data-tooltip="{{localize 'MM3.BTN.AddVMod'}}"></i>
+                </div>
+                <p class="hx-hint lead">{{localize "MM3.HX.EDITOR.EffectsHint"}}</p>
+                {{> systems/mutants-and-masterminds-3e/templates/parts/effects.html}}
+            </section>
         </div>
     </section>
 </form>

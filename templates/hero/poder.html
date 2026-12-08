@@ -1,0 +1,147 @@
+<div class="mm3-pwr hx-pwr summary item t-{{pwr.hx.type}} {{pwr.system.special}} {{#if child}}child{{/if}} {{#if pwr.hx.toggles}}{{#unless pwr.system.activate}}off{{/unless}}{{/if}}" data-item-id="{{pwr._id}}">
+    <details data-fold="pwr-{{pwr._id}}">
+        <summary>
+            <span class="ribbon" data-tooltip="{{pwr.hx.typeLabel}}: {{pwr.hx.typeHint}}">
+                <i class="fa-solid {{pwr.hx.typeIcon}}"></i>
+                <span>{{pwr.hx.typeLabel}}</span>
+            </span>
+
+            <span class="main">
+                <span class="line1">
+                    <span class="name">{{pwr.name}}</span>
+                    {{#if (isValue pwr.system.special 'alternatif')}}<span class="hx-tag alt" data-tooltip="{{pwr.hx.specialHint}}">{{localize "MM3.POUVOIR.Alternatif-short"}}</span>{{/if}}
+                    {{#if (isValue pwr.system.special 'dynamique')}}<span class="hx-tag dyn" data-tooltip="{{pwr.hx.specialHint}}">{{localize "MM3.POUVOIR.Dynamique-short"}}</span>{{/if}}
+                </span>
+                {{#if pwr.system.effetsprincipaux}}<span class="effect">{{pwr.system.effetsprincipaux}}</span>{{/if}}
+                <span class="facts">
+                    <span class="fact act" data-tooltip="{{pwr.hx.action.label}} — {{pwr.hx.action.hint}}"><i class="fa-solid {{pwr.hx.action.icon}}"></i>{{pwr.hx.action.label}}</span>
+                    <span class="fact rng" data-tooltip="{{localize "MM3.POUVOIR.PORTEE.Label"}}: {{pwr.hx.range.label}} — {{pwr.hx.range.hint}}"><i class="fa-solid {{pwr.hx.range.icon}}"></i>{{pwr.hx.range.label}}</span>
+                    <span class="fact dur" data-tooltip="{{localize "MM3.POUVOIR.DUREE.Label"}}: {{pwr.hx.duration.label}} — {{pwr.hx.duration.hint}}"><i class="fa-solid {{pwr.hx.duration.icon}}"></i>{{pwr.hx.duration.label}}</span>
+                </span>
+            </span>
+
+            <span class="nums">
+                <span class="rank" data-tooltip="{{localize "MM3.Rang"}}"><small>{{localize "MM3.HX.POWER.Rank"}}</small><b>{{pwr.hx.rank}}</b></span>
+                <span class="cost" data-tooltip="{{pwr.hx.costLine}}{{#if pwr.hx.costNote}} · {{pwr.hx.costNote}}{{/if}}"><b>{{pwr.hx.cost}}</b><small>{{localize "MM3.PP.Short"}}</small></span>
+            </span>
+
+            <span class="actions">
+                {{#if (eq @root.actor.type 'personnage')}}
+                {{#if pwr.hx.toggles}}
+                <a class="btn btnHeader pwrActivate hx-switch {{#if pwr.system.activate}}selected{{/if}}" data-tooltip="{{localize "MM3.HX.POWER.ActivateHint"}}">
+                    <i class="fa-solid fa-power-off"></i>
+                    <span class="on">{{localize "MM3.HX.POWER.Active"}}</span>
+                    <span class="off">{{localize "MM3.HX.POWER.Inactive"}}</span>
+                </a>
+                {{/if}}
+                {{/if}}
+                <a class="rollPwr oneRoll draggable" data-id="{{pwr._id}}" data-type="pouvoir" data-name="{{pwr.name}}" data-tooltip="{{localize "MM3.ROLL.Testeffet"}}"><i class="fa-solid fa-dice-d20"></i></a>
+                <i class="fa-solid fa-pen-to-square item-edit" data-tooltip="{{localize "MM3.HX.Edit"}}"></i>
+                <i class="fa-solid fa-trash item-delete" data-tooltip="{{localize "MM3.HX.Delete"}}"></i>
+                <i class="fa-solid fa-chevron-down caret"></i>
+            </span>
+        </summary>
+
+        <div class="body">
+            <div class="hx-how">
+                <h4><i class="fa-solid fa-circle-info"></i>{{localize "MM3.HX.POWER.How"}}</h4>
+                <ul>
+                    <li><i class="fa-solid {{pwr.hx.typeIcon}}"></i><b>{{pwr.hx.typeLabel}}</b><span>{{pwr.hx.typeHint}}</span></li>
+                    <li><i class="fa-solid {{pwr.hx.action.icon}}"></i><b>{{pwr.hx.action.label}}</b><span>{{pwr.hx.action.hint}}</span></li>
+                    <li><i class="fa-solid {{pwr.hx.range.icon}}"></i><b>{{pwr.hx.range.label}}</b><span>{{pwr.hx.range.hint}}</span></li>
+                    <li><i class="fa-solid {{pwr.hx.duration.icon}}"></i><b>{{pwr.hx.duration.label}}</b><span>{{pwr.hx.duration.hint}}</span></li>
+                    {{#each pwr.hx.attacks as | atk |}}
+                    <li class="atk">
+                        <i class="fa-solid fa-dice-d20"></i>
+                        <b>{{localize "MM3.HX.POWER.UsedBy"}} “{{atk.label}}”</b>
+                        <span>
+                            {{#if atk.toHit}}{{numberFormat atk.toHit decimals=0 sign=true}} {{atk.versus}}{{else}}{{localize "MM3.HX.ATTACK.Auto"}}{{/if}}{{#each atk.saves as | sv |}} · {{localize "MM3.HX.ATTACK.ResistShort"}} {{sv.label}} {{localize "MM3.ROLL.DD"}} {{sv.dc}}{{/each}}
+                        </span>
+                    </li>
+                    {{/each}}
+                    {{#if pwr.hx.specialHint}}<li class="special"><i class="fa-solid fa-shuffle"></i><b>{{#if (isValue pwr.system.special 'alternatif')}}{{localize "MM3.POUVOIR.Alternatif"}}{{else}}{{localize "MM3.POUVOIR.Dynamique"}}{{/if}}</b><span>{{pwr.hx.specialHint}}</span></li>{{/if}}
+                </ul>
+            </div>
+
+            {{#if pwr.hx.hasMods}}
+            <div class="hx-mods">
+                {{#if pwr.hx.hasExtras}}
+                <div class="col extras">
+                    <h4><i class="fa-solid fa-arrow-trend-up"></i>{{localize "MM3.HX.POWER.Extras"}}</h4>
+                    <div class="chips">
+                        {{#each pwr.system.extras as | kExt ext |}}
+                        <span class="hx-mod extra" {{#if kExt.data.description}}data-tooltip-html="{{kExt.data.description}}"{{/if}}>
+                            <i class="fa-solid fa-plus"></i>{{kExt.name}}{{#if kExt.data.cout.value}} <b>+{{kExt.data.cout.value}}{{#unless kExt.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</b>{{/if}}
+                        </span>
+                        {{/each}}
+                    </div>
+                </div>
+                {{/if}}
+                {{#if pwr.hx.hasFlaws}}
+                <div class="col flaws">
+                    <h4><i class="fa-solid fa-arrow-trend-down"></i>{{localize "MM3.HX.POWER.Flaws"}}</h4>
+                    <div class="chips">
+                        {{#each pwr.system.defauts as | kExt ext |}}
+                        <span class="hx-mod flaw" {{#if kExt.data.description}}data-tooltip-html="{{kExt.data.description}}"{{/if}}>
+                            <i class="fa-solid fa-minus"></i>{{kExt.name}}{{#if kExt.data.cout.value}} <b>−{{kExt.data.cout.value}}{{#unless kExt.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</b>{{/if}}
+                        </span>
+                        {{/each}}
+                    </div>
+                </div>
+                {{/if}}
+            </div>
+            {{/if}}
+
+            <div class="hx-cost">
+                <h4><i class="fa-solid fa-coins"></i>{{localize "MM3.HX.POWER.Cost"}}</h4>
+                <span class="formula">{{pwr.hx.costLine}}</span>
+                {{#if pwr.hx.costNote}}<em>{{pwr.hx.costNote}}</em>{{/if}}
+            </div>
+
+            {{#if pwr.hx.hasDescriptors}}
+            <div class="hx-descs">
+                <span class="k" data-tooltip="{{localize "MM3.HX.POWER.DescriptorsHint"}}">{{localize "MM3.POUVOIR.Descripteurs"}}</span>
+                {{#each pwr.system.descripteurs as | kDesc desc |}}
+                <span class="hx-tag outline">{{kDesc}}</span>
+                {{/each}}
+            </div>
+            {{/if}}
+
+            {{#if pwr.system.notes}}
+            <div class="details mm3-prose">{{{pwr.system.notes}}}</div>
+            {{/if}}
+
+            {{#if pwr.system.effets}}
+            <div class="details mm3-prose">{{{pwr.system.effets}}}</div>
+            {{/if}}
+
+            <div class="controls">
+                <label class="control hx-edit">
+                    <span>{{localize "MM3.POUVOIR.LieA"}}</span>
+                    <select class="link" data-cout="{{pwr.mm3.linkCost}}" data-type="{{pwr.system.special}}">
+                        {{selectOptions (listpwr @root.actor.pwrStandard pwr._id) selected=pwr.system.link}}
+                    </select>
+                </label>
+
+                {{#if (eq @root.actor.type 'personnage')}}
+                {{#if pwr.hx.toggles}}
+                <label class="control">
+                    <span>{{localize "MM3.EFFECTS.Variante"}}</span>
+                    <select class="variantepwr">
+                        {{selectOptions pwr.system.listEffectsVariantes selected=pwr.system.effectsVarianteSelected}}
+                    </select>
+                </label>
+                {{/if}}
+                {{/if}}
+
+                {{#if (isValue pwr.system.special 'dynamique')}}
+                <label class="control dyn">
+                    <span>{{localize "MM3.Rang"}} ({{localize "MM3.Max-short"}} {{pwr.system.cout.rangDynMax}})</span>
+                    <input class="rangDyn" type="number" name="system.pwr.{{pwr._id}}.cout.rang" value="{{getPwr @root pwr._id 'rang'}}" min="0" max="{{pwr.system.cout.rangDynMax}}" />
+                    <span class="note">{{localize "MM3.Coutactuel"}}: {{ifThen (gte (getPwr @root pwr._id 'rang') 1) (getPwr @root pwr._id 'actuel') '0'}}</span>
+                </label>
+                {{/if}}
+            </div>
+        </div>
+    </details>
+</div>

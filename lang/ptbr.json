@@ -492,6 +492,245 @@
       "Start":"Atualizando o sistema Mutants & Masterminds 3E para a versão {version}. Aguarde o fim da atualização e não reinicie o servidor.",
       "Done":"Sistema Mutants & Masterminds 3E atualizado para a versão {version}."
     },
-    "Modifie":"Inclui {value} de poderes, vantagens, manobras ou lesões"
+    "Modifie":"Inclui {value} de poderes, vantagens, manobras ou lesões",
+    "HX":{
+      "Licence":"Licença de Herói",
+      "HeroName":"Nome de herói",
+      "CivilName":"Identidade civil",
+      "Edit":"Editar",
+      "Delete":"Excluir",
+      "NPHint":"Nível de Poder (NP): o teto dos seus bônus. Ataque + efeito e defesa + resistência não passam de 2 × NP.",
+      "HeroPointsHint":"Pontos Heroicos: gaste um para rolar de novo, se livrar de uma condição ou fazer uma façanha de poder.",
+      "InjuryHint":"Lesões: cada uma dá −1 nos seus testes de Resistência até você se recuperar.",
+      "PPHint":"Pontos de Poder (PP) gastos / disponíveis. Clique para ver em que foram gastos.",
+      "PP":{
+        "Left":"PP livres",
+        "Over":"PP acima do limite!",
+        "Hint":"Cada graduação de habilidade custa 2 PP; de defesa, perícia (a cada 2) e vantagem, 1 PP; poderes têm custo próprio."
+      },
+      "TABS":{
+        "Combat":"Combate",
+        "Advantages":"Vantagens"
+      },
+      "HINTS":{
+        "Label":"Dicas",
+        "Toggle":"Liga ou desliga as explicações para quem está começando."
+      },
+      "MODE":{
+        "Edit":"Editar",
+        "Play":"Jogar",
+        "Hint":"Editar mostra os campos de montagem (pontos, graduações, bônus). Jogar esconde tudo isso e deixa a ficha limpa para a sessão."
+      },
+      "ABILITY":{
+        "Intro":"Clique para rolar d20 + valor.",
+        "force":"dano corpo a corpo e força bruta",
+        "endurance":"saúde e fôlego; base de Fortitude e Resistência",
+        "agilite":"reflexos; base da Esquiva e da Iniciativa",
+        "dexterite":"precisão e mira; ataques à distância",
+        "combativite":"luta corpo a corpo; base do Aparar",
+        "intelligence":"raciocínio, memória e conhecimento",
+        "sensibilite":"atenção e intuição; base da Vontade",
+        "presence":"carisma e força de personalidade"
+      },
+      "DEFENSE":{
+        "Intro":"Esquiva e Aparar evitam que te acertem; as outras você rola para aguentar o efeito.",
+        "esquive":"desvia de ataques à distância e de área",
+        "parade":"bloqueia ataques corpo a corpo",
+        "vigueur":"resiste a venenos, doenças e efeitos no corpo",
+        "robustesse":"aguenta o dano quando te acertam",
+        "volonte":"resiste a efeitos na mente",
+        "DC":"quem te ataca precisa de {dc} ou mais no teste de ataque"
+      },
+      "SKILL":{
+        "acrobaties":"equilíbrio, saltos e piruetas",
+        "athletisme":"correr, nadar, escalar e saltar",
+        "duperie":"mentir, blefar e fintar",
+        "perspicacite":"perceber mentiras e intenções",
+        "intimidation":"assustar e coagir",
+        "investigation":"procurar pistas e analisar cenas",
+        "perception":"notar coisas com os sentidos",
+        "persuasion":"convencer e negociar",
+        "habilete":"truques com as mãos e furtos",
+        "discretion":"esconder-se e andar sem barulho",
+        "technologie":"operar e consertar aparelhos",
+        "soins":"primeiros socorros e medicina",
+        "vehicules":"pilotar e dirigir",
+        "combatcontact":"bônus de ataque com um golpe ou arma corpo a corpo",
+        "combatdistance":"bônus de ataque com um tiro ou arma à distância",
+        "expertise":"conhecimento de uma área específica"
+      },
+      "SKILLS":{
+        "Intro":"Total = habilidade + graduações. Clique no nome para rolar d20 + total. As apagadas não têm graduação.",
+        "EmptyGroup":"Nenhuma ainda: use o + para adicionar."
+      },
+      "TYPE":{
+        "attaque":"machuca ou atrapalha um alvo",
+        "defense":"protege você",
+        "mouvement":"leva você de um lugar a outro",
+        "generaux":"efeitos variados",
+        "sensoriels":"amplia ou cria sentidos",
+        "controle":"muda o ambiente, objetos ou pessoas"
+      },
+      "ACTION":{
+        "simple":"gasta a ação principal do seu turno",
+        "mouvement":"gasta a sua ação de movimento",
+        "libre":"rapidinho: não gasta a sua ação",
+        "reaction":"acontece em resposta a algo, mesmo fora do seu turno",
+        "aucune":"não precisa de ação: funciona sozinho"
+      },
+      "RANGE":{
+        "personnelle":"só funciona em você",
+        "contact":"precisa alcançar ou tocar o alvo",
+        "distance":"atinge alvos longe; quanto mais longe, mais difícil",
+        "perception":"acerta qualquer alvo que você perceba, sem teste de ataque",
+        "rang":"a distância depende da graduação"
+      },
+      "DURATION":{
+        "instantane":"acontece de uma vez e acaba",
+        "concentration":"dura enquanto você gastar uma ação padrão por turno",
+        "prolonge":"dura enquanto você gastar uma ação livre por turno",
+        "continu":"fica ligado até você desligar",
+        "permanent":"sempre ligado; não dá para desligar"
+      },
+      "POWER":{
+        "Intro":"Cada poder é um efeito com uma graduação (o número grande): quanto maior, mais forte. Abra um cartão para ver como ele funciona, o que o melhora, o que o limita e quanto custou.",
+        "KeyAction":"o que você gasta no turno",
+        "KeyRange":"até onde alcança",
+        "KeyDuration":"quanto tempo dura",
+        "KeyRank":"a força do poder",
+        "How":"Como funciona",
+        "Cost":"Custo",
+        "Rank":"Grad.",
+        "PerRank":"{cost} PP por graduação",
+        "RanksPer":"1 PP a cada {n} graduações,",
+        "Ranks":"× {rank} grad.",
+        "Fixed":"{value} fixo",
+        "AltCost":"Efeito Alternativo: custa só 1 PP (sozinho custaria {cost})",
+        "DynCost":"Efeito Dinâmico: custa 2 PP (sozinho custaria {cost})",
+        "Extras":"Extras — melhoram o poder",
+        "Flaws":"Falhas — limitam o poder",
+        "DescriptorsHint":"Descritores dizem de onde o poder vem e do que é feito (fogo, magia, mutação...). Eles importam para fraquezas e imunidades.",
+        "Alt":"troca de lugar com o poder principal: só um funciona por vez, e trocar é uma ação livre.",
+        "Dyn":"você pode dividir as graduações entre os efeitos dinâmicos do arranjo ao mesmo tempo.",
+        "Array":"Arranjo: um efeito funciona por vez. Trocar de efeito é uma ação livre, uma vez por turno.",
+        "Linked":"Efeitos ligados: funcionam juntos, sempre ao mesmo tempo.",
+        "Active":"Ligado",
+        "Inactive":"Desligado",
+        "ActivateHint":"Liga ou desliga os bônus automáticos deste poder na ficha.",
+        "UsedBy":"Usado no ataque",
+        "Empty":"Nenhum poder ainda. Arraste um do compêndio para cá ou crie um novo."
+      },
+      "ATTACK":{
+        "Intro":"Clique em Rolar: d20 + bônus de ataque contra a defesa do alvo. Se acertar, o alvo rola a resistência contra a CD mostrada.",
+        "Roll":"Rolar",
+        "RollHint":"Rola o ataque. Com alvos marcados no mapa, a ficha já compara com a defesa deles.",
+        "ToHit":"Para acertar",
+        "VsDefense":"contra {defense}",
+        "Auto":"Acerta sozinho",
+        "AutoHint":"sem teste de ataque",
+        "Resist":"O alvo resiste com",
+        "ResistShort":"resiste com",
+        "Area":"Ataque de área: atinge todo mundo na área, sem teste de ataque; quem passar num teste de Esquiva sofre só metade.",
+        "AreaShort":"Área",
+        "AreaDodge":"Esquiva para metade:",
+        "Crit":"Crítico: tirar {crit} ou mais no dado",
+        "Empty":"Nenhum ataque ainda. Adicione um e ligue a um poder ou perícia.",
+        "KIND":{
+          "dmg":"Dano",
+          "affliction":"Aflição",
+          "both":"Dano + Aflição",
+          "other":"Efeito"
+        }
+      },
+      "INIT":{
+        "Short":"define a ordem dos turnos",
+        "Hint":"Iniciativa: d20 + este valor no começo do combate; quem tirar mais age primeiro."
+      },
+      "SPEED":{
+        "Hint":"Marque o movimento em uso. A distância por rodada vem da graduação.",
+        "Select":"Usar este movimento"
+      },
+      "MANEUVERS":{
+        "Hint":"Antes de atacar, troque bônus entre ataque, defesa e efeito. Volte tudo a zero com o botão de desfazer.",
+        "attaqueoutrance":"mais ataque, menos defesa",
+        "attaquedefensive":"menos ataque, mais defesa",
+        "attaqueprecision":"mais ataque, menos efeito",
+        "attaquepuissance":"menos ataque, mais efeito"
+      },
+      "CONDITIONS":"Anote condições (atordoado, caído...) e lembretes da cena.",
+      "ADV":{
+        "Intro":"Vantagens são talentos e truques especiais. Cada graduação custa 1 PP.",
+        "EqIntro":"Equipamentos usam pontos de equipamento: cada graduação da vantagem Equipamento dá 5.",
+        "Empty":"Nenhuma vantagem ainda.",
+        "EqEmpty":"Nenhum equipamento ainda."
+      },
+      "EDITOR":{
+        "EffectPlaceholder":"Resumo do efeito (ex.: Dano 10, Área)",
+        "EffectsTab":"Bônus que a ficha aplica sozinha quando este item está ligado",
+        "Kind":"Tipo de efeito",
+        "SPECIAL":{
+          "standard":"Um poder comum, que conta o custo cheio.",
+          "alternatif":"Troca de lugar com outro poder do arranjo. Custa só 1 PP.",
+          "dynamique":"Divide graduações com outros efeitos ao mesmo tempo. Custa 2 PP."
+        },
+        "HowIntro":"Escolha como o poder é usado. A explicação embaixo de cada campo acompanha a escolha.",
+        "TermRank":"graduações",
+        "PerRank":"PP por grad.",
+        "PerRanks":"PP a cada {n} grad.",
+        "TermFixed":"fixo",
+        "RankHint":"a força do efeito",
+        "BaseHint":"custo do efeito no livro (ex.: Dano 1, Voo 2, Aflição 1)",
+        "ModRankHint":"extras menos falhas que valem por graduação",
+        "MiscHint":"ajuste fixo de PP, se precisar",
+        "ModFixedHint":"extras e falhas de custo fixo",
+        "DescriptionHint":"O que aparece no cartão do poder, na ficha.",
+        "DetailsHint":"Regras extras, tabelas e anotações.",
+        "ExtrasHint":"Extras melhoram o poder e aumentam o custo: por graduação (somam em cada graduação) ou fixos (somam uma vez).",
+        "FlawsHint":"Falhas limitam o poder e baixam o custo, do mesmo jeito: por graduação ou fixas.",
+        "NoExtras":"Nenhum extra. Arraste um modificador para cá ou use o +.",
+        "NoFlaws":"Nenhuma falha. Arraste um modificador para cá ou use o +.",
+        "EffectsHint":"Bônus automáticos: com o poder ligado, a ficha soma estes valores (ex.: +5 em Força). Variantes guardam configurações diferentes para escolher na ficha.",
+        "TalentRankHint":"Graduações da vantagem; cada uma custa 1 PP.",
+        "EquipmentToggleHint":"Marque se esta é a vantagem Equipamento: cada graduação dá 5 pontos de equipamento.",
+        "EquipmentCostHint":"Custo em pontos de equipamento.",
+        "ModifierIntro":"Um modificador é um extra ou uma falha pronto para arrastar para dentro de um poder.",
+        "ModifierCostHint":"Por graduação: muda o custo de cada graduação. Fixo: soma ou tira uma vez só."
+      },
+      "VEHICLE":{
+        "Tagline":"Força, Defesa e Resistência vêm do tamanho",
+        "Traits":"Atributos",
+        "Intro":"Clique para rolar. A base vem do tamanho; some as graduações compradas.",
+        "force":"quanto carrega e o dano numa batida",
+        "vitesse":"graduação de deslocamento",
+        "defense":"dificuldade para acertar o veículo",
+        "robustesse":"aguenta dano",
+        "BaseHint":"valor que vem do tamanho",
+        "SizeHint":"O tamanho define a base das características e parte do custo.",
+        "CostHint":"Custo total em PP. Clique para ver as partes.",
+        "CostOpen":"ver as partes",
+        "Features":"Recursos especiais (blindagem, sistemas, compartimentos). Cada um custa 1 PP."
+      },
+      "QG":{
+        "Tagline":"A base de operações do grupo",
+        "Base":"Estrutura",
+        "Intro":"A estrutura diz o quanto o QG aguenta e quanto espaço tem.",
+        "robustesse":"dureza das paredes e portas",
+        "SizeHint":"Tamanho: quanto espaço o QG tem.",
+        "Features":"Recursos do QG (laboratório, enfermaria, garagem...). Cada um custa 1 PP."
+      },
+      "CHAT":{
+        "Target":"Alvo",
+        "Resist":"O alvo resiste com",
+        "Details":"clique para ver os dados",
+        "Effect":"Efeito",
+        "Notes":"Anotações",
+        "Rank":"Graduação"
+      },
+      "PROFILE":{
+        "Analysis":"Análise de Herói",
+        "AnalysisHint":"As oito habilidades num gráfico: quanto mais longe do centro, maior o valor.",
+        "Complications":"Complicações são problemas do herói (segredos, rivais, fraquezas). Quando atrapalham a cena, você ganha Pontos Heroicos."
+      }
+    }
   }
 }

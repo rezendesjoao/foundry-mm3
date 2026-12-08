@@ -1,0 +1,57 @@
+<div class="tab caracteristiques hx-tab" data-group="primary" data-tab="caracteristiques">
+    <div class="hx-quick">
+        <div class="hx-qcard init" data-tooltip="{{localize "MM3.HX.INIT.Hint"}}">
+            <i class="fa-solid fa-flag-checkered ic"></i>
+            <span class="txt">
+                <span class="k">{{localize "MM3.ATTAQUE.Initiative"}}</span>
+                <span class="hx-hint">{{localize "MM3.HX.INIT.Short"}}</span>
+            </span>
+            <span class="v totalInitiative">{{numberFormat systemData.initiative.total decimals=0 sign=true}}</span>
+            <span class="hx-edit-row inline">
+                <label><span>{{localize "MM3.Base"}}</span><input type="number" name="system.initiative.base" value="{{systemData.initiative.base}}" /></label>
+                <span class="carac"><span>{{localize "MM3.CARACTERISTIQUES.Agilite-short"}}</span><b>{{numberFormat systemData.initiative.carac decimals=0 sign=true}}</b></span>
+            </span>
+        </div>
+
+        {{#each systemData.vitesse.list as | key spd |}}
+        {{#if key.selected}}
+        <div class="hx-qcard speed" data-tooltip="{{localize "MM3.HX.SPEED.Hint"}}">
+            <i class="fa-solid fa-person-running ic"></i>
+            <span class="txt">
+                <span class="k">{{localize "MM3.Vitesse"}}</span>
+                <span class="hx-hint">{{key.label}} · {{localize "MM3.Rang"}} {{key.rang}} · {{key.kmh}} {{@root.systemData.vitesse.mlabel2}}</span>
+            </span>
+            <span class="v">{{key.round}}<small>{{@root.systemData.vitesse.mlabel1}}</small></span>
+        </div>
+        {{/if}}
+        {{/each}}
+
+        <div class="hx-qcard maneuver {{#if (or systemData.strategie.total.attaque systemData.strategie.total.defense systemData.strategie.total.effet)}}active{{/if}}" data-tooltip="{{localize "MM3.HX.MANEUVERS.Hint"}}">
+            <i class="fa-solid fa-chess-knight ic"></i>
+            <span class="txt">
+                <span class="k">{{localize "MM3.Strategies"}}</span>
+                <span class="trio">
+                    <span>{{localize "MM3.ATTAQUE.Label"}} <b>{{numberFormat systemData.strategie.total.attaque decimals=0 sign=true}}</b></span>
+                    <span>{{localize "MM3.DEFENSE.Label"}} <b>{{numberFormat systemData.strategie.total.defense decimals=0 sign=true}}</b></span>
+                    <span>{{localize "MM3.EFFET.Label"}} <b>{{numberFormat systemData.strategie.total.effet decimals=0 sign=true}}</b></span>
+                </span>
+            </span>
+        </div>
+    </div>
+
+{{> systems/mutants-and-masterminds-3e/templates/hero/ataques.html}}
+
+    <div class="hx-cols">
+{{> systems/mutants-and-masterminds-3e/templates/hero/manobras.html}}
+
+        <div class="hx-stack">
+{{> systems/mutants-and-masterminds-3e/templates/hero/velocidade.html}}
+
+            <section class="hx-panel etats">
+                <h3 class="hx-title"><span>{{localize "MM3.Etats"}}</span></h3>
+                <p class="hx-hint lead">{{localize "MM3.HX.CONDITIONS"}}</p>
+                <textarea name="system.etats" rows="3">{{systemData.etats}}</textarea>
+            </section>
+        </div>
+    </div>
+</div>

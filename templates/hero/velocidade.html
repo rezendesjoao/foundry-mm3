@@ -1,0 +1,46 @@
+            <section class="speed hx-panel hx-speed-panel">
+                <h3 class="hx-title">
+                    <span>{{localize "MM3.Vitesse"}}</span>
+                    <span class="grow"></span>
+                    <a class="add hx-add icon" data-type="vitesse" data-tooltip="{{localize "MM3.BTN.Add"}}"><i class="fa-solid fa-plus"></i></a>
+                </h3>
+                <p class="hx-hint lead">{{localize "MM3.HX.SPEED.Hint"}}</p>
+
+                <div class="mm3-speeds hx-speeds">
+                    <div class="inlist head">
+                        <span></span>
+                        <span></span>
+                        <span data-tooltip="{{localize "MM3.Rang"}}">{{localize "MM3.Rang-short"}}</span>
+                        <span>{{systemData.vitesse.mlabel1}}/{{localize "MM3.VITESSE.Round"}}</span>
+                        <span>{{systemData.vitesse.mlabel2}}</span>
+                        <span></span>
+                    </div>
+
+                    {{#each systemData.vitesse.list as | key spd |}}
+                    <div class="inlist {{#if key.selected}}selected{{/if}} {{#if key.canDel}}canDel{{/if}}">
+                        <a class="selectspeed" data-id="{{spd}}" data-tooltip="{{localize "MM3.HX.SPEED.Select"}}"><i class="fa-solid fa-check"></i></a>
+
+                        {{#if key.canDel}}
+                        <input type="text" name="system.vitesse.list.{{spd}}.label" value="{{key.label}}" placeholder="{{localize "MM3.Nom"}}" />
+                        {{else}}
+                        <span class="label">{{key.label}}</span>
+                        {{/if}}
+
+                        <input type="number" name="system.vitesse.list.{{spd}}.rang" value="{{key.rang}}" min="-5" />
+                        {{#unless key.manuel}}
+                        <span class="score">{{key.round}}</span>
+                        <span class="score">{{key.kmh}}</span>
+                        {{else}}
+                        <input type="number" name="system.vitesse.list.{{spd}}.round" value="{{key.round}}" />
+                        <input type="number" name="system.vitesse.list.{{spd}}.kmh" value="{{key.kmh}}" />
+                        {{/unless}}
+
+                        <span class="icons">
+                            {{#if key.canDel}}
+                            <i class="fa-solid fa-trash delete" data-id="{{spd}}" data-type="vitesse"></i>
+                            {{/if}}
+                        </span>
+                    </div>
+                    {{/each}}
+                </div>
+            </section>

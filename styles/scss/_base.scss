@@ -15,15 +15,16 @@
     font-family: var(--mm3-font-ui);
     overflow: hidden;
 
+    // Barra de título em tinta, com um fio da cor do herói embaixo.
     .window-header {
         flex: 0 0 34px;
         align-items: center;
         gap: 2px;
         padding: 0 8px 0 14px;
-        background: var(--mm3-bg);
+        background: var(--mm3-ink);
         border: 0;
-        border-bottom: 1px solid var(--mm3-line);
-        color: var(--mm3-text-2);
+        border-bottom: 3px solid var(--mm3-accent);
+        color: #f7f1e1;
         font-family: var(--mm3-font-ui);
         font-size: 12px;
         line-height: 34px;
@@ -32,10 +33,12 @@
         .window-title {
             margin: 0;
             font-family: var(--mm3-font-ui);
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            color: var(--mm3-text-2);
+            font-size: 12.5px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #f7f1e1;
             line-height: 34px;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -54,16 +57,16 @@
             border: 0;
             border-radius: var(--mm3-radius-s);
             background: transparent;
-            color: var(--mm3-text-3);
+            color: rgba(247, 241, 225, 0.68);
             font-size: 11px;
-            font-weight: 500;
+            font-weight: 600;
             line-height: 1;
             text-shadow: none;
             transition: color 0.12s, background-color 0.12s;
 
             &:hover {
-                color: var(--mm3-text);
-                background: var(--mm3-surface-3);
+                color: #fff;
+                background: rgba(255, 255, 255, 0.14);
                 text-shadow: none;
             }
 
@@ -80,9 +83,12 @@
         }
     }
 
+    // Papel com retícula de mangá.
     .window-content {
         padding: 0;
-        background: var(--mm3-bg);
+        background:
+            radial-gradient(var(--mm3-paper-dot) 1px, transparent 1.4px) 0 0 / 9px 9px,
+            var(--mm3-bg);
         color: var(--mm3-text);
         font-family: var(--mm3-font-ui);
         font-size: 13px;
@@ -335,6 +341,21 @@
         min-height: 20px;
         margin: 0 0 8px;
         @include label;
+        font-size: 11px;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 0.06em;
+        color: var(--mm3-text);
+
+        &::before {
+            content: "";
+            flex: 0 0 auto;
+            width: 10px;
+            height: 10px;
+            background: var(--mm3-accent);
+            border: 2px solid var(--mm3-ink);
+            transform: skewX(-12deg);
+        }
 
         > .grow {
             flex: 1;
@@ -361,8 +382,9 @@
     // Cartão.
     .mm3-card {
         background: var(--mm3-surface);
-        border: 1px solid var(--mm3-line);
+        border: 2px solid var(--mm3-ink);
         border-radius: var(--mm3-radius);
+        box-shadow: var(--mm3-shadow-sm);
     }
 
     // Botões.
@@ -376,44 +398,50 @@
         gap: 6px;
         height: 26px;
         padding: 0 10px;
-        border: 1px solid var(--mm3-line);
+        border: 2px solid var(--mm3-ink);
         border-radius: var(--mm3-radius-s);
         background: var(--mm3-surface);
-        color: var(--mm3-text-2);
+        color: var(--mm3-text);
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 700;
         letter-spacing: 0;
         text-transform: none;
         line-height: 1;
         white-space: nowrap;
         cursor: pointer;
-        transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+        box-shadow: var(--mm3-shadow-sm);
+        transition: color 0.12s, background-color 0.12s, transform 0.08s, box-shadow 0.08s;
 
         i {
             font-size: 10px;
-            opacity: 0.8;
+            opacity: 0.9;
         }
 
         &:hover {
-            color: var(--mm3-accent-ink);
-            border-color: var(--mm3-accent-line);
-            background: var(--mm3-accent-soft);
+            color: var(--mm3-on-accent);
+            background: var(--mm3-accent);
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0 var(--mm3-ink);
         }
 
         &.ghost {
             border-color: transparent;
             background: transparent;
+            box-shadow: none;
         }
 
         &.wide {
             display: flex;
             width: 100%;
             border-style: dashed;
+            border-color: var(--mm3-line-strong);
             background: transparent;
             color: var(--mm3-text-3);
+            box-shadow: none;
 
             &:hover {
                 border-style: solid;
+                border-color: var(--mm3-ink);
             }
         }
     }
@@ -553,27 +581,28 @@
         gap: 6px;
         height: 26px;
         padding: 0 10px;
-        border: 1px solid var(--mm3-line);
+        border: 2px solid var(--mm3-line-strong);
         border-radius: var(--mm3-radius-s);
         background: var(--mm3-surface);
         color: var(--mm3-text-2);
         font-size: 12px;
-        font-weight: 500;
+        font-weight: 600;
         line-height: 1;
         white-space: nowrap;
         cursor: pointer;
         transition: color 0.12s, border-color 0.12s, background-color 0.12s;
 
         &:hover {
-            border-color: var(--mm3-line-strong);
+            border-color: var(--mm3-ink);
             color: var(--mm3-text);
         }
 
         &.selected {
-            border-color: var(--mm3-accent-line);
-            background: var(--mm3-accent-soft);
-            color: var(--mm3-accent-ink);
-            font-weight: 600;
+            border-color: var(--mm3-ink);
+            background: var(--mm3-accent);
+            color: var(--mm3-on-accent);
+            font-weight: 800;
+            box-shadow: var(--mm3-shadow-sm);
         }
     }
 

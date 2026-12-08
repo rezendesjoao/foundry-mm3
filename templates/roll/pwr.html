@@ -1,23 +1,26 @@
-<div class="dice-roll mm3-rollpwr">
+<div class="dice-roll mm3-rollpwr hx-chat hx-chat-pwr t-{{type}}{{#if isCritique}} is-crit{{/if}}">
     <div class="dice-result">
         {{#if flavor}}
-        <h4 class="dice-total flavor">{{flavor}}</h4>
+        <h4 class="dice-total flavor">
+            {{#if type}}<i class="fa-solid {{hxIcon 'type' type}}"></i>{{/if}}{{flavor}}
+        </h4>
         {{/if}}
-        <h4 class="header">{{localize "MM3.ROLL.Testeffet"}}</h4>
-        <h4 class="dice-total formula">{{formula}}</h4>
+        {{#if summary}}<span class="hx-summary">{{summary}}</span>{{/if}}
+
+        <h4 class="header">{{localize "MM3.ROLL.Testeffet"}}{{#if rank}} · {{localize "MM3.HX.CHAT.Rank"}} {{rank}}{{/if}}</h4>
+        <div class="hx-total" data-tooltip="{{localize "MM3.HX.CHAT.Details"}}">
+            <h4 class="dice-total result">{{result}}</h4>
+            <span class="side">
+                <h4 class="dice-total formula">{{formula}}</h4>
+                {{#if isCritique}}<h4 class="dice-total result critique">{{localize "MM3.ROLL.Critique"}}!</h4>{{/if}}
+            </span>
+        </div>
         {{{tooltip}}}
-        <h4 class="dice-total result">
-            {{result}}
-        </h4>
-        {{#if isCritique}}
-        <h4 class="dice-total result critique">
-            {{localize "MM3.ROLL.Critique"}}!
-        </h4>
-        {{/if}}
+
         <div class="data">
-            <span>{{translate 'pouvoirs.factions' action}}</span>
-            <span>{{localize "MM3.POUVOIR.PORTEE.Label"}}: {{translate 'pouvoirs.portees' portee}}</span>
-            <span>{{localize "MM3.POUVOIR.DUREE.Label"}}: {{translate 'pouvoirs.durees' duree}}</span>
+            <span><i class="fa-solid {{hxIcon 'action' action}}"></i>{{translate 'pouvoirs.factions' action}}</span>
+            <span><i class="fa-solid {{hxIcon 'range' portee}}"></i>{{translate 'pouvoirs.portees' portee}}</span>
+            <span><i class="fa-solid {{hxIcon 'duration' duree}}"></i>{{translate 'pouvoirs.durees' duree}}</span>
         </div>
         {{#if descripteurs}}
         <div class="descripteurs">

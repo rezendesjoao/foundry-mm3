@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @font-face {
   font-family: "Inter Variable";
   font-style: normal;
@@ -17,46 +18,56 @@
 :root,
 body.theme-light,
 .themed.theme-light {
-  --mm3-bg: #f5f5f7;
+  --mm3-bg: #fbf6ea;
   --mm3-surface: #ffffff;
-  --mm3-surface-2: #eeeef1;
-  --mm3-surface-3: #e3e3e8;
-  --mm3-line: #e0e0e6;
-  --mm3-line-strong: #c9c9d2;
-  --mm3-text: #16161a;
-  --mm3-text-2: #4c4c57;
-  --mm3-text-3: #81818e;
-  --mm3-accent-base: #4a56d6;
-  --mm3-danger: #cf3a40;
-  --mm3-warn: #b4690e;
-  --mm3-ok: #23875c;
-  --mm3-alt: #b4690e;
-  --mm3-dyn: #7c4dd8;
-  --mm3-shadow-sm: 0 1px 2px rgba(18, 18, 28, 0.06);
-  --mm3-shadow: 0 1px 2px rgba(18, 18, 28, 0.05), 0 6px 18px rgba(18, 18, 28, 0.06);
-  --mm3-window-shadow: 0 0 0 1px rgba(18, 18, 28, 0.12), 0 24px 60px rgba(18, 18, 28, 0.3);
+  --mm3-surface-2: #f5efe0;
+  --mm3-surface-3: #ebe3cd;
+  --mm3-line: #e3dac4;
+  --mm3-line-strong: #c8bc9f;
+  --mm3-text: #17140f;
+  --mm3-text-2: #4a4339;
+  --mm3-text-3: #847a6a;
+  --mm3-ink: #17140f;
+  --mm3-paper-dot: rgba(23, 20, 15, 0.075);
+  --mm3-accent-base: #ffc21a;
+  --mm3-red: #e5252b;
+  --mm3-blue: #1f43b5;
+  --mm3-green: #0f9f76;
+  --mm3-danger: #d91e26;
+  --mm3-warn: #df7b06;
+  --mm3-ok: #0f9a72;
+  --mm3-alt: #df7b06;
+  --mm3-dyn: #7444d8;
+  --mm3-shadow-sm: 2px 2px 0 var(--mm3-ink);
+  --mm3-shadow: 3px 3px 0 var(--mm3-ink);
+  --mm3-window-shadow: 0 0 0 2px #17140f, 7px 7px 0 rgba(23, 20, 15, 0.9), 0 26px 60px rgba(23, 20, 15, 0.35);
 }
 
 body.theme-dark,
 .themed.theme-dark {
-  --mm3-bg: #121215;
-  --mm3-surface: #1b1b20;
-  --mm3-surface-2: #17171b;
-  --mm3-surface-3: #27272e;
-  --mm3-line: #2a2a32;
-  --mm3-line-strong: #3b3b46;
-  --mm3-text: #ececf2;
-  --mm3-text-2: #b4b4c0;
-  --mm3-text-3: #80808e;
-  --mm3-accent-base: #8a93ff;
-  --mm3-danger: #ff6b70;
-  --mm3-warn: #f0a94a;
-  --mm3-ok: #4cc38a;
-  --mm3-alt: #f0a94a;
-  --mm3-dyn: #b494ff;
-  --mm3-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --mm3-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.3);
-  --mm3-window-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --mm3-bg: #0f1330;
+  --mm3-surface: #1a2149;
+  --mm3-surface-2: #151b3e;
+  --mm3-surface-3: #262e60;
+  --mm3-line: #2d3670;
+  --mm3-line-strong: #414b8f;
+  --mm3-text: #f6f2e7;
+  --mm3-text-2: #c3c7e2;
+  --mm3-text-3: #8d93bb;
+  --mm3-ink: #04050d;
+  --mm3-paper-dot: rgba(255, 255, 255, 0.05);
+  --mm3-accent-base: #ffc21a;
+  --mm3-red: #f0373d;
+  --mm3-blue: #4d6dff;
+  --mm3-green: #23c08f;
+  --mm3-danger: #ff5a60;
+  --mm3-warn: #ffa53a;
+  --mm3-ok: #2fcf98;
+  --mm3-alt: #ffa53a;
+  --mm3-dyn: #b28cff;
+  --mm3-shadow-sm: 2px 2px 0 var(--mm3-ink);
+  --mm3-shadow: 3px 3px 0 var(--mm3-ink);
+  --mm3-window-shadow: 0 0 0 2px #04050d, 7px 7px 0 rgba(0, 0, 0, 0.75), 0 26px 60px rgba(0, 0, 0, 0.6);
 }
 
 .mm3.window-app,
@@ -64,18 +75,34 @@ body.theme-dark,
 .mm3-rollpwr,
 .mm3-msgdata {
   --mm3-accent: var(--mm3-accent-user, var(--mm3-accent-base));
-  --mm3-accent-ink: color-mix(in oklab, var(--mm3-accent) 72%, var(--mm3-text));
-  --mm3-accent-soft: color-mix(in oklab, var(--mm3-accent) 13%, transparent);
-  --mm3-accent-line: color-mix(in oklab, var(--mm3-accent) 45%, transparent);
+  --mm3-accent-ink: color-mix(in oklab, var(--mm3-accent) 52%, var(--mm3-text));
+  --mm3-on-accent: var(--mm3-ink);
+  --mm3-accent-soft: color-mix(in oklab, var(--mm3-accent) 18%, transparent);
+  --mm3-accent-line: color-mix(in oklab, var(--mm3-accent) 60%, var(--mm3-ink));
   --mm3-font: Inter Variable, Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
   --mm3-font-ui: var(--mm3-font-user, var(--mm3-font));
   --mm3-font-prose: var(--mm3-font-prose-user, var(--mm3-font-ui));
-  --mm3-radius-s: 6px;
-  --mm3-radius: 8px;
-  --mm3-radius-l: 12px;
+  --mm3-radius-s: 4px;
+  --mm3-radius: 6px;
+  --mm3-radius-l: 8px;
   --mm3-gap: 14px;
 }
 
+@supports (color: oklch(from red l c h)) {
+  .mm3.window-app,
+  .mm3-roll,
+  .mm3-rollpwr,
+  .mm3-msgdata {
+    --mm3-on-accent: oklch(from var(--mm3-accent) clamp(0, (0.72 - l) * 1000, 1) 0 0);
+    --mm3-accent-ink: oklch(from var(--mm3-accent) min(l, 0.5) c h);
+  }
+  .mm3.window-app.theme-dark,
+  .theme-dark .mm3-roll,
+  .theme-dark .mm3-rollpwr,
+  .theme-dark .mm3-msgdata {
+    --mm3-accent-ink: oklch(from var(--mm3-accent) max(l, 0.82) c h);
+  }
+}
 .mm3.window-app.theme-light {
   color-scheme: light;
 }
@@ -98,10 +125,10 @@ body.theme-dark,
   align-items: center;
   gap: 2px;
   padding: 0 8px 0 14px;
-  background: var(--mm3-bg);
+  background: var(--mm3-ink);
   border: 0;
-  border-bottom: 1px solid var(--mm3-line);
-  color: var(--mm3-text-2);
+  border-bottom: 3px solid var(--mm3-accent);
+  color: #f7f1e1;
   font-family: var(--mm3-font-ui);
   font-size: 12px;
   line-height: 34px;
@@ -110,10 +137,12 @@ body.theme-dark,
 .mm3.window-app .window-header .window-title {
   margin: 0;
   font-family: var(--mm3-font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--mm3-text-2);
+  font-size: 12.5px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f7f1e1;
   line-height: 34px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -131,17 +160,17 @@ body.theme-dark,
   border: 0;
   border-radius: var(--mm3-radius-s);
   background: transparent;
-  color: var(--mm3-text-3);
+  color: rgba(247, 241, 225, 0.68);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   text-shadow: none;
   transition: color 0.12s, background-color 0.12s;
 }
 .mm3.window-app .window-header a:hover,
 .mm3.window-app .window-header button:hover {
-  color: var(--mm3-text);
-  background: var(--mm3-surface-3);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
   text-shadow: none;
 }
 .mm3.window-app .window-header a i,
@@ -156,7 +185,7 @@ body.theme-dark,
 }
 .mm3.window-app .window-content {
   padding: 0;
-  background: var(--mm3-bg);
+  background: radial-gradient(var(--mm3-paper-dot) 1px, transparent 1.4px) 0 0/9px 9px, var(--mm3-bg);
   color: var(--mm3-text);
   font-family: var(--mm3-font-ui);
   font-size: 13px;
@@ -420,6 +449,20 @@ body.theme-dark,
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--mm3-text-3);
+  font-size: 11px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: var(--mm3-text);
+}
+.mm3.window-app .mm3-title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  background: var(--mm3-accent);
+  border: 2px solid var(--mm3-ink);
+  transform: skewX(-12deg);
 }
 .mm3.window-app .mm3-title > .grow {
   flex: 1;
@@ -441,8 +484,9 @@ body.theme-dark,
 }
 .mm3.window-app .mm3-card {
   background: var(--mm3-surface);
-  border: 1px solid var(--mm3-line);
+  border: 2px solid var(--mm3-ink);
   border-radius: var(--mm3-radius);
+  box-shadow: var(--mm3-shadow-sm);
 }
 .mm3.window-app .mm3-btn,
 .mm3.window-app a.add,
@@ -454,33 +498,35 @@ body.theme-dark,
   gap: 6px;
   height: 26px;
   padding: 0 10px;
-  border: 1px solid var(--mm3-line);
+  border: 2px solid var(--mm3-ink);
   border-radius: var(--mm3-radius-s);
   background: var(--mm3-surface);
-  color: var(--mm3-text-2);
+  color: var(--mm3-text);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+  box-shadow: var(--mm3-shadow-sm);
+  transition: color 0.12s, background-color 0.12s, transform 0.08s, box-shadow 0.08s;
 }
 .mm3.window-app .mm3-btn i,
 .mm3.window-app a.add i,
 .mm3.window-app a.item-create i,
 .mm3.window-app a.resetStrategie i {
   font-size: 10px;
-  opacity: 0.8;
+  opacity: 0.9;
 }
 .mm3.window-app .mm3-btn:hover,
 .mm3.window-app a.add:hover,
 .mm3.window-app a.item-create:hover,
 .mm3.window-app a.resetStrategie:hover {
-  color: var(--mm3-accent-ink);
-  border-color: var(--mm3-accent-line);
-  background: var(--mm3-accent-soft);
+  color: var(--mm3-on-accent);
+  background: var(--mm3-accent);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--mm3-ink);
 }
 .mm3.window-app .mm3-btn.ghost,
 .mm3.window-app a.add.ghost,
@@ -488,6 +534,7 @@ body.theme-dark,
 .mm3.window-app a.resetStrategie.ghost {
   border-color: transparent;
   background: transparent;
+  box-shadow: none;
 }
 .mm3.window-app .mm3-btn.wide,
 .mm3.window-app a.add.wide,
@@ -496,14 +543,17 @@ body.theme-dark,
   display: flex;
   width: 100%;
   border-style: dashed;
+  border-color: var(--mm3-line-strong);
   background: transparent;
   color: var(--mm3-text-3);
+  box-shadow: none;
 }
 .mm3.window-app .mm3-btn.wide:hover,
 .mm3.window-app a.add.wide:hover,
 .mm3.window-app a.item-create.wide:hover,
 .mm3.window-app a.resetStrategie.wide:hover {
   border-style: solid;
+  border-color: var(--mm3-ink);
 }
 .mm3.window-app .mm3-icons,
 .mm3.window-app .icons {
@@ -629,12 +679,12 @@ body.theme-dark,
   gap: 6px;
   height: 26px;
   padding: 0 10px;
-  border: 1px solid var(--mm3-line);
+  border: 2px solid var(--mm3-line-strong);
   border-radius: var(--mm3-radius-s);
   background: var(--mm3-surface);
   color: var(--mm3-text-2);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -644,17 +694,18 @@ body.theme-dark,
 .mm3.window-app a.btnAbs:hover,
 .mm3.window-app a.special:hover,
 .mm3.window-app a.filtre:hover {
-  border-color: var(--mm3-line-strong);
+  border-color: var(--mm3-ink);
   color: var(--mm3-text);
 }
 .mm3.window-app a.btn.selected,
 .mm3.window-app a.btnAbs.selected,
 .mm3.window-app a.special.selected,
 .mm3.window-app a.filtre.selected {
-  border-color: var(--mm3-accent-line);
-  background: var(--mm3-accent-soft);
-  color: var(--mm3-accent-ink);
-  font-weight: 600;
+  border-color: var(--mm3-ink);
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  font-weight: 800;
+  box-shadow: var(--mm3-shadow-sm);
 }
 .mm3.window-app a.roll {
   transition: color 0.12s, background-color 0.12s;
@@ -871,1465 +922,6 @@ body.theme-dark,
   min-height: 420px;
 }
 
-.mm3.sheet .mm3-layout {
-  display: grid;
-  grid-template-columns: 252px minmax(0, 1fr);
-  height: 100%;
-  overflow: hidden;
-}
-.mm3.sheet .mm3-side {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-height: 0;
-  padding: 16px;
-  border-right: 1px solid var(--mm3-line);
-  background: linear-gradient(180deg, color-mix(in oklab, var(--mm3-accent) 10%, transparent) 0, transparent 240px), var(--mm3-surface-2);
-  overflow-y: auto;
-}
-.mm3.sheet .mm3-portrait {
-  position: relative;
-  flex: 0 0 156px;
-  border-radius: var(--mm3-radius-l);
-  background: #25252c;
-  box-shadow: inset 0 0 0 1px var(--mm3-line);
-  overflow: hidden;
-}
-.mm3.sheet .mm3-portrait .profile-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  object-fit: cover;
-  object-position: 50% 15%;
-  cursor: pointer;
-  transition: transform 0.35s ease, filter 0.2s;
-}
-.mm3.sheet .mm3-portrait:hover .profile-img {
-  transform: scale(1.03);
-  filter: brightness(1.04);
-}
-.mm3.sheet .mm3-pl {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 28px;
-  padding: 0 4px 0 9px;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--mm3-text) 88%, transparent);
-  color: var(--mm3-bg);
-  backdrop-filter: blur(6px);
-  box-shadow: var(--mm3-shadow-sm);
-  cursor: text;
-}
-.mm3.sheet .mm3-pl span {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.75;
-}
-.mm3.sheet .mm3-pl input[type=number] {
-  width: 30px;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font-size: 14px;
-  font-weight: 700;
-}
-.mm3.sheet .mm3-pl input[type=number]:hover:not(:focus), .mm3.sheet .mm3-pl input[type=number]:focus {
-  border: 0;
-  background: color-mix(in oklab, var(--mm3-bg) 18%, transparent);
-  box-shadow: none;
-}
-.mm3.sheet .totalpp {
-  flex: 0 0 auto;
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-}
-.mm3.sheet .totalpp summary {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  column-gap: 8px;
-  row-gap: 7px;
-  padding: 9px 10px 10px;
-}
-.mm3.sheet .totalpp summary .label {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .totalpp summary .values {
-  justify-self: end;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--mm3-text-3);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .totalpp summary .values .score {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--mm3-text);
-}
-.mm3.sheet .totalpp summary .values .separation {
-  margin: 0 3px;
-  opacity: 0.6;
-}
-.mm3.sheet .totalpp summary .caret {
-  align-self: center;
-}
-.mm3.sheet .totalpp summary .bar {
-  grid-column: 1/-1;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--mm3-surface-3);
-  overflow: hidden;
-}
-.mm3.sheet .totalpp summary .bar span {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: var(--mm3-accent);
-  transition: width 0.3s ease;
-}
-.mm3.sheet .totalpp.over summary .values .score {
-  color: var(--mm3-danger);
-}
-.mm3.sheet .totalpp.over summary .bar span {
-  background: var(--mm3-danger);
-}
-.mm3.sheet .totalpp .lines {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 2px 10px 10px;
-}
-.mm3.sheet .totalpp .lines hr {
-  margin: 4px 0;
-}
-.mm3.sheet .totalpp .line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 22px;
-  font-size: 12px;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .totalpp .line .score {
-  min-width: 34px;
-  font-weight: 600;
-  text-align: center;
-  color: var(--mm3-text);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .totalpp .line input[type=number] {
-  width: 44px;
-  height: 22px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.mm3.sheet .mm3-trackers {
-  flex: 0 0 auto;
-  display: flex;
-  gap: 8px;
-}
-.mm3.sheet .mm3-tracker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  flex: 0 0 auto;
-  width: 118px;
-  padding: 5px 8px 6px;
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-  text-align: center;
-  cursor: text;
-  transition: border-color 0.12s;
-}
-.mm3.sheet .mm3-tracker:hover, .mm3.sheet .mm3-tracker:focus-within {
-  border-color: var(--mm3-line-strong);
-}
-.mm3.sheet .mm3-tracker > span {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 9.5px;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.mm3.sheet .mm3-tracker input[type=number] {
-  width: 100%;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.mm3.sheet .mm3-tracker input[type=number]:hover:not(:focus), .mm3.sheet .mm3-tracker input[type=number]:focus {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-}
-.mm3.sheet .mm3-tracker.double {
-  width: 150px;
-}
-.mm3.sheet .mm3-tracker .pair {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-.mm3.sheet .mm3-tracker .pair input[type=number] {
-  width: 40px;
-}
-.mm3.sheet .mm3-tracker .pair .sep {
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .mm3-side .mm3-block + .mm3-block {
-  margin-top: 2px;
-}
-.mm3.sheet .mm3-side .mm3-title {
-  margin-bottom: 7px;
-}
-.mm3.sheet .mm3-side .mm3-fields input[type=text],
-.mm3.sheet .mm3-side .mm3-fields input[type=number],
-.mm3.sheet .mm3-side .mm3-fields select {
-  border-color: var(--mm3-line);
-  background-color: var(--mm3-surface);
-}
-.mm3.sheet .mm3-abilities {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(4, auto);
-  grid-auto-flow: column;
-  gap: 6px;
-}
-.mm3.sheet .mm3-ability {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-  overflow: hidden;
-}
-.mm3.sheet .mm3-ability a.roll {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 5px 9px 2px;
-}
-.mm3.sheet .mm3-ability a.roll .abbr {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 10.5px;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .mm3-ability a.roll .score {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: var(--mm3-text);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-ability a.roll:hover {
-  background: var(--mm3-accent-soft);
-}
-.mm3.sheet .mm3-ability a.roll:hover .abbr,
-.mm3.sheet .mm3-ability a.roll:hover .score {
-  color: var(--mm3-accent-ink);
-}
-.mm3.sheet .mm3-ability .edit {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  padding: 1px 4px 4px;
-}
-.mm3.sheet .mm3-ability .edit input[type=number] {
-  height: 19px;
-  border-radius: 5px;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .mm3-ability .edit input[type=number].misc[value="0"]:not(:focus) {
-  color: var(--mm3-text-3);
-  opacity: 0.7;
-}
-.mm3.sheet .mm3-defenses {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-  overflow: hidden;
-}
-.mm3.sheet .mm3-def {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 30px auto;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 6px 0 0;
-}
-.mm3.sheet .mm3-def + .mm3-def {
-  border-top: 1px solid var(--mm3-line);
-}
-.mm3.sheet .mm3-def a.roll {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-self: stretch;
-  min-width: 0;
-  padding: 3px 4px 3px 10px;
-}
-.mm3.sheet .mm3-def a.roll .name {
-  font-size: 12.5px;
-  font-weight: 550;
-  line-height: 1.2;
-  color: var(--mm3-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.mm3.sheet .mm3-def a.roll .dc {
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--mm3-text-3);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-def a.roll:hover {
-  background: var(--mm3-accent-soft);
-}
-.mm3.sheet .mm3-def a.roll:hover .name {
-  color: var(--mm3-accent-ink);
-}
-.mm3.sheet .mm3-def .score.total {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-align: center;
-  color: var(--mm3-text);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-def .formula {
-  display: grid;
-  grid-template-columns: 28px 22px 28px;
-  align-items: center;
-  gap: 2px;
-}
-.mm3.sheet .mm3-def .formula input[type=number] {
-  height: 20px;
-  border-radius: 5px;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .mm3-def .formula input[type=number].misc[value="0"]:not(:focus) {
-  color: var(--mm3-text-3);
-  opacity: 0.7;
-}
-.mm3.sheet .mm3-def .formula .carac {
-  font-size: 11px;
-  text-align: center;
-  color: var(--mm3-text-3);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-ability a.roll .score.modified,
-.mm3.sheet .mm3-def .score.total.modified {
-  color: var(--mm3-accent-ink);
-}
-.mm3.sheet .mm3-main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  background: var(--mm3-bg);
-}
-.mm3.sheet .sheet-header {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 20px 10px;
-}
-.mm3.sheet .sheet-header .names {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.mm3.sheet .sheet-header input.hero,
-.mm3.sheet .sheet-header input[name=name] {
-  height: 34px;
-  padding: 0 6px;
-  margin-left: -6px;
-  border-color: transparent;
-  background: transparent;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  color: var(--mm3-text);
-}
-.mm3.sheet .sheet-header input.hero:focus,
-.mm3.sheet .sheet-header input[name=name]:focus {
-  background: var(--mm3-surface);
-}
-.mm3.sheet .sheet-header .identity {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.mm3.sheet .sheet-header .identity input.identite {
-  flex: 0 1 260px;
-  height: 24px;
-  padding: 0 6px;
-  margin-left: -6px;
-  border-color: transparent;
-  background: transparent;
-  font-size: 13px;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .sheet-header .identity input.identite:focus {
-  background: var(--mm3-surface);
-}
-.mm3.sheet .sheet-header .identity .switchIdentite i {
-  font-size: 10px;
-  opacity: 0.8;
-}
-.mm3.sheet nav.sheet-tabs {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 2px;
-  height: 36px;
-  margin: 0;
-  padding: 0 14px;
-  border: 0;
-  border-bottom: 1px solid var(--mm3-line);
-  background: transparent;
-}
-.mm3.sheet nav.sheet-tabs a.item {
-  position: relative;
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 9px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--mm3-text-3);
-  font-family: var(--mm3-font-ui);
-  font-size: 12.5px;
-  font-weight: 550;
-  letter-spacing: 0;
-  text-transform: none;
-  text-shadow: none;
-  white-space: nowrap;
-  transition: color 0.12s;
-}
-.mm3.sheet nav.sheet-tabs a.item::after {
-  content: "";
-  position: absolute;
-  left: 9px;
-  right: 9px;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px 2px 0 0;
-  background: transparent;
-  transition: background-color 0.12s;
-}
-.mm3.sheet nav.sheet-tabs a.item:hover {
-  color: var(--mm3-text);
-}
-.mm3.sheet nav.sheet-tabs a.item.active {
-  color: var(--mm3-text);
-}
-.mm3.sheet nav.sheet-tabs a.item.active::after {
-  background: var(--mm3-accent);
-}
-.mm3.sheet nav.sheet-tabs a.item .badge {
-  min-width: 17px;
-  height: 16px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: var(--mm3-surface-3);
-  color: var(--mm3-text-2);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 16px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet nav.sheet-tabs .grow {
-  flex: 1;
-}
-.mm3.sheet nav.sheet-tabs .mm3-help {
-  align-self: center;
-  color: var(--mm3-text-3);
-  font-size: 13px;
-  cursor: help;
-}
-.mm3.sheet nav.sheet-tabs .mm3-help:hover {
-  color: var(--mm3-text);
-}
-.mm3.sheet .sheet-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
-}
-.mm3.sheet .sheet-body > .tab {
-  display: none;
-  height: 100%;
-  padding: 16px 20px 20px;
-  overflow-y: auto;
-}
-.mm3.sheet .sheet-body > .tab.active {
-  display: block;
-}
-.mm3.sheet .mm3-cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-}
-.mm3.sheet .mm3-cols > .col {
-  min-width: 0;
-}
-.mm3.sheet .mm3-cols.profile {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-}
-.mm3.sheet .mm3-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 8px;
-}
-.mm3.sheet .mm3-toolbar .mm3-title {
-  margin: 0;
-}
-.mm3.sheet .mm3-toolbar .grow {
-  flex: 1;
-}
-.mm3.sheet .mm3-init {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.mm3.sheet .mm3-init .label {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .mm3-init input[type=number] {
-  width: 30px;
-  height: 20px;
-  border-radius: 5px;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .mm3-init .carac {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--mm3-text-3);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-init .score.total {
-  min-width: 30px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--mm3-surface-3);
-  font-size: 12.5px;
-  font-weight: 700;
-  text-align: center;
-  color: var(--mm3-text);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-atks {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.mm3.sheet .mm3-atks:empty {
-  display: none;
-}
-.mm3.sheet .mm3-atk {
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-  overflow: hidden;
-  transition: border-color 0.12s, box-shadow 0.12s;
-}
-.mm3.sheet .mm3-atk:hover {
-  border-color: var(--mm3-line-strong);
-}
-.mm3.sheet .mm3-atk .head {
-  display: flex;
-  align-items: stretch;
-  gap: 4px;
-  padding-right: 5px;
-}
-.mm3.sheet .mm3-atk .head a.roll {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  padding: 8px 6px 6px 10px;
-}
-.mm3.sheet .mm3-atk .head a.roll i {
-  flex: 0 0 auto;
-  font-size: 13px;
-  color: var(--mm3-text-3);
-  transition: color 0.12s, transform 0.2s;
-}
-.mm3.sheet .mm3-atk .head a.roll .name {
-  font-size: 13.5px;
-  font-weight: 650;
-  letter-spacing: -0.005em;
-  line-height: 1.2;
-  color: var(--mm3-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.mm3.sheet .mm3-atk .head a.roll:hover .name,
-.mm3.sheet .mm3-atk .head a.roll:hover i {
-  color: var(--mm3-accent-ink);
-}
-.mm3.sheet .mm3-atk .head a.roll:hover i {
-  transform: rotate(-18deg);
-}
-.mm3.sheet .mm3-atk .head .icons {
-  align-self: center;
-  opacity: 0.55;
-  transition: opacity 0.12s;
-}
-.mm3.sheet .mm3-atk:hover .head .icons {
-  opacity: 1;
-}
-.mm3.sheet .mm3-atk .stats {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 4px 12px;
-  padding: 0 10px 8px;
-}
-.mm3.sheet .mm3-atk .stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.mm3.sheet .mm3-atk .stat .k {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 9.5px;
-}
-.mm3.sheet .mm3-atk .stat .v,
-.mm3.sheet .mm3-atk .stat input[type=number] {
-  height: 22px;
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 22px;
-  color: var(--mm3-text);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-atk .stat input[type=number] {
-  width: 38px;
-  border-radius: 5px;
-}
-.mm3.sheet .mm3-atk .stat.save .v {
-  font-weight: 550;
-  white-space: nowrap;
-}
-.mm3.sheet .mm3-atk .tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px;
-  margin-left: auto;
-  padding-bottom: 1px;
-}
-.mm3.sheet .mm3-atk .tags .mm3-chip {
-  height: 18px;
-  padding: 0 7px;
-  font-size: 10.5px;
-}
-.mm3.sheet .mm3-atk textarea {
-  display: block;
-  min-height: 26px;
-  padding: 5px 10px;
-  border: 0;
-  border-top: 1px solid var(--mm3-line);
-  border-radius: 0;
-  background: transparent;
-  font-size: 12px;
-  color: var(--mm3-text-2);
-  resize: vertical;
-  field-sizing: content;
-}
-.mm3.sheet .mm3-atk textarea:hover:not(:focus) {
-  border-color: var(--mm3-line);
-  background: var(--mm3-surface-2);
-}
-.mm3.sheet .mm3-atk textarea:focus {
-  border-color: var(--mm3-line);
-  box-shadow: none;
-  background: var(--mm3-surface-2);
-}
-.mm3.sheet .strategie summary.mm3-title {
-  margin-bottom: 0;
-  padding: 3px 0;
-  flex-wrap: wrap;
-}
-.mm3.sheet .strategie summary.mm3-title .totals {
-  display: inline-flex;
-  gap: 4px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.mm3.sheet .strategie summary.mm3-title .totals .mm3-chip {
-  height: 19px;
-  padding: 0 7px;
-  font-size: 10.5px;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .strategie summary.mm3-title .totals .mm3-chip b {
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .strategie summary.mm3-title .totals .mm3-chip.accent {
-  color: var(--mm3-accent-ink);
-}
-.mm3.sheet .strategie summary.mm3-title .totals .mm3-chip.accent b {
-  color: var(--mm3-accent-ink);
-}
-.mm3.sheet .mm3-maneuvers {
-  display: flex;
-  flex-direction: column;
-  margin-top: 8px;
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-}
-.mm3.sheet .mm3-maneuvers .maneuver {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 118px 112px;
-  align-items: center;
-  gap: 10px;
-  min-height: 34px;
-  padding: 4px 10px;
-}
-.mm3.sheet .mm3-maneuvers .maneuver + .maneuver {
-  border-top: 1px solid var(--mm3-line);
-}
-.mm3.sheet .mm3-maneuvers .maneuver > .label {
-  font-size: 12.5px;
-  font-weight: 550;
-  color: var(--mm3-text);
-}
-.mm3.sheet .mm3-maneuvers .maneuver .range {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 5px;
-}
-.mm3.sheet .mm3-maneuvers .maneuver .range a.str {
-  min-width: 14px;
-  font-size: 10.5px;
-  font-weight: 600;
-  text-align: center;
-  color: var(--mm3-text-3);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-maneuvers .maneuver .range a.str:hover {
-  color: var(--mm3-accent-ink);
-}
-.mm3.sheet .mm3-maneuvers .maneuver .effect {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  font-size: 10.5px;
-  line-height: 1.25;
-  color: var(--mm3-text-3);
-  white-space: nowrap;
-}
-.mm3.sheet .mm3-maneuvers .maneuver .effect b {
-  display: inline-block;
-  min-width: 18px;
-  font-weight: 650;
-  color: var(--mm3-text-2);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-maneuvers .maneuver.states {
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  padding-top: 7px;
-  padding-bottom: 7px;
-}
-.mm3.sheet .mm3-maneuvers .maneuver.states .inputs {
-  display: flex;
-  gap: 6px;
-}
-.mm3.sheet .mm3-maneuvers .maneuver.states .inputs label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-.mm3.sheet .mm3-maneuvers .maneuver.states .inputs label span {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 9px;
-}
-.mm3.sheet .mm3-maneuvers .maneuver.states .inputs label input[type=number] {
-  width: 44px;
-  height: 22px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.mm3.sheet .mm3-maneuvers .maneuver.states a.resetStrategie {
-  align-self: end;
-  width: 26px;
-  height: 22px;
-  padding: 0;
-}
-.mm3.sheet .mm3-speeds {
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-  overflow: hidden;
-}
-.mm3.sheet .mm3-speeds .inlist {
-  display: grid;
-  grid-template-columns: 22px minmax(60px, 1fr) 38px 90px 46px 20px;
-  align-items: center;
-  gap: 4px;
-  min-height: 30px;
-  padding: 0 6px;
-}
-.mm3.sheet .mm3-speeds .inlist + .inlist {
-  border-top: 1px solid var(--mm3-line);
-}
-.mm3.sheet .mm3-speeds .inlist.head {
-  min-height: 24px;
-  background: var(--mm3-surface-2);
-}
-.mm3.sheet .mm3-speeds .inlist.head span {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 9px;
-  letter-spacing: 0.04em;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.mm3.sheet .mm3-speeds .inlist a.selectspeed {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin: 0 auto;
-  border: 1.5px solid var(--mm3-line-strong);
-  border-radius: 50%;
-  color: transparent;
-  font-size: 8px;
-  transition: border-color 0.12s, background-color 0.12s;
-}
-.mm3.sheet .mm3-speeds .inlist a.selectspeed:hover {
-  border-color: var(--mm3-accent);
-}
-.mm3.sheet .mm3-speeds .inlist.selected a.selectspeed {
-  border-color: var(--mm3-accent);
-  background: var(--mm3-accent);
-  color: var(--mm3-surface);
-}
-.mm3.sheet .mm3-speeds .inlist.selected .label {
-  color: var(--mm3-text);
-  font-weight: 600;
-}
-.mm3.sheet .mm3-speeds .inlist .label {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--mm3-text-2);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.mm3.sheet .mm3-speeds .inlist input[type=text] {
-  height: 22px;
-  font-size: 12.5px;
-}
-.mm3.sheet .mm3-speeds .inlist input[type=number] {
-  height: 22px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.mm3.sheet .mm3-speeds .inlist .score {
-  font-size: 12px;
-  text-align: center;
-  color: var(--mm3-text-2);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .etats textarea {
-  min-height: 62px;
-  font-size: 12.5px;
-  field-sizing: content;
-}
-.mm3.sheet .mm3-skills {
-  margin-bottom: 8px;
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-  overflow: hidden;
-}
-.mm3.sheet .mm3-skills .row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 32px 36px 34px 34px 18px;
-  align-items: center;
-  gap: 3px;
-  min-height: 27px;
-  padding: 0 4px 0 0;
-  border-top: 1px solid var(--mm3-line);
-}
-.mm3.sheet .mm3-skills .row.head {
-  min-height: 24px;
-  border-top: 0;
-  background: var(--mm3-surface-2);
-}
-.mm3.sheet .mm3-skills .row.head span {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 9.5px;
-  letter-spacing: 0.03em;
-  text-align: center;
-}
-.mm3.sheet .mm3-skills .row a.roll {
-  display: flex;
-  align-items: center;
-  align-self: stretch;
-  gap: 6px;
-  min-width: 0;
-  padding: 0 4px 0 10px;
-}
-.mm3.sheet .mm3-skills .row a.roll .name {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--mm3-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.mm3.sheet .mm3-skills .row a.roll i {
-  flex: 0 0 auto;
-  font-size: 10px;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .mm3-skills .row a.roll input[type=text] {
-  height: 21px;
-  padding: 0 5px;
-  border-color: transparent;
-  background: transparent;
-  font-size: 12.5px;
-  font-weight: 500;
-}
-.mm3.sheet .mm3-skills .row a.roll input[type=text]:focus {
-  background: var(--mm3-surface);
-}
-.mm3.sheet .mm3-skills .row a.roll:hover {
-  background: var(--mm3-accent-soft);
-}
-.mm3.sheet .mm3-skills .row a.roll:hover .name,
-.mm3.sheet .mm3-skills .row a.roll:hover i {
-  color: var(--mm3-accent-ink);
-}
-.mm3.sheet .mm3-skills .row.sub a.roll {
-  gap: 3px;
-  padding-left: 14px;
-}
-.mm3.sheet .mm3-skills .row.sub a.roll input[type=text] {
-  padding: 0 3px;
-}
-.mm3.sheet .mm3-skills .row .carac {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .mm3-skills .row select {
-  height: 21px;
-  padding: 0 2px;
-  border-radius: 5px;
-  background-image: none;
-  font-size: 10px;
-  font-weight: 600;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .mm3-skills .row .score.total {
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-  color: var(--mm3-text);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-skills .row input[type=number] {
-  height: 21px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .mm3-skills .row input[type=number].misc[value="0"]:not(:focus) {
-  color: var(--mm3-text-3);
-  opacity: 0.7;
-}
-.mm3.sheet .mm3-skills .row .icons {
-  flex-direction: column;
-  gap: 0;
-}
-.mm3.sheet .mm3-skills .row .icons i {
-  width: 18px;
-  height: 13px;
-  font-size: 9px;
-  opacity: 0;
-}
-.mm3.sheet .mm3-skills .row:hover .icons i {
-  opacity: 1;
-}
-.mm3.sheet .mm3-skills .group {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 26px;
-  padding: 0 4px 0 10px;
-  border-top: 1px solid var(--mm3-line);
-}
-.mm3.sheet .mm3-skills .group .name {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .lPouvoirs {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.mm3.sheet .mm3-pwrgroup {
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius-l);
-  background: var(--mm3-surface-2);
-  padding: 0 5px 5px;
-}
-.mm3.sheet .mm3-pwrgroup > header {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 8px 9px 7px;
-}
-.mm3.sheet .mm3-pwrgroup > header .kind {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .mm3-pwrgroup > header .name {
-  font-size: 12.5px;
-  font-weight: 650;
-  color: var(--mm3-text);
-}
-.mm3.sheet .mm3-pwrgroup > header .grow {
-  flex: 1;
-}
-.mm3.sheet .mm3-pwrgroup > header .cost {
-  font-size: 11.5px;
-  color: var(--mm3-text-3);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-pwrgroup > header .cost b {
-  font-weight: 700;
-  color: var(--mm3-text);
-}
-.mm3.sheet .mm3-pwrgroup .mm3-pwr + .mm3-pwr {
-  margin-top: 4px;
-}
-.mm3.sheet .mm3-pwr {
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-  transition: border-color 0.12s;
-}
-.mm3.sheet .mm3-pwr:hover {
-  border-color: var(--mm3-line-strong);
-}
-.mm3.sheet .mm3-pwr.alternatif {
-  box-shadow: inset 3px 0 0 var(--mm3-alt);
-}
-.mm3.sheet .mm3-pwr.dynamique {
-  box-shadow: inset 3px 0 0 var(--mm3-dyn);
-}
-.mm3.sheet .mm3-pwr summary {
-  display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) auto auto auto;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 6px 6px 6px 10px;
-}
-.mm3.sheet .mm3-pwr summary .title {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-.mm3.sheet .mm3-pwr summary .title .line {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-}
-.mm3.sheet .mm3-pwr summary .title .name {
-  font-size: 13.5px;
-  font-weight: 650;
-  letter-spacing: -0.005em;
-  line-height: 1.25;
-  color: var(--mm3-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.mm3.sheet .mm3-pwr summary .title .mm3-chip {
-  flex: 0 0 auto;
-  height: 17px;
-  padding: 0 6px;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.mm3.sheet .mm3-pwr summary .title .effect {
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--mm3-text-2);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-.mm3.sheet .mm3-pwr summary a.pwrActivate {
-  height: 22px;
-  padding: 0 8px;
-  font-size: 11px;
-}
-.mm3.sheet .mm3-pwr summary a.pwrActivate i {
-  font-size: 9px;
-}
-.mm3.sheet .mm3-pwr summary .cost {
-  font-size: 11.5px;
-  white-space: nowrap;
-  color: var(--mm3-text-3);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .mm3-pwr summary .cost b {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mm3-text);
-}
-.mm3.sheet .mm3-pwr summary .icons {
-  opacity: 0.55;
-  transition: opacity 0.12s;
-}
-.mm3.sheet .mm3-pwr:hover summary .icons {
-  opacity: 1;
-}
-.mm3.sheet .mm3-pwr details[open] > summary .title .effect {
-  -webkit-line-clamp: unset;
-}
-.mm3.sheet .mm3-pwr .body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 4px 12px 12px 32px;
-}
-.mm3.sheet .mm3-pwr .body .meta,
-.mm3.sheet .mm3-pwr .body .mods {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.mm3.sheet .mm3-pwr .body .mods .mm3-chip {
-  height: auto;
-  min-height: 20px;
-  padding: 2px 8px;
-  white-space: normal;
-}
-.mm3.sheet .mm3-pwr .body .mods .mm3-chip i {
-  font-size: 8px;
-}
-.mm3.sheet .mm3-pwr .body .mods .mm3-chip.extra i {
-  color: var(--mm3-ok);
-}
-.mm3.sheet .mm3-pwr .body .mods .mm3-chip.flaw i {
-  color: var(--mm3-danger);
-}
-.mm3.sheet .mm3-pwr .body .controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-}
-.mm3.sheet .mm3-pwr .body .controls .control {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 150px;
-}
-.mm3.sheet .mm3-pwr .body .controls .control > span:first-child {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 9.5px;
-}
-.mm3.sheet .mm3-pwr .body .controls .control select,
-.mm3.sheet .mm3-pwr .body .controls .control input {
-  height: 24px;
-  font-size: 12px;
-}
-.mm3.sheet .mm3-pwr .body .controls .control input.rangDyn {
-  width: 60px;
-}
-.mm3.sheet .mm3-pwr .body .controls .control .note {
-  font-size: 11px;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .mm3-pwr .body .details {
-  font-size: 12.5px;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .mm3-talents {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
-  align-items: start;
-  margin-bottom: 8px;
-}
-.mm3.sheet .mm3-talents:empty {
-  display: none;
-}
-.mm3.sheet .talent.summary {
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-  transition: border-color 0.12s;
-}
-.mm3.sheet .talent.summary:hover {
-  border-color: var(--mm3-line-strong);
-}
-.mm3.sheet .talent.summary summary {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 3px 4px 3px 9px;
-}
-.mm3.sheet .talent.summary summary .name {
-  flex: 0 1 auto;
-  min-width: 0;
-  font-size: 12.5px;
-  font-weight: 550;
-  color: var(--mm3-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.mm3.sheet .talent.summary summary .rank {
-  min-width: 20px;
-  height: 18px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--mm3-surface-3);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 18px;
-  text-align: center;
-  color: var(--mm3-text-2);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
-}
-.mm3.sheet .talent.summary summary .icons {
-  margin-left: auto;
-  opacity: 0;
-  transition: opacity 0.12s;
-}
-.mm3.sheet .talent.summary:hover summary .icons,
-.mm3.sheet .talent.summary details[open] summary .icons {
-  opacity: 1;
-}
-.mm3.sheet .talent.summary details[open] summary .name {
-  white-space: normal;
-}
-.mm3.sheet .talent.summary .text {
-  padding: 2px 12px 10px 30px;
-  font-size: 12.5px;
-  color: var(--mm3-text-2);
-}
-.mm3.sheet .talent.summary .text:empty {
-  display: none;
-}
-.mm3.sheet .informations .editor {
-  min-height: 150px;
-}
-.mm3.sheet .mm3-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 10px;
-}
-.mm3.sheet .mm3-fields label,
-.mm3.sheet .mm3-fields .field {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-.mm3.sheet .mm3-fields label > span:first-child,
-.mm3.sheet .mm3-fields .field > span:first-child {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 9.5px;
-}
-.mm3.sheet .mm3-fields.wide {
-  grid-template-columns: 1fr;
-  max-width: 460px;
-}
-.mm3.sheet .mm3-fields .inline {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.mm3.sheet .mm3-fields .inline .hint {
-  font-size: 11.5px;
-  line-height: 1.35;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .complications .subblock {
-  overflow: hidden;
-}
-.mm3.sheet .complications .subblock + .subblock {
-  margin-top: 6px;
-}
-.mm3.sheet .complications .subblock summary.header {
-  display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 2px 4px 2px 9px;
-}
-.mm3.sheet .complications .subblock summary.header input[type=text] {
-  height: 24px;
-  padding: 0 5px;
-  border-color: transparent;
-  background: transparent;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.mm3.sheet .complications .subblock summary.header input[type=text]:focus {
-  background: var(--mm3-surface-2);
-}
-.mm3.sheet .complications .subblock summary.header .icons {
-  opacity: 0.5;
-}
-.mm3.sheet .complications .subblock:hover summary.header .icons {
-  opacity: 1;
-}
-.mm3.sheet .complications .subblock .editor {
-  min-height: 60px;
-  border: 0;
-  border-top: 1px solid var(--mm3-line);
-  border-radius: 0;
-}
-.mm3.sheet .complications .subblock .editor .editor-content {
-  min-height: 58px;
-  font-size: 12.5px;
-  color: var(--mm3-text-2);
-}
 .mm3.sheet .mm3-options {
   display: flex;
   flex-direction: column;
@@ -2406,426 +998,3326 @@ body.theme-dark,
   color: var(--mm3-text-3);
 }
 
-.mm3.sheet .sheet-header .kind {
-  padding: 0 0 2px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .mm3-segmented {
-  display: flex;
-  gap: 0;
-  padding: 3px;
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface-2);
-}
-.mm3.sheet .mm3-segmented a.btn,
-.mm3.sheet .mm3-segmented a.special {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 26px;
-  padding: 0 6px;
-  border-color: transparent;
-  background: transparent;
-  font-size: 11.5px;
-}
-.mm3.sheet .mm3-segmented a.btn:hover,
-.mm3.sheet .mm3-segmented a.special:hover {
-  border-color: transparent;
-}
-.mm3.sheet .mm3-segmented a.btn.selected,
-.mm3.sheet .mm3-segmented a.special.selected {
-  border-color: var(--mm3-line);
-  background: var(--mm3-surface);
-  color: var(--mm3-text);
-  box-shadow: var(--mm3-shadow-sm);
-}
-.mm3.sheet .mm3-card.padded {
-  padding: 10px 12px;
-  min-height: 60px;
-}
-.mm3.sheet .mm3-block.grow .editor {
-  min-height: 180px;
-}
-.mm3.sheet .inline-cost {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.mm3.sheet .inline-cost span {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 9.5px;
-}
-.mm3.sheet .inline-cost input[type=number] {
-  width: 40px;
-  height: 22px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.mm3.sheet .mm3-title .legend {
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--mm3-text-3);
-}
-.mm3.sheet .mm3-def .roll.static {
-  display: flex;
-  align-items: center;
-  align-self: stretch;
-  min-width: 0;
-  padding: 3px 4px 3px 10px;
-}
-.mm3.sheet .mm3-def .roll.static .name {
-  font-size: 12.5px;
-  font-weight: 550;
-  color: var(--mm3-text);
-}
-.mm3.sheet .mm3-def .formula.vehicle {
-  grid-template-columns: 20px 28px 28px;
-}
-.mm3.sheet .particularite .editor {
-  min-height: 130px;
+.mm3.sheet.personnage {
+  min-width: 820px;
+  min-height: 560px;
 }
 
-.mm3.sheet.item {
-  min-width: 400px;
-  min-height: 300px;
-}
-.mm3.sheet.item .mm3-itemsheet {
+.mm3.sheet form.hx {
+  --hx-line: 2px solid var(--mm3-ink);
+  --hx-shadow: 4px 4px 0 var(--mm3-ink);
+  --hx-shadow-s: 2px 2px 0 var(--mm3-ink);
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: hidden;
 }
-.mm3.sheet.item .sheet-header {
-  gap: 14px;
-  padding: 14px 18px 12px;
-  border-bottom: 1px solid var(--mm3-line);
+.mm3.sheet form.hx:not(.hx-editing) .hx-edit,
+.mm3.sheet form.hx:not(.hx-editing) .hx-edit-row {
+  display: none !important;
 }
-.mm3.sheet.item .sheet-header .profile-img {
-  flex: 0 0 54px;
-  width: 54px;
-  height: 54px;
-  margin: 0;
-  padding: 8px;
-  border: 0;
-  border-radius: var(--mm3-radius-l);
-  background: #25252c;
-  object-fit: contain;
-  cursor: pointer;
+.mm3.sheet form.hx.hx-editing .hx-play {
+  display: none !important;
 }
-.mm3.sheet.item .sheet-header input.hero,
-.mm3.sheet.item .sheet-header input[name=name] {
-  height: 30px;
-  font-size: 19px;
+.mm3.sheet form.hx.hx-nohints .hx-hint,
+.mm3.sheet form.hx.hx-nohints .hx-guide {
+  display: none !important;
 }
-.mm3.sheet.item .sheet-header input.systemEffect {
-  height: 24px;
-  padding: 0 6px;
-  margin-left: -6px;
-  border-color: transparent;
-  background: transparent;
-  font-size: 13px;
+.mm3.sheet form.hx .hx-hint {
+  font-size: 11px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-hint.lead {
+  margin: 0 0 10px;
+  padding: 1px 0 1px 9px;
+  border-left: 3px solid var(--mm3-accent);
+  font-size: 11.5px;
   color: var(--mm3-text-2);
 }
-.mm3.sheet.item .sheet-header input.systemEffect:focus {
-  background: var(--mm3-surface);
-}
-.mm3.sheet.item .sheet-header:has(+ nav.sheet-tabs) {
-  border-bottom: 0;
-  padding-bottom: 8px;
-}
-.mm3.sheet.item .mm3-cost {
+.mm3.sheet form.hx .hx-banner {
+  position: relative;
+  z-index: 3;
   flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  column-gap: 22px;
+  row-gap: 6px;
+  padding: 12px 16px 16px 20px;
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  border-bottom: 3px solid var(--mm3-ink);
+  isolation: isolate;
+}
+.mm3.sheet form.hx .hx-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(from 0deg at 84px 50%, rgba(255, 255, 255, 0.5) 0deg 1.4deg, transparent 1.4deg 6.5deg);
+  -webkit-mask: radial-gradient(circle at 84px 50%, transparent 70px, #000 150px, rgba(0, 0, 0, 0.55) 70%);
+  mask: radial-gradient(circle at 84px 50%, transparent 70px, #000 150px, rgba(0, 0, 0, 0.55) 70%);
+  pointer-events: none;
+}
+.mm3.sheet form.hx .hx-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(rgba(0, 0, 0, 0.2) 1.1px, transparent 1.5px) 0 0/7px 7px;
+  -webkit-mask: linear-gradient(100deg, transparent 52%, #000 100%);
+  mask: linear-gradient(100deg, transparent 52%, #000 100%);
+  pointer-events: none;
+}
+.mm3.sheet form.hx .hx-portrait {
+  position: relative;
+  grid-row: 1/span 2;
+  width: 124px;
+  height: 124px;
+  margin: 2px 0 0 0;
+}
+.mm3.sheet form.hx .hx-portrait .frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 3px solid var(--mm3-ink);
+  border-radius: 4px;
+  background: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.4px) 0 0/6px 6px, #24201a;
+  box-shadow: 5px 5px 0 var(--mm3-ink);
+  transform: rotate(-3deg);
+  transition: transform 0.15s ease-out;
+}
+.mm3.sheet form.hx .hx-portrait:hover .frame {
+  transform: rotate(0deg) scale(1.02);
+}
+.mm3.sheet form.hx .hx-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  cursor: pointer;
+}
+.mm3.sheet form.hx .hx-np {
+  position: absolute;
+  right: -18px;
+  bottom: -16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 72px;
-  padding: 6px 12px 7px;
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
-  text-align: center;
+  width: 62px;
+  height: 62px;
+  cursor: help;
+  filter: drop-shadow(2px 0 0 var(--mm3-ink)) drop-shadow(-2px 0 0 var(--mm3-ink)) drop-shadow(0 2px 0 var(--mm3-ink)) drop-shadow(0 -2px 0 var(--mm3-ink)) drop-shadow(3px 3px 0 var(--mm3-ink));
 }
-.mm3.sheet.item .mm3-cost b {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: var(--mm3-text);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+.mm3.sheet form.hx .hx-np::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mm3-red);
+  clip-path: polygon(50% 0%, 57.8% 10.8%, 69.1% 3.8%, 72.2% 16.7%, 85.4% 14.6%, 83.3% 27.8%, 96.2% 30.9%, 89.2% 42.2%, 100% 50%, 89.2% 57.8%, 96.2% 69.1%, 83.3% 72.2%, 85.4% 85.4%, 72.2% 83.3%, 69.1% 96.2%, 57.8% 89.2%, 50% 100%, 42.2% 89.2%, 30.9% 96.2%, 27.8% 83.3%, 14.6% 85.4%, 16.7% 72.2%, 3.8% 69.1%, 10.8% 57.8%, 0% 50%, 10.8% 42.2%, 3.8% 30.9%, 16.7% 27.8%, 14.6% 14.6%, 27.8% 16.7%, 30.9% 3.8%, 42.2% 10.8%);
 }
-.mm3.sheet.item .mm3-cost span {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--mm3-text-3);
-  font-size: 9.5px;
-  line-height: 1.2;
+.mm3.sheet form.hx .hx-np span {
+  position: relative;
+  margin-bottom: -3px;
+  font-family: var(--mm3-font-ui);
+  font-size: 9px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  letter-spacing: 0.08em;
+  color: #fff;
 }
-.mm3.sheet.item .mm3-cost.input {
-  width: 92px;
-  cursor: text;
-}
-.mm3.sheet.item .mm3-cost.input input[type=number] {
-  width: 100%;
-  height: 24px;
+.mm3.sheet form.hx .hx-np input[type=number] {
+  position: relative;
+  width: 38px;
+  height: 22px;
   padding: 0;
   border: 0;
   background: transparent;
+  font-family: var(--mm3-font-ui);
+  font-size: 21px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: #fff;
+  line-height: 1;
+}
+.mm3.sheet form.hx .hx-np input[type=number]:focus {
   box-shadow: none;
-  font-size: 19px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.mm3.sheet form.hx .hx-id {
+  grid-column: 2;
+  grid-row: 1/span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.mm3.sheet form.hx .hx-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mm3.sheet form.hx .hx-kicker .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 10px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-style: italic;
+  transform: skewX(-10deg);
+}
+.mm3.sheet form.hx .hx-kicker .tag i {
+  color: var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-pill,
+.mm3.sheet form.hx span.switchIdentite {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border: var(--hx-line);
+  border-radius: 999px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx .hx-pill.accent,
+.mm3.sheet form.hx span.switchIdentite.accent {
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+}
+.mm3.sheet form.hx .hx-pill b,
+.mm3.sheet form.hx span.switchIdentite b {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx span.switchIdentite {
+  cursor: pointer;
+}
+.mm3.sheet form.hx span.switchIdentite:hover {
+  background: var(--mm3-ink);
+  color: #fff;
+}
+.mm3.sheet form.hx input.hx-name {
+  height: 50px;
+  margin: 2px 0 0 -4px;
+  padding: 0 4px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  font-family: var(--mm3-font-ui);
+  font-size: 36px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  font-size: var(--hx-name-size, 36px);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: -2px -2px 0 var(--mm3-ink), 2px -2px 0 var(--mm3-ink), -2px 2px 0 var(--mm3-ink), 2px 2px 0 var(--mm3-ink), 0 -2px 0 var(--mm3-ink), 0 2px 0 var(--mm3-ink), -2px 0 0 var(--mm3-ink), 2px 0 0 var(--mm3-ink), 4px 4px 0 var(--mm3-ink);
+  text-overflow: ellipsis;
+}
+.mm3.sheet form.hx input.hx-name::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+.mm3.sheet form.hx input.hx-name:hover:not(:focus) {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.14);
+}
+.mm3.sheet form.hx input.hx-name:focus {
+  border-color: var(--mm3-ink);
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  text-shadow: none;
+  box-shadow: var(--hx-shadow-s);
+}
+.mm3.sheet form.hx input.hx-civil {
+  width: auto;
+  max-width: 100%;
+  height: 26px;
+  margin-left: -4px;
+  padding: 0 6px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
   font-weight: 700;
 }
-.mm3.sheet.item .mm3-cost.input input[type=number]:hover:not(:focus), .mm3.sheet.item .mm3-cost.input input[type=number]:focus {
-  border: 0;
+.mm3.sheet form.hx input.hx-civil::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+.mm3.sheet form.hx input.hx-civil:hover:not(:focus) {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.22);
+}
+.mm3.sheet form.hx input.hx-civil:focus {
+  border-color: var(--mm3-ink);
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+}
+.mm3.sheet form.hx .hx-tools {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mm3.sheet form.hx .hx-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border: var(--hx-line);
+  border-radius: 4px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-style: italic;
+  cursor: pointer;
+  box-shadow: var(--hx-shadow-s);
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s;
+}
+.mm3.sheet form.hx .hx-tool:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-tool:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-tool i {
+  font-size: 11px;
+}
+.mm3.sheet form.hx .hx-tool.help {
+  justify-content: center;
+  width: 24px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.mm3.sheet form.hx .hx-tool .to-play {
+  display: none;
+}
+.mm3.sheet form.hx.hx-nohints .hx-tool.hints {
   background: transparent;
   box-shadow: none;
+  opacity: 0.7;
+  text-decoration: line-through;
 }
-.mm3.sheet.item .mm3-cost.input:focus-within {
-  border-color: var(--mm3-accent-line);
+.mm3.sheet form.hx.hx-editing .hx-tool.mode {
+  background: var(--mm3-ink);
+  color: var(--mm3-accent);
 }
-.mm3.sheet.item .sheet-body > .tab {
-  padding: 16px 18px 18px;
+.mm3.sheet form.hx.hx-editing .hx-tool.mode .to-edit {
+  display: none;
 }
-.mm3.sheet.item.pouvoir .mm3-itemsheet.alternatif .sheet-header {
-  box-shadow: inset 0 3px 0 var(--mm3-alt);
+.mm3.sheet form.hx.hx-editing .hx-tool.mode .to-play {
+  display: inline;
 }
-.mm3.sheet.item.pouvoir .mm3-itemsheet.dynamique .sheet-header {
-  box-shadow: inset 0 3px 0 var(--mm3-dyn);
+.mm3.sheet form.hx .hx-stats {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
 }
-.mm3.sheet.item .mm3-cols.power {
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: 20px;
+.mm3.sheet form.hx .hx-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 70px;
+  cursor: help;
 }
-.mm3.sheet.item .mm3-cols.even {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 20px;
+.mm3.sheet form.hx .hx-stat .burst {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  filter: drop-shadow(2px 0 0 var(--mm3-ink)) drop-shadow(-2px 0 0 var(--mm3-ink)) drop-shadow(0 2px 0 var(--mm3-ink)) drop-shadow(0 -2px 0 var(--mm3-ink)) drop-shadow(3px 3px 0 var(--mm3-ink));
 }
-.mm3.sheet.item .mm3-fields.data {
-  grid-template-columns: 1fr 1fr;
-}
-.mm3.sheet.item .mm3-costgrid {
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
+.mm3.sheet form.hx .hx-stat .burst::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: var(--mm3-surface);
-  overflow: hidden;
 }
-.mm3.sheet.item .mm3-costgrid .line {
+.mm3.sheet form.hx .hx-stat input[type=number] {
+  position: relative;
+  width: 40px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mm3-font-ui);
+  font-size: 23px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--mm3-text);
+  line-height: 1;
+}
+.mm3.sheet form.hx .hx-stat input[type=number]:focus {
+  box-shadow: none;
+  background: var(--mm3-accent-soft);
+}
+.mm3.sheet form.hx .hx-stat .k {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.15;
+  color: inherit;
+}
+.mm3.sheet form.hx .hx-stat.heroic .burst::before {
+  clip-path: polygon(50% 0%, 62.9% 32.2%, 97.6% 34.5%, 70.9% 56.8%, 79.4% 90.5%, 50% 72%, 20.6% 90.5%, 29.1% 56.8%, 2.4% 34.5%, 37.1% 32.2%);
+}
+.mm3.sheet form.hx .hx-stat.heroic input[type=number] {
+  top: 4px;
+  width: 30px;
+  font-size: 18px;
+}
+.mm3.sheet form.hx .hx-stat.hurt .burst::before {
+  clip-path: polygon(65.5% 2.4%, 71.2% 20.9%, 90.5% 20.6%, 84.2% 38.9%, 100% 50%, 84.2% 61.1%, 90.5% 79.4%, 71.2% 79.1%, 65.5% 97.6%, 50% 86%, 34.5% 97.6%, 28.8% 79.1%, 9.5% 79.4%, 15.8% 61.1%, 0% 50%, 15.8% 38.9%, 9.5% 20.6%, 28.8% 20.9%, 34.5% 2.4%, 50% 14%);
+}
+.mm3.sheet form.hx .hx-stat.hurt.hit .burst::before {
+  background: var(--mm3-red);
+}
+.mm3.sheet form.hx .hx-stat.hurt.hit input[type=number] {
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-stat.double {
+  width: 84px;
+}
+.mm3.sheet form.hx .hx-stat.double .burst {
+  width: 76px;
+}
+.mm3.sheet form.hx .hx-stat.double input[type=number] {
+  width: 26px;
+  font-size: 17px;
+}
+.mm3.sheet form.hx .hx-stat.double .sep {
+  position: relative;
+  font-weight: 900;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-pp {
+  position: relative;
+  width: 196px;
+}
+.mm3.sheet form.hx .hx-pp summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 7px 10px 7px;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  box-shadow: var(--hx-shadow);
+  cursor: pointer;
+  list-style: none;
+}
+.mm3.sheet form.hx .hx-pp summary::-webkit-details-marker {
+  display: none;
+}
+.mm3.sheet form.hx .hx-pp .k {
+  grid-column: 1/-1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 900;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-pp .values {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-pp .values .score {
+  font-family: var(--mm3-font-ui);
+  font-size: 25px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+.mm3.sheet form.hx .hx-pp .values .separation {
+  margin: 0 2px;
+  font-weight: 800;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-pp .values .max {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-pp .bar {
+  grid-column: 1/-1;
+  display: block;
+  height: 11px;
+  overflow: hidden;
+  border: var(--hx-line);
+  border-radius: 3px;
+  background: var(--mm3-surface-3);
+}
+.mm3.sheet form.hx .hx-pp .bar span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--mm3-green) 0 6px, color-mix(in oklab, var(--mm3-green) 75%, #000) 6px 12px);
+  border-right: 2px solid var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-pp .left {
+  grid-column: 1/-1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  min-height: 32px;
-  padding: 3px 10px;
-}
-.mm3.sheet.item .mm3-costgrid .line + .line {
-  border-top: 1px solid var(--mm3-line);
-}
-.mm3.sheet.item .mm3-costgrid .line .label {
-  font-size: 12px;
-  line-height: 1.25;
+  font-size: 10.5px;
+  font-weight: 700;
   color: var(--mm3-text-2);
 }
-.mm3.sheet.item .mm3-costgrid .line .score {
-  min-width: 46px;
-  font-size: 13px;
-  font-weight: 600;
+.mm3.sheet form.hx .hx-pp .left .caret {
+  font-size: 9px;
+  transition: transform 0.15s;
+}
+.mm3.sheet form.hx .hx-pp details[open] .left .caret {
+  transform: rotate(180deg);
+}
+.mm3.sheet form.hx .hx-pp.over .bar span {
+  background: repeating-linear-gradient(-45deg, var(--mm3-red) 0 6px, color-mix(in oklab, var(--mm3-red) 70%, #000) 6px 12px);
+}
+.mm3.sheet form.hx .hx-pp.over .values .score,
+.mm3.sheet form.hx .hx-pp.over .left {
+  color: var(--mm3-danger);
+}
+.mm3.sheet form.hx .hx-pp .lines {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  gap: 4px;
+  width: 250px;
+  padding: 10px 12px;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  box-shadow: var(--hx-shadow);
+}
+.mm3.sheet form.hx .hx-pp .lines .line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  font-size: 12px;
+}
+.mm3.sheet form.hx .hx-pp .lines .line .label {
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-pp .lines .line .score {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-pp .lines .line input[type=number] {
+  width: 52px;
+  height: 24px;
+}
+.mm3.sheet form.hx .hx-pp .lines hr {
+  margin: 4px 0;
+  border-top: 2px dashed var(--mm3-line);
+}
+.mm3.sheet form.hx .hx-pp .lines .hx-hint {
+  margin: 4px 0 0;
+}
+.mm3.sheet form.hx .hx-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+}
+.mm3.sheet form.hx .hx-side {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-height: 0;
+  padding: 26px 14px 20px 16px;
+  border-right: 3px solid var(--mm3-ink);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--mm3-accent) 14%, transparent), transparent 260px), color-mix(in oklab, var(--mm3-surface-2) 70%, transparent);
+  overflow-y: auto;
+}
+.mm3.sheet form.hx .hx-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.mm3.sheet form.hx .hx-panel {
+  position: relative;
+  padding: 14px 14px 14px;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  box-shadow: var(--hx-shadow);
+}
+.mm3.sheet form.hx .hx-panel > .hx-title:first-child,
+.mm3.sheet form.hx .hx-panel > .hx-toolbar:first-child,
+.mm3.sheet form.hx .hx-panel > details > summary.hx-title {
+  margin-top: -27px;
+}
+.mm3.sheet form.hx .hx-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  margin: 0 0 8px;
+  border: 0;
+  color: var(--mm3-text);
+}
+.mm3.sheet form.hx .hx-title > span:first-child {
+  display: inline-block;
+  padding: 4px 12px 4px 10px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-family: var(--mm3-font-ui);
+  font-size: 12.5px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+  box-shadow: 3px 3px 0 var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-title .grow {
+  flex: 1;
+}
+.mm3.sheet form.hx .hx-title .count {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border: var(--hx-line);
+  border-radius: 999px;
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  font-size: 11px;
+  font-weight: 900;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-title .count.over {
+  background: var(--mm3-red);
+  color: #fff;
+}
+.mm3.sheet form.hx summary.hx-title {
+  display: flex;
+  padding: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.mm3.sheet form.hx summary.hx-title::-webkit-details-marker {
+  display: none;
+}
+.mm3.sheet form.hx summary.hx-title .caret {
+  font-size: 11px;
+  color: var(--mm3-text-2);
+  transition: transform 0.15s;
+}
+.mm3.sheet form.hx details[open] > summary.hx-title .caret {
+  transform: rotate(180deg);
+}
+.mm3.sheet form.hx .hx-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mm3.sheet form.hx .hx-toolbar .hx-title {
+  margin: 0;
+}
+.mm3.sheet form.hx .hx-panel > .hx-toolbar:first-child .hx-btn {
+  height: 24px;
+  border-color: var(--mm3-ink);
+  background: var(--mm3-surface);
+  font-size: 11px;
+}
+.mm3.sheet form.hx .hx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  color: var(--mm3-text-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mm3.sheet form.hx .hx-btn:hover {
+  border-color: var(--mm3-ink);
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+}
+.mm3.sheet form.hx .hx-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border: var(--hx-line);
+  border-radius: 4px;
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  font-style: italic;
+  box-shadow: var(--hx-shadow-s);
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s;
+}
+.mm3.sheet form.hx .hx-add:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-add:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-add i {
+  font-size: 10px;
+  opacity: 1;
+}
+.mm3.sheet form.hx .hx-add.icon {
+  width: 26px;
+  padding: 0;
+}
+.mm3.sheet form.hx .hx-add.wide {
+  display: flex;
+  width: 100%;
+  height: 34px;
+  margin-top: 12px;
+  border: 2px dashed var(--mm3-line-strong);
+  background: transparent;
+  color: var(--mm3-text-2);
+  box-shadow: none;
+}
+.mm3.sheet form.hx .hx-add.wide:hover {
+  border: var(--hx-line);
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  box-shadow: var(--hx-shadow-s);
+}
+.mm3.sheet form.hx .hx-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px;
+  border: 2px dashed var(--mm3-line-strong);
+  border-radius: 6px;
+  color: var(--mm3-text-3);
+  font-size: 12.5px;
   text-align: center;
+}
+.mm3.sheet form.hx .hx-empty i {
+  font-size: 15px;
+  color: var(--mm3-line-strong);
+}
+.mm3.sheet form.hx .hx-empty.mini {
+  padding: 6px 10px;
+  font-size: 11px;
+}
+.mm3.sheet form.hx .hx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border: var(--hx-line);
+  border-radius: 999px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx .hx-tag.alt {
+  background: var(--mm3-alt);
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-tag.dyn {
+  background: var(--mm3-dyn);
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-tag.area {
+  background: var(--mm3-warn);
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-tag.outline {
+  border-width: 1.5px;
+  background: transparent;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+.mm3.sheet form.hx .hx-abbr:empty {
+  visibility: hidden;
+}
+.mm3.sheet form.hx .hx-abbr {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--mm3-surface-3);
+  color: var(--mm3-text-2);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+}
+.mm3.sheet form.hx .hx-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px 0 42px;
+}
+.mm3.sheet form.hx .hx-edit-row.inline {
+  grid-column: 1/-1;
+  padding: 6px 0 0;
+}
+.mm3.sheet form.hx .hx-edit-row label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-edit-row input[type=number] {
+  width: 42px;
+  height: 24px;
+  font-weight: 700;
+}
+.mm3.sheet form.hx .hx-edit-row .carac {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-edit-row .carac b {
+  font-size: 12px;
+  color: var(--mm3-text);
+}
+.mm3.sheet form.hx .hx-abilities,
+.mm3.sheet form.hx .hx-defenses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.mm3.sheet form.hx .hx-ab,
+.mm3.sheet form.hx .hx-def {
+  --c: var(--mm3-blue);
+}
+.mm3.sheet form.hx .hx-ab > .roll,
+.mm3.sheet form.hx .hx-def > .roll {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 6px 5px 6px;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  box-shadow: var(--hx-shadow-s);
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s;
+}
+.mm3.sheet form.hx .hx-ab > .roll:hover,
+.mm3.sheet form.hx .hx-def > .roll:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-ab > .roll:active,
+.mm3.sheet form.hx .hx-def > .roll:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-ab > .roll:hover,
+.mm3.sheet form.hx .hx-def > .roll:hover {
+  background: color-mix(in oklab, var(--c) 9%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-ab .ic,
+.mm3.sheet form.hx .hx-def .ic {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: var(--hx-line);
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-size: 12px;
+}
+.mm3.sheet form.hx .hx-ab .txt,
+.mm3.sheet form.hx .hx-def .txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mm3.sheet form.hx .hx-ab .name,
+.mm3.sheet form.hx .hx-def .name {
+  font-family: var(--mm3-font-ui);
+  font-size: 12.5px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx .hx-ab .txt .hx-hint,
+.mm3.sheet form.hx .hx-def .txt .hx-hint {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 1.25;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.mm3.sheet form.hx .hx-ab .score,
+.mm3.sheet form.hx .hx-def .score {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-family: var(--mm3-font-ui);
+  font-size: 21px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+  line-height: 1;
+  transform: skewX(-8deg);
+}
+.mm3.sheet form.hx .hx-ab .score.modified,
+.mm3.sheet form.hx .hx-def .score.modified {
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  box-shadow: inset 0 0 0 2px var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-def .ic {
+  border-radius: 6px 6px 50% 50%;
+}
+.mm3.sheet form.hx .hx-def .dc {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--mm3-surface-3);
+  color: var(--mm3-text-2);
+  font-size: 9.5px;
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: 0;
+  vertical-align: 1px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .ab-force {
+  --c: #e5252b;
+}
+.mm3.sheet form.hx .ab-endurance {
+  --c: #ef7d0b;
+}
+.mm3.sheet form.hx .ab-agilite {
+  --c: #0f9f76;
+}
+.mm3.sheet form.hx .ab-dexterite {
+  --c: #0b97bd;
+}
+.mm3.sheet form.hx .ab-combativite {
+  --c: #c42d7a;
+}
+.mm3.sheet form.hx .ab-intelligence {
+  --c: #1f43b5;
+}
+.mm3.sheet form.hx .ab-sensibilite {
+  --c: #7444d8;
+}
+.mm3.sheet form.hx .ab-presence {
+  --c: #c49200;
+}
+.mm3.sheet form.hx .def-esquive {
+  --c: #0f9f76;
+}
+.mm3.sheet form.hx .def-parade {
+  --c: #1f43b5;
+}
+.mm3.sheet form.hx .def-vigueur {
+  --c: #ef7d0b;
+}
+.mm3.sheet form.hx .def-robustesse {
+  --c: #e5252b;
+}
+.mm3.sheet form.hx .def-volonte {
+  --c: #7444d8;
+}
+.mm3.sheet form.hx nav.hx-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 12px 14px 0;
+  border-bottom: 3px solid var(--mm3-ink);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.mm3.sheet form.hx nav.hx-tabs .item {
+  position: relative;
+  top: 3px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: var(--hx-line);
+  border-bottom: 3px solid var(--mm3-ink);
+  border-radius: 6px 6px 0 0;
+  background: var(--mm3-surface);
+  color: var(--mm3-text-2);
+  font-family: var(--mm3-font-ui);
+  font-size: 11px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.12s, color 0.12s, transform 0.1s;
+}
+.mm3.sheet form.hx nav.hx-tabs .item i {
+  font-size: 12px;
+  font-style: normal;
+}
+.mm3.sheet form.hx nav.hx-tabs .item:hover {
+  color: var(--mm3-text);
+  transform: translateY(-2px);
+}
+.mm3.sheet form.hx nav.hx-tabs .item.icon-only {
+  width: 38px;
+  justify-content: center;
+  padding: 0;
+}
+.mm3.sheet form.hx nav.hx-tabs .item.active {
+  z-index: 1;
+  height: 38px;
+  border-bottom-color: var(--mm3-accent);
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  transform: none;
+}
+.mm3.sheet form.hx nav.hx-tabs .badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx section.sheet-body {
+  flex: 1;
+  min-height: 0;
+  padding: 26px 16px 26px 16px;
+  overflow-y: auto;
+}
+.mm3.sheet form.hx section.sheet-body > .tab:not(.active) {
+  display: none;
+}
+.mm3.sheet form.hx .hx-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 30px;
+}
+.mm3.sheet form.hx .hx-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+}
+.mm3.sheet form.hx .hx-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: -10px 0 30px;
+}
+.mm3.sheet form.hx .hx-qcard {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 7px 9px;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  box-shadow: var(--hx-shadow-s);
+  cursor: help;
+}
+.mm3.sheet form.hx .hx-qcard .ic {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: var(--hx-line);
+  border-radius: 50%;
+  background: var(--mm3-blue);
+  color: #fff;
+  font-size: 12px;
+}
+.mm3.sheet form.hx .hx-qcard.speed .ic {
+  background: var(--mm3-green);
+}
+.mm3.sheet form.hx .hx-qcard.maneuver .ic {
+  background: var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-qcard.maneuver.active {
+  background: color-mix(in oklab, var(--mm3-accent) 35%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-qcard .txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mm3.sheet form.hx .hx-qcard .k {
+  font-family: var(--mm3-font-ui);
+  font-size: 12px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mm3.sheet form.hx .hx-qcard .txt .hx-hint {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 1.25;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.mm3.sheet form.hx .hx-qcard .trio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: 10.5px;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-qcard .trio b {
+  font-weight: 900;
   color: var(--mm3-text);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
 }
-.mm3.sheet.item .mm3-costgrid .line input[type=number] {
-  flex: 0 0 46px;
-  width: 46px;
-  height: 24px;
-  border-radius: 5px;
-  font-size: 13px;
-  font-weight: 600;
+.mm3.sheet form.hx .hx-qcard .v {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-family: var(--mm3-font-ui);
+  font-size: 19px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+  line-height: 1;
+  transform: skewX(-8deg);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 4px;
 }
-.mm3.sheet.item .mm3-costgrid .line.strong {
+.mm3.sheet form.hx .hx-qcard .v small {
+  margin-left: 1px;
+  font-size: 11px;
+}
+.mm3.sheet form.hx .hx-atks {
+  display: grid;
+  gap: 14px;
+}
+.mm3.sheet form.hx .hx-atk {
+  --k: var(--mm3-red);
+  overflow: hidden;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  box-shadow: 3px 3px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-atk.k-affliction {
+  --k: var(--mm3-dyn);
+}
+.mm3.sheet form.hx .hx-atk.k-both {
+  --k: #c42d7a;
+}
+.mm3.sheet form.hx .hx-atk.k-other {
+  --k: var(--mm3-blue);
+}
+.mm3.sheet form.hx .hx-atk > header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 8px 6px 8px;
+  border-bottom: var(--hx-line);
+  background: radial-gradient(color-mix(in oklab, var(--k) 22%, transparent) 1px, transparent 1.4px) 0 0/6px 6px, color-mix(in oklab, var(--k) 10%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-atk .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--mm3-font-ui);
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mm3.sheet form.hx .hx-atk .tags {
+  display: flex;
+  gap: 5px;
+}
+.mm3.sheet form.hx .hx-atk .hx-tag.kind {
+  background: var(--k);
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-atk .icons {
+  opacity: 0.55;
+  transition: opacity 0.12s;
+}
+.mm3.sheet form.hx .hx-atk:hover .icons {
+  opacity: 1;
+}
+.mm3.sheet form.hx .hx-atk textarea {
+  display: block;
+  width: calc(100% - 20px);
+  min-height: 30px;
+  margin: 0 10px 10px;
+  font-size: 12px;
+  field-sizing: content;
+}
+.mm3.sheet form.hx:not(.hx-editing) .hx-atk textarea:placeholder-shown {
+  display: none;
+}
+.mm3.sheet form.hx:not(.hx-editing) .hx-pwr .controls:not(:has(> label:not(.hx-edit))) {
+  display: none;
+}
+.mm3.sheet form.hx a.hx-roll {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 13px;
+  border: var(--hx-line);
+  border-radius: 4px;
+  background: var(--k, var(--mm3-red));
+  color: #fff;
+  font-family: var(--mm3-font-ui);
+  font-size: 12.5px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--hx-shadow-s);
+  transform: skewX(-8deg);
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
+}
+.mm3.sheet form.hx a.hx-roll i {
+  font-size: 13px;
+  font-style: normal;
+}
+.mm3.sheet form.hx a.hx-roll:hover {
+  transform: skewX(-8deg) translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx a.hx-roll:active {
+  transform: skewX(-8deg) translate(1px, 1px);
+  box-shadow: none;
+}
+.mm3.sheet form.hx .hx-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14px minmax(0, 0.8fr) 14px minmax(0, 1.5fr) auto;
+  align-items: stretch;
+  gap: 6px;
+  padding: 10px;
+}
+.mm3.sheet form.hx .hx-flow .step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 10px;
+  border: var(--hx-line);
+  border-radius: 6px;
   background: var(--mm3-surface-2);
 }
-.mm3.sheet.item .mm3-costgrid .line.strong .label {
-  font-weight: 600;
-  color: var(--mm3-text);
+.mm3.sheet form.hx .hx-flow .k {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 900;
+  color: var(--mm3-text-3);
+  white-space: nowrap;
 }
-.mm3.sheet.item .mm3-costgrid .line.total {
-  background: var(--mm3-accent-soft);
+.mm3.sheet form.hx .hx-flow .v {
+  font-family: var(--mm3-font-ui);
+  font-size: 23px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
 }
-.mm3.sheet.item .mm3-costgrid .line.total .label {
-  font-weight: 600;
-  color: var(--mm3-accent-ink);
+.mm3.sheet form.hx .hx-flow .v input[type=number] {
+  width: 60px;
+  height: 28px;
+  font-size: 16px;
+  font-weight: 800;
 }
-.mm3.sheet.item .mm3-costgrid .line.total .score {
-  font-size: 15px;
+.mm3.sheet form.hx .hx-flow .s {
+  overflow: hidden;
+  font-size: 11px;
   font-weight: 700;
-  color: var(--mm3-accent-ink);
+  color: var(--mm3-text-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-.mm3.sheet.item .mm3-tags {
+.mm3.sheet form.hx .hx-flow .step.hit {
+  background: color-mix(in oklab, var(--mm3-blue) 9%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-flow .step.hit.auto .v {
+  color: var(--mm3-ok);
+}
+.mm3.sheet form.hx .hx-flow .step.eff {
+  background: color-mix(in oklab, var(--k) 10%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-flow .step.save {
+  gap: 3px;
+  background: color-mix(in oklab, var(--mm3-accent) 16%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-flow .v2 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mm3.sheet form.hx .hx-flow .v2 b {
+  font-family: var(--mm3-font-ui);
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+.mm3.sheet form.hx .hx-flow .v2 em {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-flow .arrow {
+  align-self: center;
+  justify-self: center;
+  color: var(--mm3-ink);
+  font-size: 13px;
+}
+.mm3.sheet form.hx .hx-flow .crit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 50px;
+  padding: 4px 6px;
+  border: 2px dashed var(--mm3-line-strong);
+  border-radius: 6px;
+  font-weight: 900;
+  cursor: help;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-flow .crit .hx-play {
+  font-size: 16px;
+}
+.mm3.sheet form.hx .hx-flow .crit input[type=number] {
+  width: 42px;
+  height: 24px;
+}
+.mm3.sheet form.hx .hx-mans {
+  display: grid;
+}
+.mm3.sheet form.hx .hx-mans .maneuver {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  padding: 9px 0;
+  border-top: 2px dashed var(--mm3-line);
+}
+.mm3.sheet form.hx .hx-mans .maneuver:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+.mm3.sheet form.hx .hx-mans .label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.mm3.sheet form.hx .hx-mans .label .hx-hint {
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.mm3.sheet form.hx .hx-mans .range {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 6px;
+}
+.mm3.sheet form.hx .hx-mans .range a.str {
+  display: grid;
+  place-items: center;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--mm3-surface-3);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-mans .range a.str:hover {
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+}
+.mm3.sheet form.hx .hx-mans input[type=range]::-webkit-slider-runnable-track {
+  height: 6px;
+  border: 1.5px solid var(--mm3-ink);
+  background: var(--mm3-surface-3);
+}
+.mm3.sheet form.hx .hx-mans input[type=range]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border: 2px solid var(--mm3-ink);
+  background: var(--mm3-accent);
+  box-shadow: none;
+}
+.mm3.sheet form.hx .hx-mans .effect {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-mans .effect b {
+  font-weight: 900;
+  color: var(--mm3-text);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-mans .maneuver.states {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.mm3.sheet form.hx .hx-mans .maneuver.states .label {
+  grid-column: 1/-1;
+  cursor: help;
+}
+.mm3.sheet form.hx .hx-mans .maneuver.states .inputs {
+  display: flex;
+  gap: 8px;
+}
+.mm3.sheet form.hx .hx-mans .maneuver.states .inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-mans .maneuver.states .inputs input[type=number] {
+  width: 54px;
+  height: 26px;
+  font-weight: 700;
+}
+.mm3.sheet form.hx .hx-maneuvers-panel:not(:has(> details[open])) {
+  padding-bottom: 4px;
+}
+.mm3.sheet form.hx .hx-maneuvers-panel summary.hx-title {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.mm3.sheet form.hx .hx-maneuvers-panel .totals {
+  display: flex;
+  gap: 4px;
+}
+.mm3.sheet form.hx .hx-maneuvers-panel .totals .hx-pill {
+  height: 20px;
+  padding: 0 7px;
+  font-size: 10px;
+}
+.mm3.sheet form.hx .hx-speeds {
+  display: grid;
+  gap: 4px;
+}
+.mm3.sheet form.hx .hx-speeds .inlist {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 44px 58px 58px 22px;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 4px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+.mm3.sheet form.hx .hx-speeds .inlist.head {
+  min-height: 18px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  color: var(--mm3-text-3);
+  text-align: center;
+}
+.mm3.sheet form.hx .hx-speeds .inlist.selected {
+  border-color: var(--mm3-ink);
+  background: color-mix(in oklab, var(--mm3-accent) 22%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-speeds .inlist .label {
+  font-weight: 800;
+}
+.mm3.sheet form.hx .hx-speeds .inlist .score {
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-speeds .inlist input[type=number] {
+  height: 26px;
+  font-weight: 700;
+}
+.mm3.sheet form.hx .hx-speeds .inlist input[type=text] {
+  height: 26px;
+  font-weight: 700;
+}
+.mm3.sheet form.hx .hx-speeds a.selectspeed {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: var(--hx-line);
+  border-radius: 50%;
+  background: var(--mm3-surface);
+  color: transparent;
+  font-size: 10px;
+}
+.mm3.sheet form.hx .hx-speeds a.selectspeed:hover {
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-speeds .selected a.selectspeed {
+  background: var(--mm3-ink);
+  color: var(--mm3-accent);
+}
+.mm3.sheet form.hx .etats textarea {
+  min-height: 70px;
+  font-size: 12.5px;
+  field-sizing: content;
+}
+.mm3.sheet form.hx a.resetStrategie {
+  width: 28px;
+  height: 26px;
+  padding: 0;
+}
+.mm3.sheet form.hx .hx-legend {
+  display: flex;
+  gap: 4px;
+  padding-right: 50px;
+}
+.mm3.sheet form.hx .hx-legend span {
+  width: 40px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  color: var(--mm3-text-3);
+  text-align: center;
+}
+.mm3.sheet form.hx .hx-skills {
+  columns: 2;
+  column-gap: 14px;
+}
+.mm3.sheet form.hx .hx-skill {
+  break-inside: avoid;
+  padding-bottom: 7px;
+}
+.mm3.sheet form.hx .hx-skill:empty {
+  display: none;
+}
+.mm3.sheet form.hx .hx-skill.group {
+  padding: 0 0 8px;
+}
+.mm3.sheet form.hx .hx-skill .group-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  padding: 4px 4px 4px 9px;
+  border-left: 4px solid var(--mm3-ink);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in oklab, var(--mm3-accent) 24%, transparent);
+}
+.mm3.sheet form.hx .hx-skill .txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mm3.sheet form.hx .hx-skill .name {
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mm3.sheet form.hx .hx-skill .txt .hx-hint {
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mm3.sheet form.hx .hx-skill .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 42px;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 4px 6px 4px 8px;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  box-shadow: var(--hx-shadow-s);
+  transition: background-color 0.12s;
+}
+.mm3.sheet form.hx .hx-skill .row:hover {
+  background: color-mix(in oklab, var(--mm3-accent) 12%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-skill .row + .row {
+  margin-top: 5px;
+}
+.mm3.sheet form.hx .hx-skill .row.sub {
+  margin-left: 10px;
+}
+.mm3.sheet form.hx .hx-skill .row > a.roll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.mm3.sheet form.hx .hx-skill .row > a.roll > i {
+  flex: 0 0 auto;
+  color: var(--mm3-text-3);
+  font-size: 13px;
+  transition: color 0.12s, transform 0.15s;
+}
+.mm3.sheet form.hx .hx-skill .row > a.roll:hover > i {
+  color: var(--mm3-text);
+  transform: rotate(-20deg) scale(1.15);
+}
+.mm3.sheet form.hx .hx-skill .row > a.roll input[type=text] {
+  height: 26px;
+  padding: 0 4px;
+  border-color: transparent;
+  background: transparent;
+  font-weight: 800;
+}
+.mm3.sheet form.hx .hx-skill .row > a.roll input[type=text]:hover:not(:focus) {
+  border-color: var(--mm3-line-strong);
+}
+.mm3.sheet form.hx .hx-skill .row .score.total {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-family: var(--mm3-font-ui);
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+  line-height: 1;
+  transform: skewX(-8deg);
+  justify-self: end;
+}
+.mm3.sheet form.hx .hx-skill .row select {
+  width: 76px;
+  height: 26px;
+  font-size: 11.5px;
+}
+.mm3.sheet form.hx .hx-skill .row input[type=number] {
+  width: 38px;
+  height: 26px;
+  font-weight: 700;
+}
+.mm3.sheet form.hx .hx-skill .row .icons:empty {
+  display: none;
+}
+.mm3.sheet form.hx .hx-skill .row.untrained {
+  border-color: var(--mm3-line-strong);
+  background: transparent;
+  box-shadow: none;
+}
+.mm3.sheet form.hx .hx-skill .row.untrained .name,
+.mm3.sheet form.hx .hx-skill .row.untrained input[type=text] {
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-skill .row.untrained .score.total {
+  background: var(--mm3-surface-3);
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx.hx-editing .hx-skill .row {
+  grid-template-columns: minmax(0, 1fr) auto 40px 38px 38px auto;
+}
+.mm3.sheet form.hx:not(.hx-editing) .hx-skills .icons {
+  display: none;
+}
+.mm3.sheet form.hx .hx-guide {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 2px dashed var(--mm3-line-strong);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--mm3-accent) 10%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-guide p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mm3.sheet form.hx .hx-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-key li i {
+  width: 14px;
+  color: var(--mm3-text);
+  text-align: center;
+}
+.mm3.sheet form.hx .hx-key li b {
+  color: var(--mm3-text);
+  font-weight: 800;
+}
+.mm3.sheet form.hx .hx-key li b::after {
+  content: ":";
+}
+.mm3.sheet form.hx .hx-key .rk {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--mm3-ink);
+  border-radius: 50%;
+  background: var(--mm3-blue);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+}
+.mm3.sheet form.hx .hx-pgroup {
+  margin: 0 0 16px;
+  padding: 10px 10px 2px;
+  border: 2px dashed var(--mm3-ink);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--mm3-accent) 9%, transparent);
+}
+.mm3.sheet form.hx .hx-pgroup > header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.mm3.sheet form.hx .hx-pgroup > header .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 10px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-style: italic;
+  transform: skewX(-10deg);
+}
+.mm3.sheet form.hx .hx-pgroup > header .kind i {
+  color: var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-pgroup > header .name {
+  font-family: var(--mm3-font-ui);
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+.mm3.sheet form.hx .hx-pgroup > header .grow {
+  flex: 1;
+}
+.mm3.sheet form.hx .hx-pgroup > header .cost {
+  font-size: 12px;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-pgroup > header .cost b {
+  font-family: var(--mm3-font-ui);
+  font-size: 16px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--mm3-text);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-pgroup > .hx-hint.lead {
+  margin-bottom: 10px;
+}
+.mm3.sheet form.hx .hx-pgroup .hx-pwr.child {
+  margin-left: 22px;
+}
+.mm3.sheet form.hx .hx-pgroup .hx-pwr.child::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -14px;
+  width: 12px;
+  height: 34px;
+  border-left: 2px solid var(--mm3-ink);
+  border-bottom: 2px solid var(--mm3-ink);
+  border-radius: 0 0 0 6px;
+}
+.mm3.sheet form.hx .hx-pwr {
+  --t: var(--mm3-blue);
+  position: relative;
+  margin-bottom: 12px;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  box-shadow: 3px 3px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-pwr.t-attaque {
+  --t: #e5252b;
+}
+.mm3.sheet form.hx .hx-pwr.t-defense {
+  --t: #1f43b5;
+}
+.mm3.sheet form.hx .hx-pwr.t-mouvement {
+  --t: #0f9f76;
+}
+.mm3.sheet form.hx .hx-pwr.t-generaux {
+  --t: #6b4fd0;
+}
+.mm3.sheet form.hx .hx-pwr.t-sensoriels {
+  --t: #0b97bd;
+}
+.mm3.sheet form.hx .hx-pwr.t-controle {
+  --t: #df7b06;
+}
+.mm3.sheet form.hx .hx-pwr > details > summary {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto auto;
+  align-items: stretch;
+  gap: 0 12px;
+  padding: 0 8px 0 0;
+  cursor: pointer;
+  list-style: none;
+}
+.mm3.sheet form.hx .hx-pwr > details > summary::-webkit-details-marker {
+  display: none;
+}
+.mm3.sheet form.hx .hx-pwr > details[open] > summary {
+  border-bottom: var(--hx-line);
+}
+.mm3.sheet form.hx .hx-pwr .ribbon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 9px 0 8px;
+  border-right: var(--hx-line);
+  border-radius: 4px 0 0 4px;
+  background: var(--t);
+  color: #fff;
+  cursor: help;
+}
+.mm3.sheet form.hx .hx-pwr .ribbon i {
+  font-size: 13px;
+}
+.mm3.sheet form.hx .hx-pwr .ribbon span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--mm3-font-ui);
+  font-size: 10px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx .hx-pwr > details[open] > summary .ribbon {
+  border-radius: 4px 0 0 0;
+}
+.mm3.sheet form.hx .hx-pwr .main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 9px 0;
+}
+.mm3.sheet form.hx .hx-pwr .line1 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mm3.sheet form.hx .hx-pwr .line1 .name {
+  font-family: var(--mm3-font-ui);
+  font-size: 17px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+.mm3.sheet form.hx .hx-pwr .effect {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-pwr .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.mm3.sheet form.hx .hx-pwr .fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1.5px solid var(--mm3-ink);
+  border-radius: 999px;
+  background: var(--mm3-surface-2);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: help;
+}
+.mm3.sheet form.hx .hx-pwr .fact i {
+  color: var(--t);
+  font-size: 11px;
+}
+.mm3.sheet form.hx .hx-pwr .nums {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mm3.sheet form.hx .hx-pwr .rank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: var(--hx-line);
+  border-radius: 50%;
+  background: var(--t);
+  color: #fff;
+  box-shadow: var(--hx-shadow-s);
+  cursor: help;
+}
+.mm3.sheet form.hx .hx-pwr .rank small {
+  margin-bottom: -2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 8px;
+}
+.mm3.sheet form.hx .hx-pwr .rank b {
+  font-family: var(--mm3-font-ui);
+  font-size: 23px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-pwr .cost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 44px;
+  padding: 0 6px;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface-2);
+  cursor: help;
+}
+.mm3.sheet form.hx .hx-pwr .cost b {
+  font-family: var(--mm3-font-ui);
+  font-size: 18px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-pwr .cost small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 8.5px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-pwr .actions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.mm3.sheet form.hx .hx-pwr .actions .caret {
+  width: 22px;
+  margin-left: 2px;
+  color: var(--mm3-text-2);
+  font-size: 11px;
+  text-align: center;
+  transition: transform 0.15s;
+}
+.mm3.sheet form.hx .hx-pwr > details[open] > summary .caret {
+  transform: rotate(180deg);
+}
+.mm3.sheet form.hx .hx-pwr a.hx-switch {
+  gap: 5px;
+  height: 26px;
+  margin-right: 4px;
+  padding: 0 9px;
+  border: var(--hx-line);
+  border-radius: 999px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text-2);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9.5px;
+}
+.mm3.sheet form.hx .hx-pwr a.hx-switch .on {
+  display: none;
+}
+.mm3.sheet form.hx .hx-pwr a.hx-switch.selected {
+  background: var(--mm3-ok);
+  color: #fff;
+  box-shadow: var(--hx-shadow-s);
+}
+.mm3.sheet form.hx .hx-pwr a.hx-switch.selected .on {
+  display: inline;
+}
+.mm3.sheet form.hx .hx-pwr a.hx-switch.selected .off {
+  display: none;
+}
+.mm3.sheet form.hx .hx-pwr.off .ribbon,
+.mm3.sheet form.hx .hx-pwr.off .rank {
+  background: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-pwr.off .line1 .name,
+.mm3.sheet form.hx .hx-pwr.off .effect {
+  opacity: 0.6;
+}
+.mm3.sheet form.hx .hx-pwr > details > .body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 14px 48px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--t) 7%, var(--mm3-surface)), var(--mm3-surface) 45%);
+}
+.mm3.sheet form.hx .hx-pwr h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-family: var(--mm3-font-ui);
+  font-size: 11px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mm3.sheet form.hx .hx-pwr h4 i {
+  color: var(--t);
+  font-style: normal;
+}
+.mm3.sheet form.hx .hx-pwr .hx-how ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mm3.sheet form.hx .hx-pwr .hx-how ul li {
+  display: grid;
+  grid-template-columns: 18px auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.mm3.sheet form.hx .hx-pwr .hx-how ul li i {
+  color: var(--t);
+  text-align: center;
+}
+.mm3.sheet form.hx .hx-pwr .hx-how ul li b {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx .hx-pwr .hx-how ul li b::after {
+  content: " —";
+  font-weight: 500;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-pwr .hx-how ul li span {
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-pwr .hx-how ul li.atk {
+  margin-top: 2px;
+  padding: 5px 8px 5px 0;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--mm3-accent) 18%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-pwr .hx-how ul li.atk b {
+  white-space: normal;
+}
+.mm3.sheet form.hx .hx-pwr .hx-mods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.mm3.sheet form.hx .hx-pwr .hx-mods .extras h4 i {
+  color: var(--mm3-ok);
+}
+.mm3.sheet form.hx .hx-pwr .hx-mods .flaws h4 i {
+  color: var(--mm3-danger);
+}
+.mm3.sheet form.hx .hx-pwr .hx-mods .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
 }
-.mm3.sheet.item .mm3-tags:empty {
-  display: none;
-}
-.mm3.sheet.item .mm3-tags .tag {
+.mm3.sheet form.hx .hx-pwr .hx-mod {
   display: inline-flex;
   align-items: center;
-  height: 24px;
-  padding: 0 2px 0 4px;
-  border-radius: 999px;
+  gap: 5px;
+  min-height: 24px;
+  padding: 2px 9px;
+  border: 1.5px solid var(--mm3-ink);
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: help;
+}
+.mm3.sheet form.hx .hx-pwr .hx-mod i {
+  font-size: 9px;
+}
+.mm3.sheet form.hx .hx-pwr .hx-mod b {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-pwr .hx-mod.extra {
+  background: color-mix(in oklab, var(--mm3-ok) 13%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-pwr .hx-mod.extra i {
+  color: var(--mm3-ok);
+}
+.mm3.sheet form.hx .hx-pwr .hx-mod.flaw {
+  background: color-mix(in oklab, var(--mm3-danger) 11%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-pwr .hx-mod.flaw i {
+  color: var(--mm3-danger);
+}
+.mm3.sheet form.hx .hx-pwr .hx-cost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.mm3.sheet form.hx .hx-pwr .hx-cost h4 {
+  margin: 0;
+}
+.mm3.sheet form.hx .hx-pwr .hx-cost .formula {
+  padding: 3px 9px;
+  border: var(--hx-line);
+  border-radius: 4px;
+  background: var(--mm3-surface);
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-pwr .hx-cost em {
+  font-size: 11.5px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-pwr .hx-descs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.mm3.sheet form.hx .hx-pwr .hx-descs .k {
+  margin-right: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9.5px;
+  color: var(--mm3-text-3);
+  cursor: help;
+  text-decoration: underline dotted;
+}
+.mm3.sheet form.hx .hx-pwr .details.mm3-prose {
+  font-size: 13px;
+}
+.mm3.sheet form.hx .hx-pwr .details.mm3-prose table {
+  margin: 6px 0;
+  border: 2px solid var(--mm3-ink);
+  border-collapse: collapse;
+  background: var(--mm3-surface);
+  font-size: 12px;
+}
+.mm3.sheet form.hx .hx-pwr .details.mm3-prose table th {
+  background: var(--mm3-ink);
+  color: #fff;
+  text-align: left;
+}
+.mm3.sheet form.hx .hx-pwr .details.mm3-prose table th,
+.mm3.sheet form.hx .hx-pwr .details.mm3-prose table td {
+  padding: 5px 8px;
+  border: 1px solid var(--mm3-line-strong);
+  vertical-align: top;
+}
+.mm3.sheet form.hx .hx-pwr .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mm3.sheet form.hx .hx-pwr .controls .control {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mm3.sheet form.hx .hx-pwr .controls .control > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-pwr .controls .control select {
+  min-width: 190px;
+}
+.mm3.sheet form.hx .hx-pwr .controls .control input[type=number] {
+  width: 64px;
+}
+.mm3.sheet form.hx .hx-pwr .controls .control .note {
+  font-size: 11px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .lEquipements {
+  margin-top: 34px;
+}
+.mm3.sheet form.hx .hx-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.mm3.sheet form.hx .hx-cards > .hx-empty {
+  grid-column: 1/-1;
+}
+.mm3.sheet form.hx .hx-card {
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  box-shadow: var(--hx-shadow-s);
+}
+.mm3.sheet form.hx .hx-card summary {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px 7px 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.mm3.sheet form.hx .hx-card summary::-webkit-details-marker {
+  display: none;
+}
+.mm3.sheet form.hx .hx-card .ic {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: var(--hx-line);
+  border-radius: 50%;
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  font-size: 11px;
+}
+.mm3.sheet form.hx .hx-card.eq .ic {
+  background: var(--mm3-blue);
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-card .txt {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.mm3.sheet form.hx .hx-card .name {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.mm3.sheet form.hx .hx-card .preview {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--mm3-text-3);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.mm3.sheet form.hx .hx-card details[open] .preview {
+  display: none;
+}
+.mm3.sheet form.hx .hx-card .rank {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-card .icons {
+  opacity: 0.45;
+  transition: opacity 0.12s;
+}
+.mm3.sheet form.hx .hx-card:hover .icons {
+  opacity: 1;
+}
+.mm3.sheet form.hx .hx-card .text {
+  padding: 2px 12px 10px 44px;
+  font-size: 12.5px;
+}
+.mm3.sheet form.hx .hx-card .text:empty {
+  display: none;
+}
+.mm3.sheet form.hx .hx-cols.profile {
+  grid-template-columns: 290px minmax(0, 1fr);
+  margin-top: 0;
+}
+.mm3.sheet form.hx .hx-radar {
+  margin: 0 -4px -4px;
+}
+.mm3.sheet form.hx .hx-radar svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.mm3.sheet form.hx .hx-radar .ring {
+  fill: none;
+  stroke: var(--mm3-line-strong);
+  stroke-width: 1;
+}
+.mm3.sheet form.hx .hx-radar .ring:last-of-type {
+  stroke: var(--mm3-ink);
+  stroke-width: 2;
+}
+.mm3.sheet form.hx .hx-radar .spoke {
+  stroke: var(--mm3-line);
+  stroke-width: 1;
+}
+.mm3.sheet form.hx .hx-radar .shape {
+  fill: color-mix(in oklab, var(--mm3-accent) 60%, transparent);
+  stroke: var(--mm3-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.mm3.sheet form.hx .hx-radar .dot {
+  fill: var(--mm3-surface);
+  stroke: var(--mm3-ink);
+  stroke-width: 2;
+}
+.mm3.sheet form.hx .hx-radar .lbl {
+  fill: var(--mm3-text);
+  font-family: var(--mm3-font-ui);
+  font-size: 13px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+}
+.mm3.sheet form.hx .hx-radar .val {
+  fill: var(--mm3-text-2);
+  font-family: var(--mm3-font-ui);
+  font-size: 12px;
+  font-weight: 800;
+}
+.mm3.sheet form.hx .hx-fields,
+.mm3.sheet form.hx .tab.options .mm3-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+.mm3.sheet form.hx .hx-fields label,
+.mm3.sheet form.hx .hx-fields .field,
+.mm3.sheet form.hx .tab.options .mm3-fields label,
+.mm3.sheet form.hx .tab.options .mm3-fields .field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.mm3.sheet form.hx .hx-fields label > span:first-child,
+.mm3.sheet form.hx .hx-fields .field > span:first-child,
+.mm3.sheet form.hx .tab.options .mm3-fields label > span:first-child,
+.mm3.sheet form.hx .tab.options .mm3-fields .field > span:first-child {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-fields.wide,
+.mm3.sheet form.hx .tab.options .mm3-fields.wide {
+  grid-template-columns: 1fr;
+  max-width: 480px;
+}
+.mm3.sheet form.hx .hx-fields .inline,
+.mm3.sheet form.hx .tab.options .mm3-fields .inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mm3.sheet form.hx .hx-fields .inline .hint,
+.mm3.sheet form.hx .tab.options .mm3-fields .inline .hint {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .informations .editor {
+  min-height: 130px;
+}
+.mm3.sheet form.hx .complications .hx-cpl {
+  overflow: hidden;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+}
+.mm3.sheet form.hx .complications .hx-cpl + .hx-cpl {
+  margin-top: 8px;
+}
+.mm3.sheet form.hx .complications .hx-cpl summary.header {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 2px 4px 2px 10px;
+  background: color-mix(in oklab, var(--mm3-red) 9%, var(--mm3-surface));
+  cursor: pointer;
+  list-style: none;
+}
+.mm3.sheet form.hx .complications .hx-cpl summary.header::-webkit-details-marker {
+  display: none;
+}
+.mm3.sheet form.hx .complications .hx-cpl summary.header input[type=text] {
+  height: 26px;
+  padding: 0 5px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 800;
+}
+.mm3.sheet form.hx .complications .hx-cpl summary.header input[type=text]:focus {
+  background: var(--mm3-surface);
+}
+.mm3.sheet form.hx .complications .hx-cpl summary.header .icons {
+  opacity: 0.5;
+}
+.mm3.sheet form.hx .complications .hx-cpl:hover summary.header .icons {
+  opacity: 1;
+}
+.mm3.sheet form.hx .complications .hx-cpl .editor {
+  min-height: 60px;
+  border: 0;
+  border-top: var(--hx-line);
+  border-radius: 0;
+}
+.mm3.sheet form.hx .complications .hx-cpl .editor .editor-content {
+  min-height: 58px;
+  font-size: 12.5px;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .tab.options .mm3-options {
+  gap: 34px;
+  max-width: 640px;
+  padding-top: 4px;
+}
+.mm3.sheet form.hx .tab.options .mm3-block {
+  position: relative;
+  padding: 14px;
+  border: var(--hx-line);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  box-shadow: var(--hx-shadow);
+}
+.mm3.sheet form.hx .tab.options .mm3-title {
+  display: flex;
+  width: fit-content;
+  margin: -27px 0 12px;
+  padding: 4px 12px 4px 10px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 12px;
+  transform: skewX(-10deg);
+  box-shadow: 3px 3px 0 var(--mm3-accent);
+}
+.mm3.sheet form.hx .tab.options .mm3-title::before {
+  display: none;
+}
+
+.mm3.sheet.theme-dark form.hx .hx-stat .burst::before {
+  background: var(--mm3-surface);
+}
+.mm3.sheet.theme-dark form.hx .hx-stat input[type=number] {
+  color: var(--mm3-text);
+}
+.mm3.sheet.theme-dark form.hx .hx-banner::after {
+  background: radial-gradient(rgba(0, 0, 0, 0.32) 1.1px, transparent 1.6px) 0 0/7px 7px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm3.sheet form.hx * {
+    transition: none !important;
+  }
+}
+.mm3.sheet form.hx {
+  --t: var(--mm3-blue);
+}
+.mm3.sheet form.hx.t-attaque {
+  --t: #e5252b;
+}
+.mm3.sheet form.hx.t-defense {
+  --t: #1f43b5;
+}
+.mm3.sheet form.hx.t-mouvement {
+  --t: #0f9f76;
+}
+.mm3.sheet form.hx.t-generaux {
+  --t: #6b4fd0;
+}
+.mm3.sheet form.hx.t-sensoriels {
+  --t: #0b97bd;
+}
+.mm3.sheet form.hx.t-controle {
+  --t: #df7b06;
+}
+
+.mm3.sheet.item {
+  min-width: 460px;
+  min-height: 360px;
+}
+
+.mm3.sheet.item form.hx .hx-banner.compact {
+  --hx-name-size: 26px;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  column-gap: 18px;
+  row-gap: 4px;
+  padding: 10px 14px 14px 18px;
+}
+.mm3.sheet.item form.hx .hx-banner.compact::before {
+  background: repeating-conic-gradient(from 0deg at 56px 50%, rgba(255, 255, 255, 0.5) 0deg 1.4deg, transparent 1.4deg 6.5deg);
+  -webkit-mask: radial-gradient(circle at 56px 50%, transparent 46px, #000 110px, rgba(0, 0, 0, 0.55) 70%);
+  mask: radial-gradient(circle at 56px 50%, transparent 46px, #000 110px, rgba(0, 0, 0, 0.55) 70%);
+}
+.mm3.sheet.item form.hx .hx-banner.compact .hx-portrait {
+  width: 72px;
+  height: 72px;
+}
+.mm3.sheet.item form.hx .hx-banner.compact .hx-portrait .frame {
+  border-width: 2px;
+  box-shadow: 4px 4px 0 var(--mm3-ink);
+}
+.mm3.sheet.item form.hx .hx-banner.compact .hx-portrait img {
+  padding: 8px;
+  object-fit: contain;
+}
+.mm3.sheet.item form.hx .hx-banner.compact input.hx-name {
+  height: 40px;
+  color: #fff;
+  text-shadow: -2px -2px 0 var(--mm3-ink), 2px -2px 0 var(--mm3-ink), -2px 2px 0 var(--mm3-ink), 2px 2px 0 var(--mm3-ink), 0 -2px 0 var(--mm3-ink), 0 2px 0 var(--mm3-ink), -2px 0 0 var(--mm3-ink), 2px 0 0 var(--mm3-ink), 3px 3px 0 var(--mm3-ink);
+}
+.mm3.sheet.item form.hx .hx-banner.compact input.hx-name:focus {
+  color: var(--mm3-text);
+  text-shadow: none;
+}
+.mm3.sheet.item form.hx .hx-banner.compact input.hx-civil {
+  width: 100%;
+  font-size: 13px;
+}
+.mm3.sheet.item form.hx .hx-banner.compact .hx-tools {
+  grid-column: 3;
+  grid-row: 1;
+}
+.mm3.sheet.item form.hx .hx-badges {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mm3.sheet.item form.hx .hx-rankbadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 50%;
+  background: var(--t);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--mm3-ink);
+  cursor: help;
+}
+.mm3.sheet.item form.hx .hx-rankbadge small {
+  margin-bottom: -2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 8px;
+}
+.mm3.sheet.item form.hx .hx-rankbadge b {
+  font-family: var(--mm3-font-ui);
+  font-size: 23px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet.item form.hx .hx-costbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 66px;
+  height: 56px;
+  padding: 0 8px;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  box-shadow: 3px 3px 0 var(--mm3-ink);
+  cursor: help;
+}
+.mm3.sheet.item form.hx .hx-costbox b {
+  font-family: var(--mm3-font-ui);
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet.item form.hx .hx-costbox small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 8.5px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet.item form.hx .hx-costbox.input {
+  width: 84px;
+  cursor: text;
+}
+.mm3.sheet.item form.hx .hx-costbox.input input[type=number] {
+  width: 100%;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mm3-font-ui);
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+.mm3.sheet.item form.hx .hx-costbox.input input[type=number]:focus {
+  box-shadow: none;
+  background: var(--mm3-accent-soft);
+}
+.mm3.sheet.item form.hx .hx-pill.type {
+  border-color: var(--mm3-ink);
+  background: var(--t);
+  color: #fff;
+  cursor: help;
+}
+.mm3.sheet.item form.hx section.sheet-body {
+  padding-top: 30px;
+}
+.mm3.sheet.item form.hx .hx-tab > .hx-hint.lead:first-child {
+  margin: -12px 0 30px;
+}
+.mm3.sheet.item form.hx .description .editor {
+  min-height: 120px;
+}
+.mm3.sheet.item form.hx .grow .editor {
+  min-height: 220px;
+}
+.mm3.sheet.item form.hx .hx-choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.mm3.sheet.item form.hx .hx-choice a.special {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 9px;
+  height: auto;
+  min-height: 58px;
+  padding: 9px 10px;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  text-align: left;
+  white-space: normal;
+  box-shadow: 2px 2px 0 var(--mm3-ink);
+  transition: transform 0.08s, box-shadow 0.08s, background-color 0.12s;
+}
+.mm3.sheet.item form.hx .hx-choice a.special > i {
+  margin-top: 2px;
+  color: var(--t);
+  font-size: 15px;
+}
+.mm3.sheet.item form.hx .hx-choice a.special .txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.mm3.sheet.item form.hx .hx-choice a.special b {
+  font-family: var(--mm3-font-ui);
+  font-size: 12px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.mm3.sheet.item form.hx .hx-choice a.special .hx-hint {
+  font-size: 11px;
+}
+.mm3.sheet.item form.hx .hx-choice a.special:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--mm3-ink);
+}
+.mm3.sheet.item form.hx .hx-choice a.special.selected {
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+}
+.mm3.sheet.item form.hx .hx-choice a.special.selected > i,
+.mm3.sheet.item form.hx .hx-choice a.special.selected .hx-hint {
+  color: inherit;
+}
+.mm3.sheet.item form.hx .hx-cols.power {
+  margin-top: 30px;
+}
+.mm3.sheet.item form.hx .hx-field {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 10px;
+  padding: 8px 0;
+  border-top: 2px dashed var(--mm3-line);
+}
+.mm3.sheet.item form.hx .hx-field:first-of-type {
+  border-top: 0;
+  padding-top: 2px;
+}
+.mm3.sheet.item form.hx .hx-field .k {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.mm3.sheet.item form.hx .hx-field .k i {
+  width: 16px;
+  color: var(--t);
+  text-align: center;
+}
+.mm3.sheet.item form.hx .hx-field .hx-hint {
+  grid-column: 2;
+  font-size: 11px;
+}
+.mm3.sheet.item form.hx .hx-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0 0 12px;
+  cursor: help;
+}
+.mm3.sheet.item form.hx .hx-formula .term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 5px 8px;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 6px;
   background: var(--mm3-surface-2);
 }
-.mm3.sheet.item .mm3-tags .tag input[type=text] {
-  width: 96px;
-  height: 20px;
+.mm3.sheet.item form.hx .hx-formula .term b {
+  font-family: var(--mm3-font-ui);
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet.item form.hx .hx-formula .term small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 8.5px;
+  color: var(--mm3-text-3);
+  text-align: center;
+}
+.mm3.sheet.item form.hx .hx-formula .term.total {
+  background: var(--mm3-ink);
+  color: #fff;
+  box-shadow: 2px 2px 0 var(--mm3-accent);
+}
+.mm3.sheet.item form.hx .hx-formula .term.total small {
+  color: rgba(255, 255, 255, 0.7);
+}
+.mm3.sheet.item form.hx .hx-formula .op {
+  align-self: center;
+  font-family: var(--mm3-font-ui);
+  font-size: 18px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+.mm3.sheet.item form.hx .hx-costgrid {
+  overflow: hidden;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+}
+.mm3.sheet.item form.hx .hx-costgrid .line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  padding: 4px 10px;
+}
+.mm3.sheet.item form.hx .hx-costgrid .line + .line {
+  border-top: 1px solid var(--mm3-line);
+}
+.mm3.sheet.item form.hx .hx-costgrid .line .label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.mm3.sheet.item form.hx .hx-costgrid .line .label .hx-hint {
+  font-size: 10.5px;
+}
+.mm3.sheet.item form.hx .hx-costgrid .line .score {
+  min-width: 50px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet.item form.hx .hx-costgrid .line input[type=number] {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 28px;
+  font-weight: 800;
+}
+.mm3.sheet.item form.hx .hx-costgrid .line.strong {
+  background: var(--mm3-surface-2);
+}
+.mm3.sheet.item form.hx .hx-costgrid .line.total {
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+}
+.mm3.sheet.item form.hx .hx-costgrid .line.total .label,
+.mm3.sheet.item form.hx .hx-costgrid .line.total .score {
+  color: inherit;
+  font-weight: 900;
+}
+.mm3.sheet.item form.hx .hx-costgrid .line.total .score {
+  font-size: 17px;
+}
+.mm3.sheet.item form.hx .hx-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet.item form.hx .hx-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mm3.sheet.item form.hx .hx-tags:empty {
+  display: none;
+}
+.mm3.sheet.item form.hx .hx-tags .tag {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 2px 0 4px;
+  border: 1.5px solid var(--mm3-ink);
+  border-radius: 999px;
+  background: var(--mm3-surface);
+}
+.mm3.sheet.item form.hx .hx-tags .tag input[type=text] {
+  width: auto;
+  min-width: 48px;
+  max-width: 220px;
+  height: 22px;
   padding: 0 6px;
   border-color: transparent;
   border-radius: 999px;
   background: transparent;
   font-size: 12px;
+  font-weight: 700;
   field-sizing: content;
-  min-width: 48px;
-  max-width: 200px;
 }
-.mm3.sheet.item .mm3-tags .tag i.delete {
-  width: 18px;
-  height: 18px;
+.mm3.sheet.item form.hx .hx-tags .tag i.delete {
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  font-size: 9px;
+  font-size: 10px;
 }
-.mm3.sheet.item .description .editor {
-  min-height: 110px;
+.mm3.sheet.item form.hx .hx-modcols {
+  margin-top: 30px;
 }
-.mm3.sheet.item .modificateurs {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--mm3-line);
+.mm3.sheet.item form.hx .hx-modpanel {
+  --m: var(--mm3-ok);
 }
-.mm3.sheet.item .modificateurs i.create {
-  color: var(--mm3-text-3);
+.mm3.sheet.item form.hx .hx-modpanel.defauts {
+  --m: var(--mm3-danger);
 }
-.mm3.sheet.item .modificateurs i.create:hover {
-  color: var(--mm3-accent-ink);
-  background: var(--mm3-accent-soft);
+.mm3.sheet.item form.hx .hx-modpanel > .hx-title > span:first-child {
+  box-shadow: 3px 3px 0 var(--m);
 }
-.mm3.sheet.item .mm3-mod {
-  border: 1px solid var(--mm3-line);
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
+.mm3.sheet.item form.hx .hx-moditem {
   overflow: hidden;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 6px;
+  background: var(--mm3-surface);
 }
-.mm3.sheet.item .mm3-mod + .mm3-mod {
-  margin-top: 6px;
+.mm3.sheet.item form.hx .hx-moditem + .hx-moditem {
+  margin-top: 8px;
 }
-.mm3.sheet.item .mm3-mod summary {
+.mm3.sheet.item form.hx .hx-moditem > summary {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 3px 4px 3px 9px;
+  min-height: 38px;
+  padding: 3px 4px 3px 10px;
+  background: color-mix(in oklab, var(--m) 11%, var(--mm3-surface));
+  list-style: none;
+  cursor: pointer;
 }
-.mm3.sheet.item .mm3-mod summary input[type=text] {
+.mm3.sheet.item form.hx .hx-moditem > summary::-webkit-details-marker {
+  display: none;
+}
+.mm3.sheet.item form.hx .hx-moditem > summary input[type=text] {
   flex: 1;
-  height: 24px;
+  height: 26px;
   padding: 0 5px;
   border-color: transparent;
   background: transparent;
-  font-size: 12.5px;
-  font-weight: 550;
+  font-size: 13px;
+  font-weight: 800;
 }
-.mm3.sheet.item .mm3-mod summary input[type=text]:focus {
-  background: var(--mm3-surface-2);
+.mm3.sheet.item form.hx .hx-moditem > summary input[type=text]:focus {
+  background: var(--mm3-surface);
 }
-.mm3.sheet.item .mm3-mod summary .mm3-chip {
-  flex: 0 0 auto;
-  height: 18px;
+.mm3.sheet.item form.hx .hx-moditem > summary .hx-pill {
+  height: 20px;
   padding: 0 7px;
+  background: var(--m);
+  color: #fff;
   font-size: 10.5px;
-  font-weight: 600;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
 }
-.mm3.sheet.item .mm3-mod .ext {
+.mm3.sheet.item form.hx .hx-moditem .caret {
+  transition: transform 0.15s;
+}
+.mm3.sheet.item form.hx .hx-moditem[open] > summary .caret {
+  transform: rotate(90deg);
+}
+.mm3.sheet.item form.hx .hx-moditem .ext {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px 10px 10px;
-  border-top: 1px solid var(--mm3-line);
+  padding: 10px;
+  border-top: 2px solid var(--mm3-ink);
 }
-.mm3.sheet.item .mm3-mod .extcout {
+.mm3.sheet.item form.hx .hx-moditem .extcout {
   display: flex;
   align-items: flex-end;
   gap: 6px;
 }
-.mm3.sheet.item .mm3-mod .extcout label {
+.mm3.sheet.item form.hx .hx-moditem .extcout label {
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
-.mm3.sheet.item .mm3-mod .extcout label span {
+.mm3.sheet.item form.hx .hx-moditem .extcout label span {
   font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-size: 9px;
   color: var(--mm3-text-3);
-  font-size: 9.5px;
 }
-.mm3.sheet.item .mm3-mod .extcout label input[type=number] {
-  width: 52px;
-  height: 26px;
-  font-weight: 600;
+.mm3.sheet.item form.hx .hx-moditem .extcout label input[type=number] {
+  width: 58px;
+  height: 28px;
+  font-weight: 800;
 }
-.mm3.sheet.item .mm3-mod .extcout a.btn {
+.mm3.sheet.item form.hx .hx-moditem .extcout a.btn {
   flex: 1;
+  height: 28px;
 }
-.mm3.sheet.item .mm3-mod .editor {
+.mm3.sheet.item form.hx .hx-moditem .editor {
   min-height: 70px;
 }
-.mm3.sheet.item .mm3-mod .editor .editor-content {
+.mm3.sheet.item form.hx .hx-moditem .editor .editor-content {
   min-height: 68px;
   font-size: 12.5px;
 }
-.mm3.sheet.item .talent > .mm3-block > a.btn {
-  height: 30px;
-}
-.mm3.sheet.item .field.cout {
+.mm3.sheet.item form.hx .hx-toggle-row {
   display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 30px;
+}
+.mm3.sheet.item form.hx .hx-toggle-row a.hx-toggle {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 14px;
+}
+.mm3.sheet.item form.hx .hx-seg {
+  display: flex;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 6px;
+  background: var(--mm3-surface);
+}
+.mm3.sheet.item form.hx .hx-seg a.btn {
+  flex: 1 1 0;
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.mm3.sheet.item form.hx .hx-seg a.btn + a.btn {
+  border-left: 2px solid var(--mm3-ink);
+}
+.mm3.sheet.item form.hx .tabeffects .hx-toolbar a.btnEdit {
+  height: 26px;
+}
+.mm3.sheet.item form.hx .tabeffects .effects.single > .header > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mm3.sheet.vehicule,
+.mm3.sheet.qg {
+  min-width: 820px;
+  min-height: 520px;
+}
+
+.mm3.sheet form.hx-vehicle .hx-sub {
+  font-size: 13.5px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.mm3.sheet form.hx-vehicle .hx-portrait img {
+  object-fit: cover;
+}
+.mm3.sheet form.hx-vehicle .vc-force {
+  --c: #e5252b;
+}
+.mm3.sheet form.hx-vehicle .vc-vitesse {
+  --c: #0f9f76;
+}
+.mm3.sheet form.hx-vehicle .vc-defense {
+  --c: #1f43b5;
+}
+.mm3.sheet form.hx-vehicle .vc-robustesse {
+  --c: #ef7d0b;
+}
+.mm3.sheet form.hx-vehicle .hx-def > .roll.static {
+  cursor: default;
+}
+.mm3.sheet form.hx-vehicle .hx-def > .roll.static:hover, .mm3.sheet form.hx-vehicle .hx-def > .roll.static:active {
+  transform: none;
+  box-shadow: var(--hx-shadow-s);
+  background: var(--mm3-surface);
+}
+.mm3.sheet form.hx-vehicle .hx-edit-row {
+  align-items: flex-end;
+  gap: 10px;
+  padding-left: 6px;
+}
+.mm3.sheet form.hx-vehicle .hx-edit-row label,
+.mm3.sheet form.hx-vehicle .hx-edit-row .carac {
   flex-direction: column;
-  gap: 3px;
+  align-items: flex-start;
+  gap: 2px;
+}
+.mm3.sheet form.hx-vehicle .hx-edit-row .carac b {
+  height: 24px;
+  line-height: 24px;
+}
+.mm3.sheet form.hx-vehicle .hx-gap-top {
+  margin-top: 12px;
+}
+.mm3.sheet form.hx-vehicle .hx-pp .values .max {
+  margin-left: 5px;
+}
+.mm3.sheet form.hx-vehicle .hx-inline-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 3px 0 8px;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 4px;
+  background: var(--mm3-surface);
+}
+.mm3.sheet form.hx-vehicle .hx-inline-cost small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx-vehicle .hx-inline-cost input[type=number] {
+  width: 44px;
+  height: 20px;
+  font-weight: 800;
+}
+.mm3.sheet form.hx-vehicle .particularite .editor {
+  min-height: 120px;
 }
 
 .mm3.sheet .tabeffects .effects {
-  border: 1px solid var(--mm3-line);
+  border: 2px solid var(--mm3-ink);
   border-radius: var(--mm3-radius);
   background: var(--mm3-surface);
+  box-shadow: 2px 2px 0 var(--mm3-ink);
   overflow: hidden;
 }
 .mm3.sheet .tabeffects .effects + .effects {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .mm3.sheet .tabeffects .effects > .header {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 38px;
   padding: 4px 6px 4px 8px;
-  background: var(--mm3-surface-2);
+  border-bottom: 2px solid var(--mm3-ink);
+  background: color-mix(in oklab, var(--mm3-accent) 22%, var(--mm3-surface));
 }
 .mm3.sheet .tabeffects .effects > .header > span {
   flex: 1;
@@ -3319,15 +4811,19 @@ body.theme-dark,
 .mm3-roll,
 .mm3-rollpwr,
 .mm3-msgdata {
+  --t: var(--mm3-accent);
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0;
   margin: 2px 0 0;
-  padding: 10px 10px 8px;
-  border: 1px solid var(--mm3-line);
+  padding: 0 10px 10px;
+  overflow: hidden;
+  border: 2px solid var(--mm3-ink);
   border-radius: var(--mm3-radius);
-  background: var(--mm3-surface);
+  background: radial-gradient(var(--mm3-paper-dot) 1px, transparent 1.4px) 0 0/8px 8px, var(--mm3-surface);
   color: var(--mm3-text);
+  box-shadow: 3px 3px 0 var(--mm3-ink);
   font-family: var(--mm3-font-ui);
   font-size: 13px;
   line-height: 1.4;
@@ -3337,7 +4833,7 @@ body.theme-dark,
 .mm3-msgdata .dice-result {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   cursor: pointer;
 }
 .mm3-roll h4,
@@ -3350,7 +4846,7 @@ body.theme-dark,
   box-shadow: none;
   font-family: var(--mm3-font-ui);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
   text-align: center;
   color: var(--mm3-text);
@@ -3358,27 +4854,47 @@ body.theme-dark,
 .mm3-roll h4.flavor,
 .mm3-rollpwr h4.flavor,
 .mm3-msgdata h4.flavor {
-  font-size: 14.5px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 -10px 4px;
+  padding: 9px 12px 8px;
+  border-bottom: 2px solid var(--mm3-ink);
+  background: repeating-conic-gradient(from 0deg at 50% 120%, rgba(255, 255, 255, 0.4) 0deg 2deg, transparent 2deg 9deg), var(--t);
+  color: var(--mm3-on-accent);
+  font-family: var(--mm3-font-ui);
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.mm3-roll h4.flavor i,
+.mm3-rollpwr h4.flavor i,
+.mm3-msgdata h4.flavor i {
+  font-size: 13px;
+  font-style: normal;
 }
 .mm3-roll h4.header,
 .mm3-rollpwr h4.header,
 .mm3-msgdata h4.header {
-  margin-top: 6px;
+  margin-top: 4px;
   text-align: left;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--mm3-text-3);
 }
 .mm3-roll h4.formula,
 .mm3-rollpwr h4.formula,
 .mm3-msgdata h4.formula {
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   color: var(--mm3-text-3);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
@@ -3386,65 +4902,109 @@ body.theme-dark,
 .mm3-roll h4.formula.tgtName,
 .mm3-rollpwr h4.formula.tgtName,
 .mm3-msgdata h4.formula.tgtName {
+  font-size: 11.5px;
   color: var(--mm3-text-2);
+  text-transform: none;
+}
+.mm3-roll h4.formula.tgtName b,
+.mm3-rollpwr h4.formula.tgtName b,
+.mm3-msgdata h4.formula.tgtName b {
+  color: var(--mm3-text);
+  font-weight: 900;
 }
 .mm3-roll h4.formula.tgtName i,
 .mm3-rollpwr h4.formula.tgtName i,
 .mm3-msgdata h4.formula.tgtName i {
   margin-right: 2px;
   font-size: 10px;
-  opacity: 0.7;
+  color: var(--mm3-red);
 }
 .mm3-roll h4.result,
 .mm3-rollpwr h4.result,
 .mm3-msgdata h4.result {
   align-self: center;
-  min-width: 64px;
-  margin: 2px 0;
-  padding: 4px 14px;
-  border-radius: var(--mm3-radius);
-  background: var(--mm3-surface-2);
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  min-width: 72px;
+  margin: 4px 0;
+  padding: 3px 16px;
+  border-radius: 4px;
+  background: var(--mm3-ink);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--t);
+  font-family: var(--mm3-font-ui);
+  font-size: 30px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0;
   line-height: 1.15;
+  transform: skewX(-8deg);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
 }
 .mm3-roll h4.result.critique,
 .mm3-rollpwr h4.result.critique,
 .mm3-msgdata h4.result.critique {
+  align-self: flex-start;
   min-width: 0;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--mm3-warn) 18%, transparent);
-  color: var(--mm3-warn);
-  font-size: 11px;
-  font-weight: 700;
+  margin: 0;
+  padding: 3px 10px;
+  background: var(--mm3-red);
+  box-shadow: 2px 2px 0 var(--mm3-ink);
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  transform: rotate(-4deg);
 }
 .mm3-roll h4.attack,
 .mm3-rollpwr h4.attack,
 .mm3-msgdata h4.attack {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 800;
+}
+.mm3-roll h4.attack.success, .mm3-roll h4.attack.failure,
+.mm3-rollpwr h4.attack.success,
+.mm3-rollpwr h4.attack.failure,
+.mm3-msgdata h4.attack.success,
+.mm3-msgdata h4.attack.failure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 2px 0;
+  padding: 6px 10px;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 4px;
+  color: #fff;
+  box-shadow: 2px 2px 0 var(--mm3-ink);
+  font-family: var(--mm3-font-ui);
+  font-size: 14px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: skewX(-6deg);
+}
+.mm3-roll h4.attack.success i, .mm3-roll h4.attack.failure i,
+.mm3-rollpwr h4.attack.success i,
+.mm3-rollpwr h4.attack.failure i,
+.mm3-msgdata h4.attack.success i,
+.mm3-msgdata h4.attack.failure i {
+  font-style: normal;
 }
 .mm3-roll h4.attack.success,
 .mm3-rollpwr h4.attack.success,
 .mm3-msgdata h4.attack.success {
-  color: var(--mm3-ok);
+  background: var(--mm3-ok);
 }
 .mm3-roll h4.attack.failure,
 .mm3-rollpwr h4.attack.failure,
 .mm3-msgdata h4.attack.failure {
-  color: var(--mm3-danger);
+  background: var(--mm3-danger);
 }
 .mm3-roll h4.attack.marge,
 .mm3-rollpwr h4.attack.marge,
 .mm3-msgdata h4.attack.marge {
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--mm3-text-2);
 }
 .mm3-roll h4.rank,
@@ -3458,6 +5018,52 @@ body.theme-dark,
 .mm3-msgdata h4.bottom {
   display: none;
 }
+.mm3-roll .hx-total,
+.mm3-rollpwr .hx-total,
+.mm3-msgdata .hx-total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 2px 0;
+}
+.mm3-roll .hx-total h4.result,
+.mm3-rollpwr .hx-total h4.result,
+.mm3-msgdata .hx-total h4.result {
+  margin: 0;
+}
+.mm3-roll .hx-total .side,
+.mm3-rollpwr .hx-total .side,
+.mm3-msgdata .hx-total .side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.mm3-roll .hx-total .side h4.formula,
+.mm3-rollpwr .hx-total .side h4.formula,
+.mm3-msgdata .hx-total .side h4.formula {
+  text-align: left;
+}
+.mm3-roll .hx-chat-k,
+.mm3-rollpwr .hx-chat-k,
+.mm3-msgdata .hx-chat-k {
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mm3-text-3);
+}
+.mm3-roll .hx-summary,
+.mm3-rollpwr .hx-summary,
+.mm3-msgdata .hx-summary {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--mm3-text-2);
+}
 .mm3-roll .dice-tooltip,
 .mm3-rollpwr .dice-tooltip,
 .mm3-msgdata .dice-tooltip {
@@ -3470,7 +5076,7 @@ body.theme-dark,
 .mm3-msgdata .dice-tooltip .tooltip-part {
   margin: 0;
   padding: 6px 8px;
-  border: 0;
+  border: 1.5px solid var(--mm3-ink);
   border-radius: var(--mm3-radius-s);
   background: var(--mm3-surface-2);
 }
@@ -3489,9 +5095,9 @@ body.theme-dark,
   padding: 0 6px;
   border: 0;
   border-radius: 999px;
-  background: var(--mm3-surface-3);
-  font-weight: 700;
-  color: var(--mm3-text);
+  background: var(--mm3-ink);
+  font-weight: 900;
+  color: #fff;
 }
 .mm3-roll .dice-tooltip.dataAttack,
 .mm3-rollpwr .dice-tooltip.dataAttack,
@@ -3507,12 +5113,13 @@ body.theme-dark,
 .mm3-roll .dice-tooltip.dataAttack .inner span,
 .mm3-rollpwr .dice-tooltip.dataAttack .inner span,
 .mm3-msgdata .dice-tooltip.dataAttack .inner span {
-  padding: 1px 9px;
+  padding: 2px 10px;
+  border: 1.5px solid var(--mm3-ink);
   border-radius: 999px;
-  background: var(--mm3-surface-2);
+  background: var(--mm3-surface);
   font-size: 11.5px;
-  font-weight: 500;
-  color: var(--mm3-text-2);
+  font-weight: 800;
+  color: var(--mm3-text);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
 }
@@ -3521,7 +5128,7 @@ body.theme-dark,
 .mm3-msgdata .mm3-saves {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   margin-top: 2px;
 }
 .mm3-roll .mm3-saves .save,
@@ -3531,22 +5138,45 @@ body.theme-dark,
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 4px 10px;
+  padding: 5px 6px 5px 10px;
+  border: 2px solid var(--mm3-ink);
   border-radius: var(--mm3-radius-s);
-  background: var(--mm3-surface-2);
+  background: color-mix(in oklab, var(--mm3-accent) 16%, var(--mm3-surface));
+}
+.mm3-roll .mm3-saves .save.area,
+.mm3-rollpwr .mm3-saves .save.area,
+.mm3-msgdata .mm3-saves .save.area {
+  background: color-mix(in oklab, var(--mm3-warn) 16%, var(--mm3-surface));
 }
 .mm3-roll .mm3-saves .save .k,
 .mm3-rollpwr .mm3-saves .save .k,
 .mm3-msgdata .mm3-saves .save .k {
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mm3-font-ui);
+  font-size: 13px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--mm3-text);
+}
+.mm3-roll .mm3-saves .save .k i,
+.mm3-rollpwr .mm3-saves .save .k i,
+.mm3-msgdata .mm3-saves .save .k i {
+  font-size: 11px;
+  font-style: normal;
   color: var(--mm3-text-2);
 }
 .mm3-roll .mm3-saves .save b,
 .mm3-rollpwr .mm3-saves .save b,
 .mm3-msgdata .mm3-saves .save b {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--mm3-text);
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
 }
@@ -3564,43 +5194,71 @@ body.theme-dark,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 30px;
+  gap: 7px;
+  min-height: 32px;
   margin: 0;
-  padding: 0 10px;
-  border: 1px solid var(--mm3-accent-line);
+  padding: 4px 8px;
+  border: 2px solid var(--mm3-ink);
   border-radius: var(--mm3-radius-s);
-  background: var(--mm3-accent-soft);
-  color: var(--mm3-accent-ink);
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
   font-family: var(--mm3-font-ui);
   font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
   text-shadow: none;
-  box-shadow: none;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--mm3-ink);
   cursor: pointer;
-  transition: background-color 0.12s, border-color 0.12s;
+  transition: transform 0.08s, box-shadow 0.08s;
 }
 .mm3-roll div.btn button i,
 .mm3-rollpwr div.btn button i,
 .mm3-msgdata div.btn button i {
   margin: 0;
   font-size: 12px;
+  font-style: normal;
+}
+.mm3-roll div.btn button .dc,
+.mm3-rollpwr div.btn button .dc,
+.mm3-msgdata div.btn button .dc {
+  flex: 0 0 auto;
+  margin-left: 2px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
 }
 .mm3-roll div.btn button:hover,
 .mm3-rollpwr div.btn button:hover,
 .mm3-msgdata div.btn button:hover {
-  border-color: var(--mm3-accent);
-  background: color-mix(in oklab, var(--mm3-accent) 22%, transparent);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--mm3-ink);
+}
+.mm3-roll div.btn button:active,
+.mm3-rollpwr div.btn button:active,
+.mm3-msgdata div.btn button:active {
+  transform: translate(1px, 1px);
   box-shadow: none;
+}
+.mm3-roll div.btn.special button,
+.mm3-rollpwr div.btn.special button,
+.mm3-msgdata div.btn.special button {
+  background: var(--mm3-red);
+  color: #fff;
 }
 .mm3-roll span.text,
 .mm3-rollpwr span.text,
 .mm3-msgdata span.text {
   display: block;
   margin-top: 4px;
-  padding-top: 7px;
-  border-top: 1px solid var(--mm3-line);
+  padding: 7px 9px;
+  border: 1.5px dashed var(--mm3-line-strong);
+  border-radius: var(--mm3-radius-s);
+  background: var(--mm3-surface);
   font-family: var(--mm3-font-prose);
   font-size: 12.5px;
   line-height: 1.5;
@@ -3632,9 +5290,15 @@ body.theme-dark,
 .mm3-msgdata span.text table th,
 .mm3-msgdata span.text table td {
   padding: 3px 5px;
-  border: 1px solid var(--mm3-line);
+  border: 1px solid var(--mm3-line-strong);
   text-align: left;
   vertical-align: top;
+}
+.mm3-roll span.text table th,
+.mm3-rollpwr span.text table th,
+.mm3-msgdata span.text table th {
+  background: var(--mm3-ink);
+  color: #fff;
 }
 .mm3-roll span.text:empty,
 .mm3-rollpwr span.text:empty,
@@ -3642,29 +5306,111 @@ body.theme-dark,
   display: none;
 }
 
+.mm3-roll.is-crit,
+.mm3-rollpwr.is-crit {
+  border-color: var(--mm3-red);
+  box-shadow: 3px 3px 0 var(--mm3-red);
+}
+.mm3-roll.is-crit::after,
+.mm3-rollpwr.is-crit::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.mm3-rollpwr.t-attaque {
+  --t: #e5252b;
+}
+.mm3-rollpwr.t-defense {
+  --t: #1f43b5;
+}
+.mm3-rollpwr.t-mouvement {
+  --t: #0f9f76;
+}
+.mm3-rollpwr.t-generaux {
+  --t: #6b4fd0;
+}
+.mm3-rollpwr.t-sensoriels {
+  --t: #0b97bd;
+}
+.mm3-rollpwr.t-controle {
+  --t: #df7b06;
+}
+.mm3-rollpwr[class*=" t-"] h4.flavor {
+  color: #fff;
+}
 .mm3-rollpwr .data,
 .mm3-rollpwr .descripteurs {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
 }
 .mm3-rollpwr .data span,
 .mm3-rollpwr .descripteurs span {
-  padding: 1px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1.5px solid var(--mm3-ink);
   border-radius: 999px;
   background: var(--mm3-surface-2);
   font-size: 11px;
-  font-weight: 500;
-  color: var(--mm3-text-2);
+  font-weight: 700;
+  color: var(--mm3-text);
+}
+.mm3-rollpwr .data span i,
+.mm3-rollpwr .descripteurs span i {
+  font-size: 10px;
+  color: var(--t);
 }
 .mm3-rollpwr .descripteurs span {
+  border-width: 1px;
   background: transparent;
-  box-shadow: inset 0 0 0 1px var(--mm3-line-strong);
+  font-weight: 600;
+  color: var(--mm3-text-2);
 }
 
 .mm3-msgdata {
-  gap: 4px;
+  gap: 6px;
+}
+.mm3-msgdata h4.flavor {
+  margin-bottom: 0;
+}
+.mm3-msgdata.k-equipement {
+  --t: var(--mm3-blue);
+}
+.mm3-msgdata.k-equipement h4.flavor {
+  color: #fff;
+}
+.mm3-msgdata h4.rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mm3-msgdata h4.rank b {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
 }
 
 .chat-message .dice-roll.mm3-roll:not(:has(.dice-result > .flavor)) {

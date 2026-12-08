@@ -1,3 +1,23 @@
+## Version 1.42.0 (fork: ficha de herói)
+
+### Ficha de personagem refeita no estilo herói de mangá
+- Faixa do herói no topo, na cor de destaque do personagem (amarelo por padrão), com linhas de velocidade, retrato inclinado, selo do NP, estrela de Pontos Heroicos, contador de Lesões e medidor de Pontos de Poder com o detalhamento dos gastos.
+- Painéis com contorno de tinta e sombra dura, números em caixas pretas inclinadas e títulos em legenda de mangá. Tema escuro "patrulha noturna" em azul-marinho.
+- Modos Jogar e Editar: em jogo a ficha esconde os campos de montagem (base, diversos, graduações). Personagem novo abre em Editar.
+- Dicas para iniciantes (botão "Dicas"): cada habilidade, defesa, perícia, manobra e aba explica em uma linha para que serve.
+- Habilidades e defesas com ícone e cor próprios; Esquiva e Aparar mostram a CD que o inimigo precisa tirar.
+- Nova aba Combate: Iniciativa, Velocidade e Manobras em destaque e cada ataque como um caminho "para acertar → efeito → o alvo resiste com (CD)", já com a CD calculada e o aviso de área.
+- Nova aba Perícias, em duas colunas, com as perícias sem graduação apagadas.
+- Poderes em cartões: tipo, graduação e custo à vista; ação, alcance e duração com ícone e explicação; ao abrir, "Como funciona", em qual ataque o poder entra, extras e falhas separados e a conta do custo.
+- Vantagens e equipamentos em cartões com prévia da descrição.
+- Perfil com "Análise de Herói", um gráfico das oito habilidades.
+- Cartões de rolagem no chat e moldura das demais janelas no mesmo estilo.
+### Editores de item, veículo, QG e chat no mesmo estilo
+- Editor de poder refeito: faixa na cor do herói com tipo, graduação e custo; "Tipo de efeito" em três cartões que explicam Padrão, Alternativo e Dinâmico; tipo, ação, alcance e duração com ícone e a explicação da escolha atual; o custo em blocos (graduações × PP por graduação + fixo = total) com uma linha de ajuda em cada campo; extras (verde) e falhas (vermelho) separados.
+- Vantagem, equipamento e modificador com a mesma faixa e explicações curtas; a aba de modificadores explica os bônus automáticos e as variantes.
+- Fichas de veículo e QG com o layout da ficha de personagem: faixa, atributos com ícone e dica, aba Combate com os ataques em "caminho", manobras, velocidade e características, poderes em cartões.
+- Cartões do chat redesenhados: faixa de título na cor do personagem que rolou, total em caixa preta, veredito em faixa ("O ataque acerta!", "Falha!"), selo de crítico, CDs de resistência em linhas e botão de resistência já com a CD. Teste de poder com a cor do tipo, ícones de ação, alcance e duração e o resumo do efeito.
+
 ## Version 1.41.0 (fork: ficha neutra)
 
 Primeira versão do fork. As regras e a automação continuam as do sistema original; mudam a aparência, a organização da ficha e uma série de correções.

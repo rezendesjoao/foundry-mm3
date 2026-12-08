@@ -1,33 +1,37 @@
-# Mutants & Masterminds 3E para Foundry VTT — ficha neutra
+# Mutants & Masterminds 3E para Foundry VTT — ficha de herói
 
 Fork de [Zakarik/foundry-mm3](https://github.com/Zakarik/foundry-mm3), o sistema não oficial de Mutants & Masterminds 3E (Mutantes & Malfeitores) para Foundry VTT.
 
-As regras e a automação são as do sistema original. O que muda aqui é a ficha: um visual sóbrio, sem cara de quadrinhos, que serve para qualquer cenário — super-heróis, fantasia, ficção científica, anime, terror.
+As regras e a automação são as do sistema original. O que muda aqui é a ficha: visual de herói de mangá (faixa na cor do personagem com linhas de velocidade, painéis com contorno de tinta) e explicações curtas em cada parte, para quem nunca jogou M&M entender o que cada número e cada poder fazem.
 
-*This is a fork of the unofficial M&M 3E system with a neutral, minimal sheet (light and dark themes, per-character accent color). The rules engine is unchanged. English, French, Spanish, Italian and Brazilian Portuguese are supported.*
+*This is a fork of the unofficial M&M 3E system with a manga hero sheet (per-character color banner, ink-outlined panels, light and dark themes) and short newcomer tips on every ability, defense, skill, attack and power. The rules engine is unchanged. English, French, Spanish, Italian and Brazilian Portuguese are supported.*
 
 ## Capturas
 
-| Aba Principal, tema escuro | Aba Principal, tema claro |
+| Aba Combate, tema claro | Aba Perícias, tema escuro |
 |---|---|
-| ![Ficha de Satoru Gojo na aba Principal, tema escuro com destaque azul](docs/ficha-principal-escuro.png) | ![Ficha de Tamaki Amajiki na aba Principal, tema claro com destaque roxo](docs/ficha-principal-claro.png) |
+| ![Ficha de Tamaki Amajiki na aba Combate, faixa roxa, ataques mostrando para acertar, efeito e a CD de resistência](docs/ficha-combate-claro.png) | ![Ficha de Reinhard van Astrea na aba Perícias, tema escuro com faixa vermelha](docs/ficha-pericias-escuro.png) |
 
-| Aba Poderes, tema escuro | Aba Poderes, tema claro |
+| Aba Poderes | Editor de poder |
 |---|---|
-| ![Poderes de Reinhard van Astrea agrupados em arranjo e efeitos ligados, tema escuro](docs/ficha-poderes-escuro.png) | ![Poder Manifestar de Tamaki Amajiki aberto, com as variantes do cardápio, tema claro](docs/ficha-poderes-claro.png) |
+| ![Poderes de Satoru Gojo em cartões com tipo, graduação, custo, ação, alcance e duração](docs/ficha-poderes-claro.png) | ![Editor do poder Vazio Roxo com tipo de efeito, como funciona e a conta do custo](docs/editor-poder.png) |
 
-A cor de destaque é escolhida por personagem (ou por usuário); o resto da ficha é neutro.
+![Cartão de ataque crítico no chat, com o veredito e o botão de resistência já com a CD](docs/chat-critico.png)
+
+A cor da faixa é escolhida por personagem (aba Opções) ou por usuário; os cartões do chat usam a cor de quem rolou.
 
 ## O que há de novo
 
 **Ficha**
 
-- Barra lateral fixa com retrato, nível de poder, pontos de poder, habilidades e defesas: o essencial fica à vista em todas as abas.
-- Aba principal com ataques, manobras, deslocamento e perícias lado a lado, sem rolar a janela inteira.
-- Poderes em lista, um por linha, com arranjos e efeitos ligados agrupados e o custo de cada um.
-- Tema claro e escuro (segue o Foundry ou você escolhe) e uma cor de destaque por usuário ou por personagem.
-- Fonte Inter embutida no sistema: nada é baixado da internet para a ficha abrir.
-- Fichas de veículo, QG e itens, diálogos e cartões de rolagem no mesmo visual.
+- Faixa do herói com retrato, selo do NP, Pontos Heroicos, Lesões e medidor de Pontos de Poder.
+- Habilidades e defesas sempre à vista na lateral, com ícone e uma linha dizendo para que servem.
+- Modos Jogar e Editar: em jogo somem os campos de montagem; o botão Dicas liga ou desliga as explicações.
+- Ataques como um caminho: para acertar (contra qual defesa) → efeito → com o que o alvo resiste e a CD.
+- Poderes em cartões com tipo, graduação e custo à vista; ao abrir, "Como funciona", extras e falhas separados e a conta do custo.
+- Editor de poder que explica cada escolha (tipo de efeito, ação, alcance, duração) e mostra o custo em blocos.
+- Fichas de veículo e QG, editores de vantagem, equipamento e modificador e cartões do chat no mesmo estilo.
+- Tema claro e escuro (segue o Foundry ou você escolhe). Fonte Inter embutida: nada é baixado para a ficha abrir.
 
 **Compêndios (em português)**
 
@@ -40,7 +44,11 @@ A lista completa está no [Changelog](Changelog.md). As principais: rolagens que
 
 ## Instalação
 
-Enquanto não houver uma versão publicada, clone o repositório na pasta de sistemas do Foundry com o nome `mutants-and-masterminds-3e` e compile os compêndios:
+No instalador de sistemas do Foundry, cole o endereço de manifesto:
+
+`https://github.com/rezendesjoao/foundry-mm3/releases/latest/download/system.json`
+
+Para desenvolver, clone o repositório na pasta de sistemas do Foundry com o nome `mutants-and-masterminds-3e` e compile os compêndios:
 
 ```
 cd <pasta de dados do Foundry>/Data/systems
@@ -49,8 +57,6 @@ cd mutants-and-masterminds-3e
 npm install
 npm run build:packs
 ```
-
-Com uma versão publicada no GitHub, basta colar no instalador de sistemas do Foundry o endereço `https://github.com/rezendesjoao/foundry-mm3/releases/latest/download/system.json`.
 
 Requer Foundry VTT 13 ou 14.
 
@@ -72,7 +78,7 @@ As vantagens ficam em `tools/fichas/vantagens.mjs`. Os retratos dos exemplos sã
 
 ### Estilos
 
-`styles/scss/_tokens.scss` concentra cores, fonte e raios. Tudo o mais usa essas variáveis, então trocar a paleta é mexer em um arquivo só.
+`styles/scss/_tokens.scss` concentra cores, fonte e raios. A ficha de personagem fica em `_hero.scss` (templates em `templates/hero/`), editores de item, veículo e QG em `_hero-forms.scss` e os cartões do chat em `_chat.scss`. As dicas e o "como funciona" de ataques e poderes são montados em `module/helpers/hero.mjs`, com os textos em `MM3.HX` nos arquivos de idioma.
 
 ## Créditos
 

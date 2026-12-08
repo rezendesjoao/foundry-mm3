@@ -26,46 +26,59 @@
 
 $font-stack: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
+// Paleta "herói": papel creme, tinta preta de mangá, painéis brancos e as cores
+// primárias dos uniformes. A cor de destaque (amarelo por padrão) é a cor do
+// herói e pode ser trocada por personagem nas opções da ficha.
 @mixin light {
-    --mm3-bg: #f5f5f7;
+    --mm3-bg: #fbf6ea;
     --mm3-surface: #ffffff;
-    --mm3-surface-2: #eeeef1;
-    --mm3-surface-3: #e3e3e8;
-    --mm3-line: #e0e0e6;
-    --mm3-line-strong: #c9c9d2;
-    --mm3-text: #16161a;
-    --mm3-text-2: #4c4c57;
-    --mm3-text-3: #81818e;
-    --mm3-accent-base: #4a56d6;
-    --mm3-danger: #cf3a40;
-    --mm3-warn: #b4690e;
-    --mm3-ok: #23875c;
-    --mm3-alt: #b4690e;
-    --mm3-dyn: #7c4dd8;
-    --mm3-shadow-sm: 0 1px 2px rgba(18, 18, 28, 0.06);
-    --mm3-shadow: 0 1px 2px rgba(18, 18, 28, 0.05), 0 6px 18px rgba(18, 18, 28, 0.06);
-    --mm3-window-shadow: 0 0 0 1px rgba(18, 18, 28, 0.12), 0 24px 60px rgba(18, 18, 28, 0.3);
+    --mm3-surface-2: #f5efe0;
+    --mm3-surface-3: #ebe3cd;
+    --mm3-line: #e3dac4;
+    --mm3-line-strong: #c8bc9f;
+    --mm3-text: #17140f;
+    --mm3-text-2: #4a4339;
+    --mm3-text-3: #847a6a;
+    --mm3-ink: #17140f;
+    --mm3-paper-dot: rgba(23, 20, 15, 0.075);
+    --mm3-accent-base: #ffc21a;
+    --mm3-red: #e5252b;
+    --mm3-blue: #1f43b5;
+    --mm3-green: #0f9f76;
+    --mm3-danger: #d91e26;
+    --mm3-warn: #df7b06;
+    --mm3-ok: #0f9a72;
+    --mm3-alt: #df7b06;
+    --mm3-dyn: #7444d8;
+    --mm3-shadow-sm: 2px 2px 0 var(--mm3-ink);
+    --mm3-shadow: 3px 3px 0 var(--mm3-ink);
+    --mm3-window-shadow: 0 0 0 2px #17140f, 7px 7px 0 rgba(23, 20, 15, 0.9), 0 26px 60px rgba(23, 20, 15, 0.35);
 }
 
 @mixin dark {
-    --mm3-bg: #121215;
-    --mm3-surface: #1b1b20;
-    --mm3-surface-2: #17171b;
-    --mm3-surface-3: #27272e;
-    --mm3-line: #2a2a32;
-    --mm3-line-strong: #3b3b46;
-    --mm3-text: #ececf2;
-    --mm3-text-2: #b4b4c0;
-    --mm3-text-3: #80808e;
-    --mm3-accent-base: #8a93ff;
-    --mm3-danger: #ff6b70;
-    --mm3-warn: #f0a94a;
-    --mm3-ok: #4cc38a;
-    --mm3-alt: #f0a94a;
-    --mm3-dyn: #b494ff;
-    --mm3-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --mm3-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.3);
-    --mm3-window-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.6);
+    --mm3-bg: #0f1330;
+    --mm3-surface: #1a2149;
+    --mm3-surface-2: #151b3e;
+    --mm3-surface-3: #262e60;
+    --mm3-line: #2d3670;
+    --mm3-line-strong: #414b8f;
+    --mm3-text: #f6f2e7;
+    --mm3-text-2: #c3c7e2;
+    --mm3-text-3: #8d93bb;
+    --mm3-ink: #04050d;
+    --mm3-paper-dot: rgba(255, 255, 255, 0.05);
+    --mm3-accent-base: #ffc21a;
+    --mm3-red: #f0373d;
+    --mm3-blue: #4d6dff;
+    --mm3-green: #23c08f;
+    --mm3-danger: #ff5a60;
+    --mm3-warn: #ffa53a;
+    --mm3-ok: #2fcf98;
+    --mm3-alt: #ffa53a;
+    --mm3-dyn: #b28cff;
+    --mm3-shadow-sm: 2px 2px 0 var(--mm3-ink);
+    --mm3-shadow: 3px 3px 0 var(--mm3-ink);
+    --mm3-window-shadow: 0 0 0 2px #04050d, 7px 7px 0 rgba(0, 0, 0, 0.75), 0 26px 60px rgba(0, 0, 0, 0.6);
 }
 
 // As cores herdam do contêiner temático mais próximo, como no próprio Foundry.
@@ -86,19 +99,40 @@ body.theme-dark,
 .mm3-rollpwr,
 .mm3-msgdata {
     --mm3-accent: var(--mm3-accent-user, var(--mm3-accent-base));
-    // Tinta legível derivada do destaque (texto/ícones) e fundos suaves.
-    --mm3-accent-ink: color-mix(in oklab, var(--mm3-accent) 72%, var(--mm3-text));
-    --mm3-accent-soft: color-mix(in oklab, var(--mm3-accent) 13%, transparent);
-    --mm3-accent-line: color-mix(in oklab, var(--mm3-accent) 45%, transparent);
+    // Tinta legível derivada do destaque (texto/ícones), texto sobre o destaque
+    // (preto ou branco, conforme a claridade da cor) e fundos suaves.
+    --mm3-accent-ink: color-mix(in oklab, var(--mm3-accent) 52%, var(--mm3-text));
+    --mm3-on-accent: var(--mm3-ink);
+    --mm3-accent-soft: color-mix(in oklab, var(--mm3-accent) 18%, transparent);
+    --mm3-accent-line: color-mix(in oklab, var(--mm3-accent) 60%, var(--mm3-ink));
 
     --mm3-font: #{$font-stack};
     --mm3-font-ui: var(--mm3-font-user, var(--mm3-font));
     --mm3-font-prose: var(--mm3-font-prose-user, var(--mm3-font-ui));
 
-    --mm3-radius-s: 6px;
-    --mm3-radius: 8px;
-    --mm3-radius-l: 12px;
+    --mm3-radius-s: 4px;
+    --mm3-radius: 6px;
+    --mm3-radius-l: 8px;
     --mm3-gap: 14px;
+}
+
+// Com cor relativa (Chromium 119+), o texto sobre o destaque escolhe sozinho
+// entre preto e branco, e a tinta do destaque fica escura no claro e clara no escuro.
+@supports (color: oklch(from red l c h)) {
+    .mm3.window-app,
+    .mm3-roll,
+    .mm3-rollpwr,
+    .mm3-msgdata {
+        --mm3-on-accent: oklch(from var(--mm3-accent) clamp(0, (0.72 - l) * 1000, 1) 0 0);
+        --mm3-accent-ink: oklch(from var(--mm3-accent) min(l, 0.5) c h);
+    }
+
+    .mm3.window-app.theme-dark,
+    .theme-dark .mm3-roll,
+    .theme-dark .mm3-rollpwr,
+    .theme-dark .mm3-msgdata {
+        --mm3-accent-ink: oklch(from var(--mm3-accent) max(l, 0.82) c h);
+    }
 }
 
 .mm3.window-app.theme-light {

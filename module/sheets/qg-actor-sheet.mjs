@@ -15,8 +15,8 @@ export class QGActorSheet extends MM3ActorSheet {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: sheetClasses(["mm3", "sheet", "actor", "qg"]),
       template: "systems/mutants-and-masterminds-3e/templates/qg-actor-sheet.html",
-      width: 900,
-      height: 680,
+      width: 980,
+      height: 780,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "details"}],
       dragDrop: [{dragSelector: [".draggable", ".item", ".reorder"], dropSelector: null}],
     });

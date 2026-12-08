@@ -1,37 +1,59 @@
-<form class="{{cssClass}} mm3-itemsheet" autocomplete="off">
-    <header class="sheet-header">
-        <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
-        <div class="names">
-            <input name="name" class="hero mainName varianteName" data-single="true" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" />
-            <span class="kind">{{localize "TYPES.Item.talent"}}</span>
+<form class="{{cssClass}} hx hx-item {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
+    <header class="hx-banner compact">
+        <div class="hx-portrait">
+            <div class="frame">
+                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
+            </div>
         </div>
-        <label class="mm3-cost input">
-            <input type="number" name="system.rang" value="{{systemData.rang}}" />
-            <span>{{localize "MM3.Rang"}}</span>
-        </label>
+
+        <div class="hx-id">
+            <div class="hx-kicker">
+                <span class="tag"><i class="fa-solid fa-star"></i>{{localize "TYPES.Item.talent"}}</span>
+            </div>
+            <input name="name" class="hx-name mainName varianteName" data-single="true" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
+        </div>
+
+        <div class="hx-badges">
+            <label class="hx-costbox input" data-tooltip="{{localize "MM3.HX.EDITOR.TalentRankHint"}}">
+                <input type="number" name="system.rang" value="{{systemData.rang}}" />
+                <small>{{localize "MM3.Rang"}}</small>
+            </label>
+        </div>
+
+        <div class="hx-tools">
+            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+            </a>
+        </div>
     </header>
 
-    <nav class="sheet-tabs tabs" data-group="primary">
-        <a class="item" data-tab="talent">{{localize "TYPES.Item.talent"}}</a>
-        <a class="item" data-tab="effects">{{localize "MM3.TABS.Modificateurs"}}</a>
+    <nav class="sheet-tabs tabs hx-tabs" data-group="primary">
+        <a class="item" data-tab="talent"><i class="fa-solid fa-star"></i><span>{{localize "TYPES.Item.talent"}}</span></a>
+        <a class="item" data-tab="effects" data-tooltip="{{localize "MM3.HX.EDITOR.EffectsTab"}}"><i class="fa-solid fa-wand-magic-sparkles"></i><span>{{localize "MM3.TABS.Modificateurs"}}</span></a>
     </nav>
 
     <section class="sheet-body">
-        <div class="tab talent" data-group="primary" data-tab="talent">
-            <div class="mm3-block">
-                <a class="btn {{#if systemData.equipement}}selected{{/if}}" data-type="equipement" data-value="{{systemData.equipement}}">
+        <div class="tab talent hx-tab" data-group="primary" data-tab="talent">
+            <p class="hx-hint lead">{{localize "MM3.HX.ADV.Intro"}}</p>
+            <div class="hx-toggle-row">
+                <a class="btn hx-toggle {{#if systemData.equipement}}selected{{/if}}" data-type="equipement" data-value="{{systemData.equipement}}">
                     <i class="fa-solid fa-toolbox"></i>{{localize "MM3.TALENT.Equipement"}}
                 </a>
+                <span class="hx-hint">{{localize "MM3.HX.EDITOR.EquipmentToggleHint"}}</span>
             </div>
 
-            <div class="mm3-block description grow">
-                <h3 class="mm3-title">{{localize "MM3.Description"}}</h3>
+            <section class="hx-panel description grow">
+                <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
                 {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
-            </div>
+            </section>
         </div>
 
-        <div class="tab tabeffects" data-group="primary" data-tab="effects">
-            {{> systems/mutants-and-masterminds-3e/templates/parts/effects.html single=true}}
+        <div class="tab tabeffects hx-tab" data-group="primary" data-tab="effects">
+            <section class="hx-panel">
+                <h3 class="hx-title"><span>{{localize "MM3.TABS.Modificateurs"}}</span></h3>
+                <p class="hx-hint lead">{{localize "MM3.HX.EDITOR.EffectsHint"}}</p>
+                {{> systems/mutants-and-masterminds-3e/templates/parts/effects.html single=true}}
+            </section>
         </div>
     </section>
 </form>

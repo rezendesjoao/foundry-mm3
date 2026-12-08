@@ -1,6 +1,8 @@
-<div class="mm3-msgdata">
-    <h4 class="flavor">{{flavor}}</h4>
-    <h4 class="rank">{{labelrank}}: {{rank}}</h4>
+<div class="mm3-msgdata hx-chat hx-chat-info {{#if kind}}k-{{kind}}{{/if}}">
+    <h4 class="flavor">
+        <i class="fa-solid {{#if (eq kind 'equipement')}}fa-toolbox{{else}}fa-star{{/if}}"></i>{{flavor}}
+    </h4>
+    <h4 class="rank"><span>{{labelrank}}</span><b>{{rank}}</b></h4>
     {{#if description}}
     <span class="text">{{{description}}}</span>
     {{/if}}

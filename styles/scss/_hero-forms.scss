@@ -1,0 +1,710 @@
+// -----------------------------------------------------------------------------
+// Estilo herói nas outras fichas: editores de item (poder, vantagem,
+// equipamento, modificador) e fichas de veículo e QG. Reaproveita as peças de
+// _hero.scss (faixa, painéis, abas) e acrescenta só o que é próprio de cada uma.
+// -----------------------------------------------------------------------------
+
+@use "mixins" as *;
+@use "hero" as *;
+
+// --- Cores por tipo de poder (também no editor) ------------------------------
+
+.mm3.sheet form.hx {
+    --t: var(--mm3-blue);
+
+    &.t-attaque { --t: #e5252b; }
+    &.t-defense { --t: #1f43b5; }
+    &.t-mouvement { --t: #0f9f76; }
+    &.t-generaux { --t: #6b4fd0; }
+    &.t-sensoriels { --t: #0b97bd; }
+    &.t-controle { --t: #df7b06; }
+}
+
+// --- Fichas de item -------------------------------------------------------------
+
+.mm3.sheet.item {
+    min-width: 460px;
+    min-height: 360px;
+}
+
+.mm3.sheet.item form.hx {
+    .hx-banner.compact {
+        --hx-name-size: 26px;
+
+        grid-template-columns: 76px minmax(0, 1fr) auto;
+        column-gap: 18px;
+        row-gap: 4px;
+        padding: 10px 14px 14px 18px;
+
+        &::before {
+            background: repeating-conic-gradient(from 0deg at 56px 50%, rgba(255, 255, 255, 0.5) 0deg 1.4deg, transparent 1.4deg 6.5deg);
+            -webkit-mask: radial-gradient(circle at 56px 50%, transparent 46px, #000 110px, rgba(0, 0, 0, 0.55) 70%);
+            mask: radial-gradient(circle at 56px 50%, transparent 46px, #000 110px, rgba(0, 0, 0, 0.55) 70%);
+        }
+
+        .hx-portrait {
+            width: 72px;
+            height: 72px;
+
+            .frame {
+                border-width: 2px;
+                box-shadow: 4px 4px 0 var(--mm3-ink);
+            }
+
+            img {
+                padding: 8px;
+                object-fit: contain;
+            }
+        }
+
+        input.hx-name {
+            height: 40px;
+            @include ink-text(2px, 3px);
+        }
+
+        input.hx-name:focus {
+            color: var(--mm3-text);
+            text-shadow: none;
+        }
+
+        input.hx-civil {
+            width: 100%;
+            font-size: 13px;
+        }
+
+        .hx-tools {
+            grid-column: 3;
+            grid-row: 1;
+        }
+    }
+
+    .hx-badges {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .hx-rankbadge {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border: 2px solid var(--mm3-ink);
+        border-radius: 50%;
+        background: var(--t);
+        color: #fff;
+        box-shadow: 3px 3px 0 var(--mm3-ink);
+        cursor: help;
+
+        small {
+            margin-bottom: -2px;
+            @include tag;
+            font-size: 8px;
+        }
+
+        b {
+            @include display(23px);
+            line-height: 1;
+            @include number;
+        }
+    }
+
+    .hx-costbox {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 66px;
+        height: 56px;
+        padding: 0 8px;
+        border: 2px solid var(--mm3-ink);
+        border-radius: 6px;
+        background: var(--mm3-surface);
+        color: var(--mm3-text);
+        box-shadow: 3px 3px 0 var(--mm3-ink);
+        cursor: help;
+
+        b {
+            @include display(24px);
+            line-height: 1;
+            @include number;
+        }
+
+        small {
+            @include tag;
+            font-size: 8.5px;
+            color: var(--mm3-text-3);
+        }
+
+        &.input {
+            width: 84px;
+            cursor: text;
+
+            input[type="number"] {
+                width: 100%;
+                height: 28px;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                @include display(22px);
+                text-align: center;
+
+                &:focus {
+                    box-shadow: none;
+                    background: var(--mm3-accent-soft);
+                }
+            }
+        }
+    }
+
+    .hx-pill.type {
+        border-color: var(--mm3-ink);
+        background: var(--t);
+        color: #fff;
+        cursor: help;
+    }
+
+    section.sheet-body {
+        padding-top: 30px;
+    }
+
+    .hx-tab > .hx-hint.lead:first-child {
+        margin: -12px 0 30px;
+    }
+
+    .description .editor {
+        min-height: 120px;
+    }
+
+    .grow .editor {
+        min-height: 220px;
+    }
+
+    // Tipo de efeito: três cartões grandes, com o que cada um significa.
+    .hx-choice {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+
+        a.special {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 9px;
+            height: auto;
+            min-height: 58px;
+            padding: 9px 10px;
+            border: 2px solid var(--mm3-ink);
+            border-radius: 6px;
+            background: var(--mm3-surface);
+            color: var(--mm3-text);
+            text-align: left;
+            white-space: normal;
+            box-shadow: 2px 2px 0 var(--mm3-ink);
+            transition: transform 0.08s, box-shadow 0.08s, background-color 0.12s;
+
+            > i {
+                margin-top: 2px;
+                color: var(--t);
+                font-size: 15px;
+            }
+
+            .txt {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                min-width: 0;
+            }
+
+            b {
+                @include display(12px);
+                letter-spacing: 0.03em;
+                text-transform: uppercase;
+            }
+
+            .hx-hint {
+                font-size: 11px;
+            }
+
+            &:hover {
+                transform: translate(-1px, -1px);
+                box-shadow: 4px 4px 0 var(--mm3-ink);
+            }
+
+            &.selected {
+                background: var(--mm3-accent);
+                color: var(--mm3-on-accent);
+
+                > i,
+                .hx-hint {
+                    color: inherit;
+                }
+            }
+        }
+    }
+
+    .hx-cols.power {
+        margin-top: 30px;
+    }
+
+    // Os quatro campos de "Como funciona", cada um com a explicação da escolha.
+    .hx-field {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        align-items: center;
+        gap: 3px 10px;
+        padding: 8px 0;
+        border-top: 2px dashed var(--mm3-line);
+
+        &:first-of-type {
+            border-top: 0;
+            padding-top: 2px;
+        }
+
+        .k {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+
+            i {
+                width: 16px;
+                color: var(--t);
+                text-align: center;
+            }
+        }
+
+        .hx-hint {
+            grid-column: 2;
+            font-size: 11px;
+        }
+    }
+
+    // A conta do custo em blocos: graduações × custo por graduação + fixo = total.
+    .hx-formula {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 6px;
+        margin: 0 0 12px;
+        cursor: help;
+
+        .term {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 54px;
+            padding: 5px 8px;
+            border: 2px solid var(--mm3-ink);
+            border-radius: 6px;
+            background: var(--mm3-surface-2);
+
+            b {
+                @include display(20px);
+                line-height: 1.05;
+                @include number;
+            }
+
+            small {
+                @include tag;
+                font-size: 8.5px;
+                color: var(--mm3-text-3);
+                text-align: center;
+            }
+
+            &.total {
+                background: var(--mm3-ink);
+                color: #fff;
+                box-shadow: 2px 2px 0 var(--mm3-accent);
+
+                small {
+                    color: rgba(255, 255, 255, 0.7);
+                }
+            }
+        }
+
+        .op {
+            align-self: center;
+            @include display(18px);
+        }
+    }
+
+    .hx-costgrid {
+        overflow: hidden;
+        border: 2px solid var(--mm3-ink);
+        border-radius: 6px;
+        background: var(--mm3-surface);
+
+        .line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 38px;
+            padding: 4px 10px;
+
+            & + .line {
+                border-top: 1px solid var(--mm3-line);
+            }
+
+            .label {
+                display: flex;
+                flex-direction: column;
+                font-size: 12px;
+                font-weight: 700;
+                line-height: 1.25;
+
+                .hx-hint {
+                    font-size: 10.5px;
+                }
+            }
+
+            .score {
+                min-width: 50px;
+                font-size: 13px;
+                font-weight: 800;
+                text-align: center;
+                @include number;
+            }
+
+            input[type="number"] {
+                flex: 0 0 54px;
+                width: 54px;
+                height: 28px;
+                font-weight: 800;
+            }
+
+            &.strong {
+                background: var(--mm3-surface-2);
+            }
+
+            &.total {
+                background: var(--mm3-accent);
+                color: var(--mm3-on-accent);
+
+                .label,
+                .score {
+                    color: inherit;
+                    font-weight: 900;
+                }
+
+                .score {
+                    font-size: 17px;
+                }
+            }
+        }
+    }
+
+    .hx-note {
+        margin: 8px 0 0;
+        font-size: 11.5px;
+        font-style: italic;
+        color: var(--mm3-text-2);
+    }
+
+    .hx-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+
+        &:empty {
+            display: none;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            height: 28px;
+            padding: 0 2px 0 4px;
+            border: 1.5px solid var(--mm3-ink);
+            border-radius: 999px;
+            background: var(--mm3-surface);
+
+            input[type="text"] {
+                width: auto;
+                min-width: 48px;
+                max-width: 220px;
+                height: 22px;
+                padding: 0 6px;
+                border-color: transparent;
+                border-radius: 999px;
+                background: transparent;
+                font-size: 12px;
+                font-weight: 700;
+                field-sizing: content;
+            }
+
+            i.delete {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                font-size: 10px;
+            }
+        }
+    }
+
+    // Extras (verde) e falhas (vermelho).
+    .hx-modcols {
+        margin-top: 30px;
+    }
+
+    .hx-modpanel {
+        --m: var(--mm3-ok);
+
+        &.defauts {
+            --m: var(--mm3-danger);
+        }
+
+        > .hx-title > span:first-child {
+            box-shadow: 3px 3px 0 var(--m);
+        }
+    }
+
+    .hx-moditem {
+        overflow: hidden;
+        border: 2px solid var(--mm3-ink);
+        border-radius: 6px;
+        background: var(--mm3-surface);
+
+        & + .hx-moditem {
+            margin-top: 8px;
+        }
+
+        > summary {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 38px;
+            padding: 3px 4px 3px 10px;
+            background: color-mix(in oklab, var(--m) 11%, var(--mm3-surface));
+            list-style: none;
+            cursor: pointer;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            input[type="text"] {
+                flex: 1;
+                height: 26px;
+                padding: 0 5px;
+                border-color: transparent;
+                background: transparent;
+                font-size: 13px;
+                font-weight: 800;
+
+                &:focus {
+                    background: var(--mm3-surface);
+                }
+            }
+
+            .hx-pill {
+                height: 20px;
+                padding: 0 7px;
+                background: var(--m);
+                color: #fff;
+                font-size: 10.5px;
+                @include number;
+            }
+        }
+
+        .caret {
+            transition: transform 0.15s;
+        }
+
+        &[open] > summary .caret {
+            transform: rotate(90deg);
+        }
+
+        .ext {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+            border-top: 2px solid var(--mm3-ink);
+        }
+
+        .extcout {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+
+            label {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+
+                span {
+                    @include tag;
+                    font-size: 9px;
+                    color: var(--mm3-text-3);
+                }
+
+                input[type="number"] {
+                    width: 58px;
+                    height: 28px;
+                    font-weight: 800;
+                }
+            }
+
+            a.btn {
+                flex: 1;
+                height: 28px;
+            }
+        }
+
+        .editor {
+            min-height: 70px;
+
+            .editor-content {
+                min-height: 68px;
+                font-size: 12.5px;
+            }
+        }
+    }
+
+    // Vantagem: botão "é Equipamento".
+    .hx-toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 30px;
+
+        a.hx-toggle {
+            flex: 0 0 auto;
+            height: 32px;
+            padding: 0 14px;
+        }
+    }
+
+    // Modificador: por graduação / fixo.
+    .hx-seg {
+        display: flex;
+        overflow: hidden;
+        padding: 0;
+        border: 2px solid var(--mm3-ink);
+        border-radius: 6px;
+        background: var(--mm3-surface);
+
+        a.btn {
+            flex: 1 1 0;
+            height: 28px;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+
+            & + a.btn {
+                border-left: 2px solid var(--mm3-ink);
+            }
+        }
+    }
+
+    // Aba de modificadores (efeitos ativos).
+    .tabeffects {
+        .hx-toolbar a.btnEdit {
+            height: 26px;
+        }
+
+        .effects.single > .header > span {
+            @include tag;
+        }
+    }
+}
+
+// --- Veículos e QGs ---------------------------------------------------------------
+
+.mm3.sheet.vehicule,
+.mm3.sheet.qg {
+    min-width: 820px;
+    min-height: 520px;
+}
+
+.mm3.sheet form.hx-vehicle {
+    .hx-sub {
+        font-size: 13.5px;
+        font-weight: 700;
+        opacity: 0.85;
+    }
+
+    .hx-portrait img {
+        object-fit: cover;
+    }
+
+    .vc-force { --c: #e5252b; }
+    .vc-vitesse { --c: #0f9f76; }
+    .vc-defense { --c: #1f43b5; }
+    .vc-robustesse { --c: #ef7d0b; }
+
+    .hx-def > .roll.static {
+        cursor: default;
+
+        &:hover,
+        &:active {
+            transform: none;
+            box-shadow: var(--hx-shadow-s);
+            background: var(--mm3-surface);
+        }
+    }
+
+    // Rótulos em cima dos campos: base, graduação e diversos cabem numa linha.
+    .hx-edit-row {
+        align-items: flex-end;
+        gap: 10px;
+        padding-left: 6px;
+
+        label,
+        .carac {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
+
+        .carac b {
+            height: 24px;
+            line-height: 24px;
+        }
+    }
+
+    .hx-gap-top {
+        margin-top: 12px;
+    }
+
+    .hx-pp .values .max {
+        margin-left: 5px;
+    }
+
+    // Custo das particularidades, em cima da borda do painel.
+    .hx-inline-cost {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 26px;
+        padding: 0 3px 0 8px;
+        border: 2px solid var(--mm3-ink);
+        border-radius: 4px;
+        background: var(--mm3-surface);
+
+        small {
+            @include tag;
+            font-size: 9px;
+            color: var(--mm3-text-3);
+        }
+
+        input[type="number"] {
+            width: 44px;
+            height: 20px;
+            font-weight: 800;
+        }
+    }
+
+    .particularite .editor {
+        min-height: 120px;
+    }
+}

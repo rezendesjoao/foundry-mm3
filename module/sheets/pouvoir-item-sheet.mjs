@@ -6,6 +6,7 @@ import {
 } from "../helpers/common.mjs";
 
 import { sheetClasses } from "../helpers/ui.mjs";
+import { powerGuide } from "../helpers/hero.mjs";
 import { MM3ItemSheet } from "./base-item-sheet.mjs";
 
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
@@ -20,8 +21,8 @@ export class PouvoirItemSheet extends MM3ItemSheet {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: sheetClasses(["mm3", "sheet", "item", "pouvoir"]),
       template: "systems/mutants-and-masterminds-3e/templates/pouvoir-item-sheet.html",
-      width: 800,
-      height: 760,
+      width: 860,
+      height: 800,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "pouvoirs"}],
       dragDrop: [{dragSelector: [".draggable"], dropSelector: null}],
     });
@@ -41,6 +42,23 @@ export class PouvoirItemSheet extends MM3ItemSheet {
     const system = context.systemData;
     const reduced = system.special === 'alternatif' || (system.special === 'dynamique' && system.link !== '');
     context.costShown = reduced ? system.cout.total : system.cout.totalTheorique;
+
+    // Guia do editor: o que cada escolha significa e a conta do custo, em palavras.
+    const cout = system.cout ?? {};
+    const per = String(cout.parrangtotal ?? 0);
+    context.hxp = {
+      ...powerGuide(system, {cost: context.costShown, theorique: reduced ? cout.totalTheorique : null}),
+      perRank: per,
+      perRankLabel: per.includes(':') ? game.i18n.format('MM3.HX.EDITOR.PerRanks', {n: per.split(':')[1]}) : game.i18n.localize('MM3.HX.EDITOR.PerRank'),
+      fixed: (Number(cout.modfixe) || 0) + (Number(cout.divers) || 0),
+      special: ['standard', 'alternatif', 'dynamique'].map(key => ({
+        key,
+        selected: system.special === key,
+        icon: {standard: 'fa-bolt', alternatif: 'fa-shuffle', dynamique: 'fa-sliders'}[key],
+        label: game.i18n.localize({standard: 'MM3.POUVOIR.Standard', alternatif: 'MM3.POUVOIR.Alternatif', dynamique: 'MM3.POUVOIR.Dynamique'}[key]),
+        hint: game.i18n.localize(`MM3.HX.EDITOR.SPECIAL.${key}`),
+      })),
+    };
 
     return context;
   }

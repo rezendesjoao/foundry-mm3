@@ -1,118 +1,127 @@
-<form class="{{cssClass}} mm3-layout" autocomplete="off">
-    <aside class="mm3-side">
-        <div class="mm3-portrait">
-            <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
+<form class="{{cssClass}} hx hx-vehicle {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
+    <header class="hx-banner">
+        <div class="hx-portrait">
+            <div class="frame">
+                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
+            </div>
         </div>
 
-        <div class="totalpp">
-            <details data-fold="pp">
-                <summary data-tooltip="{{localize "MM3.Couttotal"}}">
-                    <span class="label">{{localize "MM3.Couttotal"}}</span>
-                    <span class="values"><span class="score">{{systemData.cout.total}}</span></span>
-                    <i class="fa-solid fa-chevron-right caret"></i>
-                </summary>
-                <div class="lines">
-                    <div class="line">
-                        <span class="label">{{localize "MM3.TailleQV"}}</span>
-                        <span class="score">{{systemData.cout.taille}}</span>
-                    </div>
-                    <div class="line">
-                        <span class="label">{{localize "MM3.DEFENSE.Robustesse"}}</span>
-                        <span class="score">{{systemData.cout.robustesse}}</span>
-                    </div>
-                    <div class="line">
-                        <span class="label">{{localize "MM3.Particularites"}}</span>
-                        <span class="score">{{systemData.cout.particularite}}</span>
-                    </div>
-                    <div class="line">
-                        <span class="label">{{localize "MM3.Pouvoirs"}}</span>
-                        <span class="score">{{systemData.cout.pouvoir}}</span>
-                    </div>
-                    <label class="line">
-                        <span class="label">{{localize "MM3.Divers"}}</span>
-                        <input type="number" name="system.cout.divers" value="{{systemData.cout.divers}}" min="0" />
-                    </label>
-                </div>
-            </details>
+        <div class="hx-id">
+            <div class="hx-kicker">
+                <span class="tag"><i class="fa-solid fa-building-shield"></i>{{localize "TYPES.Actor.qg"}}</span>
+                {{#if systemData.taille}}<span class="hx-pill">{{localize "MM3.TailleQV"}}: {{translate 'qgtailles' systemData.taille}}</span>{{/if}}
+            </div>
+            <input name="name" class="hx-name" type="text" style="--hx-name-size: {{hx.nameSize}}px" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
+            <span class="hx-sub">{{localize "MM3.HX.QG.Tagline"}}</span>
         </div>
 
-        <section class="mm3-block">
-            <div class="mm3-fields wide">
-                <label class="robustesse">
-                    <span>{{localize "MM3.DEFENSE.Robustesse"}}</span>
-                    <input type="number" name="system.robustesse" value="{{systemData.robustesse}}" min="0" />
-                </label>
-                <label class="taille">
-                    <span>{{localize "MM3.TailleQV"}}</span>
-                    <select name="system.taille">
-                        {{selectOptions systemData.listQGTailles selected=systemData.taille localize=true}}
-                    </select>
-                </label>
-            </div>
-        </section>
-    </aside>
-
-    <div class="mm3-main">
-        <header class="sheet-header">
-            <div class="names">
-                <input name="name" class="hero" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" />
-                <span class="kind">{{localize "TYPES.Actor.qg"}}</span>
-            </div>
-        </header>
-
-        <nav class="sheet-tabs tabs" data-group="primary">
-            <a class="item" data-tab="details">{{localize "MM3.Details"}}</a>
-            <a class="item" data-tab="pouvoirs">{{localize "MM3.Pouvoirs"}}<span class="badge">{{counts.pouvoirs}}</span></a>
-            <a class="item" data-tab="informations">{{localize "MM3.Description"}}</a>
-            <a class="item" data-tab="options">{{localize "MM3.TABS.Options"}}</a>
-            <span class="grow"></span>
-            <i class="fa-regular fa-circle-question mm3-help" data-tooltip-html="{{#if (hasOptShift)}}<p>{{localize "MM3.ASTUCE.Shift"}}</p>{{/if}}<p>{{localize "MM3.ASTUCE.Alt"}}</p>" data-tooltip-direction="LEFT"></i>
-        </nav>
-
-        <section class="sheet-body">
-            <div class="tab details" data-group="primary" data-tab="details">
-                <div class="mm3-cols">
-                    <div class="col">
-{{> systems/mutants-and-masterminds-3e/templates/parts/attaque.html}}
-{{> systems/mutants-and-masterminds-3e/templates/parts/vitesse.html}}
+        <div class="hx-stats">
+            <div class="hx-pp totalpp">
+                <details>
+                    <summary data-tooltip="{{localize "MM3.HX.VEHICLE.CostHint"}}">
+                        <span class="k">{{localize "MM3.Couttotal"}}</span>
+                        <span class="values"><span class="score">{{systemData.cout.total}}</span><span class="max">{{localize "MM3.PP.Short"}}</span></span>
+                        <span class="left">{{localize "MM3.HX.VEHICLE.CostOpen"}}<i class="fa-solid fa-chevron-down caret"></i></span>
+                    </summary>
+                    <div class="lines">
+                        <div class="line"><span class="label">{{localize "MM3.TailleQV"}}</span><span class="score">{{systemData.cout.taille}}</span></div>
+                        <div class="line"><span class="label">{{localize "MM3.DEFENSE.Robustesse"}}</span><span class="score">{{systemData.cout.robustesse}}</span></div>
+                        <div class="line"><span class="label">{{localize "MM3.Particularites"}}</span><span class="score">{{systemData.cout.particularite}}</span></div>
+                        <div class="line"><span class="label">{{localize "MM3.Pouvoirs"}}</span><span class="score">{{systemData.cout.pouvoir}}</span></div>
+                        <label class="line">
+                            <span class="label">{{localize "MM3.Divers"}}</span>
+                            <input type="number" name="system.cout.divers" value="{{systemData.cout.divers}}" min="0" />
+                        </label>
                     </div>
-                    <div class="col">
-{{> systems/mutants-and-masterminds-3e/templates/parts/strategie.html}}
-                        <div class="mm3-block particularite">
-                            <h3 class="mm3-title">
-                                {{localize "MM3.Particularites"}}
-                                <span class="grow"></span>
-                                <label class="inline-cost">
-                                    <span>{{localize "MM3.Cout"}}</span>
-                                    <input type="number" name="system.cout.particularite" value="{{systemData.cout.particularite}}" min="0" />
-                                </label>
-                            </h3>
-                            {{editor systemData.particularite target="system.particularite" button=true owner=owner editable=editable}}
+                </details>
+            </div>
+        </div>
+
+        <div class="hx-tools">
+            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+            </a>
+            <i class="fa-regular fa-circle-question hx-tool help" data-tooltip-html="{{#if (hasOptShift)}}<p>{{localize "MM3.ASTUCE.Shift"}}</p>{{/if}}<p>{{localize "MM3.ASTUCE.Alt"}}</p>" data-tooltip-direction="LEFT"></i>
+        </div>
+    </header>
+
+    <div class="hx-body">
+        <aside class="hx-side">
+            <section class="hx-panel">
+                <h3 class="hx-title"><span>{{localize "MM3.HX.QG.Base"}}</span></h3>
+                <p class="hx-hint lead">{{localize "MM3.HX.QG.Intro"}}</p>
+                <div class="hx-defenses">
+                    <div class="mm3-def hx-def vc-robustesse">
+                        <span class="roll static">
+                            <i class="fa-solid fa-shield ic"></i>
+                            <span class="txt">
+                                <span class="name">{{localize "MM3.DEFENSE.Robustesse"}}</span>
+                                <span class="hx-hint">{{localize "MM3.HX.QG.robustesse"}}</span>
+                            </span>
+                            <span class="score">{{systemData.robustesse}}</span>
+                        </span>
+                        <div class="hx-edit-row">
+                            <label><span>{{localize "MM3.DEFENSE.Robustesse"}}</span><input type="number" name="system.robustesse" value="{{systemData.robustesse}}" min="0" /></label>
                         </div>
                     </div>
                 </div>
-            </div>
+                <div class="mm3-fields hx-fields wide hx-gap-top">
+                    <label class="taille">
+                        <span>{{localize "MM3.TailleQV"}}</span>
+                        <select name="system.taille">
+                            {{selectOptions systemData.listQGTailles selected=systemData.taille localize=true}}
+                        </select>
+                    </label>
+                </div>
+                <p class="hx-hint">{{localize "MM3.HX.QG.SizeHint"}}</p>
+            </section>
+        </aside>
 
-            <div class="tab pouvoirs" data-group="primary" data-tab="pouvoirs" data-fold-scope>
-                <div class="mm3-toolbar">
-                    <h3 class="mm3-title">{{localize "MM3.Pouvoirs"}} <span class="count">{{systemData.cout.pouvoir}} {{localize "MM3.PP.Short"}}</span></h3>
-                    <span class="grow"></span>
-                    <a class="mm3-btn ghost openAll" data-fold-all="open"><i class="fa-solid fa-angles-down"></i>{{localize "MM3.SPECIAL.DeplierTout"}}</a>
-                    <a class="mm3-btn ghost closeAll" data-fold-all="close"><i class="fa-solid fa-angles-up"></i>{{localize "MM3.SPECIAL.ReplierTout"}}</a>
-                </div>
-                <div class="listpouvoirs lPouvoirs item-list">
-{{> systems/mutants-and-masterminds-3e/templates/parts/listPouvoirs.html}}
-                </div>
-            </div>
+        <div class="hx-main">
+            <nav class="sheet-tabs tabs hx-tabs" data-group="primary">
+                <a class="item" data-tab="details"><i class="fa-solid fa-hand-fist"></i><span>{{localize "MM3.HX.TABS.Combat"}}</span></a>
+                <a class="item" data-tab="pouvoirs"><i class="fa-solid fa-bolt"></i><span>{{localize "MM3.Pouvoirs"}}</span><b class="badge">{{counts.pouvoirs}}</b></a>
+                <a class="item" data-tab="informations"><i class="fa-solid fa-book-open"></i><span>{{localize "MM3.Description"}}</span></a>
+                <a class="item icon-only" data-tab="options" data-tooltip="{{localize "MM3.TABS.Options"}}" aria-label="{{localize "MM3.TABS.Options"}}"><i class="fa-solid fa-gear"></i></a>
+            </nav>
 
-            <div class="tab informations" data-group="primary" data-tab="informations">
-                <div class="mm3-block description grow">
-                    <h3 class="mm3-title">{{localize "MM3.Description"}}</h3>
-                    {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
+            <section class="sheet-body">
+                <div class="tab details hx-tab" data-group="primary" data-tab="details">
+{{> systems/mutants-and-masterminds-3e/templates/hero/ataques.html}}
+
+                    <div class="hx-cols">
+{{> systems/mutants-and-masterminds-3e/templates/hero/manobras.html}}
+
+                        <div class="hx-stack">
+{{> systems/mutants-and-masterminds-3e/templates/hero/velocidade.html}}
+
+                            <section class="hx-panel particularite">
+                                <h3 class="hx-title">
+                                    <span>{{localize "MM3.Particularites"}}</span>
+                                    <span class="grow"></span>
+                                    <label class="inline-cost hx-inline-cost">
+                                        <small>{{localize "MM3.Cout"}}</small>
+                                        <input type="number" name="system.cout.particularite" value="{{systemData.cout.particularite}}" min="0" />
+                                    </label>
+                                </h3>
+                                <p class="hx-hint lead">{{localize "MM3.HX.QG.Features"}}</p>
+                                {{editor systemData.particularite target="system.particularite" button=true owner=owner editable=editable}}
+                            </section>
+                        </div>
+                    </div>
                 </div>
-            </div>
+
+{{> systems/mutants-and-masterminds-3e/templates/hero/poderes.html}}
+
+                <div class="tab informations hx-tab" data-group="primary" data-tab="informations">
+                    <section class="hx-panel description grow">
+                        <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
+                        {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
+                    </section>
+                </div>
 
 {{> systems/mutants-and-masterminds-3e/templates/parts/options.html}}
-        </section>
+            </section>
+        </div>
     </div>
 </form>

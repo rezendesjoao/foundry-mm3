@@ -1,22 +1,39 @@
-<form class="{{cssClass}} mm3-itemsheet" autocomplete="off">
-    <header class="sheet-header">
-        <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
-        <div class="names">
-            <input name="name" class="hero mainName" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" />
-            <span class="kind">{{localize "TYPES.Item.equipement"}}</span>
+<form class="{{cssClass}} hx hx-item {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
+    <header class="hx-banner compact">
+        <div class="hx-portrait">
+            <div class="frame">
+                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
+            </div>
         </div>
-        <label class="mm3-cost input">
-            <input type="number" name="system.cout" value="{{systemData.cout}}" min="0" />
-            <span>{{localize "MM3.Cout"}}</span>
-        </label>
+
+        <div class="hx-id">
+            <div class="hx-kicker">
+                <span class="tag"><i class="fa-solid fa-toolbox"></i>{{localize "TYPES.Item.equipement"}}</span>
+            </div>
+            <input name="name" class="hx-name mainName" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
+        </div>
+
+        <div class="hx-badges">
+            <label class="hx-costbox input" data-tooltip="{{localize "MM3.HX.EDITOR.EquipmentCostHint"}}">
+                <input type="number" name="system.cout" value="{{systemData.cout}}" min="0" />
+                <small>{{localize "MM3.Cout"}}</small>
+            </label>
+        </div>
+
+        <div class="hx-tools">
+            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+            </a>
+        </div>
     </header>
 
     <section class="sheet-body">
-        <div class="tab equipement active" data-group="primary" data-tab="equipement">
-            <div class="mm3-block description grow">
-                <h3 class="mm3-title">{{localize "MM3.Description"}}</h3>
+        <div class="tab equipement hx-tab active" data-group="primary" data-tab="equipement">
+            <p class="hx-hint lead">{{localize "MM3.HX.ADV.EqIntro"}}</p>
+            <section class="hx-panel description grow">
+                <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
                 {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
-            </div>
+            </section>
         </div>
     </section>
 </form>

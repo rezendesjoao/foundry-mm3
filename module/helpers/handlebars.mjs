@@ -2,6 +2,7 @@ import {
     getDataSubSkill,
     listFont,
 } from "./common.mjs";
+import { powerIcon } from "./hero.mjs";
 
 export const RegisterHandlebars = function () {
     Handlebars.registerHelper('translate', function(where, tra) {
@@ -305,6 +306,11 @@ export const RegisterHandlebars = function () {
 
         return data;
     });
+    // Ícone de tipo, ação, alcance ou duração de um poder (cartões do chat).
+    Handlebars.registerHelper('hxIcon', function(kind, key) {
+        return powerIcon(kind, key);
+    });
+
     Handlebars.registerHelper('log', function(element) {
         console.log(element)
     });
