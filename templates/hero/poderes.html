@@ -9,6 +9,10 @@
         <a class="hx-btn ghost closeAll" data-fold-all="close"><i class="fa-solid fa-angles-up"></i>{{localize "MM3.SPECIAL.ReplierTout"}}</a>
     </div>
 
+    {{#if (eq actor.type 'personnage')}}
+{{> systems/mutants-and-masterminds-3e/templates/hero/quirks.html}}
+    {{/if}}
+
     <div class="hx-guide">
         <p>{{localize "MM3.HX.POWER.Intro"}}</p>
         <ul class="hx-key">

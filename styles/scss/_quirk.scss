@@ -1,0 +1,827 @@
+// -----------------------------------------------------------------------------
+// Individualidades: o cartão na aba Poderes (trilha dos 5 estágios, evoluir e
+// soltar a forma), as etiquetas de origem, a ficha da Individualidade e o
+// diálogo de evolução.
+// -----------------------------------------------------------------------------
+
+@use "mixins" as *;
+@use "hero" as *;
+
+$quirk-form: #3b2470;
+
+.mm3.sheet form.hx {
+    // --- Etiquetas de origem ---------------------------------------------------
+    .hx-tag.quirk {
+        border-color: var(--mm3-ink);
+        background: var(--mm3-ink);
+        color: #fff;
+        text-transform: none;
+        letter-spacing: 0.01em;
+
+        i {
+            color: var(--mm3-accent);
+            font-size: 9px;
+        }
+    }
+
+    .hx-pill.quirk {
+        cursor: pointer;
+        border-color: var(--mm3-ink);
+        background: var(--mm3-ink);
+        color: #fff;
+
+        i {
+            color: var(--mm3-accent);
+        }
+
+        b {
+            color: var(--mm3-accent);
+        }
+
+        &:hover {
+            box-shadow: 2px 2px 0 var(--mm3-accent);
+        }
+    }
+
+    // --- Cartão da Individualidade -----------------------------------------------
+    .hx-quirks {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 0 0 18px;
+    }
+
+    .hx-quirk {
+        position: relative;
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        gap: 16px;
+        padding: 14px 16px 14px 14px;
+        overflow: hidden;
+        border: 3px solid var(--mm3-ink);
+        border-radius: 8px;
+        background:
+            radial-gradient(circle at 1px 1px, var(--mm3-paper-dot) 1px, transparent 1.4px) 0 0 / 7px 7px,
+            var(--mm3-surface);
+        box-shadow: 5px 5px 0 var(--mm3-ink);
+
+        // Linhas de velocidade atrás do emblema, na cor do herói.
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 132px;
+            background:
+                repeating-conic-gradient(from 0deg at 66px 50%, rgba(255, 255, 255, 0.45) 0deg 1.6deg, transparent 1.6deg 7deg),
+                var(--mm3-accent);
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+            pointer-events: none;
+        }
+
+        .emblem {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            width: 104px;
+            height: 104px;
+            align-self: center;
+            border: 3px solid var(--mm3-ink);
+            border-radius: 50%;
+            background: var(--mm3-ink);
+            box-shadow: 3px 3px 0 var(--mm3-ink);
+            cursor: pointer;
+            transition: transform 0.1s;
+
+            img {
+                width: 80%;
+                height: 80%;
+                border: 0;
+                object-fit: contain;
+            }
+
+            &:hover {
+                transform: rotate(-6deg) scale(1.03);
+            }
+        }
+
+        .body {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            .kind {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                height: 22px;
+                padding: 0 10px;
+                background: var(--mm3-ink);
+                color: #fff;
+                @include tag;
+                font-style: italic;
+                transform: skewX(-10deg);
+
+                i {
+                    color: var(--mm3-accent);
+                }
+            }
+
+            .name {
+                @include ink-text(2px, 3px);
+                @include display(26px);
+                line-height: 1;
+                text-transform: uppercase;
+                cursor: pointer;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .grow {
+                flex: 1;
+            }
+
+            .np {
+                display: inline-flex;
+                align-items: baseline;
+                gap: 4px;
+                padding: 2px 10px;
+                border: var(--hx-line);
+                border-radius: 4px;
+                background: var(--mm3-accent);
+                color: var(--mm3-on-accent);
+                transform: skewX(-8deg);
+                box-shadow: var(--hx-shadow-s);
+
+                small {
+                    @include tag;
+                }
+
+                b {
+                    @include display(20px);
+                    @include number;
+                    line-height: 1.1;
+                }
+            }
+        }
+
+        .stage {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            font-size: 12.5px;
+
+            .n {
+                @include tag;
+                color: var(--mm3-text-2);
+
+                b {
+                    font-size: 14px;
+                    color: var(--mm3-text);
+                    @include number;
+                }
+            }
+
+            .sname {
+                @include display(16px);
+            }
+
+            .arc {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 1px 8px;
+                border: 1.5px dashed var(--mm3-line-strong);
+                border-radius: 999px;
+                color: var(--mm3-text-2);
+                font-size: 11px;
+                font-style: italic;
+
+                i {
+                    font-size: 10px;
+                }
+            }
+        }
+
+        // Trilha dos estágios: feitos (tinta), atual (estrela na cor do herói), trancados.
+        .track {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            margin: 2px 0 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: none;
+
+            .pip {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                min-width: 0;
+                margin: 0;
+
+                // Linha que liga ao estágio anterior.
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 14px;
+                    right: 50%;
+                    width: 100%;
+                    height: 4px;
+                    background: var(--mm3-line);
+                    z-index: 0;
+                }
+
+                &:first-child::before {
+                    display: none;
+                }
+
+                .dot {
+                    position: relative;
+                    z-index: 1;
+                    display: grid;
+                    place-items: center;
+                    width: 30px;
+                    height: 30px;
+                    border: 2.5px dashed var(--mm3-line-strong);
+                    border-radius: 50%;
+                    background: var(--mm3-surface);
+                    color: var(--mm3-text-3);
+                    @include display(14px);
+                    @include number;
+                }
+
+                .lbl {
+                    max-width: 100%;
+                    overflow: hidden;
+                    color: var(--mm3-text-3);
+                    font-size: 10px;
+                    font-weight: 700;
+                    text-align: center;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                &.done {
+                    &::before {
+                        background: var(--mm3-ink);
+                    }
+
+                    .dot {
+                        border: 2.5px solid var(--mm3-ink);
+                        background: var(--mm3-ink);
+                        color: #fff;
+                    }
+
+                    .lbl {
+                        color: var(--mm3-text-2);
+                    }
+                }
+
+                &.current {
+                    &::before {
+                        background: var(--mm3-ink);
+                    }
+
+                    .dot {
+                        width: 38px;
+                        height: 38px;
+                        margin-top: -4px;
+                        border: 0;
+                        border-radius: 0;
+                        background: var(--mm3-accent);
+                        color: var(--mm3-on-accent);
+                        clip-path: $burst16;
+                        @include ink-outline(2px, 2px);
+                        font-size: 16px;
+                    }
+
+                    .lbl {
+                        margin-top: -4px;
+                        color: var(--mm3-text);
+                        font-weight: 900;
+                    }
+                }
+            }
+        }
+
+        .desc {
+            margin: 0;
+            padding: 6px 10px;
+            border-left: 4px solid var(--mm3-accent);
+            background: var(--mm3-accent-soft);
+            color: var(--mm3-text-2);
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 2px;
+
+            .grow {
+                flex: 1;
+            }
+        }
+
+        .form-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 30px;
+            padding: 0 12px;
+            border: var(--hx-line);
+            border-radius: 4px;
+            background: var(--mm3-surface);
+            color: var(--mm3-text);
+            @include tag;
+            font-size: 11px;
+            font-style: italic;
+            box-shadow: var(--hx-shadow-s);
+            cursor: pointer;
+            @include pop;
+
+            i {
+                color: $quirk-form;
+            }
+
+            b {
+                padding: 1px 6px;
+                border-radius: 3px;
+                background: $quirk-form;
+                color: #fff;
+                font-size: 10px;
+            }
+
+            &.on {
+                background: $quirk-form;
+                color: #fff;
+
+                i {
+                    color: var(--mm3-accent);
+                }
+
+                b {
+                    background: var(--mm3-accent);
+                    color: var(--mm3-on-accent);
+                }
+            }
+
+            &.disabled {
+                opacity: 0.6;
+                cursor: default;
+                pointer-events: none;
+            }
+        }
+
+        .evolve {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 34px;
+            margin-left: auto;
+            padding: 3px 14px 3px 10px;
+            border: 3px solid var(--mm3-ink);
+            border-radius: 4px;
+            background: var(--mm3-red);
+            color: #fff;
+            transform: skewX(-8deg);
+            box-shadow: 4px 4px 0 var(--mm3-ink);
+            cursor: pointer;
+            @include pop;
+
+            i {
+                font-size: 15px;
+                color: var(--mm3-accent);
+            }
+
+            span {
+                display: flex;
+                flex-direction: column;
+                @include display(12.5px);
+                line-height: 1.05;
+                text-transform: uppercase;
+
+                b {
+                    max-width: 250px;
+                    overflow: hidden;
+                    font-weight: inherit;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                small {
+                    @include tag;
+                    font-size: 8.5px;
+                    font-style: normal;
+                    color: var(--mm3-accent);
+                }
+            }
+
+            &:hover {
+                box-shadow: 5px 5px 0 var(--mm3-ink);
+            }
+        }
+
+        .regress {
+            width: 30px;
+            justify-content: center;
+            padding: 0;
+            font-size: 13px;
+        }
+
+        .next {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--mm3-text-3);
+            font-size: 11.5px;
+            font-weight: 700;
+
+            &.max {
+                color: var(--mm3-text);
+
+                i {
+                    color: var(--mm3-accent-ink);
+                }
+            }
+        }
+
+        // Forma solta: o cartão escurece, como a sombra tomando conta.
+        &.form-on {
+            background:
+                radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 1.4px) 0 0 / 7px 7px,
+                linear-gradient(135deg, #1b1230, $quirk-form);
+            color: #fff;
+
+            &::before {
+                background:
+                    repeating-conic-gradient(from 0deg at 66px 50%, rgba(255, 255, 255, 0.12) 0deg 1.6deg, transparent 1.6deg 7deg),
+                    #0d0a17;
+            }
+
+            .emblem {
+                border-color: var(--mm3-accent);
+                box-shadow: 0 0 0 3px var(--mm3-ink), 0 0 22px rgba(140, 90, 255, 0.75);
+            }
+
+            .stage .n,
+            .stage .arc,
+            .track .pip .lbl,
+            .next {
+                color: rgba(255, 255, 255, 0.75);
+            }
+
+            .stage .n b,
+            .stage .sname {
+                color: #fff;
+            }
+
+            .track .pip.done .dot {
+                border-color: #fff;
+                background: #fff;
+                color: var(--mm3-ink);
+            }
+
+            .track .pip.done::before,
+            .track .pip.current::before {
+                background: #fff;
+            }
+
+            .desc {
+                background: rgba(255, 255, 255, 0.08);
+                color: rgba(255, 255, 255, 0.85);
+            }
+
+            .hx-btn {
+                color: rgba(255, 255, 255, 0.8);
+            }
+        }
+    }
+
+    // --- Ficha da Individualidade -----------------------------------------------
+    &.hx-quirk-sheet {
+        .sheet-body > .hx-tab.active {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .hx-panel.description .editor {
+            min-height: 90px;
+        }
+
+        .hx-stage {
+            > details > summary.hx-title {
+                margin-bottom: 0;
+
+                .hx-stage-name {
+                    @include display(15px);
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                .hx-stage-count {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                    height: 20px;
+                    padding: 0 8px;
+                    border: var(--hx-line);
+                    border-radius: 999px;
+                    background: var(--mm3-surface);
+                    color: var(--mm3-text-2);
+                    font-size: 11px;
+                    font-weight: 800;
+                    @include number;
+
+                    i {
+                        font-size: 9px;
+                        color: var(--mm3-text-3);
+                    }
+
+                    i + i,
+                    i:not(:first-child) {
+                        margin-left: 4px;
+                    }
+                }
+
+                .caret {
+                    display: grid;
+                    place-items: center;
+                    width: 22px;
+                    height: 22px;
+                    border: var(--hx-line);
+                    border-radius: 50%;
+                    background: var(--mm3-surface);
+                }
+            }
+
+            > details[open] > summary.hx-title {
+                margin-bottom: 12px;
+            }
+
+            &.applied {
+                border-color: var(--mm3-ink);
+                box-shadow: 5px 5px 0 var(--mm3-accent), 5px 5px 0 2px var(--mm3-ink);
+            }
+        }
+
+        .hx-stage-fields {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 70px;
+            gap: 8px 10px;
+            margin-bottom: 12px;
+
+            &.mini {
+                grid-template-columns: minmax(0, 1fr) 62px 70px;
+            }
+
+            label {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                min-width: 0;
+
+                > span {
+                    @include tag;
+                    font-size: 9.5px;
+                    color: var(--mm3-text-2);
+                }
+
+                &.wide {
+                    grid-column: 1 / -1;
+                }
+            }
+
+            input,
+            textarea {
+                width: 100%;
+                border: 2px solid var(--mm3-line-strong);
+                border-radius: 4px;
+                background: var(--mm3-surface);
+                color: var(--mm3-text);
+                font-size: 12.5px;
+
+                &:focus {
+                    border-color: var(--mm3-ink);
+                    outline: none;
+                    box-shadow: 2px 2px 0 var(--mm3-accent);
+                }
+            }
+
+            input {
+                height: 30px;
+                padding: 0 8px;
+            }
+
+            .np input {
+                font-weight: 900;
+                text-align: center;
+                @include number;
+            }
+
+            textarea {
+                min-height: 48px;
+                padding: 6px 8px;
+                resize: vertical;
+                font-family: var(--mm3-font-prose);
+                line-height: 1.4;
+            }
+        }
+
+        .hx-stage-cols {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        .hx-stage-part {
+            min-width: 0;
+            padding: 10px;
+            border: 2px solid var(--mm3-line);
+            border-radius: 6px;
+
+            &.form {
+                border-color: color-mix(in oklab, #{$quirk-form} 45%, transparent);
+                background: color-mix(in oklab, #{$quirk-form} 6%, transparent);
+
+                h4 i {
+                    color: $quirk-form;
+                }
+            }
+
+            h4 {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                margin: 0 0 8px;
+                border: 0;
+                @include tag;
+                font-size: 10.5px;
+
+                i {
+                    color: var(--mm3-accent-ink);
+                }
+            }
+        }
+
+        .hx-stage-items,
+        .hx-stage-attacks {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin: 0 0 8px;
+            padding: 0;
+            list-style: none;
+
+            li {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                min-height: 34px;
+                margin: 0;
+                padding: 3px 8px;
+                border: 2px solid var(--mm3-ink);
+                border-radius: 4px;
+                background: var(--mm3-surface);
+                font-size: 12px;
+
+                img {
+                    flex: 0 0 26px;
+                    width: 26px;
+                    height: 26px;
+                    border: 0;
+                    border-radius: 3px;
+                    background: var(--mm3-ink);
+                }
+
+                .txt {
+                    display: flex;
+                    flex: 1;
+                    flex-direction: column;
+                    min-width: 0;
+
+                    b {
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        font-weight: 800;
+
+                        .hx-tag {
+                            height: 16px;
+                            padding: 0 5px;
+                            font-size: 8.5px;
+                        }
+                    }
+
+                    small {
+                        overflow: hidden;
+                        color: var(--mm3-text-3);
+                        font-size: 10.5px;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+                }
+
+                > span:not(.txt) {
+                    flex: 1;
+                }
+
+                .rk {
+                    flex: 0 0 auto !important;
+                    @include score-box(28px, 22px, 13px);
+                }
+
+                .delete-entry {
+                    color: var(--mm3-text-3);
+                    cursor: pointer;
+
+                    &:hover {
+                        color: var(--mm3-red);
+                    }
+                }
+            }
+        }
+
+        .hx-stage-attacks li {
+            min-height: 28px;
+            border-style: dashed;
+        }
+
+        .hx-drop {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            padding: 8px;
+            border: 2px dashed var(--mm3-line-strong);
+            border-radius: 4px;
+            color: var(--mm3-text-3);
+            font-size: 11px;
+            text-align: center;
+        }
+    }
+}
+
+.mm3.sheet.item.quirk {
+    min-width: 640px;
+}
+
+// --- Diálogo de evolução -------------------------------------------------------
+
+.mm3.window-app.mm3-dialog-quirk .dialog-content {
+    .mm3-quirk-dialog {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .mm3-quirk-dialog > p:nth-child(2) {
+        padding: 8px 10px;
+        border: 2px solid var(--mm3-ink);
+        border-radius: 4px;
+        background: var(--mm3-accent);
+        color: var(--mm3-on-accent);
+        font-size: 14px;
+    }
+
+    .arc {
+        color: var(--mm3-text-2);
+        font-style: italic;
+    }
+
+    .itens {
+        color: var(--mm3-text-2);
+        font-size: 12px;
+    }
+
+    label.check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        border: 2px dashed var(--mm3-line-strong);
+        border-radius: 4px;
+        font-weight: 700;
+    }
+}

@@ -13,6 +13,7 @@ import {
   decorateTalents,
   abilityRadar,
 } from "../helpers/hero.mjs";
+import { contextoQuirks, ativarPainelQuirks } from "../helpers/quirk.mjs";
 import { MM3ActorSheet } from "./base-actor-sheet.mjs";
 
 const { readTextFromFile } = foundry.utils;
@@ -59,6 +60,7 @@ export class PersonnageActorSheet extends MM3ActorSheet {
     prepareDefenses(context);
     decorateSkills(context.systemData.competence.list);
     decorateTalents(context.actor.talents, context.actor.equipements);
+    context.quirks = contextoQuirks(this.actor, this.isEditable);
     context.hx = {
       ...context.hx,
       radar: abilityRadar(context.abilities),
@@ -73,6 +75,9 @@ export class PersonnageActorSheet extends MM3ActorSheet {
   /** @inheritdoc */
   activateListeners(html) {
     super.activateListeners(html);
+
+    // Painel de Individualidade: abrir vale para todos; forma e estágio checam permissão.
+    ativarPainelQuirks(html, this.actor);
 
     // Everything below here is only needed if the sheet is editable
     if ( !this.isEditable ) return;

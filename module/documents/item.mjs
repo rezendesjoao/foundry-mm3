@@ -28,6 +28,10 @@ export class MM3Item extends Item {
                     data.img = "systems/mutants-and-masterminds-3e/assets/icons/talent.svg";
                     break;
 
+                case "quirk":
+                    data.img = "systems/mutants-and-masterminds-3e/assets/icons/quirk.svg";
+                    break;
+
                 case "vehicule":
                     data.img = "systems/mutants-and-masterminds-3e/assets/icons/vehicule.svg";
                     break;

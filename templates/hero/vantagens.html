@@ -18,7 +18,7 @@
                     <summary>
                         <i class="fa-solid fa-star ic"></i>
                         <span class="txt">
-                            <span class="name">{{key.name}}</span>
+                            <span class="name">{{key.name}}{{#if key.hxQuirk}} <span class="hx-tag quirk" data-tooltip="{{localize "MM3.QUIRK.FromQuirk" quirk=key.hxQuirk}}"><i class="fa-solid fa-burst"></i>{{key.hxQuirk}}</span>{{/if}}</span>
                             {{#if key.hxPreview}}<span class="preview">{{key.hxPreview}}</span>{{/if}}
                         </span>
                         {{#if (gt key.system.rang 1)}}<span class="rank" data-tooltip="{{localize "MM3.Rang"}}">{{key.system.rang}}</span>{{/if}}
@@ -55,7 +55,7 @@
                     <summary>
                         <i class="fa-solid fa-toolbox ic"></i>
                         <span class="txt">
-                            <span class="name">{{key.name}}</span>
+                            <span class="name">{{key.name}}{{#if key.hxQuirk}} <span class="hx-tag quirk" data-tooltip="{{localize "MM3.QUIRK.FromQuirk" quirk=key.hxQuirk}}"><i class="fa-solid fa-burst"></i>{{key.hxQuirk}}</span>{{/if}}</span>
                             {{#if key.hxPreview}}<span class="preview">{{key.hxPreview}}</span>{{/if}}
                         </span>
                         <span class="rank" data-tooltip="{{localize "MM3.Cout"}}">{{key.system.cout}}</span>

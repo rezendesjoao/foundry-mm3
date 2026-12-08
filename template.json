@@ -6,10 +6,11 @@
     "qg":{}
   },
   "Item": {
-    "types": ["pouvoir", "modificateur", "talent", "equipement"],
+    "types": ["pouvoir", "modificateur", "talent", "equipement", "quirk"],
     "pouvoir":{},
     "modificateur":{},
     "talent":{},
-    "equipement":{}
+    "equipement":{},
+    "quirk":{}
   }
 }

@@ -2,7 +2,7 @@
   "id": "mutants-and-masterminds-3e",
   "title": "Mutants and Masterminds 3E",
   "description": "Fiche non officielle Mutants & Masterminds 3E — unofficial sheet with a manga hero look and newcomer tips (fork of Zakarik/foundry-mm3).",
-  "version": "1.43.1",
+  "version": "1.44.0",
   "esmodules": [
     "module/mm.mjs"
   ],
@@ -55,6 +55,18 @@
       "flags": {}
     },
     {
+      "name": "individualidades",
+      "label": "Individualidades (PT-BR)",
+      "path": "packs/individualidades",
+      "type": "Item",
+      "system": "mutants-and-masterminds-3e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
       "name": "vantagens",
       "label": "Vantagens (PT-BR)",
       "path": "packs/vantagens",
@@ -73,6 +85,7 @@
       "sorting": "m",
       "packs": [
         "personagens",
+        "individualidades",
         "vantagens"
       ]
     }

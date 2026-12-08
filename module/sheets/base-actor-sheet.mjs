@@ -11,6 +11,8 @@ import {
   appearanceContext,
 } from "../helpers/ui.mjs";
 
+import { soltarQuirk } from "../helpers/quirk.mjs";
+
 import {
   readModes,
   activateModes,
@@ -157,6 +159,9 @@ export class MM3ActorSheet extends ActorSheet {
     itemData = itemData instanceof Array ? itemData : [itemData];
 
     if(this.constructor.REJECTED_ITEM_TYPES.includes(itemData[0].type)) return;
+
+    // Individualidade: cria o item e aplica o estágio 1 (com os poderes, ataques e vantagens dele).
+    if(itemData[0].type === 'quirk') return soltarQuirk(this.actor, itemData[0]);
 
     const toCreate = await this.actor.createEmbeddedDocuments("Item", itemData);
 

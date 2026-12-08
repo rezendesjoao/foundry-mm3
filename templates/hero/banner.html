@@ -21,6 +21,11 @@
                     <i class="fa-solid fa-user"></i>{{localize "MM3.TYPEIDENTITE.Publique"}}
                 </span>
                 {{/if}}
+                {{#each quirks as | q |}}
+                <span class="hx-pill quirk" data-quirk-id="{{q._id}}" data-quirk-action="open" data-tooltip="{{localize "MM3.QUIRK.Stage"}} {{q.stage}} · {{q.stageName}}{{#if q.arc}} · {{q.arc}}{{/if}}">
+                    <i class="fa-solid fa-burst"></i>{{q.name}} <b>E{{q.stage}}</b>{{#if q.formActive}} <i class="fa-solid fa-moon"></i>{{/if}}
+                </span>
+                {{/each}}
             </div>
             <input name="name" class="hx-name" type="text" style="--hx-name-size: {{hx.nameSize}}px" value="{{data.name}}" placeholder="{{localize "MM3.HX.HeroName"}}" spellcheck="false" />
             <input name="system.identite.name" class="hx-civil" type="text" value="{{systemData.identite.name}}" placeholder="{{localize "MM3.HX.CivilName"}}" />

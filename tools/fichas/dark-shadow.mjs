@@ -1,9 +1,8 @@
 /**
  * Dark Shadow (My Hero Academia), individualidade de Fumikage Tokoyami, montada como quirk de PJ:
- * cinco estágios de evolução (NP 8 a 12) e duas formas do Breu (vantagem Retenção, +4 NP).
- *
- * As fichas são modelos: o jogador arrasta os poderes para o próprio personagem, ou usa
- * a ficha inteira como ponto de partida. Os números foram conferidos pelo auditor da skill /ficha.
+ * uma Individualidade de cinco estágios (NP 8 a 12), cada um com a forma Breu (vantagem Retenção,
+ * +4 NP e +60 PP). Os tetos de NP foram conferidos com a ficha-modelo de Tokoyami (DES 4, AGI 4,
+ * LUT 2, VIG 2-3 e as perícias sugeridas); o gerador confere que cada Breu cabe nos 60 PP.
  */
 
 import { poder, lista, tabela } from "./lib.mjs";
@@ -44,20 +43,20 @@ const LUZ_E_BREU = [
   "<h3>A luz e o breu</h3>",
   lista([
     "<strong>Luz forte</strong> (complicação Perda de Poder): explosão, choque, laser, chama forte ou holofote tiram 2 graduações de todos os poderes da sombra por fonte, até a metade. Ela continua bloqueando, mas encolhe. Uma ação de movimento escondida na capa devolve 2. Com o Black Ankh vestido, a perda cai para 1.",
-    "<strong>Breu</strong> (vantagem Retenção): 1 ponto heroico e um teste de Vontade CD 10 + Vontade (+1 por graduação de Retenção depois da primeira). Nesta mesa, a escuridão quase total cumpre a condição do livro. Por um encontro, use a ficha do Breu (+4 NP, +60 PP). Nos estágios 1 a 3 o preço é <em>Berserk</em>: a sombra ataca tudo que se move ou faz barulho, aliados incluídos, até uma luz forte devolver o controle. A partir do estágio 4 (Ragnarök) o preço vira <em>Inerte</em>: a sombra se recolhe esgotada por 1 hora.",
+    "<strong>Breu</strong> (vantagem Retenção): 1 ponto heroico e um teste de Vontade CD 10 + Vontade (+1 por graduação de Retenção depois da primeira). Nesta mesa, a escuridão quase total cumpre a condição do livro. Por um encontro, solte a forma <strong>Breu</strong> no cartão da Individualidade (+4 NP, +60 PP). Nos estágios 1 a 3 o preço é <em>Berserk</em>: a sombra ataca tudo que se move ou faz barulho, aliados incluídos, até uma luz forte devolver o controle. A partir do estágio 4 (Ragnarök) o preço vira <em>Inerte</em>: a sombra se recolhe esgotada por 1 hora.",
     "<strong>Breu involuntário:</strong> no escuro, com um amigo ferido diante dele, o mestre pode soltar a sombra sem pedir. É complicação comum e rende ponto heroico.",
     "<strong>Energia:</strong> a Guarda Sombria e o Black Ankh são sustentados. Se o usuário ficar atordoado, a sombra volta para dentro do corpo.",
   ]),
 ];
 
 const EVOLUCOES = tabela(
-  ["Estágio", "Arco", "NP · PP", "O que entra"],
+  ["Estágio", "Arco", "NP · PP", "O que entra", "Perícias sugeridas"],
   [
-    ["1 · Ingresso", "cap. 4-40", "8 · 120", "Garras da Sombra, Mãos que Agarram, Guarda Ativa, Guarda Sombria"],
-    ["2 · Supermovimentos", "cap. 99-116", "9 · 135", "Black Ankh, Garras do Crepúsculo, Braços do Breu Oculto"],
-    ["3 · Asas de Hawks", "cap. 186-201", "10 · 150", "Black Fallen Angel, Sabbath; a sombra vai mais longe"],
-    ["4 · Ragnarök", "cap. 259-275", "11 · 165", "Breu controlado (Ragnarök)"],
-    ["5 · Tsukuyomi", "cap. 320-381", "12 · 180", "Womb, Fleeting Blow, Total Release, Light of Baldur"],
+    ["1 · Ingresso", "cap. 4-40", "8 · 120", "Garras da Sombra, Mãos que Agarram, Guarda Ativa, Guarda Sombria", "Dark Shadow 4"],
+    ["2 · Supermovimentos", "cap. 99-116", "9 · 135", "Black Ankh, Garras do Crepúsculo, Braços do Breu Oculto", "Dark Shadow 5, Black Ankh 7"],
+    ["3 · Asas de Hawks", "cap. 186-201", "10 · 150", "Black Fallen Angel, Sabbath; a sombra vai mais longe", "Dark Shadow 6, Black Ankh 8"],
+    ["4 · Ragnarök", "cap. 259-275", "11 · 165", "Breu controlado (Ragnarök)", "Dark Shadow 7, Black Ankh 9"],
+    ["5 · Tsukuyomi", "cap. 320-381", "12 · 180", "Womb, Fleeting Blow, Total Release, Light of Baldur", "Dark Shadow 8, Black Ankh 10"],
   ],
 );
 
@@ -243,107 +242,97 @@ function ataques(e, breu = null) {
 }
 
 /* -------------------------------------------- */
-/*  Fichas                                      */
+/*  Individualidade                             */
 /* -------------------------------------------- */
 
-function base(n, e) {
+/** O que muda no Breu de cada estágio (forma da vantagem Retenção: +4 NP, +60 PP). */
+const BREU = {
+  1: { grad: 12, dim: true, cone: true, guarda: 14, caca: 3 },
+  2: { grad: 13, dim: true, cone: true, guarda: 14, caca: 3 },
+  3: { grad: 14, dim: false, cone: true, guarda: 14, caca: 3 },
+  4: { grad: 15, dim: false, ragnarok: true, guarda: 12, caca: 4 },
+  5: { grad: 16, dim: false, ragnarok: true, fleeting: true, womb: 12, guarda: 12, caca: 4 },
+};
+
+/** Resumo de cada estágio, mostrado no cartão da ficha. */
+const RESUMOS = {
+  1: "A sombra luta à distância (alcance curto): Garras da Sombra, Mãos que Agarram e Guarda Ativa no mesmo arranjo, e a Guarda Sombria segurando os golpes. O Breu ainda é descontrolado.",
+  2: "Entra o Black Ankh, a sombra vestida como armadura, com garras para a luta de perto, e os Braços do Breu Oculto em cone.",
+  3: "A sombra perde o limite de alcance, aprende a voar (Black Fallen Angel) e a Guarda Sombria fica mais forte.",
+  4: "O Breu passa a obedecer: a forma ganha o Ragnarök e o preço vira Inerte. Black Ankh com mais força e Voo maior.",
+  5: "Womb prende o alvo na sombra. No Breu, Fleeting Blow e Total Release. Garras 12, Voo 6.",
+};
+
+const PERICIAS_SUGERIDAS = {
+  1: "Dark Shadow 4",
+  2: "Dark Shadow 5 · Black Ankh 7",
+  3: "Dark Shadow 6 · Black Ankh 8",
+  4: "Dark Shadow 7 · Black Ankh 9",
+  5: "Dark Shadow 8 · Black Ankh 10",
+};
+
+function conteudo(n, opcoesBreu = null) {
+  const e = ESTAGIOS[n];
+  const b = opcoesBreu;
+  const poderes = [garras(e, b), ...alternativos(e, b)];
+  if (e.blackAnkh) poderes.push(blackAnkh(e.blackAnkh));
+  if (e.voo) poderes.push(voo(e.voo));
+  poderes.push(b ? guarda(b.guarda, true) : guarda(e.guarda), escala(), viva());
+  if (b) poderes.push(caca(b.caca));
+
   return {
+    poderes,
+    vantagens: [["Retenção", e.ret]],
+    ataques: ataques(e, b),
+  };
+}
+
+function forma(n) {
+  const controlado = n >= 4;
+  return {
+    nome: "Breu",
+    np: 4,
+    pp: 60,
+    descricao: controlado
+      ? "Ragnarök controlado: escuridão, 1 ponto heroico e teste de Vontade. Ao fim do encontro, Inerte: a sombra se recolhe esgotada por 1 hora."
+      : "Escuridão quase total, 1 ponto heroico e teste de Vontade. A sombra cresce e caça pelo som; ao fim do encontro, Berserk: ataca tudo que se move até uma luz forte devolver o controle.",
+    ...conteudo(n, BREU[n]),
+  };
+}
+
+/** A individualidade inteira, no formato do gerador (tools/fichas/individualidade.mjs). */
+export function darkShadow() {
+  return {
+    slug: "dark-shadow",
+    nome: "Dark Shadow",
     img: PORTRAIT,
-    destaque: "#7c3aed",
-    disposicao: 1,
-    heroicos: 1,
-    identidade: { nome: `Modelo de PJ · ${e.titulo}`, secreta: false },
-    fisico: { genero: "", idade: "15", altura: "", olhos: "", cabelo: "" },
-    habilidades: e.hab,
-    defesas: e.def,
-    pericias: {
-      acrobacia: 3, atletismo: 2, furtividade: 5, intimidacao: 4, intuicao: 3, investigacao: 2, percepcao: 6, persuasao: 2,
-      distancia: [{ nome: "Dark Shadow", grad: e.ds }],
-      corpoACorpo: e.ba ? [{ nome: "Black Ankh", grad: e.ba }] : [],
-      especialidade: [{ nome: "Ocultismo", grad: 4, hab: "int" }, { nome: "Heroísmo", grad: 1, hab: "int" }],
-    },
-    vantagens: [
-      ["Ação em Movimento"], ["Ataque Poderoso"], ["Avaliação"], ["Defesa Aprimorada"],
-      ["Equipamento", 1, { detalhe: "Capa do uniforme, comunicador, luvas com garras, algemas e kit de primeiros socorros." }],
-      ["Esquiva Fabulosa"], ["Iniciativa Aprimorada"], ["Interpor-se"], ["Potencial Desconhecido"],
-      ["Retenção", e.ret], ["Trabalho em Equipe"],
-    ],
-    equipamentos: [
-      ["Capa do uniforme", 1, "Embaixo dela é escuro: a sombra recarrega ali (Característica 1)."],
-      ["Comunicador", 1, "Rádio da escola."],
-      ["Luvas com garras de metal", 1, "Dano 1 baseado em Força."],
-      ["Algemas", 1, ""],
-      ["Kit de primeiros socorros", 1, ""],
-    ],
-    velocidade: e.voo ? { outras: [["Voo (Black Fallen Angel)", e.voo]] } : undefined,
-    complicacoes: [
-      ["Motivação", "À escolha do jogador."],
-      ["Luz forte", "Cada fonte de luz intensa tira 2 graduações dos poderes da sombra (veja o perfil)."],
-      ["Fúria do Breu", "Raiva ou culpa no escuro soltam a sombra contra a vontade do usuário."],
-      ["Medo de perder o controle", "Teme ferir os amigos quando a sombra se descontrola."],
-      ["A sombra é alguém", "Ela fala, come, tem opinião. O ritual de infância \"boa noite, desculpa a luz\" rende ótimas cenas."],
-      ["Corpo frágil", "Sem a Guarda Sombria, a Resistência cai para o Vigor."],
-    ],
-  };
-}
-
-export function estagio(n) {
-  const e = ESTAGIOS[n];
-  const poderes = [garras(e), ...alternativos(e)];
-  if (e.blackAnkh) poderes.push(blackAnkh(e.blackAnkh));
-  if (e.voo) poderes.push(voo(e.voo));
-  poderes.push(guarda(e.guarda), escala(), viva());
-
-  return {
-    ...base(n, e),
-    slug: `dark-shadow-${n}`,
-    nome: `Dark Shadow · Estágio ${n} (NP ${e.np})`,
-    np: e.np,
-    pp: e.np * 15,
-    conceito: [
-      `<p><em>My Hero Academia · individualidade de Fumikage Tokoyami, como quirk de PJ · estágio ${n} de 5: ${e.titulo} · NP ${e.np} · ${e.np * 15} PP</em></p>`,
-      "<strong>Ideia da ficha:</strong> a sombra é um par de mãos à distância (Dano à Distância, com Mover Objeto como alternativo para agarrar e erguer) e um escudo sustentado que cai quando o usuário fica atordoado. A escuridão é a vantagem <strong>Retenção</strong>: +4 NP por um encontro, pagos com o descontrole.",
-      `<p><strong>Arco:</strong> ${e.arco}.</p>`,
+    pericias: { "Dark Shadow": "distancia", "Black Ankh": "corpoACorpo" },
+    descricao: [
+      "<p><em>My Hero Academia · individualidade de Fumikage Tokoyami, como quirk de PJ · 5 estágios, NP 8 a 12.</em></p>",
+      "<strong>Ideia:</strong> a sombra é um par de mãos à distância (Dano à Distância, com Mover Objeto como alternativo para agarrar e erguer) e um escudo sustentado que cai quando o usuário fica atordoado. A escuridão é a vantagem <strong>Retenção</strong>: +4 NP por um encontro, pagos com o descontrole.",
       "<h3>Como usar</h3>",
-      "Esta é uma ficha-modelo. Arraste os poderes da aba Poderes para o personagem do jogador, ou duplique a ficha inteira e troque nome, aparência e perícias. O resto da ficha (habilidades, perícias, vantagens) é sugestão; os poderes e os tetos de NP foram conferidos.",
+      lista([
+        "Arraste a Individualidade para a ficha do personagem: ele entra no estágio 1, e o NP e os PP sobem para os do estágio se você deixar marcado.",
+        "A cada arco, o mestre clica em <strong>Evoluir</strong> no cartão da aba Poderes. Tudo o que veio da Individualidade é trocado pelo que o novo estágio dá.",
+        "<strong>Soltar Breu</strong> troca os poderes pelos da forma, por um encontro, e soma +4 NP e +60 PP; <strong>Recolher</strong> desfaz. Os PP que sobram na forma vão para a perícia Dark Shadow.",
+        "As perícias de combate Dark Shadow (à distância) e Black Ankh (corpo a corpo) são criadas com graduação 0 se o personagem não as tiver. Suba-as com os PP do estágio; a tabela abaixo sugere quanto.",
+      ]),
       ...LUZ_E_BREU,
+      "<h3>Evoluções</h3>",
+      EVOLUCOES,
+      ...TRUQUES,
+      ...FONTES,
     ],
-    historico: ["<h3>Evoluções</h3>", EVOLUCOES, ...TRUQUES, ...FONTES],
-    poderes,
-    ataques: ataques(e),
-  };
-}
-
-export function breu(n) {
-  const e = ESTAGIOS[n];
-  const opcoes = n === 1
-    ? { grad: 12, dim: true, cone: true, guarda: 14, caca: 3, ds: 8 }
-    : { grad: 16, dim: false, ragnarok: true, fleeting: true, womb: 12, guarda: 12, caca: 4, ds: e.ds };
-  const np = e.np + 4;
-  const poderes = [garras(e, opcoes), ...alternativos(e, opcoes)];
-  if (e.blackAnkh) poderes.push(blackAnkh(e.blackAnkh));
-  if (e.voo) poderes.push(voo(e.voo));
-  poderes.push(guarda(opcoes.guarda, true), escala(), viva(), caca(opcoes.caca));
-
-  const ficha = base(n, e);
-  ficha.pericias.distancia = [{ nome: "Dark Shadow", grad: opcoes.ds }];
-
-  return {
-    ...ficha,
-    slug: `dark-shadow-breu-${n}`,
-    nome: `Dark Shadow · Breu do Estágio ${n} (NP ${np})`,
-    identidade: { nome: n === 1 ? "Retenção · descontrolada (Berserk)" : "Retenção · Ragnarök controlado (Inerte)", secreta: false },
-    np,
-    pp: e.np * 15 + 60,
-    conceito: [
-      `<p><em>Forma do Breu do estágio ${n}: vantagem Retenção, NP ${np}, ${e.np * 15} + 60 PP. Use só durante o encontro em que a sombra foi solta.</em></p>`,
-      n === 1
-        ? "No escuro total a sombra cresce, caça pelo som e não obedece: é o descontrole contra o Moonfish. Depois do encontro vem o preço Berserk; uma luz forte devolve o controle antes disso."
-        : "Ragnarök e Total Release: a sombra gigante, agora sob controle. Depois do encontro vem o preço Inerte: ela se recolhe esgotada por 1 hora.",
-      ...LUZ_E_BREU,
-    ],
-    historico: ["<h3>Evoluções</h3>", EVOLUCOES, ...TRUQUES, ...FONTES],
-    poderes,
-    ataques: ataques(e, opcoes),
+    estagios: [1, 2, 3, 4, 5].map(n => {
+      const e = ESTAGIOS[n];
+      return {
+        nome: e.titulo,
+        arco: e.arco,
+        np: e.np,
+        descricao: `${RESUMOS[n]} Perícias sugeridas: ${PERICIAS_SUGERIDAS[n]}.`,
+        ...conteudo(n),
+        forma: forma(n),
+      };
+    }),
   };
 }

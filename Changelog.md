@@ -1,3 +1,21 @@
+## Version 1.44.0 (fork: individualidades em estágios)
+
+### Novo tipo de item: Individualidade
+- Uma individualidade guarda 5 estágios, um por arco da história. Cada estágio tem nome, arco, NP, um resumo, o que dá ao personagem (poderes, vantagens, equipamentos e ataques) e, se houver, uma forma especial com bônus de NP e PP.
+- Arrastar para a ficha de um personagem (PJ ou PdM) cria a individualidade e aplica o estágio 1. Uma caixa pergunta se o NP e os PP sobem para os do estágio.
+- Cartão na aba Poderes: trilha dos 5 estágios, arco atual e o resumo. O mestre tem os botões Evoluir e Voltar; ao evoluir, tudo o que veio da individualidade é trocado pelo conteúdo do novo estágio, e o NP e os PP sobem (ao voltar, descem). Os poderes e vantagens que vieram dela ganham uma etiqueta "Dark Shadow · E2".
+- Forma especial (como o Breu): o botão Soltar troca o conteúdo pelo da forma e soma o NP e os PP dela; Recolher desfaz. Com a forma solta, o cartão escurece.
+- As perícias de combate dos ataques são criadas com graduação 0 se o personagem não as tiver; as graduações que o jogador comprou ficam de um estágio para o outro.
+- Apagar a individualidade tira da ficha tudo o que veio dela.
+- Ficha da individualidade com uma aba de estágios: edite nome, arco, NP e resumo de cada um e solte poderes, vantagens e equipamentos na área do estágio ou da forma. Numa ficha de personagem, o mestre pode reaplicar o estágio atual depois de editar.
+
+### Compêndio "Individualidades (PT-BR)"
+- Dark Shadow refeita nesse formato: um item com os 5 estágios (NP 8 a 12) e o Breu de cada estágio (+4 NP, +60 PP). Os Breus dos estágios 2, 3 e 4 são novos: garras de 13 a 15, Garra que Derruba Florestas até o estágio 3 e Ragnarök a partir do 4.
+- As sete fichas-modelo de Dark Shadow saíram do compêndio de personagens: no lugar delas, crie o personagem e arraste a individualidade.
+
+### Ferramentas
+- Gerador de individualidades (`tools/fichas/individualidade.mjs`), que confere o NP de cada estágio e se a forma cabe nos PP que soma.
+
 ## Version 1.43.1 (fork: sempre no tema claro)
 
 ### Aparência

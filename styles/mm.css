@@ -4255,6 +4255,778 @@
   min-height: 120px;
 }
 
+.mm3.sheet form.hx .hx-tag.quirk {
+  border-color: var(--mm3-ink);
+  background: var(--mm3-ink);
+  color: #fff;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.mm3.sheet form.hx .hx-tag.quirk i {
+  color: var(--mm3-accent);
+  font-size: 9px;
+}
+.mm3.sheet form.hx .hx-pill.quirk {
+  cursor: pointer;
+  border-color: var(--mm3-ink);
+  background: var(--mm3-ink);
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-pill.quirk i {
+  color: var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-pill.quirk b {
+  color: var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-pill.quirk:hover {
+  box-shadow: 2px 2px 0 var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-quirks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 18px;
+}
+.mm3.sheet form.hx .hx-quirk {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 16px 14px 14px;
+  overflow: hidden;
+  border: 3px solid var(--mm3-ink);
+  border-radius: 8px;
+  background: radial-gradient(circle at 1px 1px, var(--mm3-paper-dot) 1px, transparent 1.4px) 0 0/7px 7px, var(--mm3-surface);
+  box-shadow: 5px 5px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-quirk::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 132px;
+  background: repeating-conic-gradient(from 0deg at 66px 50%, rgba(255, 255, 255, 0.45) 0deg 1.6deg, transparent 1.6deg 7deg), var(--mm3-accent);
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+  pointer-events: none;
+}
+.mm3.sheet form.hx .hx-quirk .emblem {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  align-self: center;
+  border: 3px solid var(--mm3-ink);
+  border-radius: 50%;
+  background: var(--mm3-ink);
+  box-shadow: 3px 3px 0 var(--mm3-ink);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.mm3.sheet form.hx .hx-quirk .emblem img {
+  width: 80%;
+  height: 80%;
+  border: 0;
+  object-fit: contain;
+}
+.mm3.sheet form.hx .hx-quirk .emblem:hover {
+  transform: rotate(-6deg) scale(1.03);
+}
+.mm3.sheet form.hx .hx-quirk .body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.mm3.sheet form.hx .hx-quirk header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mm3.sheet form.hx .hx-quirk header .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 10px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-style: italic;
+  transform: skewX(-10deg);
+}
+.mm3.sheet form.hx .hx-quirk header .kind i {
+  color: var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-quirk header .name {
+  color: #fff;
+  text-shadow: -2px -2px 0 var(--mm3-ink), 2px -2px 0 var(--mm3-ink), -2px 2px 0 var(--mm3-ink), 2px 2px 0 var(--mm3-ink), 0 -2px 0 var(--mm3-ink), 0 2px 0 var(--mm3-ink), -2px 0 0 var(--mm3-ink), 2px 0 0 var(--mm3-ink), 3px 3px 0 var(--mm3-ink);
+  font-family: var(--mm3-font-ui);
+  font-size: 26px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mm3.sheet form.hx .hx-quirk header .grow {
+  flex: 1;
+}
+.mm3.sheet form.hx .hx-quirk header .np {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 10px;
+  border: var(--hx-line);
+  border-radius: 4px;
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  transform: skewX(-8deg);
+  box-shadow: var(--hx-shadow-s);
+}
+.mm3.sheet form.hx .hx-quirk header .np small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.mm3.sheet form.hx .hx-quirk header .np b {
+  font-family: var(--mm3-font-ui);
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+  line-height: 1.1;
+}
+.mm3.sheet form.hx .hx-quirk .stage {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 12.5px;
+}
+.mm3.sheet form.hx .hx-quirk .stage .n {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-quirk .stage .n b {
+  font-size: 14px;
+  color: var(--mm3-text);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-quirk .stage .sname {
+  font-family: var(--mm3-font-ui);
+  font-size: 16px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+.mm3.sheet form.hx .hx-quirk .stage .arc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border: 1.5px dashed var(--mm3-line-strong);
+  border-radius: 999px;
+  color: var(--mm3-text-2);
+  font-size: 11px;
+  font-style: italic;
+}
+.mm3.sheet form.hx .hx-quirk .stage .arc i {
+  font-size: 10px;
+}
+.mm3.sheet form.hx .hx-quirk .track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.mm3.sheet form.hx .hx-quirk .track .pip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+}
+.mm3.sheet form.hx .hx-quirk .track .pip::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 50%;
+  width: 100%;
+  height: 4px;
+  background: var(--mm3-line);
+  z-index: 0;
+}
+.mm3.sheet form.hx .hx-quirk .track .pip:first-child::before {
+  display: none;
+}
+.mm3.sheet form.hx .hx-quirk .track .pip .dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2.5px dashed var(--mm3-line-strong);
+  border-radius: 50%;
+  background: var(--mm3-surface);
+  color: var(--mm3-text-3);
+  font-family: var(--mm3-font-ui);
+  font-size: 14px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx .hx-quirk .track .pip .lbl {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--mm3-text-3);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx .hx-quirk .track .pip.done::before {
+  background: var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-quirk .track .pip.done .dot {
+  border: 2.5px solid var(--mm3-ink);
+  background: var(--mm3-ink);
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-quirk .track .pip.done .lbl {
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-quirk .track .pip.current::before {
+  background: var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-quirk .track .pip.current .dot {
+  width: 38px;
+  height: 38px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  clip-path: polygon(50% 0%, 57.8% 10.8%, 69.1% 3.8%, 72.2% 16.7%, 85.4% 14.6%, 83.3% 27.8%, 96.2% 30.9%, 89.2% 42.2%, 100% 50%, 89.2% 57.8%, 96.2% 69.1%, 83.3% 72.2%, 85.4% 85.4%, 72.2% 83.3%, 69.1% 96.2%, 57.8% 89.2%, 50% 100%, 42.2% 89.2%, 30.9% 96.2%, 27.8% 83.3%, 14.6% 85.4%, 16.7% 72.2%, 3.8% 69.1%, 10.8% 57.8%, 0% 50%, 10.8% 42.2%, 3.8% 30.9%, 16.7% 27.8%, 14.6% 14.6%, 27.8% 16.7%, 30.9% 3.8%, 42.2% 10.8%);
+  filter: drop-shadow(2px 0 0 var(--mm3-ink)) drop-shadow(-2px 0 0 var(--mm3-ink)) drop-shadow(0 2px 0 var(--mm3-ink)) drop-shadow(0 -2px 0 var(--mm3-ink)) drop-shadow(2px 2px 0 var(--mm3-ink));
+  font-size: 16px;
+}
+.mm3.sheet form.hx .hx-quirk .track .pip.current .lbl {
+  margin-top: -4px;
+  color: var(--mm3-text);
+  font-weight: 900;
+}
+.mm3.sheet form.hx .hx-quirk .desc {
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 4px solid var(--mm3-accent);
+  background: var(--mm3-accent-soft);
+  color: var(--mm3-text-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.mm3.sheet form.hx .hx-quirk .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.mm3.sheet form.hx .hx-quirk .actions .grow {
+  flex: 1;
+}
+.mm3.sheet form.hx .hx-quirk .form-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border: var(--hx-line);
+  border-radius: 4px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-style: italic;
+  box-shadow: var(--hx-shadow-s);
+  cursor: pointer;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s;
+}
+.mm3.sheet form.hx .hx-quirk .form-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-quirk .form-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-quirk .form-btn i {
+  color: #3b2470;
+}
+.mm3.sheet form.hx .hx-quirk .form-btn b {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #3b2470;
+  color: #fff;
+  font-size: 10px;
+}
+.mm3.sheet form.hx .hx-quirk .form-btn.on {
+  background: #3b2470;
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-quirk .form-btn.on i {
+  color: var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-quirk .form-btn.on b {
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+}
+.mm3.sheet form.hx .hx-quirk .form-btn.disabled {
+  opacity: 0.6;
+  cursor: default;
+  pointer-events: none;
+}
+.mm3.sheet form.hx .hx-quirk .evolve {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  margin-left: auto;
+  padding: 3px 14px 3px 10px;
+  border: 3px solid var(--mm3-ink);
+  border-radius: 4px;
+  background: var(--mm3-red);
+  color: #fff;
+  transform: skewX(-8deg);
+  box-shadow: 4px 4px 0 var(--mm3-ink);
+  cursor: pointer;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background-color 0.12s;
+}
+.mm3.sheet form.hx .hx-quirk .evolve:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-quirk .evolve:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-quirk .evolve i {
+  font-size: 15px;
+  color: var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-quirk .evolve span {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--mm3-font-ui);
+  font-size: 12.5px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.mm3.sheet form.hx .hx-quirk .evolve span b {
+  max-width: 250px;
+  overflow: hidden;
+  font-weight: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx .hx-quirk .evolve span small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 8.5px;
+  font-style: normal;
+  color: var(--mm3-accent);
+}
+.mm3.sheet form.hx .hx-quirk .evolve:hover {
+  box-shadow: 5px 5px 0 var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-quirk .regress {
+  width: 30px;
+  justify-content: center;
+  padding: 0;
+  font-size: 13px;
+}
+.mm3.sheet form.hx .hx-quirk .next {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mm3-text-3);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.mm3.sheet form.hx .hx-quirk .next.max {
+  color: var(--mm3-text);
+}
+.mm3.sheet form.hx .hx-quirk .next.max i {
+  color: var(--mm3-accent-ink);
+}
+.mm3.sheet form.hx .hx-quirk.form-on {
+  background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 1.4px) 0 0/7px 7px, linear-gradient(135deg, #1b1230, #3b2470);
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-quirk.form-on::before {
+  background: repeating-conic-gradient(from 0deg at 66px 50%, rgba(255, 255, 255, 0.12) 0deg 1.6deg, transparent 1.6deg 7deg), #0d0a17;
+}
+.mm3.sheet form.hx .hx-quirk.form-on .emblem {
+  border-color: var(--mm3-accent);
+  box-shadow: 0 0 0 3px var(--mm3-ink), 0 0 22px rgba(140, 90, 255, 0.75);
+}
+.mm3.sheet form.hx .hx-quirk.form-on .stage .n,
+.mm3.sheet form.hx .hx-quirk.form-on .stage .arc,
+.mm3.sheet form.hx .hx-quirk.form-on .track .pip .lbl,
+.mm3.sheet form.hx .hx-quirk.form-on .next {
+  color: rgba(255, 255, 255, 0.75);
+}
+.mm3.sheet form.hx .hx-quirk.form-on .stage .n b,
+.mm3.sheet form.hx .hx-quirk.form-on .stage .sname {
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-quirk.form-on .track .pip.done .dot {
+  border-color: #fff;
+  background: #fff;
+  color: var(--mm3-ink);
+}
+.mm3.sheet form.hx .hx-quirk.form-on .track .pip.done::before,
+.mm3.sheet form.hx .hx-quirk.form-on .track .pip.current::before {
+  background: #fff;
+}
+.mm3.sheet form.hx .hx-quirk.form-on .desc {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+}
+.mm3.sheet form.hx .hx-quirk.form-on .hx-btn {
+  color: rgba(255, 255, 255, 0.8);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .sheet-body > .hx-tab.active {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-panel.description .editor {
+  min-height: 90px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage > details > summary.hx-title {
+  margin-bottom: 0;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage > details > summary.hx-title .hx-stage-name {
+  font-family: var(--mm3-font-ui);
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage > details > summary.hx-title .hx-stage-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  border: var(--hx-line);
+  border-radius: 999px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text-2);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage > details > summary.hx-title .hx-stage-count i {
+  font-size: 9px;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage > details > summary.hx-title .hx-stage-count i + i,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage > details > summary.hx-title .hx-stage-count i:not(:first-child) {
+  margin-left: 4px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage > details > summary.hx-title .caret {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: var(--hx-line);
+  border-radius: 50%;
+  background: var(--mm3-surface);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage > details[open] > summary.hx-title {
+  margin-bottom: 12px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage.applied {
+  border-color: var(--mm3-ink);
+  box-shadow: 5px 5px 0 var(--mm3-accent), 5px 5px 0 2px var(--mm3-ink);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 70px;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields.mini {
+  grid-template-columns: minmax(0, 1fr) 62px 70px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields label > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 9.5px;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields label.wide {
+  grid-column: 1/-1;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields input,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields textarea {
+  width: 100%;
+  border: 2px solid var(--mm3-line-strong);
+  border-radius: 4px;
+  background: var(--mm3-surface);
+  color: var(--mm3-text);
+  font-size: 12.5px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields input:focus,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields textarea:focus {
+  border-color: var(--mm3-ink);
+  outline: none;
+  box-shadow: 2px 2px 0 var(--mm3-accent);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields input {
+  height: 30px;
+  padding: 0 8px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields .np input {
+  font-weight: 900;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-fields textarea {
+  min-height: 48px;
+  padding: 6px 8px;
+  resize: vertical;
+  font-family: var(--mm3-font-prose);
+  line-height: 1.4;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-part {
+  min-width: 0;
+  padding: 10px;
+  border: 2px solid var(--mm3-line);
+  border-radius: 6px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-part.form {
+  border-color: color-mix(in oklab, #3b2470 45%, transparent);
+  background: color-mix(in oklab, #3b2470 6%, transparent);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-part.form h4 i {
+  color: #3b2470;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-part h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  border: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-part h4 i {
+  color: var(--mm3-accent-ink);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  margin: 0;
+  padding: 3px 8px;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 4px;
+  background: var(--mm3-surface);
+  font-size: 12px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li img,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li img {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--mm3-ink);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li .txt,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li .txt {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li .txt b,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li .txt b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li .txt b .hx-tag,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li .txt b .hx-tag {
+  height: 16px;
+  padding: 0 5px;
+  font-size: 8.5px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li .txt small,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li .txt small {
+  overflow: hidden;
+  color: var(--mm3-text-3);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li > span:not(.txt),
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li > span:not(.txt) {
+  flex: 1;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li .rk,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li .rk {
+  flex: 0 0 auto !important;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--mm3-ink);
+  color: #fff;
+  font-family: var(--mm3-font-ui);
+  font-size: 13px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+  line-height: 1;
+  transform: skewX(-8deg);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li .delete-entry,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li .delete-entry {
+  color: var(--mm3-text-3);
+  cursor: pointer;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-items li .delete-entry:hover,
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li .delete-entry:hover {
+  color: var(--mm3-red);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-attacks li {
+  min-height: 28px;
+  border-style: dashed;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 2px dashed var(--mm3-line-strong);
+  border-radius: 4px;
+  color: var(--mm3-text-3);
+  font-size: 11px;
+  text-align: center;
+}
+
+.mm3.sheet.item.quirk {
+  min-width: 640px;
+}
+
+.mm3.window-app.mm3-dialog-quirk .dialog-content .mm3-quirk-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mm3.window-app.mm3-dialog-quirk .dialog-content .mm3-quirk-dialog > p:nth-child(2) {
+  padding: 8px 10px;
+  border: 2px solid var(--mm3-ink);
+  border-radius: 4px;
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+  font-size: 14px;
+}
+.mm3.window-app.mm3-dialog-quirk .dialog-content .arc {
+  color: var(--mm3-text-2);
+  font-style: italic;
+}
+.mm3.window-app.mm3-dialog-quirk .dialog-content .itens {
+  color: var(--mm3-text-2);
+  font-size: 12px;
+}
+.mm3.window-app.mm3-dialog-quirk .dialog-content label.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 2px dashed var(--mm3-line-strong);
+  border-radius: 4px;
+  font-weight: 700;
+}
+
 .mm3.sheet .tabeffects .effects {
   border: 2px solid var(--mm3-ink);
   border-radius: var(--mm3-radius);

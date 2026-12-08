@@ -152,7 +152,7 @@ export function poder(def) {
   return { kind: "pouvoir", ...def };
 }
 
-function montarPoder(actorId, def, sort, nomesParaIds) {
+export function montarPoder(actorId, def, sort, nomesParaIds) {
   const itemId = id(actorId, "pouvoir", def.nome);
   const variantes = def.variantes ?? (def.mods ? [{ nome: def.nome, mods: def.mods }] : []);
   // Poder que começa desligado (ativo: false) nasce com todos os efeitos desligados.
@@ -207,7 +207,7 @@ export function custoDoPoder(def) {
   return Math.max(base + fixo, 1);
 }
 
-function montarVantagem(actorId, [nome, grad = 1, opcoes = {}], catalogo, sort) {
+export function montarVantagem(actorId, [nome, grad = 1, opcoes = {}], catalogo, sort) {
   const base = catalogo[nome];
   if (!base) throw new Error(`Vantagem "${nome}" não está no catálogo (tools/fichas/vantagens.mjs).`);
 
@@ -235,7 +235,7 @@ function montarVantagem(actorId, [nome, grad = 1, opcoes = {}], catalogo, sort) 
   };
 }
 
-function montarEquipamento(actorId, [nome, custoPts = 1, descricao = ""], sort) {
+export function montarEquipamento(actorId, [nome, custoPts = 1, descricao = ""], sort) {
   const itemId = id(actorId, "equipement", nome);
 
   return {
@@ -270,7 +270,7 @@ const GRAUS_DANO = () => [
  *  area (true ou modificador da Esquiva), semAtaque, semCritico, modAtaque, modEfeito, texto,
  *  condicoes [[1º grau], [2º], [3º], [4º]] para aflições.
  */
-function montarAtaque(actorId, def, ctx) {
+export function montarAtaque(actorId, def, ctx) {
   const atkId = id(actorId, "attaque", def.nome);
   let type = "other";
   let skill = "";

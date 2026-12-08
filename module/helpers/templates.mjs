@@ -23,6 +23,7 @@ export const preloadHandlebarsTemplates = async function() {
     "systems/mutants-and-masterminds-3e/templates/hero/poderes.html",
     "systems/mutants-and-masterminds-3e/templates/hero/poder.html",
     "systems/mutants-and-masterminds-3e/templates/hero/vantagens.html",
+    "systems/mutants-and-masterminds-3e/templates/hero/quirks.html",
     "systems/mutants-and-masterminds-3e/templates/hero/perfil.html",
     "systems/mutants-and-masterminds-3e/templates/limited-personnage-sheet.html",
     "systems/mutants-and-masterminds-3e/templates/limited-qg-sheet.html",

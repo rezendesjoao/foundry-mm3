@@ -15,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { personagem, auditar, id, html, SYSTEM_ID } from "./fichas/lib.mjs";
+import { individualidade } from "./fichas/individualidade.mjs";
 import { VANTAGENS } from "./fichas/vantagens.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -46,6 +47,29 @@ async function gerarPersonagens() {
     writeJSON(path.join(out, `${def.slug}.json`), doc);
     console.log(`  ${def.nome.padEnd(22)} NP ${String(def.np).padEnd(3)} ${conta.total} PP  `
       + `(habilidades ${conta.habilidades} · defesas ${conta.defesas} · perícias ${conta.pericias} · vantagens ${conta.vantagens} · poderes ${conta.poderes})`);
+  }
+
+  return files.length;
+}
+
+/** Individualidades em 5 estágios (tools/fichas/individualidades/*.mjs). */
+async function gerarIndividualidades() {
+  const dir = path.join(ROOT, "tools", "fichas", "individualidades");
+  const out = path.join(SOURCE, "individualidades");
+  resetDir(out);
+
+  const files = fs.readdirSync(dir).filter(f => f.endsWith(".mjs")).sort();
+
+  for (const [i, file] of files.entries()) {
+    const def = (await import(pathToFileURL(path.join(dir, file)).href)).default;
+    const { doc, contas } = individualidade(def, VANTAGENS, (i + 1) * 1000);
+
+    writeJSON(path.join(out, `${def.slug}.json`), doc);
+    console.log(`  ${def.nome}`);
+    for (const c of contas) {
+      const forma = c.forma ? ` · ${c.forma.nome} ${c.forma.custo} PP (sobram ${c.forma.sobra})` : "";
+      console.log(`    E${c.n} ${c.nome.padEnd(18)} NP ${String(c.np).padEnd(3)} ${String(c.custo).padStart(3)} PP${forma}`);
+    }
   }
 
   return files.length;
@@ -108,6 +132,9 @@ async function compilar() {
 
 console.log("Personagens:");
 const actors = await gerarPersonagens();
+
+console.log("Individualidades:");
+await gerarIndividualidades();
 
 console.log("Vantagens:");
 const talents = gerarVantagens();

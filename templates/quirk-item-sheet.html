@@ -1,0 +1,116 @@
+<form class="{{cssClass}} hx hx-item hx-quirk-sheet {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
+    <header class="hx-banner compact">
+        <div class="hx-portrait">
+            <div class="frame">
+                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
+            </div>
+        </div>
+
+        <div class="hx-id">
+            <div class="hx-kicker">
+                <span class="tag"><i class="fa-solid fa-burst"></i>{{localize "TYPES.Item.quirk"}}</span>
+                {{#if hxq.embedded}}<span class="hx-pill accent">{{localize "MM3.QUIRK.Applied"}}: {{localize "MM3.QUIRK.Stage"}} {{hxq.stage}}</span>{{/if}}
+            </div>
+            <input name="name" class="hx-name" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
+        </div>
+
+        <div class="hx-badges">
+            {{#if (and hxq.embedded hxq.gm)}}
+            <a class="hx-add" data-reapply data-tooltip="{{localize "MM3.QUIRK.ReapplyHint"}}"><i class="fa-solid fa-rotate"></i>{{localize "MM3.QUIRK.Reapply"}}</a>
+            {{/if}}
+        </div>
+
+        <div class="hx-tools">
+            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+            </a>
+        </div>
+    </header>
+
+    <nav class="sheet-tabs tabs hx-tabs" data-group="primary">
+        <a class="item" data-tab="stages"><i class="fa-solid fa-layer-group"></i><span>{{localize "MM3.QUIRK.Stages"}}</span></a>
+        <a class="item" data-tab="description"><i class="fa-solid fa-book-open"></i><span>{{localize "MM3.Description"}}</span></a>
+    </nav>
+
+    <section class="sheet-body">
+        <div class="tab hx-tab" data-group="primary" data-tab="stages">
+            <p class="hx-hint lead">{{localize "MM3.QUIRK.SheetIntro"}}</p>
+
+            {{#each hxq.stages as | st |}}
+            <section class="hx-panel hx-stage {{#if st.applied}}applied{{/if}}">
+                <details data-fold="stage-{{st.i}}" {{#if st.applied}}open{{/if}}>
+                    <summary class="hx-title">
+                        <span>{{localize "MM3.QUIRK.Stage"}} {{st.n}}</span>
+                        <b class="count">{{localize "MM3.Puissance-short"}} {{st.np}}</b>
+                        <span class="hx-stage-name">{{st.name}}</span>
+                        {{#if st.applied}}<span class="hx-pill accent">{{localize "MM3.QUIRK.Applied"}}</span>{{/if}}
+                        <span class="grow"></span>
+                        <span class="hx-stage-count" data-tooltip="{{localize "MM3.QUIRK.Content"}} · {{localize "MM3.Attaques"}}"><i class="fa-solid fa-bolt"></i>{{st.items.length}} <i class="fa-solid fa-dice-d20"></i>{{st.attacks.length}}</span>
+                        <i class="fa-solid fa-chevron-down caret"></i>
+                    </summary>
+
+                    <div class="hx-stage-fields">
+                        <label><span>{{localize "MM3.QUIRK.StageName"}}</span><input type="text" value="{{st.name}}" data-stage="{{st.i}}" data-stage-field="name" /></label>
+                        <label><span>{{localize "MM3.QUIRK.Arc"}}</span><input type="text" value="{{st.arc}}" data-stage="{{st.i}}" data-stage-field="arc" /></label>
+                        <label class="np"><span>{{localize "MM3.Puissance-short"}}</span><input type="number" value="{{st.np}}" min="0" data-stage="{{st.i}}" data-stage-field="np" /></label>
+                        <label class="wide"><span>{{localize "MM3.Description"}}</span><textarea rows="2" data-stage="{{st.i}}" data-stage-field="description">{{st.description}}</textarea></label>
+                    </div>
+
+                    <div class="hx-stage-cols">
+                        <div class="hx-stage-part">
+                            <h4><i class="fa-solid fa-bolt"></i>{{localize "MM3.QUIRK.Content"}}</h4>
+                            <ul class="hx-stage-items">
+                                {{#each st.items as | it |}}
+                                <li>
+                                    <img src="{{it.img}}" alt="" />
+                                    <span class="txt"><b>{{it.name}}{{#if it.alt}} <em class="hx-tag alt">EA</em>{{/if}}</b><small>{{it.resumo}}</small></span>
+                                    {{#if it.rank}}<span class="rk">{{it.rank}}</span>{{/if}}
+                                    <i class="fa-solid fa-trash delete-entry" data-remove data-stage="{{st.i}}" data-part="items" data-index="{{it.j}}"></i>
+                                </li>
+                                {{/each}}
+                            </ul>
+                            <div class="hx-drop" data-drop data-stage="{{st.i}}" data-part="items"><i class="fa-solid fa-hand-pointer"></i>{{localize "MM3.QUIRK.DropHere"}}</div>
+                            {{#if st.attacks.length}}
+                            <h4><i class="fa-solid fa-dice-d20"></i>{{localize "MM3.Attaques"}}</h4>
+                            <ul class="hx-stage-attacks">
+                                {{#each st.attacks as | a |}}
+                                <li><span>{{a.label}}</span><i class="fa-solid fa-trash delete-entry" data-remove data-stage="{{st.i}}" data-part="attacks" data-index="{{a.j}}"></i></li>
+                                {{/each}}
+                            </ul>
+                            {{/if}}
+                        </div>
+
+                        <div class="hx-stage-part form">
+                            <h4><i class="fa-solid fa-moon"></i>{{localize "MM3.QUIRK.Form"}}</h4>
+                            <div class="hx-stage-fields mini">
+                                <label><span>{{localize "MM3.QUIRK.FormName"}}</span><input type="text" value="{{st.form.name}}" data-stage="{{st.i}}" data-stage-field="form.name" /></label>
+                                <label class="np"><span>+{{localize "MM3.Puissance-short"}}</span><input type="number" value="{{st.form.npBonus}}" data-stage="{{st.i}}" data-stage-field="form.npBonus" /></label>
+                                <label class="np"><span>+{{localize "MM3.PP.Short"}}</span><input type="number" value="{{st.form.ppBonus}}" data-stage="{{st.i}}" data-stage-field="form.ppBonus" /></label>
+                                <label class="wide"><span>{{localize "MM3.Description"}}</span><textarea rows="2" data-stage="{{st.i}}" data-stage-field="form.description">{{st.form.description}}</textarea></label>
+                            </div>
+                            <ul class="hx-stage-items">
+                                {{#each st.form.items as | it |}}
+                                <li>
+                                    <img src="{{it.img}}" alt="" />
+                                    <span class="txt"><b>{{it.name}}{{#if it.alt}} <em class="hx-tag alt">EA</em>{{/if}}</b><small>{{it.resumo}}</small></span>
+                                    {{#if it.rank}}<span class="rk">{{it.rank}}</span>{{/if}}
+                                    <i class="fa-solid fa-trash delete-entry" data-remove data-stage="{{st.i}}" data-part="form.items" data-index="{{it.j}}"></i>
+                                </li>
+                                {{/each}}
+                            </ul>
+                            <div class="hx-drop" data-drop data-stage="{{st.i}}" data-part="form.items"><i class="fa-solid fa-hand-pointer"></i>{{localize "MM3.QUIRK.DropHereForm"}}</div>
+                        </div>
+                    </div>
+                </details>
+            </section>
+            {{/each}}
+        </div>
+
+        <div class="tab hx-tab" data-group="primary" data-tab="description">
+            <section class="hx-panel description grow">
+                <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
+                {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
+            </section>
+        </div>
+    </section>
+</form>

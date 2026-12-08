@@ -8,7 +8,7 @@ export class VehiculeActorSheet extends MM3ActorSheet {
 
   static LIMITED_TEMPLATE = "systems/mutants-and-masterminds-3e/templates/limited-vehicule-sheet.html";
 
-  static REJECTED_ITEM_TYPES = ["modificateur", "equipement", "talent"];
+  static REJECTED_ITEM_TYPES = ["modificateur", "equipement", "talent", "quirk"];
 
   /** @inheritdoc */
   static get defaultOptions() {

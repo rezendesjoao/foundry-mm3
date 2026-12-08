@@ -10,6 +10,7 @@ import { ModificateurItemSheet } from "./sheets/modificateur-item-sheet.mjs";
 import { PouvoirItemSheet } from "./sheets/pouvoir-item-sheet.mjs";
 import { TalentItemSheet } from "./sheets/talent-item-sheet.mjs";
 import { EquipementItemSheet } from "./sheets/equipement-item-sheet.mjs";
+import { QuirkItemSheet } from "./sheets/quirk-item-sheet.mjs";
 
 // Import model classes.
 import { PersonnageDataModel } from "./documents/models/personnage-data-model.mjs";
@@ -19,6 +20,8 @@ import { PouvoirDataModel } from "./documents/models/pouvoir-data-model.mjs";
 import { TalentDataModel } from "./documents/models/talent-data-model.mjs";
 import { EquipementDataModel } from "./documents/models/equipement-data-model.mjs";
 import { ModificateurDataModel } from "./documents/models/modificateur-data-model.mjs";
+import { QuirkDataModel } from "./documents/models/quirk-data-model.mjs";
+import { aoApagarQuirk, soltarQuirk, definirEstagio, alternarForma } from "./helpers/quirk.mjs";
 
 // Import helper/utility classes and constants.
 import { RegisterHandlebars } from "./helpers/handlebars.mjs";
@@ -91,7 +94,9 @@ Hooks.once('init', async function() {
       PouvoirItemSheet,
       TalentItemSheet,
       EquipementItemSheet,
+      QuirkItemSheet,
     },
+    quirk: { soltarQuirk, definirEstagio, alternarForma },
     documents:{
       MM3Actor,
       MM3Item,
@@ -122,6 +127,7 @@ Hooks.once('init', async function() {
     talent:TalentDataModel,
     equipement:EquipementDataModel,
     modificateur:ModificateurDataModel,
+    quirk:QuirkDataModel,
   };
 
   /**
@@ -560,6 +566,11 @@ Hooks.once('init', async function() {
 
   Items.registerSheet("mutants-and-masterminds-3e", EquipementItemSheet, {
     types: ["equipement"],
+    makeDefault: true
+  });
+
+  Items.registerSheet("mutants-and-masterminds-3e", QuirkItemSheet, {
+    types: ["quirk"],
     makeDefault: true
   });
 
@@ -1154,9 +1165,12 @@ function convertExtras(power, simplePower){
   }
 }
 
-Hooks.on('deleteItem', doc => {
+Hooks.on('deleteItem', (doc, options, userId) => {
   toggler.clearForId(doc.id);
   clearFolds(doc.id);
+
+  // Apagar uma individualidade da ficha leva junto tudo o que ela deu ao personagem.
+  if(doc.type === 'quirk' && userId === game.user.id) aoApagarQuirk(doc);
 });
 
 Hooks.on('deleteActor', doc => {

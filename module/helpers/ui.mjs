@@ -3,6 +3,8 @@
  * seções recolhíveis e agrupamento dos poderes para os templates.
  */
 
+import { rotuloDaQuirk } from "./quirk.mjs";
+
 const SYSTEM = "mutants-and-masterminds-3e";
 
 /** Fontes que já acompanham o navegador ou o Foundry e dispensam download. */
@@ -276,6 +278,10 @@ export function prepareActorItems(context) {
   const pwrAlternatif = {};
   const pwrDynamique = {};
 
+  // Itens que vêm de uma Individualidade ganham a etiqueta de origem ("Dark Shadow · E2").
+  const quirks = new Map((actor.items?.filter?.(q => q.type === "quirk") ?? []).map(q => [q.id, q]));
+  const origem = item => (quirks.size ? rotuloDaQuirk(item, quirks) : "");
+
   for (const p of pouvoirs) {
     pwrLink[p._id] = [];
     pwrAlternatif[p._id] = [];
@@ -307,15 +313,18 @@ export function prepareActorItems(context) {
           cost: reduced ? data.cout.total : data.cout.totalTheorique,
           theorique: reduced ? data.cout.totalTheorique : null,
           linkCost: data.special === "standard" ? 0 : data.cout.totalTheorique,
+          quirk: origem(i),
         };
         break;
       }
 
       case "talent":
+        i.hxQuirk = origem(i);
         talents.push(i);
         break;
 
       case "equipement":
+        i.hxQuirk = origem(i);
         equipements.push(i);
         break;
     }

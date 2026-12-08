@@ -31,12 +31,13 @@ A cor da faixa é escolhida por personagem (aba Opções) ou por usuário; os ca
 - Poderes em cartões com tipo, graduação e custo à vista; ao abrir, "Como funciona", extras e falhas separados e a conta do custo.
 - Editor de poder que explica cada escolha (tipo de efeito, ação, alcance, duração) e mostra o custo em blocos.
 - Fichas de veículo e QG, editores de vantagem, equipamento e modificador e cartões do chat no mesmo estilo.
-- Tema claro e escuro (segue o Foundry ou você escolhe). Fonte Inter embutida: nada é baixado para a ficha abrir.
+- Individualidades (quirks) em 5 estágios: arraste uma para o personagem e ela entra no estágio 1; o mestre evolui pelo cartão da aba Poderes e o personagem troca tudo o que tinha da individualidade pelo que o novo estágio dá, com o NP e os PP do estágio. A forma especial (como o Breu) é solta e recolhida no mesmo cartão.
+- Sempre no tema claro, mesmo com o Foundry no modo escuro. Fonte Inter embutida: nada é baixado para a ficha abrir.
 
 **Compêndios (em português)**
 
 - *Personagens*: Tamaki Amajiki (NP 10), Satoru Gojo (NP 16) e Reinhard van Astrea (NP 20), com poderes, ataques prontos para rolar e as fontes de cada escolha.
-- *Dark Shadow* (individualidade de Fumikage Tokoyami como quirk de PJ): cinco fichas-modelo, uma por estágio de evolução (NP 8 a 12, do Ingresso à Guerra Final), e duas formas do Breu (vantagem Retenção, +4 NP). Arraste os poderes para o personagem do jogador.
+- *Individualidades*: Dark Shadow (individualidade de Fumikage Tokoyami como quirk de PJ), com os 5 estágios (NP 8 a 12, do Ingresso à Guerra Final) e o Breu de cada um (vantagem Retenção, +4 NP e +60 PP). Arraste para a ficha de qualquer personagem, PJ ou PdM.
 - *Vantagens*: as vantagens usadas nessas fichas, com um lembrete de mesa cada, para arrastar a qualquer personagem.
 
 **Correções**
@@ -74,6 +75,10 @@ Requer Foundry VTT 13 ou 14.
 ### Criar uma ficha para o compêndio
 
 Cada personagem é um arquivo em `tools/fichas/personagens/`, escrito com os termos do Livro Base em português. Copie um dos três exemplos, ajuste e rode `npm run build:packs`: o script soma os pontos pela mesma regra do sistema e recusa a ficha se o total não bater com o declarado.
+
+### Criar uma individualidade
+
+Cada individualidade é um arquivo em `tools/fichas/individualidades/` que devolve os 5 estágios, cada um com `nome`, `arco`, `np`, `descricao`, `poderes`, `vantagens`, `ataques` e, se houver, `forma` (`nome`, `np`, `pp` e o conteúdo dela). Os ataques citam perícias de combate pelo nome, declaradas em `pericias`; a ficha cria a perícia com graduação 0 no personagem que não a tiver. O gerador recusa NP que desce de um estágio para o outro e forma que custe mais PP do que soma. Veja `tools/fichas/dark-shadow.mjs`.
 
 As vantagens ficam em `tools/fichas/vantagens.mjs`. Os retratos dos exemplos são emblemas abstratos desenhados para este projeto (`assets/portraits/`), não arte das obras.
 
