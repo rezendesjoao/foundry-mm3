@@ -108,6 +108,10 @@ export const VANTAGENS = {
     descricao: "Quando usa esforço extra para aumentar um poder, você ganha +3 graduações em vez de +2.",
     fonte: "Academia Heroica (Hero High, Revised Edition), p. 22.",
   },
+  "Retenção": {
+    descricao: "Você esconde um poder maior que o da série. Gaste 1 ponto heroico e passe num teste de Vontade (CD 10 + sua Vontade; +1 por graduação depois da primeira) quando a situação permitir: por um encontro, seu NP sobe 4 e você ganha 60 PP para gastar em características (use a segunda ficha). Depois o mestre aplica uma complicação pelo descontrole, sem ponto heroico.",
+    fonte: "Academia Heroica (Hero High, Revised Edition), p. 21.",
+  },
 
   // --- Terceiros ----------------------------------------------------------------
   "Chosen One": {

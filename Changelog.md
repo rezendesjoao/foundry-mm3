@@ -1,3 +1,18 @@
+## Version 1.43.0 (fork: Dark Shadow no compêndio)
+
+### Compêndio "Personagens (PT-BR)"
+- Dark Shadow, a individualidade de Fumikage Tokoyami (My Hero Academia), montada como quirk de PJ: cinco fichas-modelo, uma por estágio de evolução, com os números conferidos (PP e tetos de NP).
+  - Estágio 1, Ingresso (NP 8): Garras da Sombra, Mãos que Agarram, Guarda Ativa, Guarda Sombria, Sombra que Escala, Sombra Viva.
+  - Estágio 2, Supermovimentos (NP 9): Black Ankh (liga e desliga na ficha), Braços do Breu Oculto, Garras do Black Ankh.
+  - Estágio 3, Asas de Hawks (NP 10): Black Fallen Angel; a sombra perde o Alcance Diminuído.
+  - Estágio 4, Ragnarök (NP 11) e Estágio 5, Tsukuyomi (NP 12): Breu controlado e Womb.
+- Duas formas do Breu (vantagem Retenção, +4 NP por um encontro): o descontrole do estágio 1 (NP 12) e o Ragnarök do estágio 5 (NP 16), com Fleeting Blow.
+- Cada ficha explica as regras de mesa da luz forte e do breu, os truques do cânone (Sabbath, Total Release, Light of Baldur) e as fontes.
+- Vantagem Retenção (Academia Heroica) no catálogo de vantagens.
+
+### Ferramentas
+- O gerador de fichas aceita poderes que começam desligados (`ativo: false`), com os efeitos ativos já desligados.
+
 ## Version 1.42.0 (fork: ficha de herói)
 
 ### Ficha de personagem refeita no estilo herói de mangá

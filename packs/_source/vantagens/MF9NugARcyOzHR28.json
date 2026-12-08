@@ -1,0 +1,18 @@
+{
+  "_id": "MF9NugARcyOzHR28",
+  "_key": "!items!MF9NugARcyOzHR28",
+  "name": "Retenção",
+  "type": "talent",
+  "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
+  "sort": 30000,
+  "system": {
+    "description": "<p>Você esconde um poder maior que o da série. Gaste 1 ponto heroico e passe num teste de Vontade (CD 10 + sua Vontade; +1 por graduação depois da primeira) quando a situação permitir: por um encontro, seu NP sobe 4 e você ganha 60 PP para gastar em características (use a segunda ficha). Depois o mestre aplica uma complicação pelo descontrole, sem ponto heroico.</p><p><em>Academia Heroica (Hero High, Revised Edition), p. 21.</em></p>",
+    "equipement": false,
+    "rang": 1,
+    "listEffectsVariantes": {}
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  }
+}

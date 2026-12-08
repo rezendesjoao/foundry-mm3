@@ -4,7 +4,7 @@
   "name": "Trabalho em Equipe",
   "type": "talent",
   "img": "systems/mutants-and-masterminds-3e/assets/icons/talent.svg",
-  "sort": 33000,
+  "sort": 34000,
   "system": {
     "description": "<p>+5 de circunstância nos testes para ajudar aliados, inclusive em ataques e testes em equipe.</p>",
     "equipement": false,

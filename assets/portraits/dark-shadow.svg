@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Emblema abstrato "Breu": uma lua minguante engolida por um halo de sombra. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="78%">
+      <stop offset="0" stop-color="#3b2a6b"/>
+      <stop offset="0.55" stop-color="#1a1238"/>
+      <stop offset="1" stop-color="#07050f"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="40%" cy="38%" r="72%">
+      <stop offset="0" stop-color="#fff7d6"/>
+      <stop offset="0.6" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.8" stop-color="#000" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="crescent">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="296" cy="214" r="104" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 244)" stroke="#a78bfa" stroke-linecap="round" stroke-opacity="0.25" stroke-width="5" fill="none">
+    <path d="M0 -190V-160"/>
+    <path d="M-134 -134L-113 -113"/>
+    <path d="M-190 0H-160"/>
+    <path d="M-134 134L-113 113"/>
+    <path d="M0 190V160"/>
+    <path d="M134 134L113 113"/>
+    <path d="M190 0H160"/>
+    <path d="M134 -134L113 -113"/>
+  </g>
+  <circle cx="256" cy="244" r="170" fill="url(#halo)"/>
+  <circle cx="246" cy="244" r="118" fill="url(#moon)" mask="url(#crescent)"/>
+  <path d="M150 360c40 22 72 28 106 28s66-6 106-28c-26 40-64 62-106 62s-80-22-106-62z" fill="#05040b" opacity="0.85"/>
+</svg>

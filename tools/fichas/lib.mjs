@@ -145,7 +145,8 @@ function efeito(actorId, itemId, variante, nome, mods, { disabled = false } = {}
  *  nome, resumo, tipo, acao, alcance, duracao, grad, porGrad, fixo, descritores[],
  *  descricao, detalhes, extras[[nome, valor, "grad"|"fixo", descrição]], falhas[...],
  *  modo ("padrao" | "alternativo" | "dinamico"), de (nome do poder principal),
- *  variantes[{nome, mods}] (a primeira fica ativa), mods (um único conjunto, sempre ativo).
+ *  variantes[{nome, mods}] (a primeira fica ativa), mods (um único conjunto, sempre ativo),
+ *  ativo (false para um poder que começa desligado, como uma forma que se veste).
  */
 export function poder(def) {
   return { kind: "pouvoir", ...def };
@@ -154,7 +155,8 @@ export function poder(def) {
 function montarPoder(actorId, def, sort, nomesParaIds) {
   const itemId = id(actorId, "pouvoir", def.nome);
   const variantes = def.variantes ?? (def.mods ? [{ nome: def.nome, mods: def.mods }] : []);
-  const effects = variantes.map((v, i) => efeito(actorId, itemId, `e${i}`, v.nome, v.mods, { disabled: i !== 0 }));
+  // Poder que começa desligado (ativo: false) nasce com todos os efeitos desligados.
+  const effects = variantes.map((v, i) => efeito(actorId, itemId, `e${i}`, v.nome, v.mods, { disabled: i !== 0 || def.ativo === false }));
 
   let link = "";
   if (def.de) {
@@ -170,7 +172,7 @@ function montarPoder(actorId, def, sort, nomesParaIds) {
     img: def.img ?? `${ICONS}/pouvoir.svg`,
     sort,
     system: {
-      activate: true,
+      activate: def.ativo ?? true,
       special: lookup(MODOS, def.modo ?? "padrao", "Modo"),
       type: lookup(TIPOS_PODER, def.tipo ?? "geral", "Tipo de poder"),
       action: lookup(ACOES, def.acao ?? "nenhuma", "Ação"),

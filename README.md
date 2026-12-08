@@ -36,6 +36,7 @@ A cor da faixa é escolhida por personagem (aba Opções) ou por usuário; os ca
 **Compêndios (em português)**
 
 - *Personagens*: Tamaki Amajiki (NP 10), Satoru Gojo (NP 16) e Reinhard van Astrea (NP 20), com poderes, ataques prontos para rolar e as fontes de cada escolha.
+- *Dark Shadow* (individualidade de Fumikage Tokoyami como quirk de PJ): cinco fichas-modelo, uma por estágio de evolução (NP 8 a 12, do Ingresso à Guerra Final), e duas formas do Breu (vantagem Retenção, +4 NP). Arraste os poderes para o personagem do jogador.
 - *Vantagens*: as vantagens usadas nessas fichas, com um lembrete de mesa cada, para arrastar a qualquer personagem.
 
 **Correções**
