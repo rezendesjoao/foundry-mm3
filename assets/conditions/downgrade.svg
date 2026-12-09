@@ -1,0 +1,11 @@
+<!-- Desenho: "weakened": Eternia, own art. Fundo e contorno: Mutants & Masterminds 3E. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+</linearGradient></defs>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="#ee8a10"/>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="url(#b)"/>
+<g transform="translate(14 14)"><g transform="translate(72 72) scale(0.72)" opacity=".85"><path fill="#17140f" d="M216 48H296V300H384L256 456L128 300H216Z"/><path fill="#17140f" d="M232 120L280 150L240 182L282 214L246 240L262 196L222 168L262 138Z"/></g></g>
+<g transform="translate(72 72) scale(0.72)"><path fill="#fff" d="M216 48H296V300H384L256 456L128 300H216Z"/><path fill="#ee8a10" d="M232 120L280 150L240 182L282 214L246 240L262 196L222 168L262 138Z"/></g>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="none" stroke="#17140f" stroke-width="36"/>
+</svg>

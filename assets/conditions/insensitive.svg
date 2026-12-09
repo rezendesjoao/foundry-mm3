@@ -1,0 +1,11 @@
+<!-- Desenho: "amnesia": Eternia, own art. Fundo e contorno: Mutants & Masterminds 3E. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+</linearGradient></defs>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="#1f5fc9"/>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="url(#b)"/>
+<g transform="translate(14 14)"><g transform="translate(72 72) scale(0.72)" opacity=".85"><path fill="#17140f" d="M176 476V398C126 366 100 310 100 250C100 152 172 82 262 82C350 82 414 148 414 236C414 254 410 272 404 288L436 342C442 352 436 362 424 362H402V398C402 420 384 434 362 434H326V476Z"/><path fill="none" stroke="#17140f" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" d="M204 196C204 152 234 134 262 134C294 134 318 156 318 186C318 222 270 230 270 270V284"/><path fill="#17140f" d="M249 334A21 21 0 1 0 291 334A21 21 0 1 0 249 334Z"/></g></g>
+<g transform="translate(72 72) scale(0.72)"><path fill="#fff" d="M176 476V398C126 366 100 310 100 250C100 152 172 82 262 82C350 82 414 148 414 236C414 254 410 272 404 288L436 342C442 352 436 362 424 362H402V398C402 420 384 434 362 434H326V476Z"/><path fill="none" stroke="#1f5fc9" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" d="M204 196C204 152 234 134 262 134C294 134 318 156 318 186C318 222 270 230 270 270V284"/><path fill="#1f5fc9" d="M249 334A21 21 0 1 0 291 334A21 21 0 1 0 249 334Z"/></g>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="none" stroke="#17140f" stroke-width="36"/>
+</svg>

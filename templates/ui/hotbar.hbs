@@ -1,0 +1,48 @@
+<aside id="hotbar">
+    <div class="mm3hb-panel">
+        <button type="button" class="mm3hb-hero {{#unless hero}}is-empty{{/unless}}" data-action="hero"
+                data-tooltip="{{heroLabel}}" data-tooltip-direction="UP" aria-label="{{heroLabel}}">
+            {{#if hero}}
+            <img src="{{hero.img}}" alt="">
+            {{else}}
+            <i class="fa-solid fa-star" inert></i>
+            {{/if}}
+        </button>
+
+        <menu id="action-bar" class="mm3hb-slots" data-tooltip-direction="UP">
+            {{#each slots as |slot|}}
+            <li class="slot {{slot.cssClass}}" role="button" data-action="execute" data-slot="{{slot.slot}}"
+                style="{{slot.style}}" aria-label="{{slot.ariaLabel}}"
+                {{#if slot.tooltip}}data-tooltip-text="{{slot.tooltip}}"{{/if}}>
+                {{#if slot.img}}<img class="slot-icon" src="{{slot.img}}" alt="">{{/if}}
+                {{#if slot.macro}}<span class="mm3hb-name">{{slot.tooltip}}</span>{{/if}}
+                <span class="key">{{slot.key}}</span>
+            </li>
+            {{/each}}
+        </menu>
+
+        <div class="mm3hb-controls">
+            <nav class="mm3hb-pages" data-tooltip-direction="RIGHT">
+                <button type="button" class="mm3hb-page-btn" data-action="page" data-direction="1"
+                        data-tooltip="HOTBAR.ACTIONS.PageNext" aria-label="{{localize "HOTBAR.ACTIONS.PageNext"}}">
+                    <i class="fa-solid fa-caret-up" inert></i>
+                </button>
+                <span class="mm3hb-page">{{page}}</span>
+                <button type="button" class="mm3hb-page-btn" data-action="page" data-direction="-1"
+                        data-tooltip="HOTBAR.ACTIONS.PagePrev" aria-label="{{localize "HOTBAR.ACTIONS.PagePrev"}}">
+                    <i class="fa-solid fa-caret-down" inert></i>
+                </button>
+            </nav>
+            <div class="mm3hb-tools" data-tooltip-direction="UP">
+                <button type="button" class="mm3hb-tool" data-action="lock" data-tooltip="HOTBAR.ACTIONS.Lock"
+                        aria-label="{{localize "HOTBAR.ACTIONS.Lock"}}"><i class="fa-solid fa-lock-open" inert></i></button>
+                <button type="button" class="mm3hb-tool" data-action="clear" data-tooltip="HOTBAR.ACTIONS.Clear"
+                        aria-label="{{localize "HOTBAR.ACTIONS.Clear"}}"><i class="fa-solid fa-trash" inert></i></button>
+                <button type="button" class="mm3hb-tool" data-action="mute" data-tooltip="HOTBAR.ACTIONS.Mute"
+                        aria-label="{{localize "HOTBAR.ACTIONS.Mute"}}"><i class="fa-solid fa-volume" inert></i></button>
+                <button type="button" class="mm3hb-tool" data-action="menu" data-tooltip="HOTBAR.ACTIONS.Menu"
+                        aria-label="{{localize "HOTBAR.ACTIONS.Menu"}}"><i class="fa-solid fa-bars" inert></i></button>
+            </div>
+        </div>
+    </div>
+</aside>

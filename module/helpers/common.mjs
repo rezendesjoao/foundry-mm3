@@ -1997,7 +1997,8 @@ export function setCombinedEffects(token, statusId, active) {
               let nEffect = {
                 name: game.i18n.localize(tSE.label),
                 label: game.i18n.localize(tSE.label),
-                icon: tSE.icon,
+                img: tSE.img,
+                showIcon: CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS,
                 statuses:[idSE],
                 origin:'status',
               };
@@ -3271,7 +3272,7 @@ export async function setStatus(actor, statusId, autoAdd=true) {
       update = {
         name: game.i18n.localize(status.label),
         label: game.i18n.localize(status.label),
-        icon: status.icon,
+        img: status.img,
         "flags.core.statusId":status.id,
       };
 
@@ -3284,7 +3285,8 @@ export async function setStatus(actor, statusId, autoAdd=true) {
       update = {
         name: game.i18n.localize(status.label),
         label: game.i18n.localize(status.label),
-        icon: status.icon,
+        img: status.img,
+        showIcon: CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS,
         statuses:[status.id]
       };
 
@@ -3329,7 +3331,7 @@ export function getStatusData(statusId) {
     update = {
       name: game.i18n.localize(status.label),
       label: game.i18n.localize(status.label),
-      icon: status.icon,
+      img: status.img,
       "flags.core.statusId":status.id,
     };
 
@@ -3338,7 +3340,8 @@ export function getStatusData(statusId) {
     update = {
       name: game.i18n.localize(status.label),
       label: game.i18n.localize(status.label),
-      icon: status.icon,
+      img: status.img,
+      showIcon: CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS,
       statuses:[status.id]
     };
 

@@ -1,0 +1,12 @@
+<!-- Desenho: "resonance": Eternia, own art. Fundo e contorno: Mutants & Masterminds 3E. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+</linearGradient></defs>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="#1f5fc9"/>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="url(#b)"/>
+<g transform="translate(14 14)"><g transform="translate(72 72) scale(0.72)" opacity=".85"><g fill="none" stroke="#17140f" stroke-width="28" stroke-linecap="round"><path d="M256 256m-40 0a40 40 0 1 0 80 0a40 40 0 1 0-80 0"/><path d="M160 160a136 136 0 0 0 0 192M352 160a136 136 0 0 1 0 192"/><path d="M100 100a220 220 0 0 0 0 312M412 100a220 220 0 0 1 0 312"/></g></g></g>
+<g transform="translate(72 72) scale(0.72)"><g fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round"><path d="M256 256m-40 0a40 40 0 1 0 80 0a40 40 0 1 0-80 0"/><path d="M160 160a136 136 0 0 0 0 192M352 160a136 136 0 0 1 0 192"/><path d="M100 100a220 220 0 0 0 0 312M412 100a220 220 0 0 1 0 312"/></g></g>
+<path d="M128 384 384 128" stroke="#17140f" stroke-width="72" stroke-linecap="round"/><path d="M128 384 384 128" stroke="#fff" stroke-width="40" stroke-linecap="round"/>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="none" stroke="#17140f" stroke-width="36"/>
+</svg>

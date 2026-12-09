@@ -1,6 +1,10 @@
 // Import document classes.
 import { MM3Actor } from "./documents/actor.mjs";
 import { MM3Item } from "./documents/item.mjs";
+import { MM3ActiveEffect, IMAGENS_ANTIGAS } from "./documents/active-effect.mjs";
+import { MM3Token } from "./canvas/token.mjs";
+import { registrarHotbar } from "./apps/hotbar.mjs";
+import { iconeDaCondicao } from "./helpers/condicoes.mjs";
 
 // Import sheet classes.
 import { PersonnageActorSheet } from "./sheets/personnage-actor-sheet.mjs";
@@ -509,6 +513,15 @@ Hooks.once('init', async function() {
     origin:'status'
   }];
 
+  // Ícones coloridos das condições (helpers/condicoes.mjs). As imagens antigas ficam
+  // guardadas para os efeitos já criados trocarem de ícone sem migração.
+  for (const status of CONFIG.statusEffects) {
+    const novo = iconeDaCondicao(status.id);
+    if (!novo) continue;
+    IMAGENS_ANTIGAS.add(status.img);
+    status.img = novo;
+  }
+
   CONFIG.specialStatusEffects = {
     BLIND:"blind",
     DEFEATED:"neutralized",
@@ -529,6 +542,11 @@ Hooks.once('init', async function() {
   // Define custom Document classes
   CONFIG.Actor.documentClass = MM3Actor;
   CONFIG.Item.documentClass = MM3Item;
+  CONFIG.ActiveEffect.documentClass = MM3ActiveEffect;
+  CONFIG.Token.objectClass = MM3Token;
+
+  // Barra de macros no estilo da ficha de herói, na cor do herói atual.
+  registrarHotbar();
 
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);

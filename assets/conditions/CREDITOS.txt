@@ -1,0 +1,33 @@
+Ícones das condições de Mutants & Masterminds 3E.
+Desenhos de game-icons.net (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/) e do sistema Eternia;
+fundo, cores e contorno feitos para este sistema (tools/icones-condicoes.mjs).
+
+blind: "blindfold" by Delapouite, https://game-icons.net, CC BY 3.0
+chanceling: "foot-trip" by Lorc, https://game-icons.net, CC BY 3.0
+controlled: "dominated": Eternia, own art
+dazed: "knocked-out-stars" by Delapouite, https://game-icons.net, CC BY 3.0
+dead: "tombstone" by Lorc, https://game-icons.net, CC BY 3.0
+deaf: "resonance": Eternia, own art
+decreased: "broken-heart" by Lorc, https://game-icons.net, CC BY 3.0
+defenseless: "shield-disabled" by Skoll, https://game-icons.net, CC BY 3.0
+disabled: "agony": Eternia, own art
+downgrade: "weakened": Eternia, own art
+dying: Eternia: a candle burning down (made for the system)
+enthralled: "interval": Eternia, own art
+exhausted: "dejected": Eternia, own art
+eye: Eternia: a wide open eye with rays (made for the system)
+insensitive: "amnesia": Eternia, own art
+invalid: game-icons.net, CC BY 3.0
+neutralized: "knockout" by Skoll, https://game-icons.net, CC BY 3.0
+paralysis: "spider-web" by Lorc, https://game-icons.net, CC BY 3.0
+prone: "falling" by Sbed, https://game-icons.net, CC BY 3.0
+restrain: "grab" by Lorc, https://game-icons.net, CC BY 3.0
+sleep: "night-sleep" by Delapouite, https://game-icons.net, CC BY 3.0
+slow: "snail" by Lorc, https://game-icons.net, CC BY 3.0
+stuck: "tree-roots" by Delapouite, https://game-icons.net, CC BY 3.0
+stun: game-icons.net, CC BY 3.0
+surprised: game-icons.net, CC BY 3.0
+tied: game-icons.net, CC BY 3.0
+tired: "tired-eye" by Delapouite, https://game-icons.net, CC BY 3.0
+transformed: "inversion": Eternia, own art
+vulnerability: "cracked-helm" by Lorc, https://game-icons.net, CC BY 3.0

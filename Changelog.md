@@ -1,3 +1,23 @@
+## Version 1.45.0 (fork: barra de macros e condições animadas)
+
+### Barra de macros
+- A barra de macros do Foundry ganhou o visual da ficha de herói: painel de papel pontilhado com contorno de tinta, espaços em quadrinhos escuros com o nome da macro embaixo e o número do atalho numa etiqueta inclinada no canto.
+- A barra fica na cor da ficha do herói: o token selecionado que você controla ou, sem ele, o seu personagem. Troca na hora ao mudar de token ou ao mudar a cor de destaque nas opções da ficha.
+- Retrato do herói à esquerda, que abre (ou fecha) a ficha dele.
+- Ao clicar numa macro, o quadrinho dá um pulo com linhas de ação.
+- Tudo o que a barra do Foundry fazia continua: arrastar e soltar, menu do botão direito, atalhos 1–0, páginas, travar, limpar, som e menu do jogo. Com a barra travada, as etiquetas dos números ficam em tinta.
+
+### Condições
+- Ícones novos para as 29 condições: desenho branco sobre um quadrado na cor da gravidade (laranja: atrapalha; vermelho: grave; vinho: fora de combate; roxo: mente; azul: sentidos). Aparecem no token, no HUD e nos efeitos. Condições já aplicadas nos atores passam a mostrar o ícone novo sem precisar refazer.
+- No lugar do texto "+(Tonto)" que subia na tela, o ícone aparece sobre o token num medalhão com anel na cor do grupo, dá uma volta e pousa no canto do token; ao sair, sobe girando e some. Condições que chegam juntas saem uma de cada vez.
+- Nova opção de cliente "Animar condições nos tokens" (ligada): desligada, volta o texto do Foundry. No modo de desempenho Baixo do canvas o texto também volta, e com "reduzir movimento" no sistema é só um anel piscando.
+
+### Correções
+- Condições aplicadas pelo próprio sistema (falha no teste de dano, condições que vêm junto com outras, como Adormecido) agora aparecem no token com ícone. Antes eram criadas sem imagem e sem mostrar ícone.
+
+### Ferramentas
+- Gerador dos ícones das condições (`tools/icones-condicoes.mjs`); créditos dos desenhos em `assets/conditions/CREDITOS.txt` (game-icons.net, CC BY 3.0, e sistema Eternia).
+
 ## Version 1.44.0 (fork: individualidades em estágios)
 
 ### Novo tipo de item: Individualidade

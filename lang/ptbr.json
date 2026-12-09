@@ -25,6 +25,11 @@
     }
   },
   "MM3":{
+    "HOTBAR":{
+      "OpenSheet":"Abrir a ficha de {name}",
+      "NoHero":"Nenhum herói: selecione um token seu",
+      "NoHeroHint":"Selecione um token que você controla ou defina o seu personagem na configuração de usuário."
+    },
     "STATUS":{
       "Controlled":"Controlado",
       "Decreased":"Prejudicado",
@@ -295,6 +300,8 @@
       "ThemeDark":"Escuro",
       "Accent":"Cor de destaque",
       "AccentHint":"Cor das abas ativas, barras e realces das fichas. Deixe vazio para usar a cor do tema. Cada ficha também pode ter a sua própria cor.",
+      "StatusAnimation":"Animar condições nos tokens",
+      "StatusAnimationHint":"Quando uma condição entra ou sai, o ícone dela voa até o token num medalhão colorido, em vez do texto \"+(Tonto)\" do Foundry. Desligue se o computador estiver lento.",
       "FontFoundry":"Fonte do Foundry",
       "ComicUI":"Interface em estilo quadrinhos",
       "ComicUIHint":"Mostra o logotipo e as faixas ilustradas do visual original na barra lateral do Foundry. Desligado, o sistema fica neutro para qualquer cenário."

@@ -159,6 +159,8 @@ export function refreshAppearance() {
     if (!el?.classList?.contains("mm3")) continue;
     applyAppearance(el, app.document ?? app.object ?? null);
   }
+  // A barra de macros segue a cor do herói, que pode vir da cor do usuário.
+  ui.hotbar?.aplicarCor?.();
 }
 
 /** Liga os controles de cor de destaque da aba de opções. */

@@ -1,0 +1,11 @@
+<!-- Desenho: "dominated": Eternia, own art. Fundo e contorno: Mutants & Masterminds 3E. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+</linearGradient></defs>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="#7444d8"/>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="url(#b)"/>
+<g transform="translate(14 14)"><g transform="translate(72 72) scale(0.72)" opacity=".85"><path fill="#17140f" d="M88 70H424V108H88Z"/><path fill="#17140f" d="M236 34H276V156H236Z"/><path fill="#17140f" d="M112 108H124V318H112Z"/><path fill="#17140f" d="M388 108H400V318H388Z"/><path fill="#17140f" d="M250 156H262V236H250Z"/><path fill="#17140f" d="M256 236C280 236 298 254 298 278C298 302 280 320 256 320C232 320 214 302 214 278C214 254 232 236 256 236Z"/><path fill="#17140f" d="M206 330H306L340 400L314 412L290 366V470H262V414H250V470H222V366L198 412L172 400Z"/><path fill="#17140f" d="M118 312L206 334L200 358L112 336Z"/><path fill="#17140f" d="M394 312L306 334L312 358L400 336Z"/></g></g>
+<g transform="translate(72 72) scale(0.72)"><path fill="#fff" d="M88 70H424V108H88Z"/><path fill="#fff" d="M236 34H276V156H236Z"/><path fill="#fff" d="M112 108H124V318H112Z"/><path fill="#fff" d="M388 108H400V318H388Z"/><path fill="#fff" d="M250 156H262V236H250Z"/><path fill="#fff" d="M256 236C280 236 298 254 298 278C298 302 280 320 256 320C232 320 214 302 214 278C214 254 232 236 256 236Z"/><path fill="#fff" d="M206 330H306L340 400L314 412L290 366V470H262V414H250V470H222V366L198 412L172 400Z"/><path fill="#fff" d="M118 312L206 334L200 358L112 336Z"/><path fill="#fff" d="M394 312L306 334L312 358L400 336Z"/></g>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="none" stroke="#17140f" stroke-width="36"/>
+</svg>

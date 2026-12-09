@@ -1,0 +1,11 @@
+<!-- Desenho: "broken-heart" by Lorc, https://game-icons.net, CC BY 3.0. Fundo e contorno: Mutants & Masterminds 3E. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+</linearGradient></defs>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="#ee8a10"/>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="url(#b)"/>
+<g transform="translate(14 14)"><g transform="translate(72 72) scale(0.72)" opacity=".85"><path fill="#17140f" d="M373.47 25.5c-33.475-.064-67.614 13.444-94.44 43.156l37.22 145.156-33.437.032 35.343 132.093-116.718-188.375 50.03 5.375L202.5 47.312C120.437-1.43 4.756 40.396 8.5 158.156c4.402 138.44 191.196 184.6 247.406 331.625 59.376-147.035 251.26-184.33 246.656-331.624-2.564-82.042-64.6-132.532-129.093-132.656z"/></g></g>
+<g transform="translate(72 72) scale(0.72)"><path fill="#fff" d="M373.47 25.5c-33.475-.064-67.614 13.444-94.44 43.156l37.22 145.156-33.437.032 35.343 132.093-116.718-188.375 50.03 5.375L202.5 47.312C120.437-1.43 4.756 40.396 8.5 158.156c4.402 138.44 191.196 184.6 247.406 331.625 59.376-147.035 251.26-184.33 246.656-331.624-2.564-82.042-64.6-132.532-129.093-132.656z"/></g>
+<rect x="20" y="20" width="472" height="472" rx="92" fill="none" stroke="#17140f" stroke-width="36"/>
+</svg>

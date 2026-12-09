@@ -123,6 +123,17 @@ export const RegisterSettings = function () {
         onChange: () => refreshAppearance()
     });
 
+    // Condição posta ou tirada anima no token (medalhão que voa até o ícone) em vez do
+    // texto "+(Tonto)" do Foundry. Por cliente: quem tem computador fraco pode desligar.
+    game.settings.register(SYSTEM, "statusAnimation", {
+        name: "MM3.SETTING.StatusAnimation",
+        hint: "MM3.SETTING.StatusAnimationHint",
+        scope: "client",
+        config: true,
+        default: true,
+        type: Boolean,
+    });
+
     const mFont = foundry.utils.mergeObject({
         "default":"MM3.Non",
         "var(--font-primary)":"MM3.SETTING.FontFoundry",

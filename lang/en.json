@@ -25,6 +25,11 @@
     }
   },
   "MM3":{
+    "HOTBAR":{
+      "OpenSheet":"Open {name}'s sheet",
+      "NoHero":"No hero: select one of your tokens",
+      "NoHeroHint":"Select a token you own or set your character in the user configuration."
+    },
     "STATUS":{
       "Controlled":"Controlled",
       "Decreased":"Impaired",
@@ -295,6 +300,8 @@
       "ThemeDark":"Dark",
       "Accent":"Accent color",
       "AccentHint":"Color of active tabs, bars and highlights on sheets. Leave empty to use the theme color. Each sheet can also have its own color.",
+      "StatusAnimation":"Animate conditions on tokens",
+      "StatusAnimationHint":"When a condition is added or removed, its icon flies to the token in a colored medallion instead of Foundry's \"+(Dazed)\" text. Turn it off on slow computers.",
       "FontFoundry":"Foundry font",
       "ComicUI":"Comic-style interface",
       "ComicUIHint":"Shows the logo and illustrated banners of the original look in Foundry's sidebar. When off, the system stays neutral for any setting."
