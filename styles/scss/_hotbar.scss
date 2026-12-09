@@ -307,6 +307,40 @@
         }
     }
 
+    // Mestre sem token selecionado: espaços apagados e o aviso por cima
+    .mm3hb-panel.is-vazio {
+        #action-bar.mm3hb-slots {
+            position: relative;
+
+            .slot { opacity: 0.45; }
+        }
+    }
+
+    .mm3hb-empty-note {
+        position: absolute;
+        top: 50%;
+        left: calc(50% + 6px);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px;
+        border: 2px solid var(--mm3-ink);
+        border-radius: 5px;
+        background: var(--mm3-ink);
+        color: #fff;
+        box-shadow: 3px 3px 0 var(--mm3-accent);
+        font-size: 11px;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transform: translate(-50%, -50%) skewX(-8deg);
+        pointer-events: none;
+
+        i { color: var(--mm3-accent); font-style: normal; }
+    }
+
     // ------------------------------------------------------------------ Controles
     .mm3hb-controls {
         display: flex;

@@ -27,8 +27,11 @@
   "MM3":{
     "HOTBAR":{
       "OpenSheet":"Abrir a ficha de {name}",
-      "NoHero":"Nenhum herói: selecione um token seu",
-      "NoHeroHint":"Selecione um token que você controla ou defina o seu personagem na configuração de usuário."
+      "NoHero":"Barra pessoal: defina o seu personagem para ter a barra dele",
+      "NoHeroHint":"Peça ao mestre para definir o seu personagem na configuração de usuário.",
+      "PickToken":"Selecione um token para ver a barra dele",
+      "Full":"A barra deste personagem está cheia.",
+      "ClearHero":"Tirar todas as macros da barra de {name}? As macros continuam no diretório de macros."
     },
     "STATUS":{
       "Controlled":"Controlado",

@@ -1,3 +1,19 @@
+## Version 1.46.0 (fork: barra de macros por personagem)
+
+### Barra de macros
+- Cada personagem tem a própria barra, guardada na ficha.
+  - Jogador: vê sempre a barra do personagem dele, selecione o token que for. Sem personagem definido, continua com a barra pessoal do Foundry.
+  - Mestre: vê a barra do token selecionado, seja PdM ou personagem de jogador. Sem token selecionado, a barra fica vazia com o aviso "Selecione um token para ver a barra dele".
+- Mestre e jogador veem a mesma barra de um personagem de jogador. Macro que o mestre põe ali passa a ser visível e editável pelos donos do personagem.
+- Clicar num espaço vazio cria uma macro nova já naquele espaço da barra do personagem; Limpar tira as macros só da barra mostrada.
+- As macros que estavam na barra pessoal de cada usuário continuam guardadas, mas não aparecem para quem tem personagem: arraste as rolagens de novo para a barra do personagem.
+
+### Macros das fichas
+- A macro de um ataque arrastado da ficha nasce com a imagem do poder ligado ao ataque, em vez do dado.
+
+### Correções
+- Arrastar uma macro de um espaço para outro, ou soltar uma macro do diretório na barra, criava uma macro quebrada. Agora só as rolagens das fichas viram macro nova; o resto segue o caminho do Foundry.
+
 ## Version 1.45.0 (fork: barra de macros e condições animadas)
 
 ### Barra de macros

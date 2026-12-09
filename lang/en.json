@@ -27,8 +27,11 @@
   "MM3":{
     "HOTBAR":{
       "OpenSheet":"Open {name}'s sheet",
-      "NoHero":"No hero: select one of your tokens",
-      "NoHeroHint":"Select a token you own or set your character in the user configuration."
+      "NoHero":"Personal bar: set your character to get its bar",
+      "NoHeroHint":"Ask the GM to set your character in the user configuration.",
+      "PickToken":"Select a token to see its bar",
+      "Full":"This character's bar is full.",
+      "ClearHero":"Remove every macro from {name}'s bar? The macros stay in the macro directory."
     },
     "STATUS":{
       "Controlled":"Controlled",

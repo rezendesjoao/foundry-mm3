@@ -1433,8 +1433,12 @@ Hooks.on("updateActor", async (actor, data, id) => {
 
 });
 
+/** Tipos de rolagem das fichas que viram macro ao serem soltos na barra. */
+const ROLAGENS_DE_FICHA = new Set(['caracteristique', 'defense', 'competence', 'attaque', 'pouvoir']);
+
 async function createMacro(bar, data, slot) {
-  if(data.type === 'Item' || foundry.utils.isEmpty(data)) return;
+  // Só as rolagens das fichas: macros, itens, diários e tabelas seguem o caminho do Foundry.
+  if(!data?.actorId || !ROLAGENS_DE_FICHA.has(data.type)) return;
   // Create the macro command
   const type = data.type;
   const label = data.label;
@@ -1456,7 +1460,9 @@ async function createMacro(bar, data, slot) {
     command: command,
     flags: { "mm3.attributMacro": true }
   });
-  game.user.assignHotbarMacro(macro, slot);
+  // A barra do sistema guarda a macro na barra do personagem mostrado.
+  if(bar?.atribuir) await bar.atribuir(macro, slot);
+  else await game.user.assignHotbarMacro(macro, slot);
   return false;
 }
 

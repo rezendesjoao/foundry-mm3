@@ -1,5 +1,5 @@
 <aside id="hotbar">
-    <div class="mm3hb-panel">
+    <div class="mm3hb-panel {{#if vazio}}is-vazio{{/if}}">
         <button type="button" class="mm3hb-hero {{#unless hero}}is-empty{{/unless}}" data-action="hero"
                 data-tooltip="{{heroLabel}}" data-tooltip-direction="UP" aria-label="{{heroLabel}}">
             {{#if hero}}
@@ -19,6 +19,7 @@
                 <span class="key">{{slot.key}}</span>
             </li>
             {{/each}}
+            {{#if vazio}}<li class="mm3hb-empty-note" aria-hidden="true"><i class="fa-solid fa-hand-pointer" inert></i>{{localize "MM3.HOTBAR.PickToken"}}</li>{{/if}}
         </menu>
 
         <div class="mm3hb-controls">

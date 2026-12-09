@@ -230,7 +230,13 @@ export class MM3ActorSheet extends ActorSheet {
     // Rolagens arrastadas para a barra de macros.
     if(li.classList.contains('draggable')) {
       const id = li.dataset.id;
-      const item = this.actor.items.get(id);
+      let item = this.actor.items.get(id);
+
+      // Ataque: a macro leva a imagem do poder ligado a ele.
+      if(li.dataset.type === 'attaque') {
+        const atk = Object.values(this.actor.system.attaque ?? {}).find(a => a?._id === id);
+        item = this.actor.items.get(atk?.links?.pwr) ?? null;
+      }
 
       dragData = {
         actorId: this.actor.id,
