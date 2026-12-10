@@ -1,6 +1,14 @@
-import { isSurcharge, powerCost, etatsModifiers } from '../../helpers/common-model-management.mjs';
+import { isSurcharge, powerCost, etatsModifiers, sumRanks, maxRanks, derivarAtaques } from '../../helpers/common-model-management.mjs';
 
 export class QGDataModel extends foundry.abstract.TypeDataModel {
+
+	// QG criado antes nasceu com o tamanho em branco: a lista da ficha mostrava a primeira opção sem que ela valesse.
+	// "Pequeno" custa 0, o mesmo que o branco custava.
+	static migrateData(source) {
+	    if (source.taille === "") source.taille = "petite";
+	    return super.migrateData(source);
+	}
+
 	static defineSchema() {
 		const {SchemaField, StringField, NumberField, BooleanField, ObjectField, HTMLField} = foundry.data.fields;
         let base = {};
@@ -50,7 +58,9 @@ export class QGDataModel extends foundry.abstract.TypeDataModel {
         let data = {
             version:new NumberField({ initial: 1}),
             description:new HTMLField({ initial: ""}),
-            taille:new StringField({ initial: "", choice:['titanesque', 'colossal', 'gigantesque', 'enorme', 'grand', 'intermediaire', 'petite', 'minime', 'minuscule', 'infime', 'Insignifiante']}),
+            // Sem lista fechada de propósito: um valor fora dela deixaria o QG inteiro inválido ao abrir o mundo.
+            // A ficha já limita a escolha, e a conta do custo ignora o que não conhece.
+            taille:new StringField({ initial: "petite" }),
             particularite:new HTMLField({ initial: ""}),
             robustesse:new NumberField({ initial:0, min:0}),
             cout:new SchemaField({
@@ -270,24 +280,8 @@ export class QGDataModel extends foundry.abstract.TypeDataModel {
         const initiative = this.initiative;
         const ranks = initiative.ranks;
         const surchargeRanks = initiative.surchargeranks;
-        let ranksValue = 0;
-        let surchargeRanksValue = 0;
-
-        for(let r in ranks) {
-            const itm = this.items.get(r);
-
-            if(itm) {
-                ranksValue += itm.system.rang*ranks[r];
-            }
-        }
-
-        for(let r in surchargeRanks) {
-            const itm = this.items.get(r);
-
-            if(itm) {
-                surchargeRanksValue += Math.max(itm.system.rang*surchargeRanks[r], surchargeRanksValue);
-            }
-        }
+        const ranksValue = sumRanks(this.items, ranks);
+        const surchargeRanksValue = maxRanks(this.items, surchargeRanks);
 
         Object.defineProperty(initiative, 'total', {
             value: isSurcharge(Math.max(initiative.surcharge, surchargeRanksValue), initiative.carac, initiative.base, initiative.bonuses, ranksValue),
@@ -321,76 +315,6 @@ export class QGDataModel extends foundry.abstract.TypeDataModel {
     }
 
     #_atk() {
-        const atk = this.attaque;
-
-        for(let a in atk) {
-            let atkData = atk[a];
-            let pwr = atkData?.links?.pwr ?? '';
-            let skill = atkData?.links?.skill ?? '';
-            let ability = atkData?.links?.ability ?? '';
-            let type = atkData?.type ?? 'combatcontact';
-            let dataPwr = undefined;
-            let dataSkill = null;
-            let effet = 0;
-
-            if(pwr !== '') {
-              dataPwr = this.items.get(pwr);
-
-              if(!dataPwr) {
-                Object.defineProperty(atkData.links, 'pwr', {
-                    value: '',
-                });
-              }
-            }
-
-            if(skill !== '' && type !== 'other') {
-                dataSkill = Object.values(this.skills[type]).find(itm => itm._id === skill);
-
-                if(!dataSkill) {
-                    Object.defineProperty(atkData.links, 'skill', {
-                        value: '',
-                    });
-                }
-            }
-
-            if(ability !== '') {
-                if((atkData.isDmg && !atkData.isAffliction) ||
-                    (!atkData.isDmg && atkData.isAffliction) ||
-                    (!atkData.isDmg && !atkData.isAffliction)) {
-
-                    let modEff = Number(atkData?.mod?.eff ?? 0);
-
-                    effet += Number(this.caracteristique[ability].total)+modEff;
-                }
-            }
-
-            if(pwr !== '') {
-                if((atkData.isDmg && !atkData.isAffliction) ||
-                    (!atkData.isDmg && atkData.isAffliction) ||
-                    (!atkData.isDmg && !atkData.isAffliction)) {
-
-                    let rang = Number(dataPwr?.system?.cout?.rang ?? 1)
-                    let modEff = Number(atkData?.mod?.eff ?? 0);
-
-                    if(dataPwr.system.special === 'dynamique') rang = this.pwr?.[pwr]?.cout?.rang ?? 0;
-
-                    effet += rang+modEff;
-                }
-            }
-
-            if(effet) {
-                Object.defineProperty(atkData, 'effet', {
-                    value: effet,
-                });
-            }
-
-            if(skill !== '') {
-                let modAtk = Number(atkData?.mod?.atk ?? 0);
-
-                Object.defineProperty(atkData, 'attaque', {
-                    value: Number(dataSkill?.total ?? 0)+Number(modAtk),
-                });
-            }
-        }
+        derivarAtaques(this, {abilities:{}});
     }
 }

@@ -1,3 +1,51 @@
+## Version 1.49.0 (fork: combate que se resolve sozinho, contadores de Individualidade e revisão geral)
+
+Requer Foundry VTT 14. Depois de atualizar, feche e abra o Foundry: o sistema passou a usar socket (o jogador pede ao mestre para marcar um cartão como resolvido).
+
+### Combate
+- **Correção de regra:** os graus de falha voltam a seguir a tabela de Testes Graduados do Livro Base: falhar por 1 a 5 é um grau, por 6 a 10 são dois, por 11 a 15 são três. A 1.47.0 contava um grau a mais para quem falhava por exatamente 5, 10 ou 15, e estava errada.
+- O salvamento falho aplica sozinho o que o ataque causa: a lesão, as condições do grau e, na aflição, a troca das condições do grau anterior pelas do novo. O cartão diz o que aconteceu ("Tonto · até o fim do próximo turno · −1 em Resistência").
+- Tonto por dano sai sozinho no fim do próximo turno do alvo. Abatido que é abatido de novo fica incapacitado. Capanga que falha sofre o pior grau, e capanga não faz crítico em quem não é capanga (etiqueta Capanga na faixa da ficha, no modo Editar).
+- Aflição: no fim de cada turno do alvo, o chat traz o teste para ele se livrar (1º e 2º graus), com a resistência e a CD certas; se passar, as condições saem. Efeito resistido por Esquiva usa Fortitude para se livrar. No editor do ataque dá para escolher a resistência ou "sem teste" (agarrões e amarras).
+- Acerto: 1 natural erra e 20 natural acerta. Crítico só quando o total alcança a defesa; dado na margem de ameaça que não alcança a defesa erra. O ajuste digitado com Alt não conta como dado.
+- Impenetrável: nova graduação na Resistência (modo Editar, ou pelos modificadores de um poder). Efeito de graduação até a metade dela não passa, e o cartão avisa sem rolar. O Penetrante do ataque atravessa: o alvo resiste contra a graduação penetrante.
+- Um ataque pode crescer com as lesões de quem ataca ou com um contador da Individualidade, com teto, e pode cobrar uma condição de quem usa (vulnerável enquanto rege os fios, por exemplo), que sai no início do turno seguinte. Tudo no editor do ataque.
+- Manobras (Ataque Poderoso, Ataque Defensivo...) não entram mais no efeito de ataques sem teste de ataque.
+- Botão de salvamento já rolado fica marcado para todos (tracejado, com um visto) e não rola de novo por engano; com Shift rola de propósito. Só o dono do alvo vê o botão.
+- Alvo em outra cena e veículo ou QG como alvo: o cartão acha o token onde ele estiver e só oferece a resistência que o alvo tem.
+- Fechar a janela do ajuste (Alt) cancela a rolagem, em vez de rolar sem ajuste.
+- Poderes de um mesmo grupo ligam e desligam juntos (campo Grupo de ativação na ficha do poder).
+- Na aflição Cumulativa, o cartão mostra o grau da rolagem e a nota diz a que grau a soma levou.
+
+### Individualidades
+- Contadores por estágio (marcas, cargas, usos por dia): aparecem no cartão da Individualidade com − e +, as marcas desenhadas e um aviso no chat ao chegar ao máximo. Em macro: `game.mm3.quirk.contador(ator, "chave", 1)`.
+- O que continua de um estágio para o outro, ou entre a forma e o estágio, mantém o id: as macros da barra seguem valendo depois de evoluir. Vale também para fichas criadas em versões anteriores.
+- Botão **Atualizar** na ficha da Individualidade do personagem: traz os estágios do item do mundo (ou do compêndio) de mesmo nome e reaplica o estágio atual, sem perder o estágio, os contadores nem as macros.
+- Trocar de estágio ou de forma não deixa a ficha pela metade se algo falhar (o conteúdo anterior volta), e dois cliques seguidos não aplicam em dobro. O NP e os PP que a forma soma ficam anotados e são devolvidos certos mesmo que o estágio seja editado com a forma solta.
+- Dark Shadow: contador "Luz forte (fontes)" que enfraquece os ataques, guarda do Breu com Resistência Impenetrável e garras Penetrantes.
+
+### Ficha
+- Cada ataque mostra em selos o que tem de especial (com o que cresce, Penetrante, o que cobra de quem usa), e o efeito já vem somado.
+- Arrastar um ataque sobre outro troca as duas posições sem misturar os campos, e não aceita linha de outra ficha.
+- Apagar a perícia de combate ligada a um ataque mantém o bônus do ataque, sem vínculo quebrado.
+- Altura e peso em texto livre ficam como foram digitados.
+- QG novo nasce com o tamanho Pequeno (antes a ficha mostrava um tamanho que não valia).
+
+### Barra de macros
+- Duas gravações seguidas na barra não se perdem mais.
+- Rolagem do sistema posta na barra por um jogador é aprovada sozinha pelo mestre conectado, e as macros da barra passam ao jogador que vira dono do personagem.
+- Macro de ataque ou de personagem apagado avisa, em vez de quebrar.
+
+### Importar fichas
+- Texto colado: vantagem sem número entra com uma graduação (antes, zero), o ataque vem com efeito, tipo e crítico, e um texto que não é ficha não deixa personagem pela metade.
+
+### Por dentro
+- Saem os avisos de obsolescência de apagar campo com "-=" (entram os operadores de dados do Foundry 14) e as gravações feitas durante a preparação dos dados, que davam erro com jogador conectado.
+- Modificadores de poder ligam e desligam junto com o poder sem gravar nada, e item copiado entre fichas leva os bônus por graduação.
+- A migração 1.49.0 marca as variantes dos modificadores antigos.
+- `npm run check` confere sintaxe, textos de idioma usados no código, caminhos de arquivo, versão contra migração e se o CSS está em dia.
+- Continua pendente: as fichas ainda usam a estrutura de janelas antiga do Foundry (aviso no console; ela sai na versão 16).
+
 ## Version 1.48.0 (fork: arquivo de herói, visual novo da ficha, do chat e da barra)
 
 ### Ficha

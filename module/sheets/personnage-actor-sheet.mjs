@@ -43,7 +43,8 @@ export class PersonnageActorSheet extends MM3ActorSheet {
       width: 1000,
       height: 820,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "caracteristiques"}],
-      dragDrop: [{dragSelector: [".draggable", ".item", ".reorder"], dropSelector: null}],
+      // Só o que tem o que arrastar: as abas também têm a classe "item".
+      dragDrop: [{dragSelector: ".draggable, .item[data-item-id], .reorder", dropSelector: null}],
     });
   }
 
@@ -65,7 +66,7 @@ export class PersonnageActorSheet extends MM3ActorSheet {
 
     // Ficha de herói: dicas, "como funciona" de ataques e poderes, gráfico e modos.
     decorateAbilities(context.abilities);
-    prepareDefenses(context);
+    prepareDefenses(context, this.actor);
     decorateSkills(context.systemData.competence.list);
     decorateTalents(context.actor.talents, context.actor.equipements);
     context.quirks = contextoQuirks(this.actor, this.isEditable);
@@ -101,53 +102,74 @@ export class PersonnageActorSheet extends MM3ActorSheet {
 
     html.find('.pwrActivate').click(async ev => {
       ev.preventDefault();
-      const target = $(ev.currentTarget);
-      const header = target.parents('.summary');
-      const id = header.data('item-id');
-      const item = this.actor.items.get(id);
-      const isActive = item.system?.activate ?? false;
-      const value = isActive ? false : true;
+      const item = this.actor.items.get($(ev.currentTarget).parents('.summary').attr('data-item-id'));
+      if(!item) return;
+
+      const value = !(item.system?.activate ?? false);
       const link = item.system?.link ?? '';
-      let linksFilter = [];
+      const grupo = item.getFlag('mutants-and-masterminds-3e', 'grupo') ?? '';
+      const updates = new Map([[item.id, value]]);
 
-      if(value) {
-        linksFilter = this.actor.items.filter(itm =>
-          (itm.system.link === link && itm._id !== id && link !== '' && (item.system.special === 'alternatif' || itm.system.special === 'alternatif')) ||
-          (itm._id === item.system.link && item.system.special === 'alternatif') ||
-          (itm.system.link === item._id && itm.system.special === 'alternatif'));
-
-        for(let l of linksFilter) {
-          l.update({['system.activate']:false});
+      // Poderes do mesmo grupo de ativação ligam e desligam juntos.
+      if(grupo !== '') {
+        for(const itm of this.actor.items) {
+          if(itm.type === 'pouvoir' && itm.getFlag('mutants-and-masterminds-3e', 'grupo') === grupo) updates.set(itm.id, value);
         }
       }
 
-      await item.update({[`system.activate`]:value});
+      // Num arranjo, ligar um efeito desliga os outros.
+      if(value) {
+        const outros = this.actor.items.filter(itm =>
+          (itm.system.link === link && itm._id !== item.id && link !== '' && (item.system.special === 'alternatif' || itm.system.special === 'alternatif')) ||
+          (itm._id === item.system.link && item.system.special === 'alternatif') ||
+          (itm.system.link === item._id && itm.system.special === 'alternatif'));
+
+        for(const itm of outros) if(!updates.has(itm.id)) updates.set(itm.id, false);
+      }
+
+      // Uma atualização só, para a ficha redesenhar uma vez.
+      await this.actor.updateEmbeddedDocuments('Item', [...updates].map(([_id, ativo]) => ({_id, 'system.activate':ativo})));
     });
 
     html.find('.variantepwr').change(async ev => {
       const target = $(ev.currentTarget);
-      const header = target.parents('.summary');
-      const id = header.data('item-id');
-      const item = this.actor.items.get(id);
+      const item = this.actor.items.get(target.parents('.summary').attr('data-item-id'));
 
-      item.update({[`system.effectsVarianteSelected`]:target.val()});
+      if(item) await item.update({[`system.effectsVarianteSelected`]:target.val()});
     });
 
     html.find('.import').change(async ev => {
       const target = ev.target.files[0];
       if(!target) return;
 
-      const file = await readTextFromFile(target);
-      let temp = file.replace(/&quot;/g, '#quot;');
-      temp = temp.replace(/&[^;]+;/g, '');
-      if (temp[0] == "\"") { // remove the wrapping doublequotes
-        temp = temp.substr(1, temp.length - 2);
-      }
+      try {
+        const file = await readTextFromFile(target);
+        let temp = file.replace(/&quot;/g, '#quot;');
+        temp = temp.replace(/&[^;]+;/g, '');
+        if (temp[0] == "\"") { // remove the wrapping doublequotes
+          temp = temp.substr(1, temp.length - 2);
+        }
 
-      const json = JSON.parse(xml2json(parseXML(temp), "\t"));
-      const data = json.document.public.character;
-      processImport(this.actor, data);
-      processMinions(this.actor, data);
+        const json = JSON.parse(xml2json(parseXML(temp), "\t"));
+        // Um portfólio com vários personagens vem como lista: nesta ficha entra o primeiro.
+        const lista = json?.document?.public?.character;
+        const data = Array.isArray(lista) ? lista[0] : lista;
+
+        if(!data) throw new Error('portfólio sem personagem');
+
+        await processImport(this.actor, data);
+        await processMinions(this.actor, data);
+      } catch (erro) {
+        console.error('MM3 | importação do portfólio', erro);
+        ui.notifications.error(game.i18n.localize('MM3.IMPORTATIONS.PortfolioError'));
+      }
+    });
+
+    // Etiquetas de liga e desliga da faixa (capanga).
+    html.find('[data-hx-toggle]').click(async ev => {
+      const campo = ev.currentTarget.dataset.hxToggle;
+
+      await this.actor.update({[campo]:!foundry.utils.getProperty(this.actor, campo)});
     });
 
     html.find('span.switchIdentite').click(async ev => {
@@ -252,64 +274,42 @@ export class PersonnageActorSheet extends MM3ActorSheet {
   }
 
   /**
-   * Converte altura e peso para o sistema de medidas do mundo.
-   * Campos vazios continuam vazios: a ficha não inventa medidas.
+   * Converte altura e peso para o sistema de medidas do mundo, só quando o campo é uma medida limpa
+   * ("1,70 m", "170cm", "5'7", "62kg", "140 lbs"). Texto livre ("variável", "1,70 m (4 m gigante)") fica como
+   * foi digitado: o valor convertido aparece no próprio campo e é gravado no próximo envio da ficha.
    */
   __preparePhisicalDescription(context) {
-    const mesureSystem = game.settings.get("mutants-and-masterminds-3e", "measuresystem");
+    const metrico = game.settings.get("mutants-and-masterminds-3e", "measuresystem") === "metric";
     const system = context.data.system;
-    const heightStr = (system.taille ?? '').trim().toLowerCase();
-    const weightStr = (system.poids ?? '').trim().toLowerCase();
+    const numero = texto => parseFloat(String(texto).replace(',', '.'));
 
-    // --- HEIGHT PARSING ---
-    if(heightStr !== '') {
-      let heightMeters = 0;
+    const altura = String(system.taille ?? '').trim().toLowerCase();
+    let metros = null;
+    let achado;
 
-      if (heightStr.includes("'")) {
-        // format like 6'2
-        const parts = heightStr.split("'");
-        const feet = parseInt(parts[0]) || 0;
-        const inches = parseInt(parts[1]) || 0;
-        heightMeters = feet * 0.3048 + inches * 0.0254;
-      } else if (heightStr.endsWith("cm")) {
-        const cm = parseFloat(heightStr.replace(/[^\d.,]/g, '').replace(',', '.'));
-        heightMeters = cm / 100;
-      } else if (heightStr.endsWith("m")) {
-        heightMeters = parseFloat(heightStr.replace(/[^\d.,]/g, '').replace(',', '.'));
-      } else {
-        // fallback: assume number in meters
-        heightMeters = parseFloat(heightStr.replace(',', '.')) || 0;
-      }
+    if((achado = /^(\d+)\s*'\s*(\d+)?\s*(?:"|'')?$/.exec(altura))) metros = Number(achado[1]) * 0.3048 + (Number(achado[2]) || 0) * 0.0254;
+    else if((achado = /^(\d+(?:[.,]\d+)?)\s*cm$/.exec(altura))) metros = numero(achado[1]) / 100;
+    else if((achado = /^(\d+(?:[.,]\d+)?)\s*m$/.exec(altura))) metros = numero(achado[1]);
+    // Número sem unidade: até 3 são metros; acima disso, centímetros.
+    else if((achado = /^(\d+(?:[.,]\d+)?)$/.exec(altura))) metros = numero(achado[1]) > 3 ? numero(achado[1]) / 100 : numero(achado[1]);
 
-      // Texto livre ("variável", "gigante"...) é mantido como está.
-      if(Number.isFinite(heightMeters) && heightMeters > 0) {
-        if (mesureSystem === "metric") {
-          system.taille = `${heightMeters.toFixed(2)}m`;
-        } else {
-          const totalInches = Math.round(heightMeters / 0.0254);
-          system.taille = `${Math.floor(totalInches / 12)}'${totalInches % 12}`;
-        }
+    if(Number.isFinite(metros) && metros > 0) {
+      if(metrico) system.taille = `${metros.toFixed(2)}m`;
+      else {
+        const polegadas = Math.round(metros / 0.0254);
+        system.taille = `${Math.floor(polegadas / 12)}'${polegadas % 12}`;
       }
     }
 
-    // --- WEIGHT PARSING ---
-    if(weightStr !== '') {
-      let weightKg = 0;
+    const peso = String(system.poids ?? '').trim().toLowerCase();
+    let quilos = null;
 
-      if (weightStr.includes("lb")) {
-        const lbs = parseFloat(weightStr.replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
-        weightKg = lbs * 0.45359237;
-      } else if (weightStr.endsWith("kg")) {
-        weightKg = parseFloat(weightStr.replace(/[^\d.,]/g, '').replace(',', '.')) || 0;
-      } else {
-        // fallback assume numeric already in kg
-        weightKg = parseFloat(weightStr.replace(',', '.')) || 0;
-      }
+    if((achado = /^(\d+(?:[.,]\d+)?)\s*(?:lbs?|libras?)$/.exec(peso))) quilos = numero(achado[1]) * 0.45359237;
+    else if((achado = /^(\d+(?:[.,]\d+)?)\s*(?:kg)?$/.exec(peso))) quilos = numero(achado[1]);
 
-      if(Number.isFinite(weightKg) && weightKg > 0) {
-        if (mesureSystem === "metric") system.poids = `${Math.round(weightKg)}kg`;
-        else system.poids = `${Math.round(weightKg / 0.45359237)} lbs`;
-      }
+    if(Number.isFinite(quilos) && quilos > 0) {
+      if(metrico) system.poids = `${Math.round(quilos)}kg`;
+      else system.poids = `${Math.round(quilos / 0.45359237)} lbs`;
     }
   }
 }

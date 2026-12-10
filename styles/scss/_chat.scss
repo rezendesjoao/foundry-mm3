@@ -513,6 +513,50 @@ $bad-line: rgba(220, 47, 52, 0.45);
             &:active {
                 transform: translateY(1px);
             }
+
+            // Já rolado: o botão continua ali (com Shift rola de novo, de propósito), mas sai de cena.
+            &.is-resolved {
+                border-style: dashed;
+                border-color: $box-line;
+                background: transparent;
+                color: $ink-3;
+                box-shadow: none;
+
+                .dc {
+                    background: $ink-3;
+                }
+
+                &::after {
+                    content: "\f00c";
+                    font-family: var(--font-awesome, "Font Awesome 7 Pro"), "Font Awesome 6 Pro";
+                    font-size: 12px;
+                    font-weight: 900;
+                    color: $ok;
+                }
+
+                &:hover,
+                &:focus-visible {
+                    border-color: $box-line;
+                    background: $box-bg;
+                    color: $ink-2;
+
+                    i {
+                        transform: none;
+                    }
+                }
+            }
+        }
+
+        &.special button.is-resolved {
+            border-color: $box-line;
+            background: transparent;
+            color: $ink-3;
+
+            &:hover,
+            &:focus-visible {
+                background: $box-bg;
+                color: $ink-2;
+            }
         }
 
         &.special button {

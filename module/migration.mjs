@@ -1,9 +1,20 @@
 import {
     getStatusData,
   } from "./helpers/common.mjs";
+import { apagarCampo, mudancasDoEfeito } from "./helpers/dados.mjs";
 
 export class MigrationMM3 {
-    static NEEDED_VERSION = "1.39.13";
+    static NEEDED_VERSION = "1.49.0";
+
+    /**
+     * Versão anotada no mundo depois de migrar: a do sistema ou, se ela estiver atrás da migração
+     * (system.json esquecido numa versão anterior), a da migração. Sem isso a migração rodaria a cada abertura.
+     */
+    static versaoRegistrada() {
+        const sistema = game.system.version;
+
+        return foundry.utils.isNewerVersion(MigrationMM3.NEEDED_VERSION, sistema) ? MigrationMM3.NEEDED_VERSION : sistema;
+    }
 
     static needUpdate(version) {
         const currentVersion = game.settings.get("mutants-and-masterminds-3e", "systemVersion");
@@ -20,7 +31,7 @@ export class MigrationMM3 {
         const isFresh = (!previous || previous === "0") && game.actors.size === 0 && game.items.size === 0;
 
         if (isFresh && !options?.force) {
-            await game.settings.set("mutants-and-masterminds-3e", "systemVersion", game.system.version);
+            await game.settings.set("mutants-and-masterminds-3e", "systemVersion", MigrationMM3.versaoRegistrada());
             return;
         }
 
@@ -44,10 +55,21 @@ export class MigrationMM3 {
             }
         }
 
+        // Efeitos de poderes e vantagens que ainda não têm a marca de variante (dados antigos).
+        for (const actor of game.actors.contents) {
+            for (const item of actor.items) {
+                try {
+                    await MigrationMM3._marcarVariantes(item);
+                } catch (err) {
+                    console.error(`Mutants & Masterminds 3E : falha ao marcar as variantes de ${item.name}[${item.id}] em ${actor.name}`, err);
+                }
+            }
+        }
+
         // Migrate World Items
         for (let item of game.items.contents) {
             try {
-               const update = MigrationMM3._migrationItems(item, options);
+               const update = await MigrationMM3._migrationItems(item, options);
                 if (!foundry.utils.isEmpty(update)) {
                     console.log(`Mutants & Masterminds 3E : Migration de l'item ${item.name}[${item._id}]`);
                     await item.update(update);
@@ -58,7 +80,7 @@ export class MigrationMM3 {
             }
         }
 
-        await game.settings.set("mutants-and-masterminds-3e", "systemVersion", game.system.version);
+        await game.settings.set("mutants-and-masterminds-3e", "systemVersion", MigrationMM3.versaoRegistrada());
 
         try { ui.notifications.remove(warning); } catch (err) { /* versões sem remoção de avisos */ }
         ui.notifications.info(game.i18n.format("MM3.MIGRATION.Done", { version: game.system.version }));
@@ -262,7 +284,7 @@ export class MigrationMM3 {
                         let neutralized = getStatusData('neutralized');
 
                         update[`system.attaque.${attEntries[a][0]}._id`] = rand;
-                        update[`system.attaque.${attEntries[a][0]}.-=edit`] = null;
+                        apagarCampo(update, `system.attaque.${attEntries[a][0]}.edit`);
                         update[`system.attaque.${attEntries[a][0]}.skill`] = '';
                         update[`system.attaque.${attEntries[a][0]}.pwr`] = '';
                         update[`system.attaque.${attEntries[a][0]}.noCrit`] = false;
@@ -330,15 +352,15 @@ export class MigrationMM3 {
 
                         if(type !== 'other') {
                             update[`system.attaque.${a}.skill`] = type === 'combatcontact' ? listCombatContact[id]._id : listCombatDistance[id]._id;
-                            update[`system.attaque.${a}.-=id`] = null;
+                            apagarCampo(update, `system.attaque.${a}.id`);
                         }
                     }
                 }
             }
 
             if(actor.type === 'vehicule' || actor.type === 'qg') {
-                update[`system.vitesse.list.-=course`] = null;
-                update[`system.vitesse.list.-=natation`] = null;
+                apagarCampo(update, `system.vitesse.list.course`);
+                apagarCampo(update, `system.vitesse.list.natation`);
             }
 
             for (let item of actor.items) {
@@ -348,7 +370,7 @@ export class MigrationMM3 {
                     updateItm[`system.effetsprincipaux`] = "";
                 }
 
-                item.update(updateItm);
+                if(!foundry.utils.isEmpty(updateItm)) await item.update(updateItm);
             }
         }
 
@@ -407,7 +429,7 @@ export class MigrationMM3 {
 
                     if(!eff) actor.deleteEmbeddedDocuments("ActiveEffect", [effect._id]);
                     else {
-                        if(eff.changes !== effect.changes) item.updateEmbeddedDocuments("ActiveEffect", [{
+                        if(eff.changes !== effect.changes) await item.updateEmbeddedDocuments("ActiveEffect", [{
                             "_id":eff.id,
                             icon:'',
                             flags:{
@@ -462,11 +484,11 @@ export class MigrationMM3 {
                         });
                     }
 
-                    if(itmUpdate.length > 0) itm.updateEmbeddedDocuments("ActiveEffect", itmUpdate);
+                    if(itmUpdate.length > 0) await itm.updateEmbeddedDocuments("ActiveEffect", itmUpdate);
                 }
             }
 
-            if(actUpdate.length > 0) actor.updateEmbeddedDocuments("ActiveEffect", actUpdate);
+            if(actUpdate.length > 0) await actor.updateEmbeddedDocuments("ActiveEffect", actUpdate);
 
             for(let a in attaque) {
                 const dAtt = attaque[a];
@@ -477,7 +499,7 @@ export class MigrationMM3 {
                     const dmg3 = dAtt.dmgechec?.v3 ?? 1;
                     const dmg4 = dAtt.dmgechec?.v4 ?? 1;
 
-                    update[`system.attaque.${a}.-=dmgechec`] = null;
+                    apagarCampo(update, `system.attaque.${a}.dmgechec`);
 
                     update[`system.attaque.${a}.repeat.dmg`] = [{
                         value:dmg1,
@@ -515,7 +537,7 @@ export class MigrationMM3 {
                 }
 
                 if(dAtt.afflictionechec) {
-                    update[`system.attaque.${a}.-=afflictionechec`] = null;
+                    apagarCampo(update, `system.attaque.${a}.afflictionechec`);
 
                     update[`system.attaque.${a}.repeat.affliction`] = [{
                         value:0,
@@ -554,7 +576,7 @@ export class MigrationMM3 {
                 }
 
                 if(typeof dAtt.save === 'string' || dAtt.save instanceof String) {
-                    update[`system.attaque.${a}.-=save`] = null;
+                    apagarCampo(update, `system.attaque.${a}.save`);
                     update[`system.attaque.${a}.save.dmg.type`] = dAtt.save;
                     update[`system.attaque.${a}.save.other.type`] = dAtt.save;
                 } else if(!dAtt.save) {
@@ -563,27 +585,27 @@ export class MigrationMM3 {
                 }
 
                 if(typeof dAtt.saveAffliction === 'string' || dAtt.saveAffliction instanceof String) {
-                    update[`system.attaque.${a}.-=saveAffliction`] = null;
+                    apagarCampo(update, `system.attaque.${a}.saveAffliction`);
                     update[`system.attaque.${a}.save.affliction.type`] = dAtt.saveAffliction;
                 } else if(!dAtt.saveAffliction) update[`system.attaque.${a}.save.affliction.type`] = 'volonte';
 
                 if(dAtt.afflictiondef) {
-                    update[`system.attaque.${a}.-=afflictiondef`] = null;
+                    apagarCampo(update, `system.attaque.${a}.afflictiondef`);
                     update[`system.attaque.${a}.save.affliction.defense`] = dAtt.afflictiondef;
                 } else if(!dAtt.afflictiondef) update[`system.attaque.${a}.save.affliction.defense`] = 10;
 
                 if(dAtt.afflictioneffet) {
-                    update[`system.attaque.${a}.-=afflictioneffet`] = null;
+                    apagarCampo(update, `system.attaque.${a}.afflictioneffet`);
                     update[`system.attaque.${a}.save.affliction.effet`] = dAtt.afflictioneffet;
                 } else if(!dAtt.afflictioneffet) update[`system.attaque.${a}.save.affliction.effet`] = 0;
 
                 if(dAtt.defpassive) {
-                    update[`system.attaque.${a}.-=defpassive`] = null;
+                    apagarCampo(update, `system.attaque.${a}.defpassive`);
                     update[`system.attaque.${a}.save.passive.type`] = dAtt.defpassive;
                 } else if(!dAtt.defpassive) update[`system.attaque.${a}.save.passive.type`] = 'parade';
 
                 if(dAtt.basedef) {
-                    update[`system.attaque.${a}.-=basedef`] = null;
+                    apagarCampo(update, `system.attaque.${a}.basedef`);
                     update[`system.attaque.${a}.save.dmg.defense`] = dAtt.basedef;
                     update[`system.attaque.${a}.save.other.defense`] = dAtt.basedef;
                 } else if(!dAtt.basedef) {
@@ -596,32 +618,32 @@ export class MigrationMM3 {
                 } else if(!dAtt.effet) update[`system.attaque.${a}.save.dmg.effet`] = 0;
 
                 if(dAtt.skill) {
-                    update[`system.attaque.${a}.-=skill`] = null;
+                    apagarCampo(update, `system.attaque.${a}.skill`);
                     update[`system.attaque.${a}.links.skill`] = dAtt.skill;
                 } else if(!dAtt.skill) update[`system.attaque.${a}.links.skill`] = '';
 
                 if(dAtt.pwr) {
-                    update[`system.attaque.${a}.-=pwr`] = null;
+                    apagarCampo(update, `system.attaque.${a}.pwr`);
                     update[`system.attaque.${a}.links.pwr`] = dAtt.pwr;
                 } else if(!dAtt.pwr) update[`system.attaque.${a}.links.pwr`] = '';
 
                 if(dAtt.noatk) {
-                    update[`system.attaque.${a}.-=noatk`] = null;
+                    apagarCampo(update, `system.attaque.${a}.noatk`);
                     update[`system.attaque.${a}.settings.noatk`] = dAtt.noatk;
                 } else if(!dAtt.noatk) update[`system.attaque.${a}.settings.noatk`] = false;
 
                 if(dAtt.nocrit) {
-                    update[`system.attaque.${a}.-=nocrit`] = null;
+                    apagarCampo(update, `system.attaque.${a}.nocrit`);
                     update[`system.attaque.${a}.settings.nocrit`] = dAtt.nocrit;
                 } else if(!dAtt.nocrit) update[`system.attaque.${a}.settings.nocrit`] = false;
 
                 if(typeof dAtt.area === 'boolean' || dAtt.area instanceof Boolean) {
-                    update[`system.attaque.${a}.-=area`] = null;
+                    apagarCampo(update, `system.attaque.${a}.area`);
                     update[`system.attaque.${a}.area.has`] = dAtt.area;
                 } else if(!dAtt.area) update[`system.attaque.${a}.area.has`] = false;
 
                 if(typeof (dAtt?.mod?.area ?? false) === 'number' || (dAtt?.mod?.area ?? false) instanceof Number) {
-                    update[`system.attaque.${a}.mod.-=area`] = null;
+                    apagarCampo(update, `system.attaque.${a}.mod.area`);
                     update[`system.attaque.${a}.area.esquive`] = dAtt?.mod?.area ?? 0;
                 } else if(!dAtt?.mod?.area ?? false) update[`system.attaque.${a}.area.esquive`] = 0;
 
@@ -662,12 +684,66 @@ export class MigrationMM3 {
                 if(!data._id) update[`system.competence.new.list.${c}._id`] = foundry.utils.randomID();
             }
         }
+        if (actor.type === 'personnage' && (options?.force || MigrationMM3.needUpdate("1.49.0"))) {
+            // A soma das aflições cumulativas saiu das flags do ator: o grau fica nos próprios efeitos.
+            if(actor.flags?.['mutants-and-masterminds-3e']?.aflicoes !== undefined) {
+                apagarCampo(update, `flags.mutants-and-masterminds-3e.aflicoes`);
+            }
+        }
+
         return update;
+    }
+
+    /**
+     * Cada efeito (modificador) de um poder ou vantagem tem a marca da variante a que pertence. Em dados antigos
+     * a marca ficava em outro lugar ou não existia; isto era acertado a cada preparação dos dados, por todos
+     * os clientes. Agora é um passo de migração, feito uma vez pelo mestre.
+     */
+    static async _marcarVariantes(item) {
+        if(item.type !== 'pouvoir' && item.type !== 'talent') return;
+
+        const SYS = 'mutants-and-masterminds-3e';
+        const semMarca = item.effects.filter(e => !e.flags?.[SYS]?.variante);
+
+        if(semMarca.length === 0) return;
+
+        const lista = item._source.system?.listEffectsVariantes ?? {};
+        const usadas = new Set(item.effects.map(e => e.flags?.[SYS]?.variante).filter(Boolean));
+        const update = {};
+        const efeitos = [];
+
+        for(const e of semMarca) {
+            let variante = 'e0';
+
+            if(item.type === 'pouvoir') {
+                // A marca antiga, a entrada da lista com o mesmo nome ou, sem nenhuma das duas, uma chave nova.
+                variante = e.flags?.variante && !usadas.has(e.flags.variante) ? e.flags.variante
+                    : Object.keys(lista).find(k => lista[k] === e.name && !usadas.has(k));
+
+                if(!variante) {
+                    let n = 1;
+                    while(usadas.has(`e${n}`) || lista[`e${n}`] !== undefined) n++;
+                    variante = `e${n}`;
+                }
+
+                if(lista[variante] === undefined) update[`system.listEffectsVariantes.${variante}`] = e.name;
+            }
+
+            usadas.add(variante);
+            efeitos.push({_id:e.id, [`flags.${SYS}.variante`]:variante});
+        }
+
+        await item.updateEmbeddedDocuments('ActiveEffect', efeitos);
+        if(!foundry.utils.isEmpty(update)) await item.update(update);
     }
 
     static async _migrationItems(item, options = { force:false }) {
         const update = {};
         const data = item.system;
+
+        if (options?.force || MigrationMM3.needUpdate("1.49.0")) {
+            await MigrationMM3._marcarVariantes(item);
+        }
 
         if (options?.force || MigrationMM3.needUpdate("1.26.0")) {
             if(item.type === 'pouvoir') {
@@ -686,15 +762,14 @@ export class MigrationMM3 {
                 const name = item.type === 'talent' ? item.name : listVariantes[e.name];
                 updateEff.push({
                     "_id":e.id,
-                    icon:'',
                     flags:{
                         variante:variante
                     },
-                    name:name
+                    name:name || e.name
                 });
             }
 
-            await item.updateEmbeddedDocuments('ActiveEffect', updateEff);
+            if(updateEff.length > 0) await item.updateEmbeddedDocuments('ActiveEffect', updateEff);
 
         }
 
@@ -702,24 +777,25 @@ export class MigrationMM3 {
             let itmUpdate = [];
 
             for(let effect of item.effects) {
+                const changes = foundry.utils.deepClone(mudancasDoEfeito(effect._source));
+                let mudou = false;
 
-                for(let change of effect.changes) {
-                    let key = change.key;
+                for(let change of changes) {
+                    let key = change.key ?? '';
 
                     if(key.includes('effects.total')) {
                         change.key = key.replaceAll('effects.total', 'bonuses');
+                        mudou = true;
                     } else if(key.includes('.effectsranks.')) {
                         change.key = key.replaceAll('.effectsranks.', '.ranks.');
+                        mudou = true;
                     }
                 }
 
-                itmUpdate.push({
-                    "_id":effect.id,
-                    changes:effect.changes,
-                });
+                if(mudou) itmUpdate.push({"_id":effect.id, "system.changes":changes});
             }
 
-            if(itmUpdate.length > 0) item.updateEmbeddedDocuments("ActiveEffect", itmUpdate);
+            if(itmUpdate.length > 0) await item.updateEmbeddedDocuments("ActiveEffect", itmUpdate);
         }
 
         return update;

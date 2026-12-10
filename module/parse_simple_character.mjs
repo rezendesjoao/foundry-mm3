@@ -1,10 +1,6 @@
 
 
-//module.exports = { parseInput}
-   
-game.mm = {
-    parsing:parseInput
-}
+
     
     
 

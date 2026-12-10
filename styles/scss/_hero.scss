@@ -1236,6 +1236,19 @@ $type-colors: (
             color: color-mix(in oklab, var(--mm3-warn) 80%, #000);
         }
 
+        // Marcas de um ataque: o que cresce (aceso quando já está valendo), o Penetrante e o custo de quem usa.
+        &.note {
+            &.on {
+                background: var(--mm3-accent-soft);
+                color: var(--mm3-accent-ink);
+            }
+
+            &.cost {
+                background: color-mix(in oklab, var(--mm3-danger) 11%, transparent);
+                color: color-mix(in oklab, var(--mm3-danger) 85%, #000);
+            }
+        }
+
         &.outline {
             height: 20px;
             background: transparent;
@@ -1454,6 +1467,41 @@ $type-colors: (
             input[type="number"] {
                 width: 52px;
             }
+
+            // Segunda linha de edição (Impenetrável da Resistência): rótulo e campo lado a lado.
+            &.extra {
+                justify-content: flex-start;
+                padding-top: 0;
+
+                label {
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 8px;
+                }
+            }
+        }
+
+        // Impenetrável: escudo e graduação, no lugar em que Esquiva e Aparar mostram a CD.
+        .dc.imp {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--mm3-accent-soft);
+            color: var(--mm3-accent-ink);
+
+            i {
+                font-size: 8px;
+            }
+        }
+    }
+
+    // Capanga: etiqueta da faixa, acesa quando o personagem é capanga.
+    .hx-pill.minion {
+        cursor: pointer;
+
+        &.on {
+            background: #fff;
+            color: var(--mm3-ink);
         }
     }
 

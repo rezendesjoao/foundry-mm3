@@ -190,11 +190,20 @@ export function activateAccentControls(html, doc) {
 /*  Foco do teclado                             */
 /* -------------------------------------------- */
 
+/** O foco chegou ao campo pelo teclado (Tab) ou pelo mouse? Decide se o valor volta selecionado. */
+let focoPorTeclado = false;
+
+if (typeof document !== "undefined") {
+  document.addEventListener("keydown", ev => { if (ev.key === "Tab") focoPorTeclado = true; }, true);
+  document.addEventListener("pointerdown", () => { focoPorTeclado = false; }, true);
+}
+
 /**
  * As fichas são redesenhadas inteiras a cada valor alterado, e o campo em que o cursor estava
  * deixava de existir: quem preenchia com Tab tinha de clicar de novo a cada campo.
- * captureFocus (antes de desenhar) e restoreFocus (depois) devolvem o foco ao mesmo campo.
- * @returns {{name: string}|null}
+ * captureFocus (antes de desenhar) e restoreFocus (depois) devolvem o foco ao mesmo campo, com o
+ * cursor onde estava e com o que já tinha sido digitado nele.
+ * @returns {{name: string, valor: string, inicio: number|null, fim: number|null, teclado: boolean}|null}
  */
 export function captureFocus(app) {
   const root = app?.element?.[0];
@@ -202,7 +211,14 @@ export function captureFocus(app) {
   if (!root || !el || !root.contains(el) || !el.matches?.("input, select, textarea")) return null;
 
   const name = el.getAttribute("name");
-  return name ? { name } : null;
+  if (!name) return null;
+
+  let inicio = null;
+  let fim = null;
+  // Campos numéricos não informam a seleção (o navegador lança ou devolve null).
+  try { inicio = el.selectionStart; fim = el.selectionEnd; } catch (e) { /* sem seleção */ }
+
+  return { name, valor: el.value, inicio, fim, teclado: focoPorTeclado };
 }
 
 export function restoreFocus(app, state) {
@@ -212,10 +228,21 @@ export function restoreFocus(app, state) {
   if (!el || el.disabled || (el.offsetParent === null)) return;
 
   el.focus({ preventScroll: true });
-  // Como o Tab do navegador faz: o valor já vem selecionado, pronto para ser trocado.
-  if (el.matches('input[type="text"], input[type="number"]')) {
-    try { el.select(); } catch (e) { /* tipo de campo sem seleção */ }
+
+  if (!el.matches('input[type="text"], input[type="number"], input:not([type]), textarea')) return;
+
+  // O que a pessoa já tinha digitado neste campo antes de a ficha redesenhar volta e é gravado
+  // (o redesenho veio da mudança de outro campo e trazia o valor antigo deste).
+  if (typeof state.valor === "string" && el.value !== state.valor) {
+    el.value = state.valor;
+    el.dispatchEvent(new Event("change", { bubbles: true }));
   }
+
+  // Pelo Tab o valor vem selecionado, pronto para ser trocado; pelo mouse o cursor volta para onde estava.
+  try {
+    if (state.teclado) el.select();
+    else if (typeof state.inicio === "number") el.setSelectionRange(state.inicio, state.fim ?? state.inicio);
+  } catch (e) { /* tipo de campo sem seleção */ }
 }
 
 /* -------------------------------------------- */
@@ -285,9 +312,24 @@ export function initFolds(app, html) {
   });
 }
 
-/** Esquece o estado das seções de um documento apagado. */
-export function clearFolds(id) {
-  try { localStorage.removeItem(`mm3.folds.${id}`); } catch (e) { /* armazenamento indisponível */ }
+/**
+ * Esquece o que o navegador guardava de um documento apagado: as seções abertas e o modo de edição.
+ * Com `parentId` (item apagado de uma ficha), tira também as seções desse item do mapa da ficha.
+ */
+export function clearFolds(id, parentId = null) {
+  try {
+    localStorage.removeItem(`mm3.folds.${id}`);
+    localStorage.removeItem(`mm3.hx.edit.${id}`);
+
+    if (!parentId) return;
+
+    const chave = `mm3.folds.${parentId}`;
+    const mapa = readFolds(chave);
+    const antes = Object.keys(mapa).length;
+
+    for (const k of Object.keys(mapa)) if (k.endsWith(`-${id}`)) delete mapa[k];
+    if (Object.keys(mapa).length !== antes) localStorage.setItem(chave, JSON.stringify(mapa));
+  } catch (e) { /* armazenamento indisponível */ }
 }
 
 /* -------------------------------------------- */
@@ -394,4 +436,24 @@ export function prepareActorItems(context) {
   actor.pwrLink = pwrLink;
   actor.pwrAlternatif = pwrAlternatif;
   actor.pwrDynamique = pwrDynamique;
+}
+
+/** Nomes antigos de condição (fichas importadas em inglês) e o id que usam hoje. */
+const CONDICOES_ANTIGAS = {
+  impaired: "decreased", fatigued: "tired", immobile: "stuck", unaware: "insensitive", debilitated: "invalid",
+  vulnerable: "vulnerability", staggered: "chanceling", entranced: "enthralled", compelled: "eye", bound: "tied",
+  incapacitated: "neutralized", weakened: "downgrade", paralyzed: "paralysis", restrained: "restrain",
+  asleep: "sleep", stunned: "stun", hindered: "slow", defenseless: "defenseless", dying: "dying",
+};
+
+/** Nome traduzido de uma condição, pelo id de CONFIG.statusEffects (ou por um nome antigo em inglês). */
+export function nomeDaCondicao(id) {
+  const texto = String(id ?? "");
+  if (texto.startsWith("MM3.") || texto.startsWith("EFFECT.")) return game.i18n.localize(texto);
+
+  const chave = texto.toLowerCase();
+  const status = CONFIG.statusEffects.find(se => se.id === texto || se.id === chave)
+    ?? CONFIG.statusEffects.find(se => se.id === CONDICOES_ANTIGAS[chave]);
+
+  return status ? game.i18n.localize(status.name ?? status.label) : texto;
 }

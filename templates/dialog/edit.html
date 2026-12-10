@@ -23,6 +23,15 @@
             </select>
         {{/if}}
 
+        {{#if (eq type 'labelselect')}}
+            <label class="{{class}} withselect">
+                <span>{{label}} : </span>
+                <select>
+                    {{selectOptions list selected=selected blank=blank valueAttr="key" labelAttr="label"}}
+                </select>
+            </label>
+        {{/if}}
+
         {{#if (eq type 'repeat')}}
             {{> systems/mutants-and-masterminds-3e/templates/dialog/parts/repeat.html}}
         {{/if}}

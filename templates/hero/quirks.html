@@ -30,6 +30,26 @@
 
             {{#if q.description}}<p class="desc">{{q.description}}</p>{{/if}}
 
+            {{#if q.counters.length}}
+            <div class="counters">
+                {{#each q.counters as | c |}}
+                <div class="counter {{#if c.atMax}}at-max{{/if}}" data-counter="{{c.key}}"{{#if c.hint}} data-tooltip="{{c.hint}}"{{/if}}>
+                    <span class="lbl">{{c.label}}</span>
+                    <span class="ctl">
+                        {{#if c.editable}}<a class="step" data-quirk-action="counter" data-delta="-1" aria-label="{{localize "MM3.QUIRK.CounterLess"}}"><i class="fa-solid fa-minus"></i></a>{{/if}}
+                        <span class="val"><b>{{c.value}}</b>{{#if c.max}}<small>/{{c.max}}</small>{{/if}}</span>
+                        {{#if c.editable}}
+                        <a class="step" data-quirk-action="counter" data-delta="1" aria-label="{{localize "MM3.QUIRK.CounterMore"}}"><i class="fa-solid fa-plus"></i></a>
+                        <a class="step reset" data-quirk-action="counter" data-reset data-tooltip="{{localize "MM3.QUIRK.CounterReset"}}" aria-label="{{localize "MM3.QUIRK.CounterReset"}}"><i class="fa-solid fa-rotate-left"></i></a>
+                        {{/if}}
+                    </span>
+                    {{#if c.pips}}<span class="pips">{{#each c.pips}}<i class="{{#if this}}on{{/if}}"></i>{{/each}}</span>{{/if}}
+                    {{#if c.atMax}}{{#if c.full}}<span class="full"><i class="fa-solid fa-triangle-exclamation"></i>{{c.full}}</span>{{/if}}{{/if}}
+                </div>
+                {{/each}}
+            </div>
+            {{/if}}
+
             <div class="actions">
                 {{#if q.hasForm}}
                 <a class="form-btn {{#if q.formActive}}on{{/if}} {{#unless q.canForm}}disabled{{/unless}}" {{#if q.canForm}}data-quirk-action="form"{{/if}} data-tooltip="{{q.formDescription}}{{#if q.formDescription}} — {{/if}}{{localize "MM3.QUIRK.FormHint"}}">

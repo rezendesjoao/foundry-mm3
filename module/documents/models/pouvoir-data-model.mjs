@@ -1,4 +1,9 @@
-import { isSurcharge } from '../../helpers/common-model-management.mjs';
+/** Custo das graduações de um poder, sem o custo fixo: por graduação ou, abaixo de 1 PP, 1 PP a cada N graduações. */
+function custoDasGraduacoes(rang, porGrad) {
+    const r = Number(rang) || 0;
+
+    return porGrad > 0 ? r * porGrad : Math.ceil(r / (2 - porGrad));
+}
 
 export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
 	static defineSchema() {
@@ -78,21 +83,16 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
         return this.item.effects;
     }
 
-    get isVersion12() {
-        const version = game.version.split('.')[0];
-
-        return version <= 12 ? true : false;
-    }
-
     prepareBaseData() {
         this.#_sanitize();
         this.#_activate();
         this.#_cout();
     }
 
+    // Os modificadores (efeitos ativos) ligam e desligam sozinhos com o poder e a variante escolhida: é um estado
+    // derivado em MM3ActiveEffect, sem nenhuma escrita durante a preparação dos dados.
     prepareDerivedData() {
         this.#_dyn();
-        this.#_effects();
     }
 
     #_activate() {
@@ -126,16 +126,8 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
 
         coutParRang = cout.parrang+cout.modrang;
 
-        if(coutParRang === 0) {
-            coutRang = Math.ceil(parseInt(cout.rang)/2);
-            coutParRangTotal = `1:2`;
-        } else if(coutParRang < 0) {
-            coutParRangTotal = `1:${((coutParRang*-1)+2)}`
-            coutRang = Math.ceil(cout.rang/((coutParRang*-1)+2));
-        } else {
-            coutParRangTotal = coutParRang;
-            coutRang = cout.rang*coutParRang;
-        }
+        coutRang = custoDasGraduacoes(cout.rang, coutParRang);
+        coutParRangTotal = coutParRang > 0 ? coutParRang : `1:${2 - coutParRang}`;
 
         trueTotal = Math.max(coutRang+cout.divers+cout.modfixe, 1);
 
@@ -170,6 +162,13 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
         let totalUsed = 0;
         let rankCalc = 0;
 
+        // Poder fora de uma ficha (lista de itens, compêndio): não há arranjo para medir.
+        if(!actor) {
+            Object.defineProperty(this.cout, 'rangDynMax', {
+                value: 0,
+            });
+            return;
+        }
 
         if((link === "" || !actor.items.get(link)) && isDynamique) {
             Object.defineProperty(this, 'link', {
@@ -204,73 +203,15 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
             if(rangDyn) {
                 const rang = Math.min(rangDyn?.cout?.rang ?? 0, rangDynMax);
 
-                if(coutParRang > 0) rangDyn.cout.actuel = (Number(rang)*cout.parrangtotal)+cout.divers+cout.modfixe-1;
-                else if(coutParRang === 0) rangDyn.cout.actuel = Math.floor((Number(rang)/2)+(cout.divers+cout.modfixe-1));
-                else if(coutParRang < 0) rangDyn.cout.actuel = Math.floor((Number(rang)/((coutParRang*-1)+2))+(cout.divers+cout.modfixe-1));
+                if(rangDyn.cout) rangDyn.cout.actuel = custoDasGraduacoes(rang, coutParRang)+cout.divers+cout.modfixe-1;
 
-                rangDyn.cout.rang = Math.max(rang, 0);
+                if(rangDyn.cout) rangDyn.cout.rang = Math.max(rang, 0);
 
                 Object.defineProperty(cout, 'rangDyn', {
                     value: Math.max(rang, 0),
                 });
             }
         }
-    }
-
-    async #_effects() {
-        const item = this.item;
-        const actor = this.actor;
-        const effects = this.effects;
-        const isactive = this.activate;
-        const nactive = isactive ? false : true;
-        const variante = this.effectsVarianteSelected === "" ? Object.keys(this.listEffectsVariantes)[0] : this.effectsVarianteSelected;
-        const effectsToUpdate = [];
-
-        await this.#_updateV13(effects);
-
-        const effectItem = this.effects.find(itm => itm.getFlag('mutants-and-masterminds-3e', 'variante') === variante && itm.disabled !== nactive);
-        const effectsItem = this.effects.filter(itm => itm.getFlag('mutants-and-masterminds-3e', 'variante') !== variante && itm.disabled !== true);
-
-        if(effectItem !== undefined) effectsToUpdate.push({"_id":effectItem.id, disabled:nactive});
-
-        for(let e of effectsItem) {
-            effectsToUpdate.push({"_id":e.id, disabled:true});
-        }
-
-        if(effectsToUpdate.length > 0) await item.updateEmbeddedDocuments('ActiveEffect', effectsToUpdate);
-
-        if(this.isVersion12) {
-            if(!this.actor) return;
-            if(this.actor.permission !== 3) return;
-            const actorToUpdate = [];
-            const actorItem = actor.effects.find(itm => (itm?.origin?.includes(this.item.id) ?? false) && itm.getFlag('mutants-and-masterminds-3e', 'variante') === variante && itm.disabled !== nactive);
-            const actorItems = actor.effects.filter(itm => (itm?.origin?.includes(this.item._id) ?? false) && itm.getFlag('mutants-and-masterminds-3e', 'variante') !== variante && itm.disabled !== true);
-
-            if(actorItem !== undefined) actorToUpdate.push({"_id":actorItem.id, disabled:nactive});
-
-            for(let e of actorItems) {
-                actorToUpdate.push({"_id":e.id, disabled:true});
-            }
-
-            if(actorToUpdate.length > 0) await actor.updateEmbeddedDocuments('ActiveEffect', actorToUpdate);
-        }
-    }
-
-    async #_updateV13(effects) {
-        const filter = effects.filter(itm => !itm.getFlag('mutants-and-masterminds-3e', 'variante'))
-
-        if(filter.length === 0) return;
-
-        const listVariante = this.listEffectsVariantes;
-        const keysVariante = Object.keys(listVariante);
-        const effectsToUpdate = [];
-
-        for(let e of filter) {
-            effectsToUpdate.push({"_id":e.id, 'flags.-=variante':null});
-            effectsToUpdate.push({"_id":e.id, 'flags.mutants-and-masterminds-3e.variante':keysVariante.find(key => listVariante[key] === e.name)});
-        }
-
-        await this.item.updateEmbeddedDocuments('ActiveEffect', effectsToUpdate);
     }
 
     calculateLinkedPwrCostUsed(id, excludeMain=true) {
@@ -286,7 +227,8 @@ export class PouvoirDataModel extends foundry.abstract.TypeDataModel {
                 const cost = itm.system.cout
                 const extracost = itm.system.extraCost;
 
-                totalUsed += (rank*(cost?.parrang ?? 0) + extracost.rang);
+                // Extras por graduação multiplicam pela graduação, e custo abaixo de 1 PP vale 1 PP a cada N.
+                totalUsed += custoDasGraduacoes(rank, (Number(cost?.parrang) || 0) + extracost.rang);
                 totalUsed += cost?.divers ?? 0;
                 totalUsed += extracost.fixe;
             }

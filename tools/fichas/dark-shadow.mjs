@@ -3,6 +3,10 @@
  * uma Individualidade de cinco estágios (NP 8 a 12), cada um com a forma Breu (vantagem Retenção,
  * +4 NP e +60 PP). Os tetos de NP foram conferidos com a ficha-modelo de Tokoyami (DES 4, AGI 4,
  * LUT 2, VIG 2-3 e as perícias sugeridas); o gerador confere que cada Breu cabe nos 60 PP.
+ *
+ * Na ficha: o contador "Luz forte" tira sozinho 2 graduações das garras por fonte de luz (1 com o Black
+ * Ankh vestido), até a metade; a Guarda Sombria do Breu é Impenetrável e as Garras do Breu são Penetrantes
+ * de verdade (o sistema confere uma contra a outra).
  */
 
 import { poder, lista, tabela } from "./lib.mjs";
@@ -42,7 +46,7 @@ const DIM = ["Alcance Diminuído 1", 1, "fixo", "Alcances de 3/7,5/15 m por grad
 const LUZ_E_BREU = [
   "<h3>A luz e o breu</h3>",
   lista([
-    "<strong>Luz forte</strong> (complicação Perda de Poder): explosão, choque, laser, chama forte ou holofote tiram 2 graduações de todos os poderes da sombra por fonte, até a metade. Ela continua bloqueando, mas encolhe. Uma ação de movimento escondida na capa devolve 2. Com o Black Ankh vestido, a perda cai para 1.",
+    "<strong>Luz forte</strong> (complicação Perda de Poder): explosão, choque, laser, chama forte ou holofote tiram 2 graduações de todos os poderes da sombra por fonte, até a metade. Ela continua bloqueando, mas encolhe. Uma ação de movimento escondida na capa devolve 2. Com o Black Ankh vestido, a perda cai para 1. Marque as fontes no contador <strong>Luz forte</strong> do cartão: o Dano das garras já desce sozinho (a Guarda e o resto, o mestre desconta).",
     "<strong>Breu</strong> (vantagem Retenção): 1 ponto heroico e um teste de Vontade CD 10 + Vontade (+1 por graduação de Retenção depois da primeira). Nesta mesa, a escuridão quase total cumpre a condição do livro. Por um encontro, solte a forma <strong>Breu</strong> no cartão da Individualidade (+4 NP, +60 PP). Nos estágios 1 a 3 o preço é <em>Berserk</em>: a sombra ataca tudo que se move ou faz barulho, aliados incluídos, até uma luz forte devolver o controle. A partir do estágio 4 (Ragnarök) o preço vira <em>Inerte</em>: a sombra se recolhe esgotada por 1 hora.",
     "<strong>Breu involuntário:</strong> no escuro, com um amigo ferido diante dele, o mestre pode soltar a sombra sem pedir. É complicação comum e rende ponto heroico.",
     "<strong>Energia:</strong> a Guarda Sombria e o Black Ankh são sustentados. Se o usuário ficar atordoado, a sombra volta para dentro do corpo.",
@@ -171,7 +175,7 @@ function guarda(g, impenetravel = false) {
     tipo: "defesa", acao: "livre", alcance: "pessoal", duracao: "sustentado", descritores: DESCRITORES, grad: g,
     extras: [["Sustentado", 0, "grad", "Liga e desliga; cai se o usuário ficar atordoado."], ...(impenetravel ? [["Impenetrável", 1, "grad"]] : [])],
     descricao: "A sombra se põe entre o usuário e o golpe e aguenta o impacto por ele.",
-    mods: { resistencia: g },
+    mods: impenetravel ? { resistencia: g, impenetravel: g } : { resistencia: g },
   });
 }
 
@@ -217,25 +221,31 @@ const caca = g => poder({
 /*  Ataques                                     */
 /* -------------------------------------------- */
 
+/** A luz forte tira graduações do Dano da sombra: 2 por fonte (1 com o Black Ankh vestido), até a metade. */
+const luz = (grad, por = 2) => ({ fonte: "contador", chave: "luz", por: -por, max: Math.floor(grad / 2) });
+
 function ataques(e, breu = null) {
+  const g = breu?.grad ?? e.garras;
   const out = [{
     nome: breu ? "Garras do Breu" : "Garras da Sombra", pericia: "Dark Shadow", poder: breu ? "Garras do Breu" : "Garras da Sombra", dano: true,
+    escala: luz(g), ...(breu ? { penetrante: g } : {}),
     texto: breu ? "Multiataque · Penetrante · luz forte tira 2 graduações por fonte" : `À distância${e.dim ? " · alcance curto de 3 m por graduação" : ""} · luz forte tira 2 graduações por fonte`,
   }, {
     nome: "Mãos que Agarram", pericia: "Dark Shadow", poder: "Mãos que Agarram", salvamento: { outro: "esquiva" },
     texto: "Agarrar, derrubar ou desarmar com a Força do Mover Objeto · o alvo resiste com Força ou Esquiva",
   }];
-  if (breu?.cone) out.push({ nome: "Garra que Derruba Florestas", poder: "Garra que Derruba Florestas", semAtaque: true, area: true, dano: true, texto: "Cone de 15 m · Esquiva reduz à metade" });
-  if (e.bracos && !breu) out.push({ nome: "Braços do Breu Oculto", poder: "Braços do Breu Oculto", semAtaque: true, area: true, dano: true, texto: "Cone de 15 m · Esquiva reduz à metade" });
-  if (breu?.ragnarok) out.push({ nome: "Ragnarök", poder: "Ragnarök", semAtaque: true, area: true, dano: true, texto: "Linha de 30 m · Esquiva reduz à metade" });
+  if (breu?.cone) out.push({ nome: "Garra que Derruba Florestas", poder: "Garra que Derruba Florestas", semAtaque: true, area: true, dano: true, escala: luz(g), texto: "Cone de 15 m · Esquiva reduz à metade" });
+  if (e.bracos && !breu) out.push({ nome: "Braços do Breu Oculto", poder: "Braços do Breu Oculto", semAtaque: true, area: true, dano: true, escala: luz(e.bracos), texto: "Cone de 15 m · Esquiva reduz à metade" });
+  if (breu?.ragnarok) out.push({ nome: "Ragnarök", poder: "Ragnarök", semAtaque: true, area: true, dano: true, escala: luz(g), texto: "Linha de 30 m · Esquiva reduz à metade" });
   if (e.blackAnkh) out.push({
     nome: breu?.fleeting ? "Fleeting Blow" : "Garras do Black Ankh", pericia: "Black Ankh",
     poder: breu?.fleeting ? "Fleeting Blow" : "Garras do Black Ankh", dano: true,
-    texto: breu?.fleeting ? "Penetrante · com o Black Ankh vestido" : "Perto · com o Black Ankh vestido",
+    escala: luz(g, 1), ...(breu?.fleeting ? { penetrante: g } : {}),
+    texto: breu?.fleeting ? "Penetrante · com o Black Ankh vestido" : "Perto · com o Black Ankh vestido · luz forte tira só 1 graduação por fonte",
   });
   if (breu?.womb ?? e.womb) out.push({
     nome: "Womb", pericia: "Dark Shadow", poder: "Womb", aflicao: true, salvamento: { aflicao: "esquiva" },
-    condicoes: [["slow", "vulnerability"], ["defenseless", "stuck"]],
+    condicoes: [["slow", "vulnerability"], ["defenseless", "stuck"]], recupera: "nenhum",
     texto: "Cumulativa · 1 grau: impedido e vulnerável · 2+: indefeso e imóvel · escapa com Força ou Prestidigitação",
   });
   return out;
@@ -284,6 +294,11 @@ function conteudo(n, opcoesBreu = null) {
     poderes,
     vantagens: [["Retenção", e.ret]],
     ataques: ataques(e, b),
+    contadores: [{
+      chave: "luz", nome: "Luz forte (fontes)", max: Math.ceil((b?.grad ?? e.garras) / 4),
+      dica: "Fontes de luz forte sobre a sombra agora (explosão, laser, holofote). Cada uma tira 2 graduações dos poderes dela, até a metade; esconder-se na capa (ação de movimento) tira uma fonte.",
+      cheio: "A sombra está na metade da força: mais luz não a encolhe além disso.",
+    }],
   };
 }
 

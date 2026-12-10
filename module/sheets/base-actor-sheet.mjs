@@ -14,6 +14,7 @@ import {
 } from "../helpers/ui.mjs";
 
 import { soltarQuirk } from "../helpers/quirk.mjs";
+import { trocarCampo } from "../helpers/dados.mjs";
 
 import {
   readModes,
@@ -120,6 +121,15 @@ export class MM3ActorSheet extends ActorSheet {
     // Everything below here is only needed if the sheet is editable
     if ( !this.isEditable ) return;
 
+    // Campo dentro de uma linha arrastável: enquanto o mouse está nele, a linha não arrasta. Sem isso não dá
+    // para selecionar o texto do campo com o mouse (o navegador começa a arrastar a linha inteira).
+    for(const campo of html[0].querySelectorAll('[draggable="true"] input, [draggable="true"] textarea, [draggable="true"] select')) {
+      const linha = campo.closest('[draggable="true"]');
+
+      campo.addEventListener('pointerenter', () => linha.setAttribute('draggable', 'false'));
+      campo.addEventListener('pointerleave', () => linha.setAttribute('draggable', 'true'));
+    }
+
     html.find('.item-create').click(this._onItemCreate.bind(this));
     commonHTML(html, this.actor, this.constructor.COMMON_HTML);
     activateAccentControls(html, this.actor);
@@ -187,24 +197,36 @@ export class MM3ActorSheet extends ActorSheet {
   }
 
   async _onDropItemCreate(itemData) {
-    itemData = itemData instanceof Array ? itemData : [itemData];
-
-    if(this.constructor.REJECTED_ITEM_TYPES.includes(itemData[0].type)) return;
+    const lote = (itemData instanceof Array ? itemData : [itemData]).filter(Boolean);
+    const rejeitados = this.constructor.REJECTED_ITEM_TYPES;
+    // Uma pasta solta na ficha traz tipos misturados: cada item segue o caminho do seu tipo.
+    const quirks = lote.filter(i => i.type === 'quirk');
+    const comuns = lote.filter(i => i.type !== 'quirk' && !rejeitados.includes(i.type));
+    const criados = [];
 
     // Individualidade: cria o item e aplica o estágio 1 (com os poderes, ataques e vantagens dele).
-    if(itemData[0].type === 'quirk') return soltarQuirk(this.actor, itemData[0]);
+    // Só personagens têm Individualidade; soltarQuirk avisa nos outros casos.
+    for(const dados of quirks) {
+      const quirk = await soltarQuirk(this.actor, dados, {perguntar:quirks.length === 1});
 
-    const toCreate = await this.actor.createEmbeddedDocuments("Item", itemData);
-
-    if(toCreate[0].type === 'pouvoir') {
-      this.actor.update({[`system.pwr.${toCreate[0]._id}`]:{
-        cout:{
-          rang:0
-        }
-      }});
+      if(quirk) criados.push(quirk);
     }
 
-    return toCreate;
+    if(comuns.length > 0) {
+      const novos = await this.actor.createEmbeddedDocuments("Item", comuns);
+      const update = {};
+
+      // Todo poder novo ganha a sua graduação dinâmica (só os efeitos dinâmicos a usam).
+      for(const item of novos) {
+        if(item.type === 'pouvoir') update[`system.pwr.${item.id}`] = {cout:{rang:0}};
+      }
+
+      if(!foundry.utils.isEmpty(update)) await this.actor.update(update);
+
+      criados.push(...novos);
+    }
+
+    return criados;
   }
 
   /* -------------------------------------------- */
@@ -234,27 +256,16 @@ export class MM3ActorSheet extends ActorSheet {
       const sort = li.dataset.sort ?? row?.dataset.sort;
       const type = li.dataset.type ?? row?.dataset.type;
 
+      // Só a identificação viaja: o conteúdo é lido da ficha na hora de soltar.
       switch(type) {
         case 'attaque':
         case 'complications':
-          dragData = {
-            type:type,
-            data:this.actor.system[type]?.[sort],
-            sort:sort,
-          };
+          dragData = {type:type, sort:sort, actorUuid:this.actor.uuid};
           break;
 
-        case 'competence': {
-          const comp = li.dataset.comp ?? row?.dataset.comp;
-
-          dragData = {
-            type:type,
-            comp:comp,
-            data:this.actor.system.competence?.[comp]?.list?.[sort],
-            sort:sort,
-          };
+        case 'competence':
+          dragData = {type:type, sort:sort, actorUuid:this.actor.uuid, comp:li.dataset.comp ?? row?.dataset.comp};
           break;
-        }
       }
     }
 
@@ -271,7 +282,8 @@ export class MM3ActorSheet extends ActorSheet {
 
       dragData = {
         actorId: this.actor.id,
-        sceneId: this.actor.isToken ? canvas.scene?.id : null,
+        // A cena do próprio token: a ficha pode continuar aberta depois de a cena na tela mudar.
+        sceneId: this.actor.isToken ? (this.actor.token.parent?.id ?? null) : null,
         tokenId: this.actor.isToken ? this.actor.token.id : null,
         label: li.dataset.name || "",
         type: li.dataset.type,
@@ -323,27 +335,32 @@ export class MM3ActorSheet extends ActorSheet {
     const row = event.target.closest('[data-sort]');
     if(!row || row.dataset.type !== data.type) return;
 
-    const sort = row.dataset.sort;
-    if(`${sort}` === `${data.sort}` || data.data === undefined) return;
-
+    // Só dentro da mesma ficha: a linha de outra ficha aberta não entra aqui.
     const actor = this.actor;
-    const update = {};
+    if(data.actorUuid !== actor.uuid) return;
+
+    const sort = row.dataset.sort;
+    if(`${sort}` === `${data.sort}`) return;
+
+    let caminho = `system.${data.type}`;
 
     if(data.type === 'competence') {
       if(row.dataset.comp !== data.comp) return;
 
-      const target = actor.system.competence?.[data.comp]?.list?.[sort];
-      if(target === undefined) return;
-
-      update[`system.competence.${data.comp}.list.${sort}`] = data.data;
-      update[`system.competence.${data.comp}.list.${data.sort}`] = target;
-    } else {
-      const target = actor.system[data.type]?.[sort];
-      if(target === undefined) return;
-
-      update[`system.${data.type}.${sort}`] = data.data;
-      update[`system.${data.type}.${data.sort}`] = target;
+      caminho = `system.competence.${data.comp}.list`;
     }
+
+    // Os dois valores vêm do que está gravado e são trocados por inteiro. Mesclar deixava em cada posição
+    // os campos que só a outra entrada tinha (a marca de quirk de um ataque passava para o outro).
+    const lista = foundry.utils.getProperty(actor._source, caminho) ?? {};
+    const origem = lista[data.sort];
+    const destino = lista[sort];
+
+    if(origem === undefined || destino === undefined) return;
+
+    const update = {};
+    trocarCampo(update, `${caminho}.${sort}`, foundry.utils.deepClone(origem));
+    trocarCampo(update, `${caminho}.${data.sort}`, foundry.utils.deepClone(destino));
 
     return actor.update(update);
   }

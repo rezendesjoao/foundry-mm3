@@ -20,6 +20,17 @@
                     <i class="fa-solid fa-user"></i>{{localize "MM3.TYPEIDENTITE.Publique"}}
                 </span>
                 {{/if}}
+                {{#if systemData.capanga}}
+                <span class="hx-pill minion on" {{#if hx.editable}}data-hx-toggle="system.capanga"{{/if}} data-tooltip="{{localize "MM3.HX.MinionHint"}}">
+                    <i class="fa-solid fa-users"></i>{{localize "MM3.HX.Minion"}}
+                </span>
+                {{else}}
+                {{#if hx.editable}}
+                <span class="hx-pill minion hx-edit" data-hx-toggle="system.capanga" data-tooltip="{{localize "MM3.HX.MinionHint"}}">
+                    <i class="fa-regular fa-square"></i>{{localize "MM3.HX.Minion"}}
+                </span>
+                {{/if}}
+                {{/if}}
                 {{#each quirks as | q |}}
                 <span class="hx-pill quirk" data-quirk-id="{{q._id}}" data-quirk-action="open" data-tooltip="{{localize "MM3.QUIRK.Stage"}} {{q.stage}} · {{q.stageName}}{{#if q.arc}} · {{q.arc}}{{/if}}">
                     <i class="fa-solid fa-burst"></i>{{q.name}} <b>E{{q.stage}}</b>{{#if q.formActive}} <i class="fa-solid fa-moon"></i>{{/if}}

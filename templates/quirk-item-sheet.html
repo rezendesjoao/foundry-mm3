@@ -24,6 +24,7 @@
         <div class="hx-badges">
             {{#if (and hxq.embedded hxq.gm)}}
             <a class="hx-add" data-reapply data-tooltip="{{localize "MM3.QUIRK.ReapplyHint"}}"><i class="fa-solid fa-rotate"></i>{{localize "MM3.QUIRK.Reapply"}}</a>
+            <a class="hx-add" data-update-source data-tooltip="{{localize "MM3.QUIRK.UpdateHint"}}"><i class="fa-solid fa-cloud-arrow-down"></i>{{localize "MM3.QUIRK.Update"}}</a>
             {{/if}}
         </div>
     </header>
@@ -79,6 +80,21 @@
                                 {{/each}}
                             </ul>
                             {{/if}}
+
+                            <h4 data-tooltip="{{localize "MM3.QUIRK.CountersHint"}}"><i class="fa-solid fa-list-ol"></i>{{localize "MM3.QUIRK.Counters"}}</h4>
+                            <ul class="hx-stage-counters">
+                                {{#each st.counters as | c |}}
+                                <li>
+                                    <label class="wide"><span>{{localize "MM3.QUIRK.CounterLabel"}}</span><input type="text" value="{{c.label}}" data-stage="{{st.i}}" data-stage-field="counters.{{c.j}}.label" /></label>
+                                    <label class="np"><span>{{localize "MM3.QUIRK.CounterMax"}}</span><input type="number" min="0" value="{{c.max}}" data-stage="{{st.i}}" data-stage-field="counters.{{c.j}}.max" /></label>
+                                    <label class="np"><span>{{localize "MM3.QUIRK.CounterStart"}}</span><input type="number" min="0" value="{{c.start}}" data-stage="{{st.i}}" data-stage-field="counters.{{c.j}}.start" /></label>
+                                    <i class="fa-solid fa-trash delete-entry" data-remove data-stage="{{st.i}}" data-part="counters" data-index="{{c.j}}"></i>
+                                    <label class="full"><span>{{localize "MM3.QUIRK.CounterHint"}}</span><input type="text" value="{{c.hint}}" data-stage="{{st.i}}" data-stage-field="counters.{{c.j}}.hint" /></label>
+                                    <label class="full"><span>{{localize "MM3.QUIRK.CounterFull"}}</span><input type="text" value="{{c.full}}" data-stage="{{st.i}}" data-stage-field="counters.{{c.j}}.full" /></label>
+                                </li>
+                                {{/each}}
+                            </ul>
+                            <a class="hx-add" data-add-counter data-stage="{{st.i}}"><i class="fa-solid fa-plus"></i>{{localize "MM3.QUIRK.CounterAdd"}}</a>
                         </div>
 
                         <div class="hx-stage-part form">

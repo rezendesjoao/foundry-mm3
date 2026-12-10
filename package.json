@@ -8,7 +8,8 @@
     "build:css": "sass --no-source-map styles/scss/mm.scss styles/mm.css",
     "watch:css": "sass --watch --no-source-map styles/scss/mm.scss styles/mm.css",
     "build:packs": "node tools/build-packs.mjs",
-    "check:packs": "node tools/build-packs.mjs --check"
+    "check:packs": "node tools/build-packs.mjs --check",
+    "check": "node tools/checar-saude.mjs"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^3.0.0",

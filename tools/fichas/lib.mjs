@@ -86,6 +86,12 @@ const MOD_KEYS = {
   iniciativa: "system.initiative",
 };
 
+/** Modificadores que somam direto num campo (sem ".bonuses" nem bônus por graduação). */
+const MOD_DIRETOS = {
+  // Graduação de Impenetrável da Resistência: efeito até a metade não passa (Livro Base, p. 136).
+  impenetravel: "system.defense.robustesse.impenetravel",
+};
+
 function lookup(table, key, what) {
   if (!(key in table)) throw new Error(`${what} desconhecido(a): "${key}". Opções: ${Object.keys(table).join(", ")}`);
   return table[key];
@@ -114,14 +120,18 @@ function indexar(list) {
  * `mods` usa as chaves de MOD_KEYS; o valor é um bônus simples ou `{porGrad: n}` (bônus por graduação do item).
  */
 function efeito(actorId, itemId, variante, nome, mods, { disabled = false } = {}) {
+  // Formato do Foundry 14: as mudanças ficam em system.changes, com o tipo por nome ("add" soma).
   const changes = Object.entries(mods).map(([chave, valor]) => {
+    if (chave in MOD_DIRETOS) return { key: MOD_DIRETOS[chave], type: "add", value: String(valor), phase: "initial", priority: null };
+
     const base = lookup(MOD_KEYS, chave, "Modificador");
     const porGrad = typeof valor === "object";
 
     return {
       key: porGrad ? `${base}.ranks.${itemId}` : `${base}.bonuses`,
-      mode: 2,
+      type: "add",
       value: String(porGrad ? valor.porGrad : valor),
+      phase: "initial",
       priority: null,
     };
   });
@@ -133,7 +143,7 @@ function efeito(actorId, itemId, variante, nome, mods, { disabled = false } = {}
     _key: `!actors.items.effects!${actorId}.${itemId}.${effectId}`,
     name: nome,
     img: null,
-    changes,
+    system: { changes },
     disabled,
     transfer: true,
     flags: { [SYSTEM_ID]: { variante } },
@@ -146,7 +156,11 @@ function efeito(actorId, itemId, variante, nome, mods, { disabled = false } = {}
  *  descricao, detalhes, extras[[nome, valor, "grad"|"fixo", descrição]], falhas[...],
  *  modo ("padrao" | "alternativo" | "dinamico"), de (nome do poder principal),
  *  variantes[{nome, mods}] (a primeira fica ativa), mods (um único conjunto, sempre ativo),
- *  ativo (false para um poder que começa desligado, como uma forma que se veste).
+ *  ativo (false para um poder que começa desligado, como uma forma que se veste),
+ *  grupo (poderes da mesma ficha com o mesmo grupo ligam e desligam juntos, com um clique só).
+ *
+ * Em `mods`, além de habilidades, defesas, perícias e iniciativa, vale `impenetravel` (graduação de
+ * Impenetrável da Resistência: o sistema barra sozinho o efeito fraco demais).
  */
 export function poder(def) {
   return { kind: "pouvoir", ...def };
@@ -190,6 +204,7 @@ export function montarPoder(actorId, def, sort, nomesParaIds) {
       cout: { rang: def.grad ?? 1, parrang: def.porGrad ?? 1, divers: def.fixo ?? 0 },
     },
     effects,
+    ...(def.grupo ? { flags: { [SYSTEM_ID]: { grupo: def.grupo } } } : {}),
   };
 }
 
@@ -269,6 +284,15 @@ const GRAUS_DANO = () => [
  *  ou true quando vem do vínculo), salvamento {dano, aflicao, outro}, contra ("aparar" | "esquiva" ...),
  *  area (true ou modificador da Esquiva), semAtaque, semCritico, modAtaque, modEfeito, texto,
  *  condicoes [[1º grau], [2º], [3º], [4º]] para aflições.
+ *
+ * O que o sistema automatiza a partir do ataque:
+ *  penetrante (graduação de Penetrante: atravessa Resistência Impenetrável até aí),
+ *  escala {fonte: "lesoes" | "contador", chave, por, max}: o efeito cresce `por` a cada lesão de quem ataca
+ *    ou a cada ponto do contador `chave` da Individualidade, até `max` (0 = sem teto; `por` negativo tira),
+ *  custo ["condição"]: o que quem ataca sofre ao usar, até o início do próximo turno (falha Distração),
+ *  recupera ("fortitude" | "vontade" | "nenhum"): o teste do fim de cada turno para se livrar da aflição;
+ *    o padrão é o próprio salvamento (ou Fortitude, quando a aflição é resistida por Esquiva); "nenhum"
+ *    é para agarrões e amarras, de que se escapa de outro jeito.
  */
 export function montarAtaque(actorId, def, ctx) {
   const atkId = id(actorId, "attaque", def.nome);
@@ -293,6 +317,16 @@ export function montarAtaque(actorId, def, ctx) {
   const salv = def.salvamento ?? {};
   const graus = (def.condicoes ?? []).map(status => ({ value: 0, status }));
   while (graus.length < 4) graus.push({ value: 0, status: graus.at(-1)?.status ?? [] });
+
+  const extras = {};
+  if (def.penetrante) extras.penetrante = def.penetrante;
+  if (def.escala) {
+    if (!["lesoes", "contador"].includes(def.escala.fonte)) throw new Error(`Ataque "${def.nome}": escala.fonte deve ser "lesoes" ou "contador".`);
+    if (def.escala.fonte === "contador" && !def.escala.chave) throw new Error(`Ataque "${def.nome}": escala por contador precisa da chave do contador.`);
+    extras.escala = { fonte: def.escala.fonte, chave: def.escala.chave ?? "", por: def.escala.por ?? 1, max: def.escala.max ?? 0 };
+  }
+  if (def.custo) extras.custo = { status: [].concat(def.custo) };
+  const recup = def.recupera === undefined ? null : (def.recupera === "nenhum" ? "none" : lookup(DEFESAS, def.recupera, "Defesa"));
 
   return {
     _id: atkId,
@@ -320,6 +354,7 @@ export function montarAtaque(actorId, def, ctx) {
         type: lookup(DEFESAS, salv.aflicao ?? "vontade", "Defesa"),
         defense: 10,
         effet: typeof def.aflicao === "number" ? def.aflicao : 0,
+        ...(recup ? { recup } : {}),
       },
       other: {
         type: lookup(DEFESAS, salv.outro ?? "resistencia", "Defesa"),
@@ -333,6 +368,7 @@ export function montarAtaque(actorId, def, ctx) {
     area: { has: def.area !== undefined && def.area !== false, esquive: typeof def.area === "number" ? def.area : 0 },
     repeat: { affliction: isAffliction ? graus : SEM_GRAUS(), dmg: GRAUS_DANO() },
     mod: { atk: def.modAtaque ?? 0, eff: def.modEfeito ?? 0 },
+    ...extras,
   };
 }
 
@@ -447,6 +483,8 @@ export function personagem(def, catalogo) {
       depth: 1,
       texture: { src: def.token ?? def.img },
       bar1: { attribute: "blessure" },
+      // Visão ligada: em cena com "visão por token", quem recebe a ficha sem isso vê o mapa todo preto.
+      sight: { enabled: true },
     },
     items,
     effects: [],

@@ -1,61 +1,26 @@
+/** Ícone padrão dos atores que não são personagens. */
+const ICONES = {
+  qg: "systems/mutants-and-masterminds-3e/assets/icons/qg.svg",
+  vehicule: "systems/mutants-and-masterminds-3e/assets/icons/vehicule.svg",
+};
+
 /**
- * Extend the base Actor document to support attributes and groups with a custom template creation dialog.
+ * Ator do sistema.
  * @extends {Actor}
  */
 export class MM3Actor extends Actor {
-
-  /**
-     * Create a new entity using provided input data
-     * @override
-     */
+  /** Veículo ou QG novo sem imagem ganha o ícone do tipo. */
   static async create(data, options = {}) {
-    // Replace default image
-    if (data.img === undefined) {
+    if (data && !Array.isArray(data) && data.img === undefined && ICONES[data.type]) data.img = ICONES[data.type];
 
-      switch(data.type) {
-          case "equipement":
-              data.img = "systems/mutants-and-masterminds-3e/assets/icons/equipement.svg";
-              break;
-
-          case "modificateur":
-              data.img = "systems/mutants-and-masterminds-3e/assets/icons/modificateur.svg";
-              break;
-
-          case "pouvoir":
-              data.img = "systems/mutants-and-masterminds-3e/assets/icons/pouvoir.svg";
-              break;
-
-          case "qg":
-              data.img = "systems/mutants-and-masterminds-3e/assets/icons/qg.svg";
-              break;
-
-          case "talent":
-              data.img = "systems/mutants-and-masterminds-3e/assets/icons/talent.svg";
-              break;
-
-          case "vehicule":
-              data.img = "systems/mutants-and-masterminds-3e/assets/icons/vehicule.svg";
-              break;
-      }
-    }
-    return await super.create(data, options);
+    return super.create(data, options);
   }
 
-  /** @override */
-  prepareData() {
-    // Prepare data for the actor. Calling the super version of this executes
-    // the following, in order: data reset (to clear active effects),
-    // prepareBaseData(), prepareEmbeddedDocuments() (including active effects),
-    // prepareDerivedData().
-    super.prepareData();
-  }
-
+  /** Fonte escolhida em Acessibilidade: os dois campos sempre existem para a ficha. */
   prepareDerivedData() {
-    const actorData = this;
-
-    actorData.system.accessibility = {
-      font:actorData.system?.accessibility?.font ?? "",
-      fontOther:actorData.system?.accessibility?.fontOther ?? "",
+    this.system.accessibility = {
+      font: this.system?.accessibility?.font ?? "",
+      fontOther: this.system?.accessibility?.fontOther ?? "",
     };
   }
 }

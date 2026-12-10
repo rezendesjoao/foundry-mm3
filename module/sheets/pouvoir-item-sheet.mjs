@@ -6,6 +6,7 @@ import {
 } from "../helpers/common.mjs";
 
 import { sheetClasses } from "../helpers/ui.mjs";
+import { apagarCampo } from "../helpers/dados.mjs";
 import { powerGuide } from "../helpers/hero.mjs";
 import { MM3ItemSheet } from "./base-item-sheet.mjs";
 
@@ -26,7 +27,7 @@ export class PouvoirItemSheet extends MM3ItemSheet {
       width: 860,
       height: 800,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "pouvoirs"}],
-      dragDrop: [{dragSelector: [".draggable"], dropSelector: null}],
+      dragDrop: [{dragSelector: ".draggable", dropSelector: null}],
     });
   }
 
@@ -107,7 +108,7 @@ export class PouvoirItemSheet extends MM3ItemSheet {
         case 'descripteurs':
         case 'extras':
         case 'defauts':
-          this.item.update({[`system.${type}.-=${id}`]:null});
+          await this.item.update(apagarCampo({}, `system.${type}.${id}`));
           break;
       }
     });

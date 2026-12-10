@@ -119,6 +119,9 @@ export class MM3Hotbar extends Hotbar {
   /** Macro nova aberta por um clique num espaço vazio, à espera de ser criada. */
   #pendente = null;
 
+  /** Fila das gravações na barra. */
+  #fila = Promise.resolve();
+
   /** O ator da barra (ou null), para os ganchos saberem quando redesenhar. */
   get heroi() {
     return this.#dono.actor;
@@ -206,7 +209,15 @@ export class MM3Hotbar extends Hotbar {
    * @param {number|string} [options.fromSlot]  Espaço de onde a macro veio (troca as duas).
    * @param {Actor} [options.actor]       Gravar na barra deste ator em vez da mostrada.
    */
-  async atribuir(macro, slot, { fromSlot, actor } = {}) {
+  async atribuir(macro, slot, opcoes = {}) {
+    // Uma gravação por vez: duas seguidas (soltar e criar, por exemplo) liam a mesma barra e a última vencia.
+    const vez = this.#fila.then(() => this.#atribuirAgora(macro, slot, opcoes));
+
+    this.#fila = vez.catch(() => {});
+    return vez;
+  }
+
+  async #atribuirAgora(macro, slot, { fromSlot, actor } = {}) {
     actor ??= this.#dono.actor;
     if (!actor) {
       if (this.#dono.tipo === "usuario") return game.user.assignHotbarMacro(macro, slot, { fromSlot });
@@ -214,7 +225,8 @@ export class MM3Hotbar extends Hotbar {
     }
     const ids = barraDoAtor(actor);
     if (Number.isNumeric(slot)) slot = Number(slot);
-    else slot = ids.findIndex(id => !id) + 1;
+    // Sem espaço pedido, o primeiro livre: o de uma macro que já foi apagada também conta.
+    else slot = ids.findIndex(id => !id || !game.macros.has(id)) + 1;
     if (!slot) return ui.notifications.warn("MM3.HOTBAR.Full", { localize: true });
 
     const atual = ids[slot - 1];
@@ -222,24 +234,9 @@ export class MM3Hotbar extends Hotbar {
     if (Number.isNumeric(fromSlot) && (Number(fromSlot) !== slot) && ids[Number(fromSlot) - 1]) {
       ids[Number(fromSlot) - 1] = atual ?? null;
     }
-    if (macro) await this.#compartilhar(macro, actor);
+    if (macro) await compartilharMacro(macro, actor);
     await actor.setFlag(SYSTEM, FLAG, ids);
     if (actor === this.#dono.actor) this.render();
-  }
-
-  /**
-   * Macro que o mestre põe na barra de um personagem de jogador: os donos do personagem
-   * passam a ver (e editar) a macro, senão o espaço fica vazio para eles.
-   */
-  async #compartilhar(macro, actor) {
-    if (!game.user.isGM || !macro.isOwner) return;
-    const OWNER = CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER;
-    const ownership = {};
-    for (const user of game.users) {
-      if (user.isGM || !actor.testUserPermission(user, "OWNER")) continue;
-      if (!macro.testUserPermission(user, "OWNER")) ownership[user.id] = OWNER;
-    }
-    if (!foundry.utils.isEmpty(ownership)) await macro.update({ ownership });
   }
 
   /** Macro criada depois de um clique num espaço vazio: vai para aquele espaço. */
@@ -248,6 +245,14 @@ export class MM3Hotbar extends Hotbar {
     if (!pendente || (userId !== game.user.id) || (Date.now() > pendente.ate)) return;
     this.#pendente = null;
     this.atribuir(macro, pendente.slot, { actor: pendente.actor });
+  }
+
+  /**
+   * Esquece o espaço que esperava uma macro nova: a janela da macro foi fechada sem criar nada, ou a
+   * macro que vem a seguir tem destino próprio (uma rolagem solta na barra).
+   */
+  esquecerPendente() {
+    this.#pendente = null;
   }
 
   /* -------------------------------------------- */
@@ -392,7 +397,12 @@ export class MM3Hotbar extends Hotbar {
     const cls = CONFIG.Macro.documentClass;
     const nova = new cls({ name: cls.defaultName({ type: "chat" }), type: "chat", scope: "global" });
     if (dono.tipo === "usuario") return nova.sheet.render({ force: true, hotbarSlot: slot });
-    this.#pendente = { slot, actor: dono.actor, ate: Date.now() + (15 * 60 * 1000) };
+    const pendente = this.#pendente = { slot, actor: dono.actor, ate: Date.now() + (15 * 60 * 1000) };
+    // Fechada a janela (criando a macro ou desistindo), o espaço deixa de esperar: a macro criada chega
+    // antes do fechamento, e uma desistência não captura a próxima macro que a pessoa criar.
+    Hooks.once("closeMacroConfig", () => setTimeout(() => {
+      if (this.#pendente === pendente) this.#pendente = null;
+    }, 1500));
     return nova.sheet.render({ force: true });
   }
 
@@ -427,6 +437,35 @@ export class MM3Hotbar extends Hotbar {
   }
 }
 
+/**
+ * Macro posta pelo mestre na barra de um personagem de jogador: os donos do personagem passam a ver
+ * (e editar) a macro, senão o espaço fica vazio para eles.
+ */
+async function compartilharMacro(macro, actor) {
+  if (!game.user.isGM || !macro?.isOwner) return;
+  const OWNER = CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER;
+  const ownership = {};
+  for (const user of game.users) {
+    if (user.isGM || !actor.testUserPermission(user, "OWNER")) continue;
+    if (!macro.testUserPermission(user, "OWNER")) ownership[user.id] = OWNER;
+  }
+  if (!foundry.utils.isEmpty(ownership)) await macro.update({ ownership });
+}
+
+/** O comando exato que o sistema gera para uma rolagem da ficha: só identificadores entre aspas. */
+const ROLAGEM_GERADA = /^game\.mm3\.RollMacro(?:Pwr)?\((?:"[\w-]*", ){4,7}event\);$/;
+
+/**
+ * No Foundry 14, macro de script criada por um jogador só roda para quem a criou até um mestre aprovar.
+ * A rolagem arrastada da ficha tem um comando fixo, gerado pelo sistema: o mestre ativo aprova na hora,
+ * para poder usá-la na barra do personagem sem abrir a janela de aprovação a cada macro.
+ */
+async function aprovarRolagem(macro) {
+  if (!game.users.activeGM?.isSelf || macro.type !== "script" || macro.isApproved) return;
+  if (!ROLAGEM_GERADA.test(macro.command ?? "")) return;
+  await macro.update({ approver: game.user.id });
+}
+
 /** Liga a barra nova e os ganchos que mantêm o dono, a cor e as macros em dia. Chamar no init. */
 export function registrarHotbar() {
   CONFIG.ui.hotbar = MM3Hotbar;
@@ -435,17 +474,29 @@ export function registrarHotbar() {
 
   Hooks.on("controlToken", atualizar);
   Hooks.on("canvasReady", atualizar);
-  Hooks.on("createMacro", (macro, options, userId) => ui.hotbar?.aoCriarMacro?.(macro, userId));
+  Hooks.on("createMacro", (macro, options, userId) => {
+    ui.hotbar?.aoCriarMacro?.(macro, userId);
+    aprovarRolagem(macro);
+  });
 
   Hooks.on("updateUser", (user, changes) => {
     if (user.isSelf && ("character" in changes)) atualizar();
+  });
+
+  // Mudou quem é dono do personagem: as macros da barra dele passam a valer para os donos novos.
+  Hooks.on("updateActor", async (actor, changes) => {
+    if (!("ownership" in changes) || !game.users.activeGM?.isSelf) return;
+    for (const id of barraDoAtor(actor)) {
+      const macro = id ? game.macros.get(id) : null;
+      if (macro) await compartilharMacro(macro, actor);
+    }
   });
 
   // Barra, retrato, nome ou cor do personagem mudaram (também por outro usuário).
   Hooks.on("updateActor", (actor, changes) => {
     if (!ui.hotbar?.heroi || (actor !== ui.hotbar.heroi)) return;
     const flags = changes.flags?.[SYSTEM] ?? {};
-    const mudou = k => (k in flags) || (`-=${k}` in flags);
+    const mudou = k => (k in flags);
     if (("img" in changes) || ("name" in changes) || mudou(FLAG)) ui.hotbar.render();
     else if (mudou("accent")) ui.hotbar.aplicarCor();
   });

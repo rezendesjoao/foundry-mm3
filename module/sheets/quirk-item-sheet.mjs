@@ -1,5 +1,5 @@
 import { sheetClasses } from "../helpers/ui.mjs";
-import { definirEstagio } from "../helpers/quirk.mjs";
+import { definirEstagio, atualizarDaOrigem } from "../helpers/quirk.mjs";
 import { MM3ItemSheet } from "./base-item-sheet.mjs";
 
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
@@ -60,6 +60,7 @@ export class QuirkItemSheet extends MM3ItemSheet {
         description: st.description,
         applied: Boolean(this.item.parent) && system.stage === i + 1,
         ...lista(st),
+        counters: (st.counters ?? []).map((c, j) => ({ j, ...c })),
         form: { name: st.form?.name, npBonus: st.form?.npBonus, ppBonus: st.form?.ppBonus, description: st.form?.description, ...lista(st.form) },
       })),
     };
@@ -89,7 +90,20 @@ export class QuirkItemSheet extends MM3ItemSheet {
         const i = Number(input.dataset.stage);
         const campo = input.dataset.stageField;
         const valor = input.type === "number" ? Number(input.value) || 0 : input.value;
-        this._mudarEstagios(estagios => foundry.utils.setProperty(estagios[i], campo, valor));
+        this._mudarEstagios(estagios => {
+          foundry.utils.setProperty(estagios[i], campo, valor);
+
+          // Contador recém-criado: a chave (o que identifica o contador de um estágio para o outro e o que os
+          // ataques usam) sai do nome, enquanto ainda for a provisória.
+          const achado = /^counters\.(\d+)\.label$/.exec(campo);
+          const contador = achado ? estagios[i].counters?.[Number(achado[1])] : null;
+
+          if (contador && /^contador\d+$/.test(contador.key ?? "")) {
+            const chave = String(valor).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+            if (chave && !estagios[i].counters.some(c => c !== contador && c.key === chave)) contador.key = chave;
+          }
+        });
       });
     });
 
@@ -103,11 +117,33 @@ export class QuirkItemSheet extends MM3ItemSheet {
       });
     });
 
+    root.querySelectorAll("[data-add-counter]").forEach(botao => {
+      botao.addEventListener("click", ev => {
+        ev.preventDefault();
+        const i = Number(botao.dataset.stage);
+
+        this._mudarEstagios(estagios => {
+          const lista = estagios[i].counters ??= [];
+          let n = lista.length + 1;
+
+          while (lista.some(c => c.key === `contador${n}`)) n++;
+          lista.push({ key: `contador${n}`, label: "", max: 0, start: 0, hint: "", full: "" });
+        });
+      });
+    });
+
     root.querySelector("[data-reapply]")?.addEventListener("click", ev => {
       ev.preventDefault();
       const actor = this.item.parent;
       if (!actor || !game.user.isGM) return;
       definirEstagio(actor, this.item, this.item.system.stage, { ajustarNP: false });
+    });
+
+    root.querySelector("[data-update-source]")?.addEventListener("click", ev => {
+      ev.preventDefault();
+      const actor = this.item.parent;
+      if (!actor || !game.user.isGM) return;
+      atualizarDaOrigem(actor, this.item);
     });
   }
 

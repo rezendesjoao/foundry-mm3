@@ -18,10 +18,10 @@
     },
     "Item":{
       "pouvoir":"Power",
-      "modificateur": "Modifier",
-      "talent": "Advantage",
-      "equipement": "Equipment",
-      "quirk": "Quirk"
+      "modificateur":"Modifier",
+      "talent":"Advantage",
+      "equipement":"Equipment",
+      "quirk":"Quirk"
     }
   },
   "MM3":{
@@ -148,13 +148,23 @@
       "Parade":"Parry",
       "Vigueur":"Fortitude",
       "Robustesse":"Toughness",
-      "Volonte":"Will"
+      "Volonte":"Will",
+      "Impenetravel":"Impervious",
+      "ImpenetravelHint":"Impervious {n}: effects of rank {r} or lower do nothing (unless the attack is Penetrating)."
     },
     "ATTAQUE":{
       "Label":"Attack",
       "Initiative":"Initiative",
       "ModAttaque":"Attack modifier",
-      "ModEffet":"Effect modifier"
+      "ModEffet":"Effect modifier",
+      "Penetrante":"Penetrating (rank)",
+      "Escala":"The effect grows with",
+      "EscalaNada":"nothing",
+      "EscalaLesoes":"the attacker's injuries (+1 each)",
+      "EscalaContador":"the {nome} counter (+1 per point)",
+      "EscalaMax":"Bonus cap (0 = none)",
+      "Custo":"The user becomes",
+      "CustoNada":"no condition (nothing changes)"
     },
     "STRATEGIE":{
       "Attaqueprecision":"Accurate Attack",
@@ -235,7 +245,10 @@
       "Alternatif-short":"AE",
       "Dynamique-short":"Dynamic",
       "LieA":"Linked to",
-      "Lies":"Linked effects"
+      "Lies":"Linked effects",
+      "Grupo":"Turns on together with",
+      "GrupoVazio":"no group",
+      "GrupoHint":"Powers on the same sheet with the same group name turn on and off together, with a single click."
     },
     "FILTRE":{
       "Tous":"All",
@@ -272,11 +285,11 @@
       "SpeedAutocalcHint":"It can be disabled to allow custom values to be entered.",
       "CaractéristiquesAbsentes":"Absent Abilities",
       "ForceFont":"Force fonts throughout the system",
-      "Pause": "Change the pause icon",
-      "PauseHint": "Pause icons are sorted from most animated to least animated",
-      "Pause1": "Pause icon 1",
-      "Pause2": "Pause icon 2",
-      "Pause3": "Pause icon 3",
+      "Pause":"Change the pause icon",
+      "PauseHint":"Pause icons are sorted from most animated to least animated",
+      "Pause1":"Pause icon 1",
+      "Pause2":"Pause icon 2",
+      "Pause3":"Pause icon 3",
       "Menu":"Change menu color",
       "MenuHint":"This color will affect the right-hand menu and the players' menu.",
       "Defaut":"Default",
@@ -291,11 +304,11 @@
       "StackedDmg":"Using Valiant's stacked damage rule",
       "StackedDmgHint":"Allows you to apply the optional stacked damage rule presented in Valiant, as well as lethal / non-lethal damage.",
       "DiagonalMovement":{
-        "Name": "Diagonal Movement",
-        "Hint": "Configures which diagonal movement rule will be used in the system.",
-        "Manhattan": "Manhattan (3m)",
-        "Equidistant": "Equidistant (1.5m)",
-        "Pathfinder": "Pathfinder/3.5 (1.5m/3m/1.5m)"
+        "Name":"Diagonal Movement",
+        "Hint":"Configures which diagonal movement rule will be used in the system.",
+        "Manhattan":"Manhattan (3m)",
+        "Equidistant":"Equidistant (1.5m)",
+        "Pathfinder":"Pathfinder/3.5 (1.5m/3m/1.5m)"
       },
       "Theme":"Sheet theme",
       "ThemeHint":"Automatic follows Foundry's application color scheme.",
@@ -351,15 +364,19 @@
         "Undegre":"One degree of failure",
         "Deuxdegre":"Two degrees of failure",
         "Troisdegre":"Three degrees of failure"
-      }
+      },
+      "SemAtaque":"This attack is no longer on the sheet.",
+      "SemPoder":"This power is no longer on the sheet.",
+      "SemAtor":"This macro's character no longer exists.",
+      "SemTraco":"What this macro rolls is no longer on the sheet."
     },
     "IMPORTATIONS":{
       "Herolab":"Import From Hero Lab",
       "Warningherolab":"Warning, if there is other data on the sheet, it will be kept or replaced as appropriate. The character will thus be a mix of existing and new data, without the possibility of predicting what will be replaced or retained.",
-      "Portfolio": "Import a Portfolio",
-      "ChoosePortfolio": "Choose the Herolab's Portfolio",
-      "Import": "Import",
-      "PortfolioError": "Portfolio import error, check file",
+      "Portfolio":"Import a Portfolio",
+      "ChoosePortfolio":"Choose the Herolab's Portfolio",
+      "Import":"Import",
+      "PortfolioError":"Portfolio import error, check file",
       "JabsDescription":"Enter plain text from one of Jab's builds found at </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>Jab's builds</a>",
       "JabsBtn":"Import Character from Jab's Builds",
       "JabsValider":"Import Text From Jab's Build",
@@ -546,7 +563,29 @@
       "FormHint":"Swaps the stage's content for the form's and adds its PL and PP while active.",
       "Empty":"No Quirk. Drag one from the Quirks compendium onto this sheet.",
       "GmOnly":"Only the GM can evolve the Quirk.",
-      "FromQuirk":"Comes from the Quirk {quirk}: changes when the stage changes."
+      "FromQuirk":"Comes from the Quirk {quirk}: changes when the stage changes.",
+      "CounterLess":"One less (Shift: five less)",
+      "CounterMore":"One more (Shift: five more)",
+      "CounterReset":"Back to the starting value",
+      "CounterMissing":"No Individuality of this character has the counter \"{key}\".",
+      "Failed":"Could not apply {quirk}. What was on the sheet has been put back.",
+      "Counters":"Counters",
+      "CountersHint":"Marks, charges or uses the character tracks during play. They show on the Individuality card, and an attack can scale with them.",
+      "CounterAdd":"New counter",
+      "CounterLabel":"Name",
+      "CounterMax":"Maximum",
+      "CounterStart":"Start",
+      "CounterHint":"How it works (hint)",
+      "CounterFull":"Warning when it hits the maximum",
+      "Update":"Update",
+      "UpdateHint":"Brings in the latest stages of this Quirk (from the world item or compendium entry with the same name) and reapplies the current stage. Stage, counters and hotbar macros are kept.",
+      "UpdateTitle":"Update Quirk",
+      "UpdateAsk":"Update <strong>{quirk}</strong> on <strong>{actor}</strong> with the stages from its source (<strong>{source}</strong>)?",
+      "UpdateKeeps":"The current stage and the counters are kept. Edits made only on this sheet are lost, and the form, if active, is withdrawn.",
+      "UpdateWorld":"world item",
+      "UpdatePack":"compendium {pack}",
+      "UpdateMissing":"There is no other Quirk named {quirk} among the world items or in the compendiums.",
+      "UpdateDone":"{quirk} updated on {actor}."
     },
     "HX":{
       "Licence":"Hero License",
@@ -696,7 +735,11 @@
           "affliction":"Affliction",
           "both":"Damage + Affliction",
           "other":"Effect"
-        }
+        },
+        "Scale":"+{n} now ({fonte})",
+        "ScaleInjuries":"injuries",
+        "Penetrating":"Penetrating {n}: goes through Impervious Toughness up to that rank.",
+        "Cost":"On use, the attacker is {condicao} until the start of their next turn."
       },
       "INIT":{
         "Short":"sets the turn order",
@@ -797,14 +840,37 @@
         "Analysis":"Hero Analysis",
         "AnalysisHint":"The eight abilities in one chart: the farther from the center, the higher.",
         "Complications":"Complications are the hero's troubles (secrets, rivals, weaknesses). When they get in the way, you earn Hero Points."
-      }
+      },
+      "Minion":"Minion",
+      "MinionHint":"Minion: a failed resistance check means the worst degree of the effect; no critical hits against non-minions."
     },
     "ACERTO":{
       "Critico":"critical: +5 DC",
       "Multiataque":"multiattack: +{n} DC"
     },
     "AFLICAO":{
-      "Cumulativa":"cumulative affliction: degree {n}"
+      "Cumulativa":"cumulative: degree {n}",
+      "Livre":"free of the effect",
+      "Continua":"the effect continues",
+      "FimDoTurno":"End of turn · {ataque}",
+      "Recuperar":"Save to shake off: {condicoes}",
+      "Recupera":"To shake it off at end of turn",
+      "RecuperaPadrao":"the effect's resistance",
+      "RecuperaNada":"no check (grab, binding)",
+      "RecuperaHint":"For the first two degrees, the chat posts this check at the end of each of the target's turns; the third degree gets no per-turn check. An effect resisted by Dodge uses Fortitude to recover."
+    },
+    "SALV":{
+      "Capanga":"minion: worst degree",
+      "AbatidoDeNovo":"staggered again: fourth degree",
+      "JaIncapacitado":"already incapacitated: by the rules, now dying",
+      "TontoAteFim":"until the end of the next turn",
+      "RecuperaNoTurno":"new save at the end of each turn",
+      "RecuperaDepois":"ends only after a minute or with help",
+      "Lesao":"−{n} Toughness",
+      "SemAlvo":"This card's target is no longer on any scene.",
+      "Resolvido":"Already rolled. Hold Shift and click to roll again.",
+      "Impenetravel":"Impervious {n}: a rank {r} effect does nothing",
+      "Penetrante":"Penetrating {n}"
     }
   }
 }

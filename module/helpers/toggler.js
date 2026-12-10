@@ -133,8 +133,13 @@ class Toggler {
 
     const map = new Map();
 
-    for (const [key, value] of Object.entries(JSON.parse(dataset))) {
-      map.set(key, value);
+    // Valor estragado no navegador não pode impedir o sistema de carregar: começa do zero.
+    try {
+      for (const [key, value] of Object.entries(JSON.parse(dataset) ?? {})) {
+        map.set(key, value);
+      }
+    } catch (erro) {
+      console.warn('MM3 | estado das seções recolhidas ilegível; recomeçando.', erro);
     }
 
     return map;

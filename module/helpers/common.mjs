@@ -5,7 +5,13 @@ import {
 import {
   applyAppearance,
   themeClasses,
+  nomeDaCondicao,
 } from "./ui.mjs";
+
+import {
+  apagarCampo,
+  proximaChave,
+} from "./dados.mjs";
 
 // Referências explícitas: os atalhos globais destas APIs saem do Foundry na v15.
 const { renderTemplate } = foundry.applications.handlebars;
@@ -43,12 +49,6 @@ export const listBg = [
   "violet",
   "bleufonce"
 ];
-
-function isVersion12() {
-  const version = game.version.split('.')[0];
-
-  return version <= 12 ? true : false;
-}
 
 // Changes XML to JSON
 export const xmlToJson = function (xml) {
@@ -689,6 +689,23 @@ export async function processPowers(actor, pouvoirs, createItm=true, special="st
   }
 }
 
+/** Número do texto importado, ou o padrão quando não há número (campo ausente ou vazio). */
+function numeroOu(valor, padrao = 0) {
+  const n = Number(valor);
+
+  return (valor === null || valor === undefined || valor === '' || !Number.isFinite(n)) ? padrao : n;
+}
+
+/**
+ * Graduação do efeito de um ataque importado: sai da CD (CD menos a base da resistência) e, quando a fonte
+ * não traz a CD (ficha colada em texto), do efeito escrito nela.
+ */
+function efeitoImportado(att, base) {
+  const cd = numeroOu(att?.dc, null);
+
+  return cd === null ? numeroOu(att?.effect, 0) : cd - base;
+}
+
 export async function processImport(actor, data, actorType='personnage') {
   const attributes = data.attributes.attribute;
   const attacks = data.attacks?.attack ?? null;
@@ -1085,10 +1102,10 @@ export async function processImport(actor, data, actorType='personnage') {
   if(attacks !== null) {
     if(Array.isArray(attacks)) {
       for(let att of attacks) {
-        DCAttacks[att.name.split(":")[0]] = Number(att.dc)-15;
+        DCAttacks[att.name.split(":")[0]] = efeitoImportado(att, 15);
       }
     } else {
-      DCAttacks[attacks.name.split(":")[0]] = Number(attacks.dc)-15;
+      DCAttacks[attacks.name.split(":")[0]] = efeitoImportado(attacks, 15);
     }
   }
 
@@ -1268,7 +1285,7 @@ export async function processImport(actor, data, actorType='personnage') {
             let randAtk = foundry.utils.randomID();
             let isDmg = false;
             let isAffliction = false;
-            let lowercase = att.name.toLowerCase();
+            let lowercase = `${att.name} ${att.effectType ?? ''}`.toLowerCase();
             let pwrData = powerDetails[att.name];
             let afflictionechec = [];
             let save = 'robustesse';
@@ -1321,7 +1338,7 @@ export async function processImport(actor, data, actorType='personnage') {
                       condition = conditionsVOId[s.toLowerCase()];
 
                       if(condition === undefined) condition = conditionsVFId[s.toLowerCase()];
-                      if(condition !== undefined) condition = getStatusData(condition).statuses;
+                      if(condition !== undefined) condition = getStatusData(condition)?.statuses;
 
                       if(condition !== undefined) afflictionechec.push({
                         value:0,
@@ -1341,7 +1358,7 @@ export async function processImport(actor, data, actorType='personnage') {
                       condition = conditionsVOId[s.toLowerCase()];
 
                       if(condition === undefined) condition = conditionsVFId[s.toLowerCase()];
-                      if(condition !== undefined) condition = getStatusData(condition).statuses;
+                      if(condition !== undefined) condition = getStatusData(condition)?.statuses;
 
                       if(condition !== undefined) afflictionechec.push({
                         value:0,
@@ -1361,7 +1378,7 @@ export async function processImport(actor, data, actorType='personnage') {
                       condition = conditionsVOId[s.toLowerCase()];
 
                       if(condition === undefined) condition = conditionsVFId[s.toLowerCase()];
-                      if(condition !== undefined) condition = getStatusData(condition).statuses;
+                      if(condition !== undefined) condition = getStatusData(condition)?.statuses;
 
                       if(condition !== undefined) afflictionechec.push({
                         value:0,
@@ -1427,8 +1444,8 @@ export async function processImport(actor, data, actorType='personnage') {
               },
               label:firstName,
               attaque:Number(att.attack),
-              effet:Number(powerDetails[att.name]?.ranks) ?? 0,
-              critique:Number(att.crit),
+              effet:numeroOu(powerDetails[att.name]?.ranks, efeitoImportado(att, basedef)),
+              critique:numeroOu(att.crit, 20),
               text:lastname,
               isDmg:isDmg,
               isAffliction:isAffliction,
@@ -1442,7 +1459,7 @@ export async function processImport(actor, data, actorType='personnage') {
             let randAtk = foundry.utils.randomID();
             let isDmg = false;
             let isAffliction = false;
-            let lowercase = att.name.toLowerCase();
+            let lowercase = `${att.name} ${att.effectType ?? ''}`.toLowerCase();
             let save = 'robustesse';
             let saveAffliction = 'volonte';
             let basedef = 15;
@@ -1471,8 +1488,8 @@ export async function processImport(actor, data, actorType='personnage') {
               },
               label:firstName,
               attaque:Number(att.attack),
-              effet:Number(att.dc)-15 ?? 0,
-              critique:Number(att.crit),
+              effet:efeitoImportado(att, basedef),
+              critique:numeroOu(att.crit, 20),
               text:lastname,
               isDmg:isDmg,
               isAffliction:isAffliction,
@@ -1490,7 +1507,7 @@ export async function processImport(actor, data, actorType='personnage') {
           let randAtk = foundry.utils.randomID();
           let isDmg = false;
           let isAffliction = false;
-          let lowercase = attacks.name.toLowerCase();
+          let lowercase = `${attacks.name} ${attacks.effectType ?? ''}`.toLowerCase();
           let pwrData = powerDetails[att.name];
           let afflictionechec = [];
           let save = 'robustesse';
@@ -1620,8 +1637,8 @@ export async function processImport(actor, data, actorType='personnage') {
             },
             label:firstName,
             attaque:Number(attacks.attack),
-            effet:Number(powerDetails[attacks.name]?.ranks) ?? 0,
-            critique:Number(attacks.crit),
+            effet:numeroOu(powerDetails[attacks.name]?.ranks, efeitoImportado(attacks, basedef)),
+            critique:numeroOu(attacks.crit, 20),
             text:lastname,
             isDmg:isDmg,
             isAffliction:isAffliction,
@@ -1635,7 +1652,7 @@ export async function processImport(actor, data, actorType='personnage') {
           let randAtk = foundry.utils.randomID();
           let isDmg = false;
           let isAffliction = false;
-          let lowercase = attacks.name.toLowerCase();
+          let lowercase = `${attacks.name} ${attacks.effectType ?? ''}`.toLowerCase();
           let save = 'robustesse';
           let saveAffliction = 'volonte';
           let basedef = 15;
@@ -1668,8 +1685,8 @@ export async function processImport(actor, data, actorType='personnage') {
             },
             label:firstName,
             attaque:Number(attacks.attack),
-            effet:Number(attacks.dc)-15 ?? 0,
-            critique:Number(attacks.crit),
+            effet:efeitoImportado(attacks, basedef),
+            critique:numeroOu(attacks.crit, 20),
             text:lastname,
             isDmg:isDmg,
             isAffliction:isAffliction,
@@ -1682,7 +1699,7 @@ export async function processImport(actor, data, actorType='personnage') {
   const mesures = game.settings.get("mutants-and-masterminds-3e", "measuresystem");
   if(!data.personal.charheight){
     data.personal.charheight = {text:"6'0\""};
-    data.personal.charweight = {text:"200 lbs"};
+    data.personal.charweight = {text:"200 lbs", value:"200"};
   }
   const height = data.personal.charheight.text;
   const heightParts = height.split("'");
@@ -1735,11 +1752,11 @@ export async function processMinions(actor, data) {
           let minion = await Actor.create({
             name: `temp`,
             type: acType,
-            permission:actor.ownership,
+            ownership:actor.ownership,
             folder:actor.folder
           });
 
-          processImport(minion, m, acType)
+          await processImport(minion, m, acType);
         }
       }
     } else {
@@ -1751,40 +1768,34 @@ export async function processMinions(actor, data) {
         let minion = await Actor.create({
           name: `temp`,
           type: acType,
-          permission:actor.ownership,
+          ownership:actor.ownership,
           folder:actor.folder
         });
 
-        processImport(minion, minions, acType)
+        await processImport(minion, minions, acType);
       }
     }
   }
 }
 
 // Process each character's data and create a new actor
+/**
+ * Cria um personagem a partir dos dados importados. O ator nasce só de quem importa (o mestre) e só fica
+ * no mundo se a importação for até o fim: antes, uma falha deixava um ator "temp" de que todos eram donos.
+ */
 export async function processCharacterData(characterData) {
-  // Assuming processImport and processMinions are defined and handle the actor creation
+  const actor = await Actor.create({name:"temp", type:"personnage"});
 
-  const actorData = {
-    name: "temp",
-    type: "personnage",
-    ownership:{
-      default:3
-    }
-    // ... include other necessary attributes or default values
-  };
+  try {
+    await processImport(actor, characterData);
+    await processMinions(actor, characterData);
+    await actor.update({'prototypeToken.name':actor.name});
+  } catch (erro) {
+    await actor.delete();
+    throw erro;
+  }
 
-  // Create the actor
-  let actor = await Actor.create(actorData);
-
-  await processImport(actor, characterData);
-  await processMinions(actor, characterData);
-
-  let update = {};
-  update[`ownership.default`] = 0;
-  update[`prototypeToken.name`] = actor.name;
-
-  await actor.update(update);
+  return actor;
 }
 
 export function getActor(item) {
@@ -1821,7 +1832,50 @@ export function getDices() {
     critique = '18';
   }
 
-  return {dices:dices, formula:formula, critique:critique};
+  // `min`: o resultado do dado que é erro automático num ataque (o "1 natural"); `critique`: o acerto automático.
+  return {dices:dices, formula:formula, critique:critique, min:optDices === '3D6' ? 3 : 1};
+}
+
+/**
+ * Valor natural do dado de um teste: o d20, o d20 que fica dos 3D20 ou a soma dos 3D6, sem bônus nem ajustes.
+ * Lido do próprio dado: subtrair os bônus do total contaria o modificador do Alt como parte do dado.
+ */
+export function dadoNatural(roll) {
+  const termo = roll?.dice?.[0];
+
+  return termo ? Number(termo.total) : NaN;
+}
+
+/**
+ * Graus de um teste contra uma CD, pela tabela do Livro Base (p. 14): igualar a CD é um grau de sucesso e
+ * cada 5 pontos acima somam outro; falhar por 1 a 5 é um grau de falha, por 6 a 10 são dois, e assim por diante.
+ * Um 20 natural (`critico`) sobe o resultado em um passo, o que pode transformar a falha em sucesso.
+ */
+export function grausDoTeste(total, cd, {critico = false} = {}) {
+  const margem = Number(total) - Number(cd);
+  let sucesso = margem >= 0;
+  let graus = sucesso ? Math.floor(margem / 5) + 1 : Math.ceil(-margem / 5);
+
+  if(critico) {
+    if(sucesso) graus += 1;
+    else if(graus <= 1) { sucesso = true; graus = 1; }
+    else graus -= 1;
+  }
+
+  return {sucesso, graus};
+}
+
+/**
+ * Margem de crítico de um ataque, já no dado em uso: vazio ou inválido vale o padrão (só o resultado máximo),
+ * e nunca passa do máximo do dado. Com 3D6 a margem acompanha o topo (20 vira 18, 19 vira 17).
+ */
+export function limiarDeCritico(valor, optDices = getDices()) {
+  const topo = Number(optDices.critique) || 20;
+  const bruto = Number(valor);
+
+  if(!Number.isFinite(bruto) || bruto <= 0) return topo;
+
+  return Math.min(Math.max(bruto - (20 - topo), optDices.min + 1), topo);
 }
 
 /**
@@ -1854,6 +1908,9 @@ export function atkSave(atk, kind, strEffet = 0, {half = false} = {}) {
 
   let rank = (kind === 'other' || (linked && !both)) ? Number(atk?.effet ?? 0) : Number(save.effet ?? 0);
   if(!Number.isFinite(rank)) rank = 0;
+
+  // Efeito que cresce com as lesões de quem ataca ou com um contador da Individualidade (escala do ataque).
+  rank += Number(atk?.bonusEscala) || 0;
 
   return {
     rank:rank,
@@ -2019,8 +2076,12 @@ export function setCombinedEffects(token, statusId, active) {
   }
 }
 
+/**
+ * Pergunta a CD e/ou um modificador antes de rolar. Resolve `{dd, mod}`, ou `null` quando a pessoa cancela ou
+ * fecha a janela: quem chama não rola nada nesse caso.
+ */
 export async function dialogAsk(data={}) {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     const askDD = data?.dd ?? false;
     const askMod = data?.mod ?? false;
     const askNiveauDialogOptions = {
@@ -2036,8 +2097,16 @@ export async function dialogAsk(data={}) {
     }
     if(askMod) {
       title += title !== '' ? ` / ${game.i18n.localize("MM3.DIALOG.TitleMod")}` : game.i18n.localize("MM3.DIALOG.TitleMod");
-      html += `<span>${game.i18n.localize("MM3.DIALOG.AskMod")}</span><input type="number" class="mod" value="0" min="0"/>`;
+      // Sem mínimo: o ajuste pode ser uma penalidade.
+      html += `<span>${game.i18n.localize("MM3.DIALOG.AskMod")}</span><input type="number" class="mod" value="0"/>`;
     }
+
+    let resolvido = false;
+    const responder = valor => {
+      if(resolvido) return;
+      resolvido = true;
+      resolve(valor);
+    };
 
     new Dialog({
       title: title,
@@ -2050,81 +2119,82 @@ export async function dialogAsk(data={}) {
             const modfind = dataHtml?.find('.mod')?.val() ?? 0;
 
             let result = {};
-            if(askDD) result['dd'] = Number(ddfind);
-            if(askMod) result['mod'] = Number(modfind);
+            if(askDD) result['dd'] = Number(ddfind) || 0;
+            if(askMod) result['mod'] = Number(modfind) || 0;
 
-            resolve(result)
+            responder(result);
           },
           icon: `<i class="fas fa-check"></i>`
         },
         button2: {
           label: game.i18n.localize("MM3.ROLL.Annuler"),
-          callback: async () => { resolve(0) },
+          callback: async () => { responder(null); },
           icon: `<i class="fas fa-times"></i>`
         }
-      }
+      },
+      default: 'button1',
+      close: () => responder(null),
     }, askNiveauDialogOptions).render(true);
   });
+}
+
+/**
+ * Modificador pedido com Alt: o que veio pronto em `dataKey.mod` (quem rola contra vários alvos pergunta uma vez
+ * só), ou o do diálogo. Devolve `null` se a pessoa cancelou.
+ */
+async function modificadorDoAlt(dataKey = {}) {
+  if(Number.isFinite(dataKey?.mod)) return dataKey.mod;
+  if(!(dataKey?.alt ?? false)) return 0;
+
+  const ask = await dialogAsk({mod:true});
+
+  return ask === null ? null : (ask?.mod ?? 0);
 }
 
 //ROLL STANDARD
 export async function rollStd(actor, name, score, dataKey={}) {
   const optDices = getDices();
-  const dicesCrit = optDices.critique;
   const dicesBase = optDices.dices;
   const dicesFormula = optDices.formula;
   const shift = dataKey?.shift ?? false;
   const ruleDC = game.settings.get("mutants-and-masterminds-3e", "dcroll");
   const useShift = (ruleDC === "shift" && shift) || (ruleDC !== "shift" && !shift) ? true : false;
   const alt = dataKey?.alt ?? false;
-  let total = score;
-  let pRoll = {};
-  let ask = false;
+  const total = Number(score) || 0;
   let dd = 0;
   let mod = 0;
 
   if(useShift || alt) {
-    ask = await dialogAsk({dd:useShift, mod:alt});
+    const ask = await dialogAsk({dd:useShift, mod:alt});
+    if(ask === null) return;
 
     dd = ask?.dd ?? 0;
     mod = ask?.mod ?? 0;
   }
 
-  const roll = new Roll(`${dicesBase} + ${total} + ${mod}`);
+  const roll = new Roll(mod === 0 ? `${dicesBase} + ${total}` : `${dicesBase} + ${total} + ${mod}`);
   await roll.evaluate();
 
-  const resultDie = roll.total-total;
-  let formula = mod === 0 ? `${dicesFormula} + ${total}` : `${dicesFormula} + ${total} + ${mod}`;
+  const isCritique = dadoNatural(roll) >= Number(optDices.critique);
+  const pRoll = {
+    flavor:name === "" ? " - " : `${name}`,
+    tooltip:await roll.getTooltip(),
+    formula:mod === 0 ? `${dicesFormula} + ${total}` : `${dicesFormula} + ${total} + ${mod}`,
+    result:roll.total,
+    isCritique:isCritique,
+  };
 
-  if(useShift) {
-    let resultMarge = 0;
-    let isCritique = false;
+  // Com CD informada, o cartão mostra o veredito e os graus.
+  if(useShift && dd > 0) {
+    const teste = grausDoTeste(roll.total, dd, {critico:isCritique});
 
-    if(dd > 0) resultMarge = ((roll.total-dd)/5);
-    if(resultDie >= dicesCrit) isCritique = true;
-
-    const finalMarge = resultMarge < 0 ? Math.abs(resultMarge)+1 : resultMarge+1;
-
-    pRoll = {
-      flavor:name === "" ? " - " : `${name}`,
-      tooltip:await roll.getTooltip(),
-      formula:formula,
-      result:roll.total,
-      isCritique:isCritique,
-      vs:dd > 0 ? dd : false,
-      isSuccess:roll.total >= dd ? true : false,
-      hasMarge:dd > 0 ? true : false,
-      resultMarge:isCritique ? Math.floor(finalMarge)+1 : Math.floor(finalMarge),
-      successOrFail:resultMarge < 0 ? 'fail' : 'success',
-    };
-  } else {
-    pRoll = {
-      flavor:name === "" ? " - " : `${name}`,
-      tooltip:await roll.getTooltip(),
-      formula:formula,
-      result:roll.total,
-      isCritique:resultDie >= dicesCrit ? true : false,
-    };
+    Object.assign(pRoll, {
+      vs:dd,
+      isSuccess:teste.sucesso,
+      hasMarge:true,
+      resultMarge:teste.graus,
+      successOrFail:teste.sucesso ? 'success' : 'fail',
+    });
   }
 
   const rollMsgData = {
@@ -2142,375 +2212,425 @@ export async function rollStd(actor, name, score, dataKey={}) {
   await createMessage(rollMsgData);
 }
 
+/* -------------------------------------------- */
+/*  Alvos                                       */
+/* -------------------------------------------- */
+
+const SYS = 'mutants-and-masterminds-3e';
+
+/** Token pelo id, na cena aberta ou em qualquer outra: o cartão pode ser de uma cena que já saiu da tela. */
+export function tokenPorId(id) {
+  if(!id) return null;
+
+  const naTela = canvas?.scene?.tokens?.get(id);
+  if(naTela) return naTela;
+
+  for(const cena of game.scenes ?? []) {
+    const token = cena.tokens.get(id);
+    if(token) return token;
+  }
+
+  return null;
+}
+
+/** Valor de um salvamento do alvo, ou null quando ele não tem como rolar (veículo e QG só têm Resistência). */
+export function salvamentoDoAlvo(actor, tipo) {
+  const sys = actor?.system;
+  if(!sys) return null;
+
+  let valor;
+  if(actor.type === 'vehicule') valor = tipo === 'robustesse' ? sys.caracteristique?.robustesse?.total : undefined;
+  else if(actor.type === 'qg') valor = tipo === 'robustesse' ? sys.robustesse : undefined;
+  else valor = sys.defense?.[tipo]?.total;
+
+  if(valor === undefined || valor === null || !Number.isFinite(Number(valor))) return null;
+
+  return Number(valor);
+}
+
+/** Classe de defesa do alvo contra um ataque que mira `tipo` (Aparar, Esquiva ou outra defesa). */
+export function classeDeDefesa(actor, tipo) {
+  const sys = actor?.system ?? {};
+  const numero = (valor, padrao) => (Number.isFinite(Number(valor)) && valor !== null && valor !== undefined ? Number(valor) : padrao);
+
+  // Veículo: 10 mais o modificador de defesa do tamanho. QG e outros alvos parados: 10.
+  if(actor?.type === 'vehicule') return 10 + numero(sys.caracteristique?.defense?.total, 0);
+  if(actor?.type !== 'personnage') return 10;
+  if(tipo === 'parade') return numero(sys.ddparade, 10);
+  if(tipo === 'robustesse' || tipo === 'vigueur' || tipo === 'volonte') return 10 + numero(sys.defense?.[tipo]?.total, 0);
+
+  return numero(sys.ddesquive, 10);
+}
+
+/**
+ * Resistência Impenetrável (p. 136): efeito com graduação até a metade da Impenetrável (arredondada para cima) não
+ * tem efeito, a não ser pelo que o ataque tiver de Penetrante (p. 138): aí o alvo resiste contra essa graduação.
+ * Devolve null quando não se aplica, {bloqueia:true} quando o efeito não passa, ou a CD reduzida ao Penetrante.
+ */
+export function checarImpenetravel(alvo, saveType, tipo, atk, cd) {
+  const imp = Number(alvo?.system?.defense?.[saveType]?.impenetravel) || 0;
+
+  if(imp <= 0 || !['dmg', 'affliction', 'other'].includes(tipo)) return null;
+
+  const base = Number(atk?.save?.[tipo]?.defense ?? (tipo === 'dmg' ? 15 : 10)) || 0;
+  const grad = (Number(cd) || 0) - base;
+
+  if(grad > Math.ceil(imp / 2)) return null;
+
+  const pen = Math.min(Number(atk?.penetrante) || 0, grad);
+
+  if(pen <= 0) return {bloqueia:true, imp:imp, grad:grad};
+  if(pen >= grad) return null;
+
+  return {bloqueia:false, imp:imp, grad:grad, pen:pen, cd:base + pen};
+}
+
+/** O personagem é um capanga (Livro Base, p. 186)? */
+export function ehCapanga(actor) {
+  return Boolean(actor?.system?.capanga);
+}
+
+/** Ajustes de manobra que valem para um ataque: efeito sem teste de ataque só leva a linha "Condições" (p. 192). */
+export function manobrasDoAtaque(actor, atk) {
+  const str = actor?.system?.strategie ?? {};
+  const semTeste = Boolean(atk?.settings?.noatk);
+
+  return {
+    attaque:Number(str.total?.attaque) || 0,
+    effet:semTeste ? (Number(str.etats?.effet) || 0) : (Number(str.total?.effet) || 0),
+  };
+}
+
+/** Cópia do ataque para o cartão, com o que o salvamento vai precisar: quem atacou e se a aflição é cumulativa. */
+function congelarAtaque(actor, atk) {
+  const copia = foundry.utils.deepClone(atk ?? {});
+
+  // Valores derivados entram por nome: uma propriedade definida fora da fonte não passa pelo JSON.
+  copia.effet = Number(atk?.effet) || 0;
+  copia.attaque = Number(atk?.attaque) || 0;
+  copia.bonusEscala = Number(atk?.bonusEscala) || 0;
+  copia.atacante = actor?.id ?? '';
+  if(ehCumulativa(actor, atk)) copia.cumulativa = true;
+
+  return copia;
+}
+
+/**
+ * Botões de salvamento de um ataque contra um alvo: um por efeito (dano, aflição, ou o efeito "outro").
+ * Só entram os salvamentos que o alvo consegue rolar. `half` é a metade da graduação (Esquiva na área).
+ */
+function botoesDeSalvamento(atk, alvoId, alvo, strEffet, {half = false} = {}) {
+  const tipos = [];
+
+  if(atk?.isDmg) tipos.push('dmg');
+  if(atk?.isAffliction) tipos.push('affliction');
+  if(tipos.length === 0) tipos.push('other');
+
+  return tipos.map(kind => {
+    const save = atkSave(atk, kind, strEffet, {half});
+
+    return {typeAtk:kind, target:alvoId, saveType:save.type, vs:save.dc};
+  }).filter(b => !alvo || salvamentoDoAlvo(alvo, b.saveType) !== null);
+}
+
+/** Botão da Esquiva de um efeito de área, ou null se o alvo não tem Esquiva (aí o efeito vem cheio). */
+function botaoDeArea(atk, alvoId, alvo, strEffet) {
+  if(salvamentoDoAlvo(alvo, 'esquive') === null) return null;
+
+  return {typeAtk:'area', target:alvoId, saveType:'esquive', vs:areaInfo(atk, {effet:strEffet}).dc};
+}
+
+/* -------------------------------------------- */
+/*  Condições com prazo e aflições              */
+/* -------------------------------------------- */
+
+/** Identifica uma aflição no alvo: quem atacou e com qual ataque. */
+function chaveDaAflicao(atk) {
+  return `${atk?.atacante || 'x'}-${atk?._id || atk?.label || 'atk'}`;
+}
+
+/** Efeitos do alvo que vieram dessa aflição. */
+function efeitosDaAflicao(alvo, chave) {
+  return (alvo?.effects ?? []).filter(e => e.flags?.[SYS]?.aflicao?.chave === chave);
+}
+
+/** Tira do alvo as condições de uma aflição (menos as de `manter`). */
+export async function encerrarAflicao(alvo, chave, {manter = []} = {}) {
+  if(!alvo || !chave) return;
+
+  const ids = efeitosDaAflicao(alvo, chave)
+    .filter(e => ![...e.statuses].some(s => manter.includes(s)))
+    .map(e => e.id);
+
+  if(ids.length) await alvo.deleteEmbeddedDocuments('ActiveEffect', ids);
+}
+
+/**
+ * Prazo de "até o fim do próximo turno" do alvo. Se o turno em andamento é o dele, o fim deste turno não conta:
+ * `pular` diz quantos fins de turno deixar passar.
+ */
+function ateOFimDoProximoTurno(alvo) {
+  const atual = game.combat?.started ? game.combat.combatant?.actor : null;
+
+  return {quando:'fimDoTurno', pular:atual && atual === alvo ? 1 : 0};
+}
+
+/**
+ * Consequências de falhar num salvamento de dano ou de aflição: as condições do grau, as lesões e as regras que
+ * mexem no grau (capanga sofre o pior, abatido de novo vira o quarto grau, aflição cumulativa soma).
+ * Devolve o grau aplicado, as notas para o cartão e o quanto de lesão ficou para o botão (dano letal ou não letal).
+ */
+async function aplicarFalha(alvo, tipo, atk, graus, {cd = 0} = {}) {
+  const empilha = isStackedDmg();
+  const linhas = atk?.repeat?.[tipo] ?? [];
+  const notas = [];
+  const efeitos = [];
+
+  // Aflição: no máximo três graus, e nunca além da última linha que tem condição.
+  const comCondicao = linhas.reduce((n, l, i) => ((l?.status ?? []).length ? i + 1 : n), 0);
+  const teto = tipo === 'affliction' ? Math.min(comCondicao || linhas.length || 3, 3) : (linhas.length || 4);
+  const chave = chaveDaAflicao(atk);
+  // O grau que a rolagem deu (o cartão mostra este) e o grau que vale depois das regras abaixo.
+  const rolado = Math.min(Math.max(Number(graus) || 1, 1), teto);
+  let grau = Math.max(Number(graus) || 1, 1);
+
+  if(ehCapanga(alvo)) {
+    grau = teto;
+    notas.push(game.i18n.localize('MM3.SALV.Capanga'));
+  } else if(tipo === 'affliction' && atk?.cumulativa) {
+    // Cumulativa: os graus de falha somam aos que essa mesma aflição já deixou no alvo.
+    const antes = Math.max(0, ...efeitosDaAflicao(alvo, chave).map(e => Number(e.flags[SYS].aflicao.grau) || 0));
+
+    if(antes > 0) {
+      grau = antes + grau;
+      notas.push(game.i18n.format('MM3.AFLICAO.Cumulativa', {n:Math.min(grau, teto)}));
+    }
+  }
+
+  grau = Math.min(grau, teto);
+
+  // Abatido de novo: aplica o quarto grau do dano (p. 183).
+  if(tipo === 'dmg' && grau < teto && (linhas[grau - 1]?.status ?? []).includes('chanceling') && alvo.statuses?.has('chanceling')) {
+    grau = teto;
+    notas.push(game.i18n.localize('MM3.SALV.AbatidoDeNovo'));
+  }
+
+  const linha = linhas[grau - 1] ?? {};
+  const status = linha.status ?? [];
+  const valor = empilha
+    ? linhas.slice(0, grau).reduce((s, l) => s + (Number(l?.value) || 0), 0)
+    : (Number(linha.value) || 0);
+
+  // Incapacitado que falha de novo contra dano: pela regra passa a moribundo. Fica o aviso; a decisão é do mestre.
+  if(tipo === 'dmg' && alvo.statuses?.has('neutralized') && !alvo.statuses?.has('dying')) {
+    notas.push(game.i18n.localize('MM3.SALV.JaIncapacitado'));
+  }
+
+  let registro = {};
+  let recuperaNoTurno = false;
+
+  if(tipo === 'affliction') {
+    // As condições do grau novo substituem as do grau anterior dessa mesma aflição.
+    await encerrarAflicao(alvo, chave, {manter:status});
+
+    // Resistida por Esquiva, a recuperação é por Fortitude ou Vontade (p. 95). "none": não há teste de fim de
+    // turno (agarrões e amarras, de que se escapa de outro jeito; efeitos mantidos por concentração de quem atacou).
+    const salv = atk?.save?.affliction ?? {};
+    const recupera = salv.recup || (salv.type === 'esquive' ? 'vigueur' : (salv.type ?? 'volonte'));
+
+    recuperaNoTurno = recupera !== 'none' && grau <= 2;
+
+    registro = {aflicao:{chave, ataque:atk?.label ?? '', atacante:atk?.atacante ?? '', grau, cd:Number(cd) || 0, salvamento:recupera}};
+
+    for(const e of efeitosDaAflicao(alvo, chave)) await e.update({[`flags.${SYS}.aflicao`]:registro.aflicao});
+  }
+
+  const novos = [];
+
+  for(const s of status) {
+    const dados = await setStatus(alvo, s, false);
+
+    efeitos.push(nomeDaCondicao(s));
+    if(!dados) continue;
+
+    const marcas = {...registro};
+
+    // Tonto do dano dura até o fim do próximo turno do alvo (p. 183).
+    if(tipo === 'dmg' && s === 'dazed') marcas.expira = ateOFimDoProximoTurno(alvo);
+
+    if(!foundry.utils.isEmpty(marcas)) dados.flags = {[SYS]:marcas};
+    novos.push(dados);
+  }
+
+  // Já estava tonto por dano: o prazo recomeça.
+  if(tipo === 'dmg' && status.includes('dazed')) {
+    const tonto = alvo.effects.find(e => e.statuses.has('dazed') && e.flags?.[SYS]?.expira);
+
+    if(tonto) await tonto.update({[`flags.${SYS}.expira`]:ateOFimDoProximoTurno(alvo)});
+    notas.push(game.i18n.localize('MM3.SALV.TontoAteFim'));
+  }
+
+  if(novos.length > 0) await alvo.createEmbeddedDocuments('ActiveEffect', novos);
+
+  if(tipo === 'affliction' && status.length > 0 && atk?.save?.affliction?.recup !== 'none') {
+    notas.push(game.i18n.localize(recuperaNoTurno ? 'MM3.SALV.RecuperaNoTurno' : 'MM3.SALV.RecuperaDepois'));
+  }
+
+  let incremento = 0;
+
+  if(valor > 0 && alvo.system?.blessure !== undefined) {
+    // Com dano acumulado, quem escolhe letal ou não letal é o botão do cartão.
+    if(empilha) incremento = valor;
+    else {
+      await alvo.update({'system.blessure':(Number(alvo.system.blessure) || 0) + valor});
+      notas.push(game.i18n.format('MM3.SALV.Lesao', {n:valor}));
+    }
+  }
+
+  return {grau, rolado, notas, efeitos, incremento};
+}
+
+/* -------------------------------------------- */
+/*  Rolagens                                    */
+/* -------------------------------------------- */
+
 //ROLL VS DD
 export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   const optDices = getDices();
-  const isStacked = isStackedDmg();
-  const alt = dataKey?.alt ?? false;
-  let ask = false;
-  let mod = 0;
+  const mod = await modificadorDoAlt(dataKey);
+  if(mod === null) return false;
 
-  if(alt) {
-    ask = await dialogAsk({mod:alt});
-
-    mod = ask?.mod ?? 0;
-  }
-
-  let toRoll = mod === 0 ? `${optDices.dices} + ${score}` : `${optDices.dices} + ${score} + ${mod}`;
-  const save = new Roll(toRoll);
+  const base = Number(score) || 0;
+  const cd = Number(vs) || 0;
+  const save = new Roll(mod === 0 ? `${optDices.dices} + ${base}` : `${optDices.dices} + ${base} + ${mod}`);
   await save.evaluate();
 
   const typeAtk = data?.typeAtk ?? false;
-  const saveTotal = Number(save.total);
-  const saveDices = saveTotal-score;
-  const isCritique = saveDices === Number(optDices.critique) ? true : false;
-  const margeBrut = vs-saveTotal;
-  const hasMarge = margeBrut > 0 && !isCritique ? true : false;
-  // Graus de falha: 1 por falhar, mais 1 a cada 5 pontos abaixo da CD (falhar por 5 já são dois graus).
-  let marge = margeBrut > 0 && !isCritique ? Math.floor(margeBrut / 5) + 1 : false;
-  const dataAtk = data.atk;
-  const dataStr = data.str;
-  const token = data.tkn;
-  let isSuccess = false;
-  let flags = {};
-
-  if(isCritique) isSuccess = true;
-  else if(margeBrut <= 0) isSuccess = true;
+  const dataAtk = data?.atk ?? {};
+  const dataStr = data?.str ?? {};
+  const token = data?.tkn ?? null;
+  const alvo = token?.actor ?? actor;
+  const isCritique = dadoNatural(save) >= Number(optDices.critique);
+  const teste = grausDoTeste(save.total, cd, {critico:isCritique});
+  const isSuccess = teste.sucesso;
+  const notas = [];
+  const flags = {};
+  let marge = isSuccess ? false : teste.graus;
 
   const pRollSave = {
     flavor:name === "" ? " - " : `${name}`,
     tooltip:await save.getTooltip(),
-    formula:mod === 0 ? `${optDices.formula} + ${score}` : `${optDices.formula} + ${score} + ${mod}`,
+    formula:mod === 0 ? `${optDices.formula} + ${base}` : `${optDices.formula} + ${base} + ${mod}`,
     result:save.total,
     isCritique:isCritique,
-    vs:vs,
+    vs:cd,
     isSuccess:isSuccess,
-    hasMarge:hasMarge,
+    hasMarge:!isSuccess,
     resultMarge:marge,
     successOrFail:'fail',
   };
 
-  if(typeAtk !== false && !isSuccess) {
-    const blessure = Number(actor.system.blessure);
-    let update = [];
-    let blessures = {};
-
-    if(typeAtk === 'area') {
-      const isDmg = dataAtk.isDmg;
-      const isAffliction = dataAtk.isAffliction;
-      const tgt = token.id;
-      const saveAffliction = dataAtk.saveAffliction;
-      const saveType = dataAtk.save;
-      const btn = [];
-
-      if(isDmg) {
-        btn.push({
-          typeAtk:'dmg',
-          target:tgt,
-          saveType:dataAtk.save.dmg.type,
-          vs:atkSave(dataAtk, 'dmg', dataStr.effet).dc,
-        });
-      }
-
-      if(isAffliction) {
-        btn.push({
-          typeAtk:'affliction',
-          target:tgt,
-          saveType:dataAtk.save.affliction.type,
-          vs:atkSave(dataAtk, 'affliction', dataStr.effet).dc,
-        });
-      }
-
-      pRollSave.btn = btn;
-      pRollSave.dataAtk = JSON.stringify(dataAtk);
-      pRollSave.dataStr = JSON.stringify(dataStr);
-    }
-
-    if(typeAtk === 'affliction') {
-      let valueDmg = 0;
-      let status = [];
-
-      // Cumulativa: os graus de falha se somam aos que o alvo já tem dessa aflição (enquanto a condição dela durar).
-      const cumul = dataAtk?.cumulativa ? await somarCumulativa(token.actor, dataAtk, marge) : null;
-      if(cumul) {
-        marge = cumul;
-        pRollSave.flavor = `${pRollSave.flavor} · ${game.i18n.format('MM3.AFLICAO.Cumulativa', { n: cumul })}`;
-      }
-
-      if(marge >= 1 && marge <= dataAtk.repeat.affliction.length) {
-        status = dataAtk.repeat.affliction[marge-1].status;
-
-        if(isStacked) {
-          for(let n = 0;n < marge;n++) {
-            valueDmg += dataAtk.repeat.affliction?.[n]?.value ?? 0;
-          }
-        } else valueDmg = dataAtk.repeat.affliction[marge-1].value;
-
-      } else if(marge > dataAtk.repeat.affliction.length) {
-        valueDmg = dataAtk.repeat.affliction[dataAtk.repeat.affliction.length-1].value;
-        status = dataAtk.repeat.affliction[dataAtk.repeat.affliction.length-1].status;
-
-        if(isStacked) {
-          for(let n = 0;n < marge;n++) {
-            valueDmg += dataAtk.repeat.affliction?.[n]?.value ?? 0;
-          }
-        } else valueDmg = dataAtk.repeat.affliction[dataAtk.repeat.affliction.length-1].value
-      }
-
-      for(let s of status) {
-        let status = await setStatus(actor, s, false);
-
-        if(status) update.push(status);
-      }
-
-      blessures[`system.blessure`] = blessure+Number(valueDmg);
-
-      if(update.length > 0) await token.actor.createEmbeddedDocuments("ActiveEffect", update);
-    }
-
-    if(typeAtk === 'dmg') {
-      let valueDmg = 0;
-      let status = [];
-
-      if(marge >= 1 && marge <= dataAtk.repeat.dmg.length) {
-        status = dataAtk.repeat.dmg[marge-1].status;
-
-        if(isStacked) {
-          for(let n = 0;n < marge;n++) {
-            valueDmg += dataAtk.repeat.dmg?.[n]?.value ?? 0;
-          }
-        } else valueDmg = dataAtk.repeat.dmg[marge-1].value;
-
-      } else if(marge > dataAtk.repeat.dmg.length) {
-        status = dataAtk.repeat.dmg[dataAtk.repeat.dmg.length-1].status;
-
-        if(isStacked) {
-          for(let n = 0;n < marge;n++) {
-            valueDmg += dataAtk.repeat.dmg?.[n]?.value ?? 0;
-          }
-        } else valueDmg = dataAtk.repeat.dmg[dataAtk.repeat.dmg.length-1].value;
-      }
-
-      for(let s of status) {
-        let status = await setStatus(actor, s, false);
-
-        if(status) update.push(status);
-      }
-
-      blessures[`system.blessure`] = blessure+Number(valueDmg);
-
-      if(update.length > 0) await token.actor.createEmbeddedDocuments("ActiveEffect", update);
-    }
-
-    if(!foundry.utils.isEmpty(blessures) && !isStacked) await token.actor.update(blessures);
-    else if(!foundry.utils.isEmpty(blessures) && isStacked) {
-      const tgt = token.id;
-      flags['mutants-and-masterminds-3e.blessures'] = true;
-      flags['mutants-and-masterminds-3e.value'] = blessures['system.blessure'];
-      pRollSave.specialBtn = [
-        {
-          type:'NL',
-          label:game.i18n.localize("MM3.DegatsNL"),
-          tgt:tgt,
-        },
-        {
-          type:'L',
-          label:game.i18n.localize("MM3.DegatsL"),
-          tgt:tgt,
-        }
-      ]
-    }
-  } else if(typeAtk !== false && typeAtk === 'area' && isSuccess) {
-
-    const isDmg = dataAtk.isDmg;
-    const isAffliction = dataAtk.isAffliction;
-    const tgt = token.id;
-    const saveAffliction = dataAtk.save.affliction.type;
-    const saveType = dataAtk.save.dmg.type;
-    const dataStr = data.str;
-    const btn = [];
-
-    if(isDmg) {
-      btn.push({
-        typeAtk:'dmg',
-        target:tgt,
-        saveType:saveType,
-        vs:atkSave(dataAtk, 'dmg', dataStr.effet, {half:true}).dc,
-      });
-    }
-
-    if(isAffliction) {
-      btn.push({
-        typeAtk:'affliction',
-        target:tgt,
-        saveType:saveAffliction,
-        vs:atkSave(dataAtk, 'affliction', dataStr.effet, {half:true}).dc,
-      });
-    }
-
-    pRollSave.btn = btn;
+  if(typeAtk === 'area') {
+    // Esquiva na área: passou, o efeito vem pela metade; falhou, vem cheio.
+    pRollSave.btn = botoesDeSalvamento(dataAtk, token?.id, alvo, dataStr.effet, {half:isSuccess});
     pRollSave.dataAtk = JSON.stringify(dataAtk);
     pRollSave.dataStr = JSON.stringify(dataStr);
+  } else if(typeAtk === 'recuperar') {
+    // Teste do fim do turno para se livrar de uma aflição.
+    if(isSuccess) await encerrarAflicao(alvo, dataAtk?.chave);
+    notas.push(game.i18n.localize(isSuccess ? 'MM3.AFLICAO.Livre' : 'MM3.AFLICAO.Continua'));
+  } else if((typeAtk === 'dmg' || typeAtk === 'affliction') && !isSuccess && alvo) {
+    const falha = await aplicarFalha(alvo, typeAtk, dataAtk, marge, {cd});
+
+    // O cartão mostra o grau da rolagem; quando a regra leva a outro (cumulativa, capanga, abatido de novo),
+    // a nota diz qual e por quê.
+    marge = falha.rolado;
+    pRollSave.resultMarge = marge;
+    if(falha.efeitos.length > 0) notas.unshift(falha.efeitos.join(', '));
+    notas.push(...falha.notas);
+
+    if(falha.incremento > 0 && token) {
+      flags[SYS] = {blessures:true, incremento:falha.incremento};
+      pRollSave.specialBtn = [
+        {type:'NL', label:game.i18n.localize("MM3.DegatsNL"), tgt:token.id},
+        {type:'L', label:game.i18n.localize("MM3.DegatsL"), tgt:token.id},
+      ];
+    }
   }
+
+  if(notas.length > 0) pRollSave.text = notas.join(' · ');
 
   const saveMsgData = {
     speaker: {
       actor: actor?.id || null,
-      token: actor?.token?.id || null,
-      alias: actor?.name || null,
+      token: token?.id ?? actor?.token?.id ?? null,
+      alias: token?.name ?? actor?.name ?? null,
     },
     style: CONST.CHAT_MESSAGE_STYLES.ROLL,
     rolls:[save],
     content: await renderTemplate('systems/mutants-and-masterminds-3e/templates/roll/std.html', pRollSave),
-    sound: CONFIG.sounds.dice
+    sound: CONFIG.sounds.dice,
+    flags: flags,
   };
-  saveMsgData.flags = flags;
   await createMessage(saveMsgData);
+
+  return true;
 }
 
 //ROLL ATTAQUE AVEC CIBLE
 export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   if(tgt === undefined) return;
-  const optDices = getDices();
-  const dicesBase = optDices.dices;
-  const dicesFormula = optDices.formula;
-  const token = canvas.scene.tokens.find(token => token.id === tgt);
-  const alt = dataKey?.alt ?? false;
 
-  let ask = false;
-  let mod = 0;
-  let total = score;
+  const token = tokenPorId(tgt);
+  const alvo = token?.actor ?? null;
 
-  if(alt) {
-    ask = await dialogAsk({mod:alt});
-
-    mod = ask?.mod ?? 0;
+  if(!alvo) {
+    ui.notifications.warn(game.i18n.localize('MM3.SALV.SemAlvo'));
+    return;
   }
 
-  const dataCbt = data.attaque;
-  const dataStr = data.strategie;
-  const roll = new Roll(`${dicesBase} + ${total} + ${dataStr.attaque} + ${mod}`);
+  const mod = await modificadorDoAlt(dataKey);
+  if(mod === null) return;
+
+  const optDices = getDices();
+  const dataCbt = congelarAtaque(actor, data.attaque);
+  const dataStr = data.strategie ?? {};
+  const total = Number(score) || 0;
+  const strAtk = Number(dataStr.attaque) || 0;
+  const partes = [total, strAtk, ...(mod === 0 ? [] : [mod])];
+  const roll = new Roll([optDices.dices, ...partes].join(' + '));
   await roll.evaluate();
 
-  const tokenActor = token?.actor ?? {};
-  const tokenData = tokenActor?.system ?? {ddparade:0, ddesquive:0};
-  const resultDie = roll.total-total-dataStr.attaque;
-  const parade = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.ddparade);
-  const esquive = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.ddesquive);
-  const robustesse = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.defense.robustesse.total)+10;
-  const vigueur = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.defense.vigueur.total)+10;
-  const volonte = tokenActor.type === 'vehicule' ? Number(tokenData.caracteristique.defense.total) : Number(tokenData.defense.volonte.total)+10;
-  const sCritique = dataCbt.critique;
-  const noCrit = dataCbt.settings.nocrit ? true : false;
+  const formula = [optDices.formula, ...partes].join(' + ');
+  const natural = dadoNatural(roll);
+  const noCrit = Boolean(dataCbt?.settings?.nocrit);
   const isArea = dataCbt?.area?.has ?? false;
-  const defpassive = dataCbt?.save.passive?.type ?? 'parade';
-  const isDmg = dataCbt.isDmg;
-  const isAffliction = dataCbt.isAffliction;
-  const saveAffliction = dataCbt.save.affliction.type;
-  const saveType = dataCbt.save.dmg.type;
-  const areaBase = parseInt(dataCbt?.area?.esquive ?? 0);
-
-  let ddDefense = 0;
-  let traType = "";
-  let formula = mod === 0 ? `${dicesFormula} + ${total} + ${dataStr.attaque}` : `${dicesFormula} + ${total} + ${dataStr.attaque} + ${mod}`
-
-  switch(defpassive) {
-    case 'parade':
-      ddDefense = parade;
-      traType = game.i18n.localize("MM3.DEFENSE.DDParade");
-      break;
-
-    case 'robustesse':
-      ddDefense = robustesse;
-      traType = game.i18n.localize("MM3.DEFENSE.Robustesse");
-      break;
-
-    case 'vigueur':
-      ddDefense = vigueur;
-      traType = game.i18n.localize("MM3.DEFENSE.Vigueur");
-      break;
-
-    case 'volonte':
-      ddDefense = volonte;
-      traType = game.i18n.localize("MM3.DEFENSE.Volonte");
-      break;
-
-    default:
-      ddDefense = esquive;
-      traType = game.i18n.localize("MM3.DEFENSE.DDEsquive");
-      break;
-  }
-
-  let result = {
-    hit:roll.total >= ddDefense && resultDie !== 1 ? true : false,
-    crit:resultDie >= dataCbt.critique && !noCrit ? true : false,
+  const defpassive = dataCbt?.save?.passive?.type ?? 'parade';
+  const ddDefense = classeDeDefesa(alvo, defpassive);
+  const rotulos = {
+    parade:"MM3.DEFENSE.DDParade",
+    robustesse:"MM3.DEFENSE.Robustesse",
+    vigueur:"MM3.DEFENSE.Vigueur",
+    volonte:"MM3.DEFENSE.Volonte",
   };
+  const traType = game.i18n.localize(rotulos[defpassive] ?? "MM3.DEFENSE.DDEsquive");
+
+  // 20 natural sempre acerta e 1 natural sempre erra. Só é crítico o ataque que acertaria de qualquer jeito
+  // (p. 183), e capanga não faz crítico em quem não é capanga (p. 186).
+  const supera = roll.total >= ddDefense;
+  const hit = natural > optDices.min && (supera || natural >= Number(optDices.critique));
+  const podeCritico = !noCrit && !(ehCapanga(actor) && !ehCapanga(alvo));
+  const crit = hit && supera && podeCritico && natural >= limiarDeCritico(dataCbt.critique, optDices);
+  const result = {hit, crit};
   let pRoll = {};
 
-  if(result.hit || result.crit) {
-    let dSuccess = Math.floor(((roll.total - ddDefense)/5))+1;
-
-    let btn = [];
-
-    if(isArea && tokenActor.type !== 'vehicule') {
-      btn.push({
-        typeAtk:'area',
-        target:tgt,
-        saveType:'esquive',
-        vs:10+Number(areaBase)+atkAreaRank(dataCbt)+Number(dataStr.effet),
-      });
-    } else if(isDmg && isAffliction) {
-      if(tokenActor.type === 'vehicule') {
-        if(saveType === 'robustesse') {
-          btn.push({
-            typeAtk:'dmg',
-            target:tgt,
-            saveType:saveType,
-            vs:Number(dataCbt.save.dmg.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense),
-          });
-        }
-
-        if(saveAffliction === 'robustesse') {
-          btn.push(
-          {
-              typeAtk:'affliction',
-              target:tgt,
-              saveType:saveAffliction,
-              vs:Number(dataCbt.save.affliction.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense),
-          });
-        }
-      } else {
-        btn.push({
-          typeAtk:'dmg',
-          target:tgt,
-          saveType:saveType,
-          vs:Number(dataCbt.save.dmg.effet)+Number(dataStr.effet)+Number(dataCbt.save.dmg.defense),
-        },
-        {
-          typeAtk:'affliction',
-          target:tgt,
-          saveType:saveAffliction,
-          vs:Number(dataCbt.save.affliction.effet)+Number(dataStr.effet)+Number(dataCbt.save.affliction.defense),
-        });
-      }
-    } else if(isDmg && (tokenActor.type !== 'vehicule' || (tokenActor.type === 'vehicule' && saveType === 'robustesse'))) {
-      btn.push({
-        typeAtk:'dmg',
-        target:tgt,
-        saveType:saveType,
-        vs:atkSave(dataCbt, 'dmg', dataStr.effet).dc,
-      });
-    } else if(isAffliction && (tokenActor.type !== 'vehicule' || (tokenActor.type === 'vehicule' && saveAffliction === 'robustesse'))) {
-      btn.push({
-        typeAtk:'affliction',
-        target:tgt,
-        saveType:saveAffliction,
-        vs:atkSave(dataCbt, 'affliction', dataStr.effet).dc,
-      });
-    }
+  if(hit) {
+    const dSuccess = supera ? grausDoTeste(roll.total, ddDefense).graus : 1;
+    const area = isArea ? botaoDeArea(dataCbt, tgt, alvo, dataStr.effet) : null;
+    const btn = area ? [area] : botoesDeSalvamento(dataCbt, tgt, alvo, dataStr.effet);
 
     // Crítico: +5 na CD do efeito. Multiataque: +2 com dois graus de sucesso, +5 com três ou mais.
-    const extraCD = bonusDeAcerto(actor, dataCbt, {crit:result.crit, graus:dSuccess, area:isArea});
+    const extraCD = bonusDeAcerto(actor, dataCbt, {crit:crit, graus:dSuccess, area:isArea});
     if(extraCD.bonus) {
       for(const b of btn) if(b.typeAtk !== 'area') b.vs = Number(b.vs) + extraCD.bonus;
     }
@@ -2523,12 +2643,12 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
       isCombat:true,
       isSuccess:true,
       defense:ddDefense,
-      isCritique:resultDie >= sCritique && !noCrit ? true : false,
+      isCritique:crit,
       degreSuccess:dSuccess,
       type:traType,
       text:dataCbt.text,
-      tgtName:token.actor.name,
-      dataAtk:JSON.stringify(marcarCumulativa(actor, dataCbt)),
+      tgtName:token.name,
+      dataAtk:JSON.stringify(dataCbt),
       dataStr:JSON.stringify(dataStr),
       btn:btn,
     };
@@ -2561,61 +2681,37 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
   };
   await createMessage(rollMsgData);
 
+  await aoUsarAtaque(actor, dataCbt);
+
   return result;
 }
 
 //ROLL AVEC CIBLE
 export async function rollTgt(actor, name, data, tgt) {
   if(tgt === undefined) return;
-  const actTgt = canvas.scene.tokens.find(token => token.id === tgt);
-  const dataCbt = data.attaque;
-  const dataStr = data.strategie;
-  const isDmg = dataCbt.isDmg;
-  const isAffliction = dataCbt.isAffliction;
-  const isArea = dataCbt?.area?.has ?? false;
-  const saveAffliction = dataCbt.save.affliction.type;
-  const saveType = dataCbt.save.dmg.type;
-  const areaBase = parseInt(dataCbt?.area?.esquive ?? 0);
 
-  let pRoll = {};
+  const token = tokenPorId(tgt);
+  const alvo = token?.actor ?? null;
 
-  let btn = [];
-
-  // Efeito de área: primeiro a Esquiva (metade do efeito se passar); o salvamento vem depois dela.
-  if(isArea) {
-    btn.push({
-      typeAtk:'area',
-      target:tgt,
-      saveType:'esquive',
-      vs:10+Number(areaBase)+atkAreaRank(dataCbt)+Number(dataStr.effet),
-    });
-  } else {
-    if(isDmg) {
-      btn.push({
-        typeAtk:'dmg',
-        target:tgt,
-        saveType:saveType,
-        vs:atkSave(dataCbt, 'dmg', dataStr.effet).dc,
-      });
-    }
-
-    if(isAffliction) {
-      btn.push({
-        typeAtk:'affliction',
-        target:tgt,
-        saveType:saveAffliction,
-        vs:atkSave(dataCbt, 'affliction', dataStr.effet).dc,
-      });
-    }
+  if(!alvo) {
+    ui.notifications.warn(game.i18n.localize('MM3.SALV.SemAlvo'));
+    return;
   }
 
-  pRoll = {
+  const dataCbt = congelarAtaque(actor, data.attaque);
+  const dataStr = data.strategie ?? {};
+
+  // Efeito de área: primeiro a Esquiva (metade do efeito se passar); o salvamento vem depois dela.
+  const area = (dataCbt?.area?.has ?? false) ? botaoDeArea(dataCbt, tgt, alvo, dataStr.effet) : null;
+  const btn = area ? [area] : botoesDeSalvamento(dataCbt, tgt, alvo, dataStr.effet);
+
+  const pRoll = {
     flavor:name === "" ? " - " : `${name}`,
     isCombat:true,
     isSuccess:true,
     text:dataCbt.text,
-    tgtName:actTgt.name,
-    dataAtk:JSON.stringify(marcarCumulativa(actor, dataCbt)),
+    tgtName:token.name,
+    dataAtk:JSON.stringify(dataCbt),
     dataStr:JSON.stringify(dataStr),
     btn:btn
   };
@@ -2638,7 +2734,7 @@ export async function rollTgt(actor, name, data, tgt) {
 //ROLL SANS JET D'ATTAQUE
 export async function rollWAtk(actor, name, data) {
   const dataCbt = data.attaque;
-  const dataStr = data.strategie;
+  const dataStr = data.strategie ?? {};
 
   const saves = atkSaves(dataCbt, dataStr.effet);
   const pRoll = {
@@ -2666,41 +2762,27 @@ export async function rollWAtk(actor, name, data) {
 
 //ROLL ATTAQUE
 export async function rollAtk(actor, name, score, data, dataKey={}) {
+  const mod = await modificadorDoAlt(dataKey);
+  if(mod === null) return;
+
   const optDices = getDices();
-  const dicesBase = optDices.dices;
-  const dicesFormula = optDices.formula;
-
   const dataCbt = data.attaque;
-  const dataStr = data.strategie;
-  const noCrit = dataCbt.settings.nocrit ? true : false;
-  const alt = dataKey?.alt ?? false;
-
-  let ask = false;
-  let mod = 0;
-  let total = score;
-
-  if(alt) {
-    ask = await dialogAsk({mod:alt});
-
-    mod = ask?.mod ?? 0;
-  }
-
-  let formula = mod === 0 ? `${dicesFormula} + ${total} + ${dataStr.attaque}` : `${dicesFormula} + ${total} + ${dataStr.attaque} + ${mod}`;
-  let fRoll = mod === 0 ? `${dicesBase} + ${total} + ${dataStr.attaque}` : `${dicesBase} + ${total} + ${dataStr.attaque} + ${mod}`;
-
-  const roll = new Roll(fRoll);
+  const dataStr = data.strategie ?? {};
+  const noCrit = dataCbt?.settings?.nocrit ? true : false;
+  const total = Number(score) || 0;
+  const partes = [total, Number(dataStr.attaque) || 0, ...(mod === 0 ? [] : [mod])];
+  const roll = new Roll([optDices.dices, ...partes].join(' + '));
   await roll.evaluate();
 
-  const resultDie = roll.total-total-dataStr.attaque;
-
+  const saves = atkSaves(dataCbt, dataStr.effet);
   const pRoll = {
     flavor:name === "" ? " - " : `${name}`,
     tooltip:await roll.getTooltip(),
-    formula:formula,
+    formula:[optDices.formula, ...partes].join(' + '),
     result:roll.total,
-    isCritique:resultDie >= dataCbt.critique && !noCrit ? true : false,
-    effet:atkSaves(dataCbt, dataStr.effet).map(save => save.dc).join(' / '),
-    saves:atkSaves(dataCbt, dataStr.effet),
+    isCritique:!noCrit && dadoNatural(roll) >= limiarDeCritico(dataCbt?.critique, optDices),
+    effet:saves.map(save => save.dc).join(' / '),
+    saves:saves,
     area:areaInfo(dataCbt, dataStr),
     text:dataCbt.text
   };
@@ -2721,45 +2803,112 @@ export async function rollAtk(actor, name, score, data, dataKey={}) {
   await createMessage(rollMsgData);
 }
 
-//ROLL POUVOIR
-export async function rollPwr(actor, id, dataKey={}) {
-  const optDices = game.settings.get("mutants-and-masterminds-3e", "typeroll");
-  const pwr = actor.items.filter(item => item.id === id)[0];
-  let token = (canvas?.tokens?.placeables ?? []).find(t=>t.actor?.id == actor.id);
-  await Hooks.call('rollPower', pwr, token)
-  const type = pwr.system.special;
-
-  const rang = type === 'dynamique' ? actor.system.pwr[id].cout.rang : pwr.system.cout.rang;
-  const name = pwr.name;
-  const baseCrit = optDices === '3D6' ? 18 : 20;
-  const alt = dataKey?.alt ?? false;
-  let dices = `1D20`;
-  let fDices = optDices === '3D20' ? '3D20' : '1D20';
-
-  if(optDices === '3D20') dices = '3D20dldh';
-  else if(optDices === '3D6') dices = '3D6';
-
-  let ask = false;
-  let mod = 0;
-
-  if(alt) {
-    ask = await dialogAsk({mod:alt});
-
-    mod = ask?.mod ?? 0;
+/**
+ * Rola um ataque do ator contra os alvos marcados, ou sem alvo. A ficha e a barra de macros passam por aqui,
+ * para o nome, o bônus e as manobras serem sempre os mesmos. Com alvos, devolve o resultado por alvo.
+ */
+export async function rolarAtaque(actor, atk, {alt = false} = {}) {
+  if(!actor || !atk?.settings) {
+    ui.notifications.warn(game.i18n.localize('MM3.ROLL.SemAtaque'));
+    return;
   }
 
-  const formula = mod === 0 ? `${fDices} + ${rang}` : `${fDices} + ${rang} + ${mod}`;
-  const fRoll = mod === 0 ? `${dices} + ${rang}` : `${dices} + ${rang} + ${mod}`;
-  const roll = new Roll(fRoll);
+  const name = atk.label ?? '';
+  const total = Number(atk.attaque) || 0;
+  const strategie = manobrasDoAtaque(actor, atk);
+  const semTeste = Boolean(atk.settings.noatk);
+  const tokens = canvas?.tokens?.placeables ?? [];
+  const token = tokens.find(t => t.actor === actor) ?? tokens.find(t => t.actor && t.actor.id === actor.id);
+
+  // Gancho para módulos (mm3e-better-attacks posiciona o molde da área antes de continuar).
+  await Hooks.call('rollAttack', atk, token, strategie, alt);
+  if((atk?.area?.has ?? false) && game.waitForTemplatePlacementLater) await game.waitForTemplatePlacementLater();
+
+  const alvos = canvas?.scene ? [...game.user.targets.ids] : [];
+  const data = {attaque:atk, strategie:strategie};
+
+  if(alvos.length === 0) {
+    if(semTeste) await rollWAtk(actor, name, data);
+    else await rollAtk(actor, name, total, data, {alt:alt});
+
+    await aoUsarAtaque(actor, atk);
+    return;
+  }
+
+  if(semTeste) {
+    for(const t of alvos) await rollTgt(actor, name, data, t);
+
+    await aoUsarAtaque(actor, atk);
+    return;
+  }
+
+  // Um ajuste só (Alt) vale para todos os alvos, e as rolagens saem em ordem.
+  const mod = await modificadorDoAlt({alt:alt});
+  if(mod === null) return;
+
+  const result = {};
+  for(const t of alvos) result[t] = await rollAtkTgt(actor, name, total, data, t, {mod:mod});
+
+  return result;
+}
+
+/**
+ * Depois de usar um ataque: o que ele cobra de quem ataca. Por ora, a condição que a falha Distração (ou outra
+ * parecida) impõe ao atacante até o início do próximo turno dele (`atk.custo.status`).
+ */
+const usosRecentes = new Map();
+
+async function aoUsarAtaque(actor, atk) {
+  const status = atk?.custo?.status ?? [];
+  if(!actor?.isOwner || status.length === 0) return;
+
+  // Vários alvos no mesmo clique contam como um uso só.
+  const chave = `${actor.uuid}:${atk._id ?? atk.label}`;
+  const agora = Date.now();
+  if(agora - (usosRecentes.get(chave) ?? 0) < 1500) return;
+  usosRecentes.set(chave, agora);
+
+  const novos = [];
+
+  for(const s of status) {
+    const dados = await setStatus(actor, s, false);
+    if(!dados) continue;
+
+    dados.flags = {[SYS]:{expira:{quando:'inicioDoTurno'}}};
+    novos.push(dados);
+  }
+
+  if(novos.length > 0) await actor.createEmbeddedDocuments('ActiveEffect', novos);
+}
+
+//ROLL POUVOIR
+export async function rollPwr(actor, id, dataKey={}) {
+  const pwr = actor?.items?.get(id);
+
+  if(!pwr) {
+    ui.notifications.warn(game.i18n.localize('MM3.ROLL.SemPoder'));
+    return;
+  }
+
+  const mod = await modificadorDoAlt(dataKey);
+  if(mod === null) return;
+
+  const optDices = getDices();
+  const token = (canvas?.tokens?.placeables ?? []).find(t => t.actor?.id == actor.id);
+  await Hooks.call('rollPower', pwr, token);
+
+  const type = pwr.system.special;
+  const rang = Number(type === 'dynamique' ? (actor.system.pwr?.[id]?.cout?.rang ?? 0) : pwr.system.cout.rang) || 0;
+  const partes = [rang, ...(mod === 0 ? [] : [mod])];
+  const roll = new Roll([optDices.dices, ...partes].join(' + '));
   await roll.evaluate();
-  const resultDie = roll.total-rang;
 
   const pRoll = {
-    flavor:`${name}`,
+    flavor:`${pwr.name}`,
     tooltip:await roll.getTooltip(),
-    formula:formula,
+    formula:[optDices.formula, ...partes].join(' + '),
     result:roll.total,
-    isCritique:resultDie >= baseCrit ? true : false,
+    isCritique:dadoNatural(roll) >= Number(optDices.critique),
     action:pwr.system.action,
     portee:pwr.system.portee,
     duree:pwr.system.duree,
@@ -2922,6 +3071,15 @@ export function speedCalc(int) {
   return result;
 }
 
+/** Manobras e a linha "Condições" de volta a zero (botão da ficha). */
+export const MANOBRAS_ZERADAS = {
+  attaqueoutrance:{attaque:0, defense:0},
+  attaquedefensive:{attaque:0, defense:0},
+  attaqueprecision:{attaque:0, effet:0},
+  attaquepuissance:{attaque:0, effet:0},
+  etats:{attaque:0, defense:0, effet:0},
+};
+
 export function commonHTML(html, origin, data={}) {
   const hasItm = data?.hasItem ?? false;
   const hasAtk = data?.hasAtk ?? false;
@@ -2931,26 +3089,24 @@ export function commonHTML(html, origin, data={}) {
   const hasRoll = data?.hasRoll ?? false;
   const hasAdd = data?.hasAdd ?? false;
 
+  // Id do item da linha clicada, lido do atributo: o .data() do jQuery converte ids que parecem números.
+  const itemDaLinha = ev => origin.items.get($(ev.currentTarget).parents(".summary").attr("data-item-id"));
+
   if(hasItm) {
     html.find('.item-edit').click(ev => {
-      const header = $(ev.currentTarget).parents(".summary");
-      const item = origin.items.get(header.data("item-id"));
-
-      item.sheet.render(true);
+      itemDaLinha(ev)?.sheet.render(true);
     });
 
     html.find('.item-delete').click(async ev => {
-      const header = $(ev.currentTarget).parents(".summary");
-      const id = header.data("item-id");
-      const item = origin.items.get(id);
+      const item = itemDaLinha(ev);
+      if(!item) return;
 
       const confirm = await deletePrompt(origin, item.name);
       if(!confirm) return;
 
-      if(origin.system?.pwr?.[id] !== undefined) await origin.update({[`system.pwr.-=${id}`]:null});
+      if(origin.system?.pwr?.[item.id] !== undefined) await origin.update(apagarCampo({}, `system.pwr.${item.id}`));
 
-      item.delete();
-      header.slideUp(200, () => origin.render(false));
+      await item.delete();
     });
   }
 
@@ -2958,7 +3114,8 @@ export function commonHTML(html, origin, data={}) {
     html.find('div.attaque i.editAtk').click(async ev => {
       const target = $(ev.currentTarget);
       const id = target.data('id');
-      const edit = new editAtk(origin, id, [
+
+      new editAtk(origin, id, [
         'typeAtk',
         'skill',
         'pwr',
@@ -2980,74 +3137,44 @@ export function commonHTML(html, origin, data={}) {
   if(hasPwr) {
     html.find('div.lPouvoirs select.link').change(async ev => {
       const target = $(ev.currentTarget);
-      const header = target.parents(".summary");
-      const cout = target.data('cout')-1;
+      const item = itemDaLinha(ev);
       const val = target.val();
+      const toLink = val === '' ? null : origin.items.get(val);
 
-      if(val === '') origin.items.get(header.data("item-id")).update({[`system.link`]:val});
-      else {
-        const toLink = origin.items.get(val);
-        const isDynamique = toLink.system.special === 'dynamique' ? true : false;
-        const coutTotal = isDynamique ? toLink.system.cout.totalTheorique-1 : toLink.system.cout.total;
+      if(!item) return;
 
-        if(val === 'principal') origin.items.get(header.data("item-id")).update({[`system.link`]:val});
-        else if(coutTotal >= cout) origin.items.get(header.data("item-id")).update({[`system.link`]:val});
-        else {
-          origin.items.get(header.data("item-id")).update({[`system.link`]:''});
+      // Um efeito alternativo não pode custar mais do que o poder a que se liga.
+      if(toLink) {
+        const cout = Number(target.data('cout'))-1;
+        const coutTotal = toLink.system.special === 'dynamique' ? toLink.system.cout.totalTheorique-1 : toLink.system.cout.total;
+
+        if(coutTotal < cout) {
           target.val('');
+          await item.update({'system.link':''});
+          return;
         }
       }
+
+      await item.update({'system.link':toLink ? val : ''});
     });
 
     html.find('a.rollPwr').click(async ev => {
       const target = $(ev.currentTarget);
-      const id = target.data('id');
-      const hasShift = ev.shiftKey;
-      const hasAlt = ev.altKey;
 
-      rollPwr(origin, id, {shift:hasShift, alt:hasAlt});
+      await rollPwr(origin, target.attr('data-id'), {shift:ev.shiftKey, alt:ev.altKey});
     });
   }
 
   if(hasStr) {
     html.find('a.resetStrategie').click(async ev => {
-      const update = {}
-
-      update[`system.strategie`] = {
-        'attaqueoutrance':{
-          'attaque':0,
-          'defense':0,
-        },
-        'attaquedefensive':{
-          'attaque':0,
-          'defense':0,
-        },
-        'attaqueprecision':{
-          'attaque':0,
-          'effet':0,
-        },
-        'attaquepuissance':{
-          'attaque':0,
-          'effet':0,
-        },
-        'etats':{
-          'attaque':0,
-          'defense':0,
-          'effet':0,
-        },
-      };
-
-      origin.update(update);
+      await origin.update({'system.strategie':foundry.utils.deepClone(MANOBRAS_ZERADAS)});
     });
 
     html.find('div.range a.str').click(async ev => {
       const target = $(ev.currentTarget);
-      const type = target.data('type');
       const value = parseInt(target.data('value'));
-      const update = {}
-      update[type] = value;
 
-      origin.update(update);
+      if(Number.isFinite(value)) await origin.update({[target.data('type')]:value});
     });
   }
 
@@ -3062,41 +3189,17 @@ export function commonHTML(html, origin, data={}) {
 
   if(hasRoll) {
     html.find('a.roll').click(async ev => {
-      if (ev.target.localName !== "input"){
+      if(ev.target.localName === "input") return;
+
       const target = $(ev.currentTarget);
       const type = target.data('type');
-      const name = target.data('name');
-      const id = target.data('id');
-      const strattaque = target.data('strattaque');
-      const streffet = target.data('streffet');
-
-      const atk = game.mm3.getAtk(origin, id)?.data ?? {noAtk:true};
       const hasShift = ev.shiftKey;
       const hasAlt = ev.altKey;
-      const isArea = atk?.area?.has ?? false;
-      let total = Number(target.data('total'));
 
-      let token = (canvas?.tokens?.placeables ?? []).filter(token => token.actor === origin)[0];
-      await Hooks.call('rollAttack', atk, token)
-      if(isArea == true && game.waitForTemplatePlacementLater){ //the only way to wait for  mm3e-better-attacks to be finish targeting only runs if that module is installed
-        await game.waitForTemplatePlacementLater();
-      }
-      const tgt = canvas?.scene ? game.user.targets.ids[0] : undefined;
-
-      if(type === 'attaque' && tgt !== undefined && atk.settings.noatk) {
-        for(let t of game.user.targets.ids) {
-          rollTgt(origin, name, {attaque:atk, strategie:{attaque:strattaque, effet:streffet}}, t);
-        }
-      } else if(type === 'attaque' && tgt !== undefined && !atk.settings.noatk) {
-        for(let t of game.user.targets.ids) {
-          rollAtkTgt(origin, name, total, {attaque:atk, strategie:{attaque:strattaque, effet:streffet}}, t, {alt:hasAlt});
-        }
-      } else if(type === 'attaque' && tgt === undefined && !atk.settings.noatk) rollAtk(origin, name, total, {attaque:atk, strategie:{attaque:strattaque, effet:streffet}}, {alt:hasAlt});
-      else if(type === 'attaque' && atk.settings.noatk) rollWAtk(origin, name, {attaque:atk, strategie:{attaque:strattaque, effet:streffet}});
-      else rollStd(origin, name, total, {shift:hasShift, alt:hasAlt});
-    }
+      // Ataques seguem o mesmo caminho da barra de macros; o resto é um teste simples.
+      if(type === 'attaque') await rolarAtaque(origin, getAtk(origin, target.attr('data-id'))?.data, {alt:hasAlt});
+      else await rollStd(origin, target.data('name'), Number(target.data('total')), {shift:hasShift, alt:hasAlt});
     });
-
   }
 
   if(hasAdd) {
@@ -3104,58 +3207,42 @@ export function commonHTML(html, origin, data={}) {
       const target = $(ev.currentTarget);
       const type = target.data('type');
       const what = target.data('what');
-
       const update = {};
 
       switch(type) {
         case 'complications':
-          const dataComplication = Object.keys(origin.system.complications);
-          const maxKeysComplication = dataComplication.length ? Math.max(...dataComplication) : 0;
-
-          origin.update({[`system.complications.${maxKeysComplication+1}`]:{
-            label:"",
-            description:""
-          }});
+          update[`system.complications.${proximaChave(origin.system.complications)}`] = {label:"", description:""};
           break;
 
-        case 'competence':
+        case 'competence': {
           const comp = origin.system.competence[what];
-          const dataComp = Object.keys(comp.list);
-          const maxKeysComp = dataComp.length > 0 ? Math.max(...dataComp) : 0;
-          const modele = comp.modele;
-          update[`system.competence.${what}.list.${maxKeysComp+1}`] = foundry.utils.mergeObject(modele, {_id:foundry.utils.randomID()});
 
-          origin.update(update);
+          // Cópia do modelo: mesclar direto mudaria o modelo da ficha em memória.
+          update[`system.competence.${what}.list.${proximaChave(comp.list)}`] = foundry.utils.mergeObject(
+            foundry.utils.deepClone(comp.modele ?? {}), {_id:foundry.utils.randomID()}, {inplace:false});
           break;
+        }
 
         case 'attaque':
-          const attaque = origin.system?.attaque || {};
-          const dataAttaque = Object.keys(attaque);
-          const maxKeysAtt = dataAttaque.length > 0 ? Math.max(...dataAttaque) : 0;
-
-          update[`system.attaque.${maxKeysAtt+1}`] = foundry.utils.mergeObject(foundry.utils.deepClone(CONFIG.MM3.StdAtk), {
+          update[`system.attaque.${proximaChave(origin.system?.attaque)}`] = foundry.utils.mergeObject(foundry.utils.deepClone(CONFIG.MM3.StdAtk), {
             _id:foundry.utils.randomID(),
             label:game.i18n.localize('MM3.Adefinir'),
           });
-
-          origin.update(update);
           break;
 
         case 'vitesse':
-          const vitesse = origin.system?.vitesse.list || {};
-          const dataLength = Object.keys(vitesse).length;
-
-          update[`system.vitesse.list.v${dataLength+1}`] = {
+          // A chave vem do maior número em uso: contar as entradas reaproveitava a chave de uma que já existia.
+          update[`system.vitesse.list.${proximaChave(origin.system?.vitesse?.list, {prefixo:'v'})}`] = {
             'canDel':true,
             'label':"",
             'rang':0,
             'round':0,
             'kmh':0
-          }
-
-          origin.update(update);
+          };
           break;
       }
+
+      if(!foundry.utils.isEmpty(update)) await origin.update(update);
     });
 
     html.find('i.delete').click(async ev => {
@@ -3164,75 +3251,61 @@ export function commonHTML(html, origin, data={}) {
       const id = target.data('id');
       const what = target.data('what');
       const update = {};
-      const getOrigin = origin.token === null ? origin : origin.token.actor;
 
-      let confirm;
-      let label;
+      let label = '';
 
       switch(type) {
         case 'complications':
-          confirm = await deletePrompt(origin, origin.system.complications[id].label);
-          if(!confirm) return;
-
-          getOrigin.update({[`system.complications.-=${id}`]:null});
+          label = origin.system.complications?.[id]?.label;
+          apagarCampo(update, `system.complications.${id}`);
           break;
 
-        case 'competence':
-          if(what === 'combatcontact' || what === 'combatdistance') {
-            const attaque = origin.system?.attaque || {};
-            const keys = Object.keys(attaque);
-            const indexAtt = keys.findIndex(key => {
-              const item = attaque[key];
-              return item.type === what && item.id === id;
-            });
+        case 'competence': {
+          const entrada = origin.system.competence?.[what]?.list?.[id];
 
-            label = origin.system.competence[what].list[id].label;
+          label = entrada?.label;
+          apagarCampo(update, `system.competence.${what}.list.${id}`);
 
-            if(indexAtt !== -1) update[`system.attaque.-=${keys[indexAtt]}`] = null;
+          // Ataque que usava esta perícia de combate fica com o bônus que tinha, agora digitado nele.
+          if(entrada?._id && (what === 'combatcontact' || what === 'combatdistance')) {
+            for(const [chave, atk] of Object.entries(origin.system?.attaque ?? {})) {
+              if(atk?.links?.skill !== entrada._id) continue;
 
-            update[`system.competence.${what}.list.-=${id}`] = null;
+              update[`system.attaque.${chave}.links.skill`] = '';
+              update[`system.attaque.${chave}.type`] = 'other';
+              update[`system.attaque.${chave}.attaque`] = Number(atk.attaque) || 0;
+            }
           }
-          else {
-            label = origin.system.competence[what].list[id].label;
-
-            update[`system.competence.${what}.list.-=${id}`] = null;
-          }
-
-          confirm = await deletePrompt(origin, label);
-          if(!confirm) return;
-
-          getOrigin.update(update);
           break;
+        }
 
         case 'attaque':
-          confirm = await deletePrompt(origin, origin.system.attaque[id].label);
-          if(!confirm) return;
-
-          update[`system.attaque.-=${id}`] = null;
-
-          getOrigin.update(update);
+          label = origin.system.attaque?.[id]?.label;
+          apagarCampo(update, `system.attaque.${id}`);
           break;
 
         case 'vitesse':
-          confirm = await deletePrompt(origin, origin.system.vitesse.list[id]?.label ?? game.i18n.localize('MM3.Vitesse'));
-          if(!confirm) return;
+          label = origin.system.vitesse.list?.[id]?.label || game.i18n.localize('MM3.Vitesse');
+          apagarCampo(update, `system.vitesse.list.${id}`);
 
-          update[`system.vitesse.list.-=${id}`] = null;
-
-          if(origin.system.vitesse.list[id].selected) update[`system.vitesse.list.base.selected`] = true;
-
-          getOrigin.update(update);
+          if(origin.system.vitesse.list?.[id]?.selected) update[`system.vitesse.list.base.selected`] = true;
           break;
+
+        default:
+          return;
       }
+
+      const confirm = await deletePrompt(origin, label ?? '');
+      if(!confirm) return;
+
+      await origin.update(update);
     });
   }
 
   html.find('a.sendInfos').click(async ev => {
-    const header = $(ev.currentTarget).parents(".summary");
-    const actor = origin;
-    const item = actor.items.get(header.data("item-id"));
+    const item = itemDaLinha(ev);
 
-    sendInChat(actor, item);
+    if(item) await sendInChat(origin, item);
   });
 }
 
@@ -3273,109 +3346,52 @@ export function getAtk(actor, id) {
   return foundAtk;
 }
 
-export async function setStatus(actor, statusId, autoAdd=true) {
-  const version = game.version.split('.')[0];
-  let status = CONFIG.statusEffects.find((se) => se.id === statusId);
-  let changes = status?.changes ?? false
-  let hasCondition = false;
-  let update = undefined;
-
-  if(version < 11) {
-    hasCondition = hasStatus(actor, statusId);
-
-    if(!hasCondition) {
-      update = {
-        name: game.i18n.localize(status.label),
-        label: game.i18n.localize(status.label),
-        img: status.img,
-        "flags.core.statusId":status.id,
-      };
-
-      if(changes !== false) update['changes'] = changes;
-    }
-  } else {
-    hasCondition = hasStatus(actor, statusId);
-
-    if(!hasCondition) {
-      update = {
-        name: game.i18n.localize(status.label),
-        label: game.i18n.localize(status.label),
-        img: status.img,
-        showIcon: CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS,
-        statuses:[status.id]
-      };
-
-      if(changes !== false) update['changes'] = changes;
-    }
-  }
-
-  if(update !== undefined) {
-    if(Object.entries(update).length > 0 && autoAdd) {
-      await actor.createEmbeddedDocuments("ActiveEffect", [update]);
-    }
-  }
-
-  return update;
-}
-
-export async function deleteStatus(actor, statusId) {
-  const version = game.version.split('.')[0];
-
-  if(version < 11) {
-    const existingEffects = actor.effects.filter((effect) => effect.flags.core?.statusId === statusId);
-
-    for (const effect of existingEffects) {
-        await effect.delete();
-    }
-  } else {
-    const existingEffects = actor.effects.filter((effect) => effect.statuses.has(statusId));
-
-    for (const effect of existingEffects) {
-        await effect.delete();
-    }
-  }
-}
-
+/** Dados de um efeito ativo para uma condição do sistema, ou undefined se o id não está em CONFIG.statusEffects. */
 export function getStatusData(statusId) {
-  const version = game.version.split('.')[0];
-  let status = CONFIG.statusEffects.find((se) => se.id === statusId);
-  let changes = status?.changes ?? false
-  let update = undefined;
+  const status = CONFIG.statusEffects.find((se) => se.id === statusId);
+  if(!status) return undefined;
 
-  if(version < 11) {
-    update = {
-      name: game.i18n.localize(status.label),
-      label: game.i18n.localize(status.label),
-      img: status.img,
-      "flags.core.statusId":status.id,
-    };
+  const update = {
+    name: game.i18n.localize(status.name ?? status.label),
+    img: status.img,
+    // O campo só existe do Foundry 14 em diante.
+    showIcon: CONST.ACTIVE_EFFECT_SHOW_ICON?.ALWAYS,
+    statuses:[status.id]
+  };
 
-    if(changes !== false) update['changes'] = changes;
-  } else {
-    update = {
-      name: game.i18n.localize(status.label),
-      label: game.i18n.localize(status.label),
-      img: status.img,
-      showIcon: CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS,
-      statuses:[status.id]
-    };
-
-    if(changes !== false) update['changes'] = changes;
-  }
+  if(status.changes) update.changes = status.changes;
 
   return update;
 }
 
-export function hasStatus(actor, statusId) {
-  const version = game.version.split('.')[0];
-  let hasCondition = false;
-  if(version < 11) {
-    hasCondition = actor.effects.find((effect) => effect.flags?.core?.statusId === statusId);
-  } else {
-    hasCondition = actor.effects.find((effect) => effect.statuses.has(statusId))
+/**
+ * Dá uma condição ao ator. Devolve os dados do efeito, ou undefined se o ator já tem a condição (ou se ela não
+ * existe). Com `autoAdd` falso só monta os dados: quem chama cria o efeito.
+ */
+export async function setStatus(actor, statusId, autoAdd=true) {
+  if(!actor || hasStatus(actor, statusId)) return undefined;
+
+  const update = getStatusData(statusId);
+  if(!update) {
+    console.warn(`MM3 | condição desconhecida: "${statusId}"`);
+    return undefined;
   }
 
-  return hasCondition;
+  if(autoAdd) await actor.createEmbeddedDocuments("ActiveEffect", [update]);
+
+  return update;
+}
+
+/** Tira uma condição do ator (todos os efeitos que a dão). */
+export async function deleteStatus(actor, statusId) {
+  const ids = (actor?.effects ?? []).filter((effect) => effect.statuses.has(statusId)).map(effect => effect.id);
+
+  if(ids.length > 0) await actor.deleteEmbeddedDocuments("ActiveEffect", ids);
+}
+
+/** O efeito do ator que dá essa condição, se houver. */
+export function hasStatus(actor, statusId) {
+  return (actor?.effects ?? []).find((effect) => effect.statuses.has(statusId));
 }
 
 export function setSpeed(actor, speedId) {
@@ -3392,177 +3408,9 @@ export function setSpeed(actor, speedId) {
   actor.update(update);
 }
 
-export function normalizeData(actor, force=false) {
-  const ownership = actor.ownership?.[game.user] ?? 0;
-
-  if(game.user.isGM || actor.ownership.default === 3 || ownership === 3) {
-    const type = actor.type;
-    const data = actor.system;
-    const atk = data.attaque;
-    const versioning = data?.version ?? 0;
-
-    let update = {};
-    let hasId;
-    let rand;
-    let listDistance = [];
-    let listContact = [];
-    let listAtk = [];
-
-    if(versioning < 1 || force === true) {
-      if(type === 'personnage') {
-        const contact = data.competence.combatcontact.list;
-        const distance = data.competence.combatdistance.list;
-
-        for(let cc in contact) {
-          let dataCc = contact[cc];
-          hasId = dataCc?._id ?? false;
-
-          if(hasId === false) {
-            rand = foundry.utils.randomID();
-
-            update[`system.competence.combatcontact.list.${cc}._id`] = rand;
-
-            listContact.push({
-              id:cc,
-              _id:rand,
-            });
-          }
-        }
-
-        for(let rc in distance) {
-          let dataRc = distance[rc];
-          hasId = dataRc?._id ?? false;
-
-          if(hasId === false) {
-            rand = foundry.utils.randomID();
-
-            update[`system.competence.combatdistance.list.${rc}._id`] = rand;
-
-            listDistance.push({
-              id:rc,
-              _id:rand,
-            });
-          }
-        }
-      }
-
-      for(let i = 0;i < Object.values(atk).length; i++) {
-        let dataAtk = Object.values(atk)[i];
-        hasId = dataAtk?._id ?? false
-
-        if(hasId === false) {
-          rand = foundry.utils.randomID();
-
-          update[`system.attaque.${Object.keys(atk)[i]}._id`] = rand;
-
-          listAtk.push({
-            id:i,
-            _id:rand,
-            type:dataAtk.type,
-          });
-        }
-
-        update[`system.attaque.${Object.keys(atk)[i]}.links.skill`] = dataAtk?.skill ?? '';
-        update[`system.attaque.${Object.keys(atk)[i]}.links.pwr`] = dataAtk?.pwr ?? '';
-        update[`system.attaque.${Object.keys(atk)[i]}.settings.nocrit`] = dataAtk?.noCrit ?? false;
-        update[`system.attaque.${Object.keys(atk)[i]}.isAffliction`] = dataAtk?.isAffliction ?? false;
-        update[`system.attaque.${Object.keys(atk)[i]}.isDmg`] = dataAtk?.isDmg ?? false;
-        update[`system.attaque.${Object.keys(atk)[i]}.save.affliction.type`] = dataAtk?.saveAffliction ?? 'volonte';
-        update[`system.attaque.${Object.keys(atk)[i]}.save.affliction.defense`] = dataAtk?.afflictiondef ?? 10;
-        update[`system.attaque.${Object.keys(atk)[i]}.save.affliction.effet`] = dataAtk?.afflictioneffet ?? 10;
-        update[`system.attaque.${Object.keys(atk)[i]}.-=edit`] = null;
-        update[`system.attaque.${Object.keys(atk)[i]}.repeat.affliction`] = [{
-          value:0,
-          status:dataAtk?.afflictionechec?.e1 ?? [],
-        },
-        {
-          value:0,
-          status:dataAtk?.afflictionechec?.e2 ?? [],
-        },
-        {
-          value:0,
-          status:dataAtk?.afflictionechec?.e3 ?? [],
-        },
-        {
-          value:0,
-          status:dataAtk?.afflictionechec?.e3 ?? [],
-        }];
-        update[`system.attaque.${Object.keys(atk)[i]}.repeat.dmg`] = [{
-          value:0,
-          status:dataAtk?.afflictionechec?.e1 ?? [],
-        },
-        {
-          value:0,
-          status:dataAtk?.afflictionechec?.e2 ?? [],
-        },
-        {
-          value:0,
-          status:dataAtk?.afflictionechec?.e3 ?? [],
-        },
-        {
-          value:0,
-          status:[],
-        }];
-      }
-
-      if(type === 'personnage') {
-        const contact = data.competence.combatcontact.list;
-        const distance = data.competence.combatdistance.list;
-
-        for(let cc in contact) {
-          let dataCc = contact[cc];
-          let idAtt = dataCc.idAtt;
-          let find = listAtk.find(a => a.id === idAtt && a.type === 'combatcontact')?._id ?? -1;
-
-          if(find !== -1) {
-            update[`system.competence.combatcontact.list.${cc}.idAtt`] = find;
-          }
-        }
-
-        for(let rc in distance) {
-          let dataRc = distance[rc];
-          let idAtt = dataRc.idAtt;
-          let find = listAtk.find(a => a.id === idAtt && a.type === 'combatdistance')?._id ?? -1;
-
-          if(find !== -1) {
-            update[`system.competence.combatdistance.list.${rc}.idAtt`] = find;
-          }
-
-
-        }
-      }
-
-      for(let a in atk) {
-        let dataAtk = atk[a];
-        let type = dataAtk.type;
-        let find;
-
-        if(type === 'combatcontact') {
-          find = listContact.find(c => c.id === `${dataAtk.id}`)?._id ?? -1;
-
-          if(find !== -1) {
-            update[`system.attaque.${a}.skill`] = find;
-          }
-
-        } else if(type === 'combatdistance') {
-          find = listDistance.find(c => c.id === `${dataAtk.id}`)?._id ?? -1;
-
-          if(find !== -1) {
-            update[`system.attaque.${a}.skill`] = find;
-          }
-        }
-
-        update[`system.attaque.${a}.-=id`] = null;
-      }
-
-      update[`system.version`] = 1;
-    }
-
-    if(!foundry.utils.isEmpty(update) && actor._id !== null) {
-      actor.update(update);
-    }
-  }
-}
+/* -------------------------------------------- */
+/*  Modificadores de poderes e vantagens        */
+/* -------------------------------------------- */
 
 export function prepareEffects(item, context) {
   const system = context.data.system;
@@ -3570,128 +3418,50 @@ export function prepareEffects(item, context) {
   system.effects = item.effects;
 }
 
-export async function updateEffects(item, id, name, changes) {
-  const actor = getActor(item);
-
-  await item.updateEmbeddedDocuments('ActiveEffect', [{
-    "_id":id,
-    icon:'',
-    changes:changes,
-  }]);
-  if(actor !== null && isVersion12()) {
-    const getActorEffects = actor.effects.contents.find(itm => (itm?.origin?.includes(item._id) ?? false) && itm.getFlag('mutants-and-masterminds-3e', 'variante') === name);
-
-    if(getActorEffects) {
-      await actor.updateEmbeddedDocuments('ActiveEffect', [{
-        "_id":getActorEffects._id,
-        icon:'',
-        changes:changes,
-      }]);
-    }
-  }
+/** Variante (grupo de modificadores) a que um efeito pertence. */
+function varianteDoEfeito(effect) {
+  return effect?.getFlag?.('mutants-and-masterminds-3e', 'variante') ?? effect?.flags?.['mutants-and-masterminds-3e']?.variante;
 }
 
-export async function updateVarianteName(item, id, variante, name) {
-  const actor = getActor(item);
-
-  await item.updateEmbeddedDocuments('ActiveEffect', [{
-    "_id":id,
-    icon:'',
-    name:name
-  }]);
-
-  if(actor !== null && isVersion12()) {
-    const getActorEffects = actor.effects.contents.find(itm => (itm?.origin?.includes(item._id) ?? false) && itm.getFlag('mutants-and-masterminds-3e', 'variante') === variante);
-
-    if(getActorEffects) {
-      await actor.updateEmbeddedDocuments('ActiveEffect', [{
-        "_id":getActorEffects._id,
-        icon:'',
-        name:name
-      }]);
-    }
-  }
+/** Cópia editável das mudanças de um efeito: o documento nunca é alterado no lugar. */
+function copiarMudancas(effect) {
+  return foundry.utils.deepClone(effect?._source?.system?.changes ?? []);
 }
 
-export function createEffects(item, name, variante) {
-  const actor = getActor(item);
-  let updateItemEffects = {
-    name: name,
+/** Um modificador em branco (soma). */
+function mudancaNova() {
+  return {key:"", type:"add", value:"0", priority:null};
+}
+
+/** Grava as mudanças de um efeito do item. */
+export async function updateEffects(item, id, changes) {
+  if(!item.effects.has(id)) return;
+
+  await item.updateEmbeddedDocuments('ActiveEffect', [{"_id":id, "system.changes":changes}]);
+}
+
+/** Renomeia a variante (o efeito e a entrada da lista do item). Nome em branco não é gravado. */
+export async function updateVarianteName(item, id, name) {
+  const effect = item.effects.get(id);
+  const novo = String(name ?? '').trim();
+
+  if(!effect || novo === '' || novo === effect.name) return;
+
+  await item.updateEmbeddedDocuments('ActiveEffect', [{"_id":id, name:novo}]);
+}
+
+/** Cria um efeito (variante) no item. */
+export async function createEffects(item, name, variante, {changes = [], disabled = true} = {}) {
+  return item.createEmbeddedDocuments('ActiveEffect', [{
+    name: name || item.name,
     flags:{
       'mutants-and-masterminds-3e':{
         variante:variante
       }
     },
-    icon:'',
-    changes:[],
-    parent:item,
-    disabled:true
-  };
-
-  item.createEmbeddedDocuments('ActiveEffect', [updateItemEffects]);
-
-  if(actor !== null && isVersion12()) {
-    let updateActorEffects = {
-      name: name,
-      flags:{
-        'mutants-and-masterminds-3e':{
-          variante:variante
-        }
-      },
-      icon:'',
-      changes:[],
-      origin:`Actor.${actor._id}.Item.${item._id}`,
-      disabled:true
-    };
-
-    actor.createEmbeddedDocuments('ActiveEffect', [updateActorEffects]);
-  }
-}
-
-export function createEffectsWithChanges(item, name, changes, disabled) {
-  const actor = getActor(item);
-  let updateItemEffects = {
-    name: name,
-    flags:{
-      'mutants-and-masterminds-3e':{
-        variante:'e0'
-      }
-    },
-    icon:'',
-    changes:changes,
-    parent:item,
+    system:{changes:changes},
     disabled:disabled
-  };
-
-  item.createEmbeddedDocuments('ActiveEffect', [updateItemEffects]);
-
-  if(actor !== null && isVersion12()) {
-    let updateActorEffects = {
-      name: name,
-      flags:{
-      'mutants-and-masterminds-3e':{
-        variante:'e0'
-      }
-      },
-      icon:'',
-      changes:changes,
-      origin:`Actor.${actor._id}.Item.${item._id}`,
-      disabled:disabled
-    };
-
-    actor.createEmbeddedDocuments('ActiveEffect', [updateActorEffects]);
-  }
-}
-
-export function deleteEffects(item, id, name) {
-  const actor = getActor(item);
-
-  item.deleteEmbeddedDocuments('ActiveEffect', [id]);
-  if(actor !== null && isVersion12()) {
-    const getActorEffects = actor.effects.find(itm => itm.origin.includes(item._id) && itm.getFlag('mutants-and-masterminds-3e', 'variante') === name);
-
-    actor.deleteEmbeddedDocuments('ActiveEffect', [getActorEffects._id]);
-  }
+  }]);
 }
 
 export function loadEffectsContext(context) {
@@ -3724,241 +3494,190 @@ export function loadEffectsContext(context) {
   };
 }
 
+/**
+ * Liga o editor de modificadores da ficha do item. `single`: o item tem um grupo só (vantagens);
+ * senão, tem variantes (poderes). `permanent`: os modificadores nascem ligados.
+ */
 export function loadEffectsHTML(html, item, permanent=false, single=false) {
-  let disabled = permanent ? false : true;
+  const disabled = permanent ? false : true;
+  // No modo de um grupo só, vale o efeito marcado "e0" ou, em itens antigos, o primeiro.
+  const unico = () => item.effects.find(itm => varianteDoEfeito(itm) === 'e0') ?? item.effects.contents[0];
+  // Altera uma das mudanças de um efeito e grava.
+  const editar = async (id, key, alterar) => {
+    const effect = item.effects.get(id);
+    const changes = copiarMudancas(effect);
+
+    if(!effect || !changes[key]) return;
+
+    alterar(changes[key], changes);
+    await updateEffects(item, id, changes);
+  };
 
   if(single) {
     html.find(`i.addMod`).click(async ev => {
       ev.preventDefault();
-      const effects = item.effects;
-      const size = effects.size;
-      let effect;
+      const effect = unico();
 
-      if(size === 0) {
-        createEffectsWithChanges(item, item.name, [{
-          key: "",
-          mode: 2,
-          priority: null,
-          value: "0"
-        }], disabled);
-      } else {
-        effect = item.effects.find(itm => itm.getFlag('mutants-and-masterminds-3e', 'variante') === 'e0');
-        const changes = effect?.changes ?? [];
-
-        changes.push({
-          key: "",
-          mode: 2,
-          priority: null,
-          value: "0"
-        });
-
-        await updateEffects(item, effect._id, effect.getFlag('mutants-and-masterminds-3e', 'variante'), changes);
-      }
+      if(!effect) await createEffects(item, item.name, 'e0', {changes:[mudancaNova()], disabled:disabled});
+      else await updateEffects(item, effect.id, [...copiarMudancas(effect), mudancaNova()]);
     });
 
-    html.find(`input.varianteName`).blur(ev => {
-      const effects = item.effects;
-      const size = effects.size;
-      const target = $(ev.currentTarget);
+    html.find(`input.varianteName`).blur(async ev => {
+      const effect = unico();
 
-      if(size !== 0) {
-        const effect = item.effects.find(itm => itm.getFlag('mutants-and-masterminds-3e', 'variante') === 'e0');
-
-        updateVarianteName(item, effect._id, effect.getFlag('mutants-and-masterminds-3e', 'variante'), target.val());
-      }
+      if(effect) await updateVarianteName(item, effect.id, $(ev.currentTarget).val());
     });
   } else {
-    html.find(`input.varianteName`).blur(ev => {
+    html.find(`input.varianteName`).blur(async ev => {
       const target = $(ev.currentTarget);
-      const variante = target.data('name');
-      const id = target.data('id');
 
-      updateVarianteName(item, id, variante, target.val());
+      await updateVarianteName(item, target.attr('data-id'), target.val());
     });
 
-    html.find(`i.addVMod`).click(ev => {
+    html.find(`i.addVMod`).click(async ev => {
       ev.preventDefault();
-      let listVariante = item.system?.listEffectsVariantes ?? {'e0':''};
-
-      if(foundry.utils.isEmpty(listVariante)) listVariante = {'e0':''}
-
-      const getArray = Object.keys(listVariante).map(v => parseInt(v.replace('e', '')));
-      const max = Math.max(...getArray);
-      const variante = `e${max+1}`;
-      const name = `${game.i18n.localize('MM3.EFFECTS.Variante')} ${max+1}`;
-      let update = {};
+      const usadas = [
+        ...Object.keys(item.system?.listEffectsVariantes ?? {}),
+        ...item.effects.map(e => varianteDoEfeito(e) ?? ''),
+      ].map(v => parseInt(String(v).replace('e', ''))).filter(Number.isFinite);
+      const n = Math.max(0, ...usadas)+1;
+      const variante = `e${n}`;
+      const name = `${game.i18n.localize('MM3.EFFECTS.Variante')} ${n}`;
+      const update = {[`system.listEffectsVariantes.${variante}`]:name};
 
       if(item.effects.size === 0) update[`system.effectsVarianteSelected`] = variante;
 
-      createEffects(item, name, variante);
-      update[`system.listEffectsVariantes.${variante}`] = name;
-      item.update(update);
+      await createEffects(item, name, variante);
+      await item.update(update);
     });
 
-    html.find(`i.deleteVMod`).click(ev => {
+    html.find(`i.deleteVMod`).click(async ev => {
       ev.preventDefault();
-      const target = $(ev.currentTarget);
-      const id = target.data('id');
-      const name = target.data('name');
-      const selected = item.system.effectsVarianteSelected;
-      let update = {};
+      const effect = item.effects.get($(ev.currentTarget).attr('data-id'));
+      if(!effect) return;
 
-      deleteEffects(item, id, name);
+      const variante = varianteDoEfeito(effect);
+      const update = {};
 
-      if(name === selected) update['system.effectsVarianteSelected'] = 'e0';
-      update[`system.listEffectsVariantes.-=${name}`] = null;
+      // A variante apagada sai da lista; se era a escolhida, o poder volta a usar a primeira que sobrar.
+      if(variante) apagarCampo(update, `system.listEffectsVariantes.${variante}`);
+      if(variante === item.system.effectsVarianteSelected) update['system.effectsVarianteSelected'] = '';
 
-      item.update(update);
+      await effect.delete();
+      if(!foundry.utils.isEmpty(update)) await item.update(update);
     });
 
     html.find(`i.addMod`).click(async ev => {
       ev.preventDefault();
-      const target = $(ev.currentTarget);
-      const id = target.data('id');
-      const effect = item.effects.find(itm => itm._id === id);
-      const changes = effect?.changes ?? [];
+      const effect = item.effects.get($(ev.currentTarget).attr('data-id'));
 
-      changes.push({
-        key: "",
-        mode: 2,
-        priority: null,
-        value: "0"
-      });
-
-      await updateEffects(item, effect._id, effect.getFlag('mutants-and-masterminds-3e', 'variante'), changes);
+      if(effect) await updateEffects(item, effect.id, [...copiarMudancas(effect), mudancaNova()]);
     });
   }
 
   html.find(`div.effectsBlock select.effect`).change(async ev => {
     ev.preventDefault();
     const target = $(ev.currentTarget);
-    const id = target.data('id');
-    const key = target.data('key');
     const value = target.val();
-    let effect = item.effects.find(itm => itm._id === id);
-    let changes = effect.changes;
-    let split = changes[key].key.split('.');
-    let k = `${value}.bonuses`;
 
-    if(split[split.length-2] === 'ranks') k = `${value}.ranks.${item._id}`;
-    else if(split[split.length-2] === 'surchargeranks') k = `${value}.surchargeranks.${item._id}`;
-    else if(split[split.length-1] === 'surcharge') k = `${value}.surcharge`;
+    await editar(target.attr('data-id'), Number(target.attr('data-key')), change => {
+      const split = String(change.key ?? '').split('.');
+      let k = `${value}.bonuses`;
 
-    changes[key].key = k;
+      if(split[split.length-2] === 'ranks') k = `${value}.ranks.${item._id}`;
+      else if(split[split.length-2] === 'surchargeranks') k = `${value}.surchargeranks.${item._id}`;
+      else if(split[split.length-1] === 'surcharge') k = `${value}.surcharge`;
 
-    await updateEffects(item, effect._id, effect.getFlag('mutants-and-masterminds-3e', 'variante'), changes);
+      change.key = k;
+    });
   });
 
   html.find(`div.effectsBlock select.surcharge`).change(async ev => {
     ev.preventDefault();
     const target = $(ev.currentTarget);
-    const id = target.data('id');
-    const key = target.data('key');
     const value = target.val();
-    let effect = item.effects.find(itm => itm._id === id);
-    let changes = effect.changes;
-    let split = changes[key].key.split('.');
 
-    if(split.includes('ranks') || split.includes('surchargeranks')) {
-      split.pop();
-      split.pop();
-    } else if(split.includes('surcharge') || split.includes('bonuses')) split.pop();
+    await editar(target.attr('data-id'), Number(target.attr('data-key')), change => {
+      const split = String(change.key ?? '').split('.');
 
-    if(value === 'surcharge') {
-      split.push('surcharge');
-      changes[key].mode = 5;
-    }
-    else if(value === 'surchargeranks') {
-      split.push('surchargeranks');
-      split.push(item._id);
-      changes[key].mode = 5;
-    }
-    else if(value === 'ranks') {
-      split.push('ranks');
-      split.push(item._id);
-      changes[key].mode = 2;
-    }
-    else if(value === '') {
-      split.push('bonuses');
-      changes[key].mode = 2;
-    }
+      if(split.includes('ranks') || split.includes('surchargeranks')) {
+        split.pop();
+        split.pop();
+      } else if(split.includes('surcharge') || split.includes('bonuses')) split.pop();
 
-    changes[key].key = split.join('.');
+      // Substituir (o valor vira o total) ou somar; "por graduação" multiplica pela graduação do item.
+      if(value === 'surcharge') {
+        split.push('surcharge');
+        change.type = 'override';
+      }
+      else if(value === 'surchargeranks') {
+        split.push('surchargeranks');
+        split.push(item._id);
+        change.type = 'override';
+      }
+      else if(value === 'ranks') {
+        split.push('ranks');
+        split.push(item._id);
+        change.type = 'add';
+      }
+      else {
+        split.push('bonuses');
+        change.type = 'add';
+      }
 
-    await updateEffects(item, effect._id, effect.getFlag('mutants-and-masterminds-3e', 'variante'), changes);
+      change.key = split.join('.');
+    });
   });
 
   html.find(`div.effectsBlock input`).blur(async ev => {
     ev.preventDefault();
     const target = $(ev.currentTarget);
-    const id = target.data('id');
-    const key = target.data('key');
     const value = target.val();
-    let effect = item.effects.find(itm => itm._id === id);
-    let changes = effect.changes;
-    changes[key].value = value;
 
-    await updateEffects(item, effect._id, effect.getFlag('mutants-and-masterminds-3e', 'variante'), changes);
+    await editar(target.attr('data-id'), Number(target.attr('data-key')), change => { change.value = value; });
   });
 
-  html.find(`i.deleteMod`).click(ev => {
+  html.find(`i.deleteMod`).click(async ev => {
     ev.preventDefault();
     const header = $(ev.currentTarget).parents(".effectsChanges");
-    const key = header.data("key");
-    const id = header.data("id");
-    const effect = item.effects.find(effects => effects._id === id);
-    effect.changes.splice(key, 1);
 
-    updateEffects(item, id, effect.getFlag('mutants-and-masterminds-3e', 'variante'), effect.changes);
+    await editar(header.attr("data-id"), Number(header.attr("data-key")), (change, changes) => { changes.splice(changes.indexOf(change), 1); });
   });
 
-  html.find(`a.btnEdit`).click(ev => {
+  html.find(`a.btnEdit`).click(async ev => {
     ev.preventDefault();
-    let edit = item.system?.edit ?? false;
-    let value = edit ? false : true;
-    let update = {};
-    update[`system.edit`] = value;
 
-    item.update({[`system.edit`]:value});
+    await item.update({[`system.edit`]:!(item.system?.edit ?? false)});
   });
 }
 
+/** Ao fechar a ficha do item: grava o que ficou digitado nos modificadores e nos nomes das variantes. */
 export async function loadEffectsClose(item) {
-  const form = item.sheet.form;
-  const input = $($(form).find('input.effect'));
-  const variantes = $($(form).find('input.varianteName'));
+  const form = $(item.sheet.form);
+  const porEfeito = new Map();
 
-  for(let i of input) {
-    const id = $(i).data('id');
-    const key = $(i).data('key');
-    const variante = $(i).data('name');
-    const value = $(i).val();
-    const effect = item.effects.find(itm => itm._id === id && itm.getFlag('mutants-and-masterminds-3e', 'variante') === variante);
-    let change = effect.changes[key];
-    change.value = value;
+  for(const i of form.find('input.effect')) {
+    const id = $(i).attr('data-id');
+    const key = Number($(i).attr('data-key'));
+    const effect = item.effects.get(id);
+    if(!effect) continue;
 
-    await updateEffects(item, id, variante, effect.changes);
+    const changes = porEfeito.get(id) ?? copiarMudancas(effect);
+
+    if(changes[key] && String(changes[key].value) !== String($(i).val())) {
+      changes[key].value = $(i).val();
+      porEfeito.set(id, changes);
+    }
   }
 
-  for(let i of variantes) {
-    const single = $(i).data('single');
-    const value = $(i).val();
+  for(const [id, changes] of porEfeito) await updateEffects(item, id, changes);
 
-    if(single) {
-      const effects = item.effects;
-      const size = effects.size;
+  for(const i of form.find('input.varianteName')) {
+    const id = $(i).data('single')
+      ? (item.effects.find(itm => varianteDoEfeito(itm) === 'e0') ?? item.effects.contents[0])?.id
+      : $(i).attr('data-id');
 
-      if(size !== 0) {
-        const effect = item.effects.find(itm => itm.getFlag('mutants-and-masterminds-3e', 'variante') === 'e0');
-
-        updateVarianteName(item, effect._id, effect.getFlag('mutants-and-masterminds-3e', 'variante'), value);
-      }
-    } else {
-      const id = $(i).data('id');
-      const variante = $(i).data('name');
-
-      updateVarianteName(item, id, variante, value)
-    }
+    if(id) await updateVarianteName(item, id, $(i).val());
   }
 }
 
@@ -3974,33 +3693,6 @@ export function ehCumulativa(actor, atk) {
   const extras = Object.values(pwr?.system?.extras ?? {}).map(e => e?.name ?? '');
   return extras.some(n => /cumulativ/i.test(n)) || /cumulativ/i.test(atk?.text ?? '');
 }
-
-/** Cópia do ataque com o que o salvamento precisa para somar os graus: quem atacou e se é cumulativa. */
-function marcarCumulativa(actor, atk) {
-  if(!ehCumulativa(actor, atk)) return atk;
-  return { ...atk, cumulativa: true, atacante: actor?.id ?? '' };
-}
-
-/**
- * Soma os graus de uma aflição cumulativa no alvo e devolve o total (no máximo o último grau da aflição).
- * O total fica numa marca do alvo por atacante e ataque; ele só vale enquanto o alvo ainda tiver a condição do
- * grau guardado (recuperou-se, a conta recomeça).
- */
-async function somarCumulativa(target, atk, marge) {
-  if(!target || !marge) return null;
-  const graus = atk?.repeat?.affliction ?? [];
-  const max = Math.min(graus.filter(g => (g?.status ?? []).length).length || 3, 3);
-  const chave = `${atk.atacante ?? 'x'}-${atk._id ?? atk.label ?? 'atk'}`;
-  const todas = foundry.utils.deepClone(target.getFlag('mutants-and-masterminds-3e', 'aflicoes') ?? {});
-  let antes = Number(todas[chave] ?? 0);
-  const statusAntes = graus[antes - 1]?.status ?? [];
-  if(antes > 0 && !statusAntes.every(s => target.statuses?.has(s))) antes = 0;
-  const total = Math.min(antes + Number(marge), max);
-  todas[chave] = total;
-  await target.setFlag('mutants-and-masterminds-3e', 'aflicoes', todas);
-  return total;
-}
-
 
 /** O ataque tem o extra Multiataque (no poder ligado ou no texto)? */
 export function ehMultiataque(actor, atk) {

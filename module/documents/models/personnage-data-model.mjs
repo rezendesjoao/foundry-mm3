@@ -1,4 +1,4 @@
-import { isSurcharge, powerCost, etatsModifiers } from '../../helpers/common-model-management.mjs';
+import { isSurcharge, powerCost, etatsModifiers, sumRanks, maxRanks, derivarAtaques } from '../../helpers/common-model-management.mjs';
 import { getFullCarac } from '../../helpers/common.mjs';
 
 export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
@@ -107,6 +107,8 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                 divers:new NumberField({ initial: 0}),
                 total:new NumberField({ initial: 0}),
                 defenseless:new BooleanField({ initial: false}),
+                // Graduação de Impenetrável nesta defesa (Livro Base, p. 136); efeitos ativos podem somar aqui.
+                impenetravel:new NumberField({ initial: 0, min:0}),
                 bonuses:new NumberField({ initial: 0}),
                 surcharge:new NumberField({ initial: 0}),
                 ranks:new ObjectField(),
@@ -178,6 +180,8 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
             heroisme:new NumberField({ initial: 0, min:0}),
             blessure:new NumberField({ initial: 0, min:0}),
             blessureNL:new NumberField({ initial: 0, min:0}),
+            // Capanga (Livro Base, p. 186): falhou no salvamento, sofre o pior grau; não faz crítico em não capanga.
+            capanga:new BooleanField({ initial: false}),
             ddparade:new NumberField({ initial: 0, min:0}),
             ddesquive:new NumberField({ initial: 0, min:0}),
             ptsEquipements:new SchemaField({
@@ -266,12 +270,6 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
         }
     }
 
-    get isVersion12() {
-        const version = game.version.split('.')[0];
-
-        return version <= 12 ? true : false;
-    }
-
     get effects() {
         return this.actor.statuses;
     }
@@ -330,15 +328,15 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                             }],
                             affliction:[{
                                 value:0,
-                                status:dAtt.afflictionechec.e1.map(e => e.label)
+                                status:(dAtt.afflictionechec?.e1 ?? []).map(e => e.label)
                             },
                             {
                                 value:0,
-                                status:dAtt.afflictionechec.e2.map(e => e.label)
+                                status:(dAtt.afflictionechec?.e2 ?? []).map(e => e.label)
                             },
                             {
                                 value:0,
-                                status:dAtt.afflictionechec.e3.map(e => e.label)
+                                status:(dAtt.afflictionechec?.e3 ?? []).map(e => e.label)
                             },
                             {
                                 value:0,
@@ -361,7 +359,7 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                                 type:dAtt?.save ?? 'robustesse',
                                 defense:dAtt?.basedef ?? 15,
                             },
-                            aflliction:{
+                            affliction:{
                                 type:dAtt?.saveAffliction ?? 'volonte',
                                 defense:dAtt?.afflictiondef ?? 10,
                                 effet:dAtt?.afflictioneffet ?? 0,
@@ -381,6 +379,9 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                     };
 
                     atk[a] = Object.assign(atk[a] || {}, update);
+                } else {
+                    // Ataque que já está no formato novo fica como está (antes saía da ficha na conversão).
+                    atk[a] = dAtt;
                 }
             }
         }
@@ -402,104 +403,13 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
 
         for(let s of CONFIG.MM3.LIST.Strategie) {
             let limite = strategie.limite[s];
-            let atkRangs = limite.atk.ranks;
-            let effRangs = limite.eff.ranks;
-            let defRangs = limite.def.ranks;
-            let surchargeAtkRangs = limite.atk.surchargeranks;
-            let surchargeEffRangs = limite.eff.surchargeranks;
-            let surchargeDefRangs = limite.def.surchargeranks;
             let newValue = 0;
-            let atkRangsValue = 0;
-            let effRangsValue = 0;
-            let defRangsValue = 0;
-            let surchargeAtkRangsValue = 0;
-            let surchargeEffRangsValue = 0;
-            let surchargeDefRangsValue = 0;
-
-            for(let r in atkRangs) {
-                const itm = this.items.get(r);
-
-                if(itm && itm.type === 'pouvoir') {
-                    if(itm.system.special === 'dynamique') {
-                        atkRangsValue += itm.system.cout.rangDyn*atkRangs[r];
-                    } else {
-                        atkRangsValue += itm.system.cout.rang*atkRangs[r];
-                    }
-                } else if(itm) {
-                    atkRangsValue += itm.system.rang*atkRangs[r];
-                }
-            }
-
-            for(let r in effRangs) {
-                const itm = this.items.get(r);
-
-                if(itm && itm.type === 'pouvoir') {
-                    if(itm.system.special === 'dynamique') {
-                        effRangsValue += itm.system.cout.rangDyn*effRangs[r];
-                    } else {
-                        effRangsValue += itm.system.cout.rang*effRangs[r];
-                    }
-                } else if(itm) {
-                    effRangsValue += itm.system.rang*effRangs[r];
-                }
-            }
-
-            for(let r in defRangs) {
-                const itm = this.items.get(r);
-
-                if(itm && itm.type === 'pouvoir') {
-                    if(itm.system.special === 'dynamique') {
-                        defRangsValue += itm.system.cout.rangDyn*defRangs[r];
-                    } else {
-                        defRangsValue += itm.system.cout.rang*defRangs[r];
-                    }
-                } else if(itm) {
-                    effRangsValue += itm.system.rang*defRangs[r];
-                }
-            }
-
-            for(let r in surchargeAtkRangs) {
-                const itm = this.items.get(r);
-
-                if(itm && itm.type === 'pouvoir') {
-                    if(itm.system.special === 'dynamique') {
-                        surchargeAtkRangsValue = Math.max(itm.system.cout.rangDyn*surchargeAtkRangs[r], surchargeAtkRangsValue);
-                    } else {
-                        surchargeAtkRangsValue = Math.max(itm.system.cout.rang*surchargeAtkRangs[r], surchargeAtkRangsValue);
-                    }
-                } else if(itm) {
-                    surchargeAtkRangsValue = Math.max(itm.system.rang*surchargeAtkRangs[r], surchargeAtkRangsValue);
-                }
-            }
-
-            for(let r in surchargeEffRangs) {
-                const itm = this.items.get(r);
-
-                if(itm && itm.type === 'pouvoir') {
-                    if(itm.system.special === 'dynamique') {
-                        surchargeEffRangsValue = Math.max(itm.system.cout.rangDyn*surchargeEffRangs[r], surchargeEffRangsValue);
-                    } else {
-                        surchargeEffRangsValue = Math.max(itm.system.cout.rang*surchargeEffRangs[r], surchargeEffRangsValue);
-                    }
-                } else if(itm) {
-                    surchargeEffRangsValue = Math.max(itm.system.rang*surchargeEffRangs[r], surchargeEffRangsValue);
-                }
-            }
-
-            for(let r in surchargeDefRangs) {
-                const itm = this.items.get(r);
-
-                if(itm && itm.type === 'pouvoir') {
-                    if(itm.system.special === 'dynamique') {
-                        surchargeDefRangsValue = Math.max(itm.system.cout.rangDyn*surchargeDefRangs[r], surchargeDefRangsValue);
-                    } else {
-                        surchargeDefRangsValue = Math.max(itm.system.cout.rang*surchargeDefRangs[r], surchargeDefRangsValue);
-                    }
-                } else if(itm) {
-                    surchargeDefRangsValue = Math.max(itm.system.rang*surchargeDefRangs[r], surchargeDefRangsValue);
-                }
-            }
-
+            const atkRangsValue = sumRanks(this.items, limite.atk.ranks);
+            const effRangsValue = sumRanks(this.items, limite.eff.ranks);
+            const defRangsValue = sumRanks(this.items, limite.def.ranks);
+            const surchargeAtkRangsValue = maxRanks(this.items, limite.atk.surchargeranks);
+            const surchargeEffRangsValue = maxRanks(this.items, limite.eff.surchargeranks);
+            const surchargeDefRangsValue = maxRanks(this.items, limite.def.surchargeranks);
 
             Object.defineProperty(limite.atk, 'allbonuses', {
 				value: limite.atk.bonuses+atkRangsValue,
@@ -616,32 +526,8 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
               carac.total = -5;
             } else {
                 ppCarac += carac.base*2;
-                let ranksValue = 0;
-                let surchargeRanksValue = 0;
-
-                for(let r in ranks) {
-                    const itm = this.items.get(r);
-
-                    if(itm) {
-                        if(itm.system.special === 'dynamique') {
-                            ranksValue += itm.system.cout.rangDyn*ranks[r];
-                        } else {
-                            ranksValue += itm.system.cout.rang*ranks[r];
-                        }
-                    }
-                }
-
-                for(let r in surchargeRanks) {
-                    const itm = this.items.get(r);
-
-                    if(itm) {
-                        if(itm.system.special === 'dynamique') {
-                            surchargeRanksValue = Math.max(itm.system.cout.rangDyn*surchargeRanks[r], surchargeRanksValue);
-                        } else {
-                            surchargeRanksValue += Math.max(itm.system.cout.rang*surchargeRanks[r], surchargeRanksValue);
-                        }
-                    }
-                }
+                const ranksValue = sumRanks(this.items, ranks);
+                const surchargeRanksValue = maxRanks(this.items, surchargeRanks);
 
                 Object.defineProperty(carac, 'total', {
                     value: isSurcharge(Math.max(carac.surcharge, surchargeRanksValue), carac.base, carac.divers, carac.bonuses, ranksValue),
@@ -663,45 +549,8 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
             const ranks = currentCmp.ranks;
             const surchargeRanks = currentCmp.surchargeranks;
             const dataCmp = CONFIG.MM3.LIST.DataCompetences[c];
-            let ranksValue = 0;
-            let surchargeRanksValue = 0;
-
-            for(let r in ranks) {
-                const itm = this.items.get(r);
-
-                if(itm) {
-                    if(itm.type === 'talent') {
-                        const rnk = itm?.system?.rang ?? 0;
-
-                        ranksValue += rnk*ranks?.[r] ?? 0;
-                    }
-                    else if(itm.system.special === 'dynamique') {
-                        const rDyn = itm?.system?.cout?.rangDyn ?? 0;
-
-                        ranksValue += rDyn*ranks?.[r] ?? 0;
-                    } else {
-                        const rnk = itm?.system?.cout?.rang ?? 0;
-
-                        ranksValue += rnk*ranks?.[r] ?? 0;
-                    }
-                }
-            }
-
-            for(let r in surchargeRanks) {
-                const itm = this.items.get(r);
-
-                if(itm) {
-                    if(itm.type === 'talent') {
-                        surchargeRanksValue = Math.max(itm.system.rang*surchargeRanks[r], surchargeRanksValue);
-                    }
-                    else if(itm.system.special === 'dynamique') {
-                        surchargeRanksValue = Math.max(itm.system.cout.rangDyn*surchargeRanks[r], surchargeRanksValue);
-                    }
-                    else {
-                        surchargeRanksValue = Math.max(itm.system.cout.rang*surchargeRanks[r], surchargeRanksValue);
-                    }
-                }
-            }
+            const ranksValue = sumRanks(this.items, ranks);
+            const surchargeRanksValue = maxRanks(this.items, surchargeRanks);
 
             if(dataCmp.canAdd || currentCmp.new) {
                 const cList = currentCmp.list;
@@ -753,36 +602,8 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
             const surchargeRanks = currentDefense.surchargeranks;
             let total = 0;
             let mod = 0;
-            let ranksValue = 0;
-            let surchargeRanksValue = 0;
-
-            for(let r in ranks) {
-                const itm = this.items.get(r);
-
-                if(itm) {
-                    if(itm.system.special === 'dynamique') {
-                        const rDyn = itm.type === 'pouvoir' ? parseInt(itm.system.cout.rangDyn) : parseInt(itm.system?.rang ?? 1);
-
-                        ranksValue += rDyn*ranks[r];
-                    } else {
-                        const ra = itm.type === 'pouvoir' ? parseInt(itm.system.cout.rang) : parseInt(itm.system?.rang ?? 1);
-
-                        ranksValue += ra*ranks[r];
-                    }
-                }
-            }
-
-            for(let r in surchargeRanks) {
-                const itm = this.items.get(r);
-
-                if(itm) {
-                    if(itm.system.special === 'dynamique') {
-                        surchargeRanksValue = Math.max(itm.system.cout.rangDyn*surchargeRanks[r], surchargeRanksValue);
-                    } else {
-                        surchargeRanksValue += Math.max(itm.system.cout.rang*surchargeRanks[r], surchargeRanksValue);
-                    }
-                }
-            }
+            const ranksValue = sumRanks(this.items, ranks);
+            const surchargeRanksValue = maxRanks(this.items, surchargeRanks);
 
             if(d === 'robustesse') {
                 mod -= this.blessure;
@@ -797,10 +618,12 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                 value: isAbs ? 0 : carac.total,
             });
 
+            // Indefeso e vulnerável dizem, nas mudanças da condição, quais defesas atingem (Esquiva e Aparar).
+            // A condição pode vir de um efeito de item, que não está na lista do ator: daí o "?.".
             if(effects.has('defenseless')) {
                 const def = actor.effects.find(itm => itm.statuses.has('defenseless'));
 
-                for(let e of def.changes) {
+                for(let e of (def?.changes ?? [])) {
                     if(e.key === d) {
                         Object.defineProperty(currentDefense, 'defenseless', {
                             value: true,
@@ -811,10 +634,12 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
 
             if(!currentDefense.defenseless) total = isSurcharge(Math.max(currentDefense.surcharge, surchargeRanksValue), defRang, currentDefense.carac, currentDefense.divers, mod, currentDefense.bonuses, ranksValue);
 
+            // Vulnerável: defesas ativas pela metade, arredondando para cima (Livro Base, p. 19).
             if(effects.has('vulnerability') && !currentDefense.defenseless) {
                 const vul = actor.effects.find(itm => itm.statuses.has('vulnerability'));
-                for(let e of vul.changes) {
-                    if(e.key === d) total = total/e.value;
+
+                for(let e of (vul?.changes ?? [])) {
+                    if(e.key === d && Number(e.value) > 0) total = Math.ceil(total/Number(e.value));
                 }
             }
 
@@ -836,24 +661,8 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
         const initiative = this.initiative;
         const ranks = initiative.ranks;
         const surchargeRanks = initiative.surchargeranks;
-        let ranksValue = 0;
-        let surchargeRanksValue = 0;
-
-        for(let r in ranks) {
-            const itm = this.items.get(r);
-
-            if(itm) {
-                ranksValue += itm.system.rang*ranks[r];
-            }
-        }
-
-        for(let r in surchargeRanks) {
-            const itm = this.items.get(r);
-
-            if(itm) {
-                surchargeRanksValue += Math.max(itm.system.rang*surchargeRanks[r], surchargeRanksValue);
-            }
-        }
+        const ranksValue = sumRanks(this.items, ranks);
+        const surchargeRanksValue = maxRanks(this.items, surchargeRanks);
 
         Object.defineProperty(initiative, 'carac', {
             value: this.caracteristique.agilite.total,
@@ -908,75 +717,40 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
     }
 
     #_atk() {
-        const atk = this.attaque;
+        derivarAtaques(this, {skills:this.skills, abilities:this.caracteristique, escala:atk => this.#_escala(atk)});
+    }
 
-        for(let a in atk) {
-            let atkData = atk[a];
-            let pwr = atkData?.links?.pwr ?? '';
-            let skill = atkData?.links?.skill ?? '';
-            let ability = atkData?.links?.ability ?? '';
-            let type = atkData?.type ?? 'combatcontact';
-            let dataPwr = undefined;
-            let dataSkill = null;
-            let effet = 0;
+    /**
+     * Bônus de efeito de um ataque que escala (`atk.escala`): +`por` por lesão sofrida por quem ataca ou por ponto de
+     * um contador da Individualidade, até `max` (0 = sem teto). `por` negativo é penalidade.
+     */
+    #_escala(atk) {
+        const escala = atk?.escala;
+        const por = Number(escala?.por) || 0;
 
-            if(pwr !== '') {
-              dataPwr = this.items.get(pwr);
+        if(!escala?.fonte || por === 0) return 0;
 
-              if(!dataPwr) {
-                Object.defineProperty(atkData.links, 'pwr', {
-                    value: '',
-                });
-              }
-            }
+        let pontos = 0;
 
-            if(skill !== '' && type !== 'other') {
-                dataSkill = Object.values(this.skills[type]).find(itm => itm._id === skill);
+        if(escala.fonte === 'lesoes') {
+            pontos = (Number(this.blessure) || 0)
+                + (game.settings.get("mutants-and-masterminds-3e", "stackeddmg") ? (Number(this.blessureNL) || 0) : 0);
+        } else if(escala.fonte === 'contador') {
+            // O contador é da quirk que deu o ataque; ataque feito à mão procura em todas as quirks da ficha.
+            const quirks = this.items.filter(i => i.type === 'quirk' && (!atk.quirk?.id || i.id === atk.quirk.id));
 
-                if(!dataSkill) {
-                    Object.defineProperty(atkData.links, 'skill', {
-                        value: '',
-                    });
-                }
-            }
+            for(const q of quirks) {
+                const valor = q.system.counters?.[escala.chave];
 
-            if(ability !== '') {
-                if((atkData.isDmg && !atkData.isAffliction) ||
-                    (!atkData.isDmg && atkData.isAffliction) ||
-                    (!atkData.isDmg && !atkData.isAffliction)) {
-
-                    // O ajuste de efeito do ataque entra uma vez só, mesmo com habilidade e poder ligados.
-                    effet += Number(this.caracteristique[ability].total)+Number(atkData?.mod?.eff ?? 0);
-                }
-            }
-
-            if(pwr !== '') {
-                if((atkData.isDmg && !atkData.isAffliction) ||
-                    (!atkData.isDmg && atkData.isAffliction) ||
-                    (!atkData.isDmg && !atkData.isAffliction)) {
-
-                    let rang = Number(dataPwr?.system?.cout?.rang ?? 1)
-                    const modEff = ability !== '' ? 0 : Number(atkData?.mod?.eff ?? 0);
-
-                    if(dataPwr?.system.special === 'dynamique') rang = this.pwr?.[pwr]?.cout?.rang ?? 0;
-
-                    effet += rang+modEff;
-                }
-            }
-
-            if(effet) {
-                Object.defineProperty(atkData, 'effet', {
-                    value: effet,
-                });
-            }
-
-            if(skill !== '') {
-                let modAtk = Number(atkData?.mod?.atk ?? 0);
-
-                Object.defineProperty(atkData, 'attaque', {
-                    value: Number(dataSkill?.total ?? 0)+Number(modAtk),
-                });
+                if(valor !== undefined) { pontos = Number(valor) || 0; break; }
             }
         }
+
+        const bonus = pontos * por;
+        const max = Math.abs(Number(escala.max) || 0);
+
+        if(max === 0) return bonus;
+
+        return Math.max(-max, Math.min(max, bonus));
     }
 }

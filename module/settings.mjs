@@ -32,7 +32,6 @@ function applyPauseLogo(value) {
 }
 
 export const RegisterSettings = function () {
-    const version = game.version.split('.')[0];
     /* ------------------------------------ */
     /* Regras                               */
     /* ------------------------------------ */
@@ -198,21 +197,4 @@ export const RegisterSettings = function () {
             $("div#interface").addClass(value);
         }
     });
-
-    if(version < 12) {
-        game.settings.register(SYSTEM, "diagonalMovement", {
-            name: "MM3.SETTING.DiagonalMovement.Name",
-            hint: "MM3.SETTING.DiagonalMovement.Hint",
-            scope: "world",
-            config: true,
-            default: "EQUIDISTANT",
-            type: String,
-            choices: {
-                "MANHATTAN": "MM3.SETTING.DiagonalMovement.Manhattan",
-                "EQUIDISTANT": "MM3.SETTING.DiagonalMovement.Equidistant",
-                "PATHFINDER": "MM3.SETTING.DiagonalMovement.Pathfinder",
-            },
-            onChange: value => canvas.grid.diagonalRule = value
-        });
-    }
 };

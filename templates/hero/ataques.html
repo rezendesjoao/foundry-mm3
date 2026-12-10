@@ -15,8 +15,6 @@
                         data-name="{{a.data.label}}"
                         data-total="{{a.data.attaque}}"
                         data-id="{{a.data._id}}"
-                        data-strattaque="{{@root.systemData.strategie.total.attaque}}"
-                        data-streffet="{{@root.systemData.strategie.total.effet}}"
                         data-tooltip="{{localize "MM3.HX.ATTACK.RollHint"}}">
                         <i class="fa-solid fa-dice-d20"></i><span>{{localize "MM3.HX.ATTACK.Roll"}}</span>
                     </a>
@@ -24,6 +22,7 @@
                     <span class="tags">
                         <span class="hx-tag kind">{{a.kindLabel}}</span>
                         {{#if a.area}}<span class="hx-tag area" data-tooltip="{{localize "MM3.HX.ATTACK.Area"}}"><i class="fa-solid fa-burst"></i>{{localize "MM3.HX.ATTACK.AreaShort"}}</span>{{/if}}
+                        {{#each a.notes as | n |}}<span class="hx-tag note {{n.cls}}" data-tooltip="{{n.tip}}"><i class="fa-solid {{n.icon}}"></i>{{n.label}}</span>{{/each}}
                     </span>
                     <span class="grow"></span>
                     <span class="icons">
@@ -83,7 +82,7 @@
                         <span class="row">
                             <span class="v">
                                 <span class="hx-play">{{a.crit}}</span>
-                                <input class="hx-edit" type="number" name="system.attaque.{{a.key}}.critique" value="{{a.data.critique}}" min="0" />
+                                <input class="hx-edit" type="number" name="system.attaque.{{a.key}}.critique" value="{{a.data.critique}}" min="2" max="20" />
                             </span>
                         </span>
                     </div>

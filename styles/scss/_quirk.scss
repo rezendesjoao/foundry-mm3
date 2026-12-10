@@ -332,6 +332,146 @@ $quirk-night: #17122b;
             line-height: 1.5;
         }
 
+        // Contadores do estágio (marcas, cargas, usos): número grande, marcas desenhadas e os dois botões.
+        .counters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .counter {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 5px 10px;
+            flex: 1 1 210px;
+            min-width: 0;
+            padding: 7px 8px 8px 12px;
+            border: 1px solid var(--mm3-line);
+            border-radius: var(--mm3-radius);
+            background: var(--mm3-surface);
+            transition: border-color 0.15s, background-color 0.15s;
+
+            // O nome inteiro em cima (quebra em duas linhas se precisar); embaixo, as marcas e os botões.
+            .lbl {
+                @include label;
+                grid-column: 1 / -1;
+                white-space: normal;
+                line-height: 1.25;
+                color: var(--mm3-text-2);
+            }
+
+            .ctl {
+                grid-column: 2;
+                grid-row: 2;
+                display: inline-flex;
+                align-items: center;
+                gap: 3px;
+            }
+
+            .val {
+                min-width: 46px;
+                text-align: center;
+                white-space: nowrap;
+
+                b {
+                    @include display(22px, 800);
+                    color: var(--mm3-text);
+                }
+
+                small {
+                    margin-left: 1px;
+                    color: var(--mm3-text-3);
+                    font-size: 11px;
+                    font-weight: 600;
+                }
+            }
+
+            .step {
+                display: inline-grid;
+                place-items: center;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: var(--mm3-surface-2);
+                color: var(--mm3-text-2);
+                font-size: 10px;
+                cursor: pointer;
+                transition: background-color 0.12s, color 0.12s, transform 0.1s;
+
+                &:hover {
+                    background: var(--mm3-accent);
+                    color: var(--mm3-on-accent);
+                }
+
+                &:active {
+                    transform: scale(0.9);
+                }
+
+                &.reset {
+                    margin-left: 3px;
+                    background: transparent;
+                    color: var(--mm3-text-3);
+
+                    &:hover {
+                        background: var(--mm3-surface-2);
+                        color: var(--mm3-text);
+                    }
+                }
+            }
+
+            .pips {
+                grid-column: 1;
+                grid-row: 2;
+                align-self: center;
+                display: flex;
+                gap: 3px;
+
+                i {
+                    flex: 1 1 0;
+                    max-width: 30px;
+                    height: 5px;
+                    border-radius: 2px;
+                    background: var(--mm3-line);
+                    transform: skewX(var(--mm3-skew));
+                    transition: background-color 0.15s;
+
+                    &.on {
+                        background: var(--mm3-accent-mark);
+                    }
+                }
+            }
+
+            .full {
+                grid-column: 1 / -1;
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+                color: var(--mm3-danger);
+                font-size: 11.5px;
+                font-weight: 650;
+                line-height: 1.35;
+
+                i {
+                    font-size: 10px;
+                }
+            }
+
+            &.at-max {
+                border-color: color-mix(in oklab, var(--mm3-danger) 45%, var(--mm3-line));
+                background: color-mix(in oklab, var(--mm3-danger) 5%, var(--mm3-surface));
+
+                .val b {
+                    color: var(--mm3-danger);
+                }
+
+                .pips i.on {
+                    background: var(--mm3-danger);
+                }
+            }
+        }
+
         .actions {
             display: flex;
             align-items: center;
@@ -566,6 +706,38 @@ $quirk-night: #17122b;
                 color: rgba(255, 255, 255, 0.82);
             }
 
+            .counter {
+                border-color: rgba(255, 255, 255, 0.22);
+                background: rgba(255, 255, 255, 0.07);
+
+                .lbl,
+                .val small {
+                    color: rgba(255, 255, 255, 0.68);
+                }
+
+                .val b {
+                    color: #fff;
+                }
+
+                .step {
+                    background: rgba(255, 255, 255, 0.14);
+                    color: #fff;
+
+                    &.reset {
+                        background: transparent;
+                        color: rgba(255, 255, 255, 0.6);
+                    }
+                }
+
+                .pips i {
+                    background: rgba(255, 255, 255, 0.2);
+
+                    &.on {
+                        background: #fff;
+                    }
+                }
+            }
+
             .hx-btn {
                 color: rgba(255, 255, 255, 0.75);
 
@@ -685,6 +857,64 @@ $quirk-night: #17122b;
                 font-family: var(--mm3-font-prose);
                 font-size: 12.5px;
                 line-height: 1.45;
+            }
+        }
+
+        // Contadores do estágio: nome, máximo e início numa linha; a dica e o aviso embaixo.
+        .hx-stage-counters {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 0 0 8px;
+            padding: 0;
+            list-style: none;
+
+            li {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 62px 62px 18px;
+                align-items: end;
+                gap: 6px 8px;
+                padding: 8px 9px;
+                border: 1px solid var(--mm3-line);
+                border-radius: var(--mm3-radius-s);
+                background: var(--mm3-surface);
+            }
+
+            label {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                min-width: 0;
+
+                > span {
+                    @include label;
+                    font-size: 9.5px;
+                }
+
+                &.full {
+                    grid-column: 1 / -1;
+                }
+            }
+
+            input {
+                height: 28px;
+            }
+
+            .np input {
+                font-weight: 750;
+                text-align: center;
+                @include number;
+            }
+
+            .delete-entry {
+                align-self: center;
+                color: var(--mm3-text-3);
+                font-size: 11px;
+                cursor: pointer;
+
+                &:hover {
+                    color: var(--mm3-danger);
+                }
             }
         }
 

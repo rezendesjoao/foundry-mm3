@@ -35,6 +35,7 @@
                             <i class="fa-solid {{icon}} ic"></i>
                             <span class="name">{{label}}</span>
                             {{#if dc}}<em class="dc" data-tooltip="{{dcTip}}">{{localize "MM3.ROLL.DD"}} {{dc}}</em>{{/if}}
+                            {{#if impenetravel}}<em class="dc imp" data-tooltip="{{impenetravelTip}}"><i class="fa-solid fa-shield"></i>{{impenetravel}}</em>{{/if}}
                             <span class="score {{#if extra}}modified{{/if}}">{{total}}</span>
                         </a>
                         <div class="hx-edit-row">
@@ -42,6 +43,11 @@
                             <span class="carac" data-tooltip="{{carLabel}}"><span>{{carLabel}}</span><b>+{{carac}}</b></span>
                             <label><span>{{localize "MM3.Divers"}}</span><input type="number" class="misc" name="system.defense.{{key}}.divers" value="{{divers}}" /></label>
                         </div>
+                        {{#if (eq key 'robustesse')}}
+                        <div class="hx-edit-row extra">
+                            <label data-tooltip="{{localize "MM3.DEFENSE.ImpenetravelHint" n="N" r="N/2"}}"><span>{{localize "MM3.DEFENSE.Impenetravel"}}</span><input type="number" min="0" name="system.defense.robustesse.impenetravel" value="{{impenetravelBase}}" /></label>
+                        </div>
+                        {{/if}}
                     </div>
                     {{/each}}
                 </div>

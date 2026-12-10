@@ -1,10 +1,11 @@
+import { nomeDaCondicao } from "./ui.mjs";
 /**
  * Ficha de herói: prepara o que a ficha de personagem mostra além dos números —
  * ícones, dicas para quem está começando, o "como funciona" de cada ataque e de
  * cada poder, o gráfico de habilidades e os modos Jogar/Editar.
  */
 
-import { atkSaves, areaInfo } from "./common.mjs";
+import { manobrasDoAtaque, atkSaves, areaInfo } from "./common.mjs";
 import { CONDICOES, GRUPOS } from "./condicoes.mjs";
 
 const SYSTEM = "mutants-and-masterminds-3e";
@@ -272,14 +273,22 @@ export function activatePortrait(html) {
 export function activateSteppers(html, actor) {
   const root = html?.[0] ?? html;
 
+  // Cliques rápidos entram em fila: cada um parte do valor que o anterior deixou (antes, dois cliques
+  // seguidos liam o mesmo valor e valiam por um).
+  let fila = Promise.resolve();
+
   root.querySelectorAll("[data-hx-step]").forEach(button => {
     button.addEventListener("click", ev => {
       ev.preventDefault();
       ev.stopPropagation();
       const field = button.dataset.field;
-      const current = Number(foundry.utils.getProperty(actor, field)) || 0;
-      const next = Math.max(0, current + Number(button.dataset.hxStep));
-      if (next !== current) actor.update({ [field]: next });
+      const step = Number(button.dataset.hxStep) || 0;
+
+      fila = fila.then(async () => {
+        const current = Number(foundry.utils.getProperty(actor, field)) || 0;
+        const next = Math.max(0, current + step);
+        if (next !== current) await actor.update({ [field]: next });
+      }).catch(erro => console.error("MM3 | contador da ficha", erro));
     });
   });
 }
@@ -354,8 +363,9 @@ export function decorateAbilities(abilities) {
   }
 }
 
-export function prepareDefenses(context) {
+export function prepareDefenses(context, actor = null) {
   const system = context.systemData;
+  const fonte = actor?._source?.system?.defense ?? {};
   const order = ["esquive", "parade", "vigueur", "robustesse", "volonte"];
 
   context.defenses = order.filter(key => system.defense?.[key]).map(key => {
@@ -375,6 +385,13 @@ export function prepareDefenses(context) {
       divers: def.divers,
       extra: def.extra,
       extraTip: def.extraTip,
+      // Impenetrável: efeito de graduação até a metade (para cima) não passa.
+      impenetravel: Number(def.impenetravel) || 0,
+      // O campo de edição mostra o que está gravado, sem o que os poderes somam por cima.
+      impenetravelBase: Number(fonte[key]?.impenetravel) || 0,
+      impenetravelTip: Number(def.impenetravel) > 0
+        ? F("MM3.DEFENSE.ImpenetravelHint", { n: def.impenetravel, r: Math.ceil(def.impenetravel / 2) })
+        : "",
       dc,
       dcTip: dc !== null ? F("MM3.HX.DEFENSE.DC", { dc }) : "",
     };
@@ -409,8 +426,6 @@ const defenseLabel = key => L(CONFIG.MM3.defenses[key] ?? "MM3.DEFENSE.Label");
 export function prepareAttacks(context, actor) {
   const source = actor.system?.attaque ?? {};
   const shown = context.systemData.attaque ?? {};
-  const str = actor.system?.strategie?.total ?? {};
-
   context.attacks = Object.keys(shown).map(key => {
     const atk = source[key] ?? shown[key];
     const data = shown[key];
@@ -418,13 +433,31 @@ export function prepareAttacks(context, actor) {
     const both = Boolean(atk.isDmg) && Boolean(atk.isAffliction);
     const auto = Boolean(atk.settings?.noatk);
     const passive = atk.save?.passive?.type ?? "parade";
-    const saves = atkSaves(atk, Number(str.effet) || 0);
+    // As manobras que valem para este ataque (efeito sem teste de ataque só leva a linha "Condições").
+    const str = manobrasDoAtaque(actor, atk);
+    const saves = atkSaves(atk, str.effet);
     const area = areaInfo(atk, str);
+    const escala = Number(atk.bonusEscala) || 0;
 
-    let effect = atk.effet;
-    if (both) effect = `${atk.save?.dmg?.effet ?? 0}/${atk.save?.affliction?.effet ?? 0}`;
-    else if (!linked && atk.isAffliction) effect = atk.save?.affliction?.effet ?? 0;
-    else if (!linked && atk.isDmg) effect = atk.save?.dmg?.effet ?? 0;
+    // O número do efeito já vem com o que o ataque ganhou das lesões ou do contador.
+    let effect = (Number(atk.effet) || 0) + escala;
+    if (both) effect = `${(Number(atk.save?.dmg?.effet) || 0) + escala}/${(Number(atk.save?.affliction?.effet) || 0) + escala}`;
+    else if (!linked && atk.isAffliction) effect = (Number(atk.save?.affliction?.effet) || 0) + escala;
+    else if (!linked && atk.isDmg) effect = (Number(atk.save?.dmg?.effet) || 0) + escala;
+
+    // Marcas do ataque: o que escala, o Penetrante e o que ele cobra de quem usa.
+    const notes = [];
+    if (atk.escala?.fonte && (Number(atk.escala.por) || 0) !== 0) {
+      const fonte = atk.escala.fonte === "lesoes" ? L("MM3.HX.ATTACK.ScaleInjuries") : (atk.escala.chave ?? "");
+      notes.push({ icon: "fa-arrow-trend-up", cls: escala ? "on" : "", label: `${escala >= 0 ? "+" : "−"}${Math.abs(escala)}`, tip: F("MM3.HX.ATTACK.Scale", { n: escala, fonte }) });
+    }
+    if (Number(atk.penetrante) > 0) {
+      notes.push({ icon: "fa-angles-right", cls: "", label: String(atk.penetrante), tip: F("MM3.HX.ATTACK.Penetrating", { n: atk.penetrante }) });
+    }
+    if (atk.custo?.status?.length) {
+      const condicao = atk.custo.status.map(nomeDaCondicao).join(", ");
+      notes.push({ icon: "fa-triangle-exclamation", cls: "cost", label: condicao, tip: F("MM3.HX.ATTACK.Cost", { condicao }) });
+    }
 
     let kind = "other";
     if (both) kind = "both";
@@ -440,6 +473,7 @@ export function prepareAttacks(context, actor) {
       effect,
       kind,
       kindLabel: L(`MM3.HX.ATTACK.KIND.${kind}`),
+      notes,
       saves,
       area,
       crit: atk.critique,
@@ -530,6 +564,9 @@ export function decoratePowers(context, attacksByPower = {}) {
   for (const group of context.powerGroups ?? []) {
     for (const pwr of [group.main, ...group.members]) {
       pwr.hx = powerGuide(pwr.system, pwr.mm3);
+      // Poder de um grupo de ativação também tem o botão de ligar, mesmo sem modificadores próprios.
+      pwr.hx.group = pwr.flags?.["mutants-and-masterminds-3e"]?.grupo ?? "";
+      if (pwr.hx.group) pwr.hx.toggles = true;
       pwr.hx.attacks = (attacksByPower[pwr._id] ?? []).map(a => ({
         label: a.data.label,
         toHit: a.auto ? null : a.toHit,

@@ -1,5 +1,6 @@
 import toggler from './toggler.js';
-import { applyAppearance, themeClasses } from './ui.mjs';
+import { applyAppearance, themeClasses, nomeDaCondicao } from './ui.mjs';
+import { apagarCampo, trocarCampo } from './dados.mjs';
 
 // Referências explícitas: os atalhos globais destas APIs saem do Foundry na v15.
 const { renderTemplate } = foundry.applications.handlebars;
@@ -29,7 +30,7 @@ export class editAtk {
     get allStatus() {
         const getData = CONFIG.statusEffects.map(effect => ({
             key:effect.id,
-            label:game.i18n.localize(effect.label),
+            label:game.i18n.localize(effect.name ?? effect.label),
         })).sort((a, b) => a.label?.localeCompare(b.label, undefined, { sensitivity: 'accent' }));
 
         return getData;
@@ -255,6 +256,57 @@ export class editAtk {
             });
         }
 
+        // Penetrante, efeito que cresce com um contador e o que o ataque cobra de quem o usa: só em personagens.
+        if(this.actor.type === 'personnage') {
+            const escala = dataAtk?.escala ?? {};
+            const contadores = this.actor.items.filter(i => i.type === 'quirk')
+                .flatMap(q => (q.system.stages?.[q.system.stage - 1]?.counters ?? []).filter(c => c?.key));
+            const listEscala = [{
+                key:'lesoes',
+                label:game.i18n.localize('MM3.ATTAQUE.EscalaLesoes'),
+            }, ...contadores.map(c => ({
+                key:`contador:${c.key}`,
+                label:game.i18n.format('MM3.ATTAQUE.EscalaContador', {nome:c.label || c.key}),
+            }))];
+            const atual = escala.fonte === 'contador' ? `contador:${escala.chave}` : (escala.fonte ?? '');
+
+            // Um contador que o ataque já usa continua na lista mesmo que o estágio atual não o tenha.
+            if(atual.startsWith('contador:') && !listEscala.some(e => e.key === atual)) {
+                listEscala.push({key:atual, label:game.i18n.format('MM3.ATTAQUE.EscalaContador', {nome:escala.chave})});
+            }
+
+            allData.push({
+                type:'input',
+                class:'penetrante',
+                label:game.i18n.localize('MM3.ATTAQUE.Penetrante'),
+                value:dataAtk?.penetrante ?? 0,
+                min:0,
+            },
+            {
+                type:'labelselect',
+                class:'escala dualcol',
+                label:game.i18n.localize('MM3.ATTAQUE.Escala'),
+                selected:atual,
+                blank:game.i18n.localize('MM3.ATTAQUE.EscalaNada'),
+                list:listEscala,
+            },
+            {
+                type:'input',
+                class:'escalamax',
+                label:game.i18n.localize('MM3.ATTAQUE.EscalaMax'),
+                value:escala.max ?? 0,
+                min:0,
+            },
+            {
+                type:'labelselect',
+                class:'custo dualcol',
+                label:game.i18n.localize('MM3.ATTAQUE.Custo'),
+                selected:dataAtk?.custo?.status?.[0] ?? '',
+                blank:game.i18n.localize('MM3.ATTAQUE.CustoNada'),
+                list:etats,
+            });
+        }
+
         if(selectedOptions.includes('save')) {
             allData.push({
                 type:'select',
@@ -306,6 +358,16 @@ export class editAtk {
                 defenses:defenses,
                 basedefense:dataAtk?.save?.affliction?.defense ?? 10,
                 effet:dataAtk?.save?.affliction?.effet ?? 0,
+                // Com o que o alvo tenta se livrar no fim de cada turno dele (ou sem teste: agarrões e amarras).
+                recup:{
+                    selected:dataAtk?.save?.affliction?.recup ?? '',
+                    blank:game.i18n.localize('MM3.AFLICAO.RecuperaPadrao'),
+                    list:[
+                        {key:'vigueur', label:game.i18n.localize(CONFIG.MM3.defenses.vigueur)},
+                        {key:'volonte', label:game.i18n.localize(CONFIG.MM3.defenses.volonte)},
+                        {key:'none', label:game.i18n.localize('MM3.AFLICAO.RecuperaNada')},
+                    ],
+                },
                 list:(() => {
                     const source = dataAtk.repeat.affliction ?? [];
                     const minLength = 4;
@@ -360,22 +422,7 @@ export class editAtk {
         else if(dataAtk.isAffliction) this.type = 'affliction';
         else if(dataAtk.isDmg) this.type = 'dmg';
 
-        let data = {}
-        data.title = dataAtk.label;
-        data.content = await renderTemplate('systems/mutants-and-masterminds-3e/templates/dialog/edit.html', this.html);
-        data.buttons = {
-            one: {
-                icon: null,
-                label: game.i18n.localize("MM3.SaveEdit"),
-                callback: (html) => this.#validate(html),
-            },
-            two: {
-                icon: null,
-                label: game.i18n.localize("MM3.Annuler"),
-            }
-        };
-
-        const dialog = new Dialog({
+        new Dialog({
             title:dataAtk.label,
             content:await renderTemplate('systems/mutants-and-masterminds-3e/templates/dialog/edit.html', this.html),
             buttons:{
@@ -423,6 +470,10 @@ export class editAtk {
         const baseDef = $(body.find(`.basedefense input`)).val();
         const defPassive = $(body.find(`select.defpassive`)).val();
         const typeDefOther = $(body.find(`select.save`)).val();
+        const penetrante = Number($(body.find(`.penetrante input`)).val()) || 0;
+        const escalaVal = $(body.find(`.escala select`)).val() ?? '';
+        const escalaMax = Number($(body.find(`.escalamax input`)).val()) || 0;
+        const custo = $(body.find(`.custo select`)).val() ?? '';
 
         const baseDefAffliction = $(blockStatusAffliction.find('div.innerData .rbasedefense input')).val();
         const effetAffliction = $(blockStatusAffliction.find('div.innerData .rangeff input')).val();
@@ -463,26 +514,26 @@ export class editAtk {
             update[`${std}.links.ability`] = ability;
         } else update[`${std}.links.ability`] = '';
 
-        if(hasSkill) {
+        // "Perícia vinculada" ligado sem perícia escolhida vale como desligado (antes isso perdia tudo ao salvar).
+        const skillData = hasSkill ? this.skills.find(itm => itm.key === skill) : undefined;
+
+        if(skillData) {
             update[`${std}.links.skill`] = skill;
-            update[`${std}.type`] = this.skills.find(itm => itm.key === skill).type;
+            update[`${std}.type`] = skillData.type;
         } else {
             update[`${std}.links.skill`] = '';
             update[`${std}.type`] = 'other';
         }
 
-        if(noatk) update[`${std}.settings.noatk`] = noatk;
-        else update[`${std}.settings.noatk`] = noatk;
-
-        if(nocrit) update[`${std}.settings.nocrit`] = nocrit;
-        else update[`${std}.settings.nocrit`] = false;
+        update[`${std}.settings.noatk`] = noatk;
+        update[`${std}.settings.nocrit`] = nocrit;
 
         if(hasPwr) update[`${std}.links.pwr`] = pwr;
         else update[`${std}.links.pwr`] = '';
 
         if(typeDefDmg) update[`${std}.save.dmg.type`] = typeDefDmg;
-        if(baseDefDmg) update[`${std}.save.dmg.defense`] = baseDefDmg;
-        if(effetDmg) update[`${std}.save.dmg.effet`] = effetDmg;
+        if(baseDefDmg) update[`${std}.save.dmg.defense`] = Number(baseDefDmg) || 0;
+        if(effetDmg) update[`${std}.save.dmg.effet`] = Number(effetDmg) || 0;
 
         let dmg = [];
 
@@ -494,7 +545,7 @@ export class editAtk {
             }
 
             dmg.push({
-                value:parseInt($(s).find('div.value input').val()),
+                value:parseInt($(s).find('div.value input').val()) || 0,
                 status:status,
             })
         }
@@ -502,8 +553,17 @@ export class editAtk {
         if(dmg.length > 0) update[`${std}.repeat.dmg`] = dmg;
 
         if(typeDefAffliction) update[`${std}.save.affliction.type`] = typeDefAffliction;
-        if(baseDefAffliction) update[`${std}.save.affliction.defense`] = baseDefAffliction;
-        if(effetAffliction) update[`${std}.save.affliction.effet`] = effetAffliction;
+        if(baseDefAffliction) update[`${std}.save.affliction.defense`] = Number(baseDefAffliction) || 0;
+        if(effetAffliction) update[`${std}.save.affliction.effet`] = Number(effetAffliction) || 0;
+
+        const recupAffliction = blockStatusAffliction.find('label.rrecup select');
+
+        if(recupAffliction.length > 0) {
+            const recup = recupAffliction.val() ?? '';
+
+            if(recup === '') apagarCampo(update, `${std}.save.affliction.recup`);
+            else update[`${std}.save.affliction.recup`] = recup;
+        }
 
         let affliction = [];
 
@@ -515,7 +575,7 @@ export class editAtk {
             }
 
             affliction.push({
-                value:parseInt($(s).find('div.value input').val()),
+                value:parseInt($(s).find('div.value input').val()) || 0,
                 status:status,
             });
         }
@@ -524,17 +584,36 @@ export class editAtk {
 
         if(hasArea) {
             update[`${std}.area.has`] = hasArea;
-            update[`${std}.area.esquive`] = areaDodge;
+            update[`${std}.area.esquive`] = Number(areaDodge) || 0;
         } else update[`${std}.area.has`] = false;
 
-        if(!noatk) update[`${std}.mod.atk`] = modAtk;
+        if(!noatk) update[`${std}.mod.atk`] = Number(modAtk) || 0;
 
-        update[`${std}.mod.eff`] = modEff;
-        update[`${std}.save.other.defense`] = baseDef;
+        update[`${std}.mod.eff`] = Number(modEff) || 0;
+        update[`${std}.save.other.defense`] = Number(baseDef) || 0;
         update[`${std}.save.other.type`] = typeDefOther;
         update[`${std}.save.passive.type`] = defPassive;
 
-        this.actor.update(update);
+        if(this.actor.type === 'personnage') {
+            const antes = this.atk.data?.escala ?? {};
+
+            update[`${std}.penetrante`] = penetrante;
+
+            // Efeito que cresce com as lesões de quem ataca ou com um contador da Individualidade.
+            if(escalaVal === '') apagarCampo(update, `${std}.escala`);
+            else {
+                const [fonte, chave = ''] = String(escalaVal).split(':');
+                const mesma = antes.fonte === fonte && (antes.chave ?? '') === chave;
+
+                trocarCampo(update, `${std}.escala`, {fonte:fonte, chave:chave, por:mesma ? (Number(antes.por) || 1) : 1, max:escalaMax});
+            }
+
+            // Condição que o ataque cobra de quem o usa, até o início do próximo turno dele.
+            if(custo === '') apagarCampo(update, `${std}.custo`);
+            else trocarCampo(update, `${std}.custo`, {status:[custo]});
+        }
+
+        await this.actor.update(update);
     }
 
     #render(html) {
@@ -554,11 +633,10 @@ export class editAtk {
             const type = header.data('type');
             const lvl = line.data('index');
             const select = html.find(`div.${type} div.data div.line.l${lvl} div.add select`).val();
-            const result = this.#getTranslationStatus(select);
 
             const newhtml = html.find(`div.${type} div.data div.line.l${lvl} div.status`).append(
             `<span data-status="${select}">
-                ${game.i18n.localize(result)}
+                ${nomeDaCondicao(select)}
                 <i class="fa-solid fa-trash-xmark delete" data-status="${select}"></i>
             </span>`);
 
@@ -580,6 +658,10 @@ export class editAtk {
         });
 
         html.find('section.body select.skillchoice').change(async ev => {
+            const tipo = this.skills.find(itm => itm.key === $(ev.currentTarget).val())?.type;
+
+            if(tipo) html.find('section.body select.defpassive').val(tipo === 'combatdistance' ? 'esquive' : 'parade');
+
             this.#toggleModAtt(html);
         });
 
@@ -632,95 +714,6 @@ export class editAtk {
 
             target.toggleClass('selected');
         });
-    }
-
-    #getTranslationStatus(raw) {
-        let result = raw.charAt(0).toUpperCase() + raw.slice(1);
-
-        switch(result) {
-            case 'Dead':
-            case 'dead':
-                result = `EFFECT.StatusDead`;
-                break;
-
-            case 'Impaired':
-                result = `MM3.STATUS.Decreased`;
-                break;
-
-            case 'Fatigued':
-                result = `MM3.STATUS.Tired`;
-                break;
-
-            case 'Immobile':
-                result = `MM3.STATUS.Stuck`;
-                break;
-
-            case 'Unaware':
-                result = `MM3.STATUS.Insensitive`;
-                break;
-
-            case 'Debilitated':
-                result = `MM3.STATUS.Invalid`;
-                break;
-
-            case 'Vulnerable':
-                result = `MM3.STATUS.Vulnerability`;
-                break;
-
-            case 'Staggered':
-                result = `MM3.STATUS.Chanceling`;
-                break;
-
-            case 'Entranced':
-                result = `MM3.STATUS.Enthralled`;
-                break;
-
-            case 'Compelled':
-                result = `MM3.STATUS.Influenced`;
-                break;
-
-            case 'Bound':
-                result = `MM3.STATUS.Tied`;
-                break;
-
-            case 'Incapacitated':
-                result = `MM3.STATUS.Neutralized`;
-                break;
-
-            case 'Weakened':
-                result = `MM3.STATUS.Downgrade`;
-                break;
-
-            case 'Paralyzed':
-                result = `MM3.STATUS.Paralysis`;
-                break;
-
-            case 'Restrain':
-            case 'restrain':
-                result = `MM3.STATUS.Restrained`;
-                break;
-
-            case 'Sleep':
-            case 'sleep':
-                result = `MM3.STATUS.Asleep`;
-                break;
-
-            case 'Eye':
-            case 'eye':
-                result = `MM3.STATUS.Influenced`;
-                break;
-
-            case 'Stun':
-                result = `MM3.STATUS.Stunned`;
-                break;
-
-            default:
-                result = `MM3.STATUS.${result}`;
-                break;
-
-        }
-
-        return result;
     }
 
     #statusDelete(html, innerHtml, beforeHtml='') {
@@ -785,8 +778,8 @@ export class editAtk {
     #toggleRangEff(html) {
         const pwr = $(html.find('section.body a.btntoggler.pwr')).hasClass('selected');
         const ability = $(html.find('section.body a.btntoggler.ability')).hasClass('selected');
-        const abychoice = $(html.find('section.body select.pwrchoice'));
-        const pwrchoice = $(html.find('section.body select.pwrchoice'));
+        const abychoice = $(html.find('section.body select.abychoice')).val() ?? '';
+        const pwrchoice = $(html.find('section.body select.pwrchoice')).val() ?? '';
         const rangeff = $(html.find('section.body .rangeff'));
         const type = $(html.find('section.body .typeatk')).val();
 

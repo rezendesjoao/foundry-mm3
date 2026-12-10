@@ -9,9 +9,9 @@
             <i class="fa-solid fa-square-plus clickable addMod" title="{{localize 'MM3.BTN.AddMod'}}" data-id="{{effect._id}}"></i>
         </div>
         {{#each item.effects as | effect kE|}}
-            {{#if effect.changes}}
+            {{#if effect.system.changes.length}}
             <div class="effectsBlock" data-effect-id="{{effect._id}}">
-                {{#each effect.changes as | change kC|}}
+                {{#each effect.system.changes as | change kC|}}
                 <div class="effectsChanges" data-key="{{kC}}" data-id="{{effect._id}}">
                     <div class="toEdit">
                         <i class="fa-solid fa-trash deleteMod clickable" title="{{localize 'MM3.BTN.DeleteMod'}}"></i>
@@ -25,7 +25,7 @@
                     </div>
                     <div class="show">
                         <span class="header">
-                            <i class="fa-solid fa-trash deleteMod clickable" title="{{localize 'CNK.TRAIT.SupprimerBonus'}}"></i>
+                            <i class="fa-solid fa-trash deleteMod clickable" title="{{localize 'MM3.BTN.DeleteMod'}}"></i>
                             {{labelize (getLabelTranslate change.key)}}
                         </span>
                         <span class="value">
@@ -45,13 +45,13 @@
     {{#each item.effects as | effect kE|}}
     <div class="effects {{#if ../systemData.edit}}edit{{/if}}" data-name="{{effect.flags.mutants-and-masterminds-3e.variante}}">
         <div class="header">
-            <i class="fa-solid fa-trash deleteVMod clickable" data-id="{{effect._id}}" data-name="{{effect.flags.variante}}" title="{{localize 'MM3.BTN.DeleteVMod'}}"></i>
+            <i class="fa-solid fa-trash deleteVMod clickable" data-id="{{effect._id}}" data-name="{{effect.flags.mutants-and-masterminds-3e.variante}}" title="{{localize 'MM3.BTN.DeleteVMod'}}"></i>
             <input type="text" class="varianteName" data-id="{{effect._id}}" data-name="{{effect.flags.mutants-and-masterminds-3e.variante}}" name="system.listEffectsVariantes.{{effect.flags.mutants-and-masterminds-3e.variante}}" value="{{getVarianteName ../item.system effect.flags.mutants-and-masterminds-3e.variante}}" placeholder="{{localize 'MM3.TABS.Modificateurs'}}" />
             <i class="fa-solid fa-square-plus clickable addMod" title="{{localize 'MM3.BTN.AddMod'}}" data-id="{{effect._id}}"></i>
         </div>
-        {{#if effect.changes}}
+        {{#if effect.system.changes.length}}
         <div class="effectsBlock" data-effect-id="{{effect._id}}">
-            {{#each effect.changes as | change kC|}}
+            {{#each effect.system.changes as | change kC|}}
             <div class="effectsChanges" data-key="{{kC}}" data-id="{{effect._id}}">
                 <div class="toEdit">
                     <i class="fa-solid fa-trash deleteMod clickable" title="{{localize 'MM3.BTN.DeleteMod'}}"></i>
@@ -65,7 +65,7 @@
                 </div>
                 <div class="show">
                     <span class="header">
-                        <i class="fa-solid fa-trash deleteMod clickable" title="{{localize 'CNK.TRAIT.SupprimerBonus'}}"></i>
+                        <i class="fa-solid fa-trash deleteMod clickable" title="{{localize 'MM3.BTN.DeleteMod'}}"></i>
                         {{labelize (getLabelTranslate change.key)}}
                     </span>
                     <span class="value">

@@ -663,6 +663,9 @@
     },
     "bar1": {
       "attribute": "blessure"
+    },
+    "sight": {
+      "enabled": true
     }
   },
   "items": [
@@ -743,20 +746,24 @@
           "_key": "!actors.items.effects!HLsy0SlQAVEodPWM.jINb5zmPLo2EPuPO.TfETKpBZtcXRCnZD",
           "name": "A · Bentô de Osaka",
           "img": null,
-          "changes": [
-            {
-              "key": "system.caracteristique.force.bonuses",
-              "mode": 2,
-              "value": "7",
-              "priority": null
-            },
-            {
-              "key": "system.defense.robustesse.bonuses",
-              "mode": 2,
-              "value": "8",
-              "priority": null
-            }
-          ],
+          "system": {
+            "changes": [
+              {
+                "key": "system.caracteristique.force.bonuses",
+                "type": "add",
+                "value": "7",
+                "phase": "initial",
+                "priority": null
+              },
+              {
+                "key": "system.defense.robustesse.bonuses",
+                "type": "add",
+                "value": "8",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
           "disabled": false,
           "transfer": true,
           "flags": {
@@ -770,38 +777,45 @@
           "_key": "!actors.items.effects!HLsy0SlQAVEodPWM.jINb5zmPLo2EPuPO.KWqJh6DOTb74z3uH",
           "name": "B · Quimera Centauro",
           "img": null,
-          "changes": [
-            {
-              "key": "system.caracteristique.force.bonuses",
-              "mode": 2,
-              "value": "7",
-              "priority": null
-            },
-            {
-              "key": "system.caracteristique.endurance.bonuses",
-              "mode": 2,
-              "value": "3",
-              "priority": null
-            },
-            {
-              "key": "system.defense.robustesse.bonuses",
-              "mode": 2,
-              "value": "7",
-              "priority": null
-            },
-            {
-              "key": "system.defense.esquive.bonuses",
-              "mode": 2,
-              "value": "-2",
-              "priority": null
-            },
-            {
-              "key": "system.defense.parade.bonuses",
-              "mode": 2,
-              "value": "-2",
-              "priority": null
-            }
-          ],
+          "system": {
+            "changes": [
+              {
+                "key": "system.caracteristique.force.bonuses",
+                "type": "add",
+                "value": "7",
+                "phase": "initial",
+                "priority": null
+              },
+              {
+                "key": "system.caracteristique.endurance.bonuses",
+                "type": "add",
+                "value": "3",
+                "phase": "initial",
+                "priority": null
+              },
+              {
+                "key": "system.defense.robustesse.bonuses",
+                "type": "add",
+                "value": "7",
+                "phase": "initial",
+                "priority": null
+              },
+              {
+                "key": "system.defense.esquive.bonuses",
+                "type": "add",
+                "value": "-2",
+                "phase": "initial",
+                "priority": null
+              },
+              {
+                "key": "system.defense.parade.bonuses",
+                "type": "add",
+                "value": "-2",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
           "disabled": true,
           "transfer": true,
           "flags": {
@@ -815,7 +829,9 @@
           "_key": "!actors.items.effects!HLsy0SlQAVEodPWM.jINb5zmPLo2EPuPO.nb4GLvzCZmC8c0ZB",
           "name": "C · Canhão de Plasma",
           "img": null,
-          "changes": [],
+          "system": {
+            "changes": []
+          },
           "disabled": true,
           "transfer": true,
           "flags": {
@@ -1000,14 +1016,17 @@
           "_key": "!actors.items.effects!HLsy0SlQAVEodPWM.WuxN9JX7YiT60Trh.W79tLhnzXKOBL8TP",
           "name": "Iniciativa Aprimorada",
           "img": null,
-          "changes": [
-            {
-              "key": "system.initiative.ranks.WuxN9JX7YiT60Trh",
-              "mode": 2,
-              "value": "4",
-              "priority": null
-            }
-          ],
+          "system": {
+            "changes": [
+              {
+                "key": "system.initiative.ranks.WuxN9JX7YiT60Trh",
+                "type": "add",
+                "value": "4",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
           "disabled": false,
           "transfer": true,
           "flags": {

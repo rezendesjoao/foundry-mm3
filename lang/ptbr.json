@@ -18,10 +18,10 @@
     },
     "Item":{
       "pouvoir":"Poder",
-      "modificateur": "Modificador",
-      "talent": "Vantagem",
-      "equipement": "Equipamento",
-      "quirk": "Individualidade"
+      "modificateur":"Modificador",
+      "talent":"Vantagem",
+      "equipement":"Equipamento",
+      "quirk":"Individualidade"
     }
   },
   "MM3":{
@@ -148,13 +148,23 @@
       "Parade":"Aparar",
       "Vigueur":"Fortitude",
       "Robustesse":"Resistência",
-      "Volonte":"Vontade"
+      "Volonte":"Vontade",
+      "Impenetravel":"Impenetrável",
+      "ImpenetravelHint":"Impenetrável {n}: efeito de graduação {r} ou menor não passa (a não ser pelo Penetrante do ataque)."
     },
     "ATTAQUE":{
       "Label":"Ataque",
       "Initiative":"Iniciativa",
       "ModAttaque":"Modificador de ataque",
-      "ModEffet":"Modificador de efeito"
+      "ModEffet":"Modificador de efeito",
+      "Penetrante":"Penetrante (graduação)",
+      "Escala":"O efeito cresce com",
+      "EscalaNada":"nada",
+      "EscalaLesoes":"as lesões de quem ataca (+1 por lesão)",
+      "EscalaContador":"o contador {nome} (+1 por ponto)",
+      "EscalaMax":"Teto do bônus (0 = sem teto)",
+      "Custo":"Quem usa fica",
+      "CustoNada":"sem condição (nada muda)"
     },
     "STRATEGIE":{
       "Attaqueprecision":"Ataque Acurado",
@@ -235,7 +245,10 @@
       "Alternatif-short":"EA",
       "Dynamique-short":"Dinâmico",
       "LieA":"Vinculado a",
-      "Lies":"Efeitos ligados"
+      "Lies":"Efeitos ligados",
+      "Grupo":"Liga junto com",
+      "GrupoVazio":"nenhum grupo",
+      "GrupoHint":"Poderes da mesma ficha com o mesmo nome de grupo ligam e desligam juntos, com um clique só."
     },
     "FILTRE":{
       "Tous":"Todos",
@@ -291,11 +304,11 @@
       "StackedDmg":"Usar a regra de dano cumulativo do Valiant",
       "StackedDmgHint":"Permite aplicar a regra opcional de dano cumulativo apresentada no Valiant, bem como dano letal/não letal.",
       "DiagonalMovement":{
-        "Name": "Movimento diagonal",
-        "Hint": "Configura qual regra de movimento diagonal será usada no sistema.",
-        "Manhattan": "Manhattan (3m)",
-        "Equidistant": "Equidistante (1.5m)",
-        "Pathfinder": "Pathfinder/3.5 (1.5m/3m/1.5m)"
+        "Name":"Movimento diagonal",
+        "Hint":"Configura qual regra de movimento diagonal será usada no sistema.",
+        "Manhattan":"Manhattan (3m)",
+        "Equidistant":"Equidistante (1.5m)",
+        "Pathfinder":"Pathfinder/3.5 (1.5m/3m/1.5m)"
       },
       "Theme":"Tema das fichas",
       "ThemeHint":"Automático acompanha o esquema de cores de aplicativos do Foundry.",
@@ -351,15 +364,19 @@
         "Undegre":"Um grau de falha",
         "Deuxdegre":"Dois graus de falha",
         "Troisdegre":"Três graus de falha"
-      }
+      },
+      "SemAtaque":"Este ataque não existe mais na ficha.",
+      "SemPoder":"Este poder não existe mais na ficha.",
+      "SemAtor":"O personagem desta macro não existe mais.",
+      "SemTraco":"O que esta macro rola não existe mais na ficha."
     },
     "IMPORTATIONS":{
       "Herolab":"Importar do Hero Lab",
       "Warningherolab":"Aviso: se já existem dados na ficha, eles serão mantidos ou substituídos conforme o caso. O personagem será uma mistura dos dados existentes e dos novos, sem como prever o que será substituído ou mantido.",
-      "Portfolio": "Importar um portfólio",
-      "ChoosePortfolio": "Escolha o Portfólio do Herolab",
-      "Import": "Importar",
-      "PortfolioError": "Erro ao importar portfólio, verificar arquivo",
+      "Portfolio":"Importar um portfólio",
+      "ChoosePortfolio":"Escolha o Portfólio do Herolab",
+      "Import":"Importar",
+      "PortfolioError":"Erro ao importar portfólio, verificar arquivo",
       "JabsDescription":"Insira o texto de uma das </label><a href='https://www.echoesofthemultiverse.com/viewtopic.php?t=8'>builds do Jab</a>",
       "JabsBtn":"Importar personagem das builds do Jab",
       "JabsValider":"Importar texto das builds do Jab",
@@ -546,7 +563,29 @@
       "FormHint":"Troca o conteúdo do estágio pelo da forma e soma o NP e os PP dela enquanto estiver ativa.",
       "Empty":"Nenhuma Individualidade. Arraste uma do compêndio Individualidades para esta ficha.",
       "GmOnly":"Só o mestre evolui a Individualidade.",
-      "FromQuirk":"Vem da Individualidade {quirk}: muda quando o estágio muda."
+      "FromQuirk":"Vem da Individualidade {quirk}: muda quando o estágio muda.",
+      "CounterLess":"Menos um (Shift: menos cinco)",
+      "CounterMore":"Mais um (Shift: mais cinco)",
+      "CounterReset":"Voltar ao valor inicial",
+      "CounterMissing":"Nenhuma Individualidade deste personagem tem o contador \"{key}\".",
+      "Failed":"Não foi possível aplicar {quirk}. O que estava na ficha foi devolvido.",
+      "Counters":"Contadores",
+      "CountersHint":"Marcas, cargas ou usos que o personagem conta durante o jogo. Aparecem no cartão da Individualidade, e um ataque pode crescer com eles.",
+      "CounterAdd":"Novo contador",
+      "CounterLabel":"Nome",
+      "CounterMax":"Máximo",
+      "CounterStart":"Início",
+      "CounterHint":"Como se usa (dica)",
+      "CounterFull":"Aviso ao chegar ao máximo",
+      "Update":"Atualizar",
+      "UpdateHint":"Traz os estágios mais recentes desta Individualidade (do item do mundo ou do compêndio com o mesmo nome) e reaplica o estágio atual. Estágio, contadores e macros da barra continuam.",
+      "UpdateTitle":"Atualizar Individualidade",
+      "UpdateAsk":"Atualizar <strong>{quirk}</strong> em <strong>{actor}</strong> com os estágios da origem (<strong>{source}</strong>)?",
+      "UpdateKeeps":"O estágio atual e os contadores ficam. O que foi editado só nesta ficha se perde, e a forma, se estiver solta, é recolhida.",
+      "UpdateWorld":"item do mundo",
+      "UpdatePack":"compêndio {pack}",
+      "UpdateMissing":"Não há outra Individualidade chamada {quirk} nos itens do mundo nem nos compêndios.",
+      "UpdateDone":"{quirk} atualizada em {actor}."
     },
     "HX":{
       "Licence":"Licença de Herói",
@@ -696,7 +735,11 @@
           "affliction":"Aflição",
           "both":"Dano + Aflição",
           "other":"Efeito"
-        }
+        },
+        "Scale":"+{n} agora ({fonte})",
+        "ScaleInjuries":"lesões",
+        "Penetrating":"Penetrante {n}: atravessa Resistência Impenetrável até essa graduação.",
+        "Cost":"Ao usar, quem ataca fica {condicao} até o início do próximo turno."
       },
       "INIT":{
         "Short":"define a ordem dos turnos",
@@ -797,14 +840,37 @@
         "Analysis":"Análise de Herói",
         "AnalysisHint":"As oito habilidades num gráfico: quanto mais longe do centro, maior o valor.",
         "Complications":"Complicações são problemas do herói (segredos, rivais, fraquezas). Quando atrapalham a cena, você ganha Pontos Heroicos."
-      }
+      },
+      "Minion":"Capanga",
+      "MinionHint":"Capanga (Livro Base, p. 186): falhou num salvamento, sofre o pior grau do efeito; não faz acerto crítico em quem não é capanga."
     },
     "ACERTO":{
       "Critico":"crítico: +5 na CD",
       "Multiataque":"multiataque: +{n} na CD"
     },
     "AFLICAO":{
-      "Cumulativa":"aflição cumulativa: {n}º grau"
+      "Cumulativa":"cumulativa: {n}º grau",
+      "Livre":"livre do efeito",
+      "Continua":"o efeito continua",
+      "FimDoTurno":"Fim do turno · {ataque}",
+      "Recuperar":"Teste para se livrar de: {condicoes}",
+      "Recupera":"Para se livrar no fim do turno",
+      "RecuperaPadrao":"a resistência do efeito",
+      "RecuperaNada":"sem teste (agarrão, amarra)",
+      "RecuperaHint":"Nos dois primeiros graus, o chat traz esse teste no fim de cada turno do alvo; no terceiro grau não há teste de turno. Efeito resistido por Esquiva usa Fortitude para se livrar."
+    },
+    "SALV":{
+      "Capanga":"capanga: pior grau",
+      "AbatidoDeNovo":"abatido de novo: quarto grau",
+      "JaIncapacitado":"já estava incapacitado: pela regra, passa a moribundo",
+      "TontoAteFim":"até o fim do próximo turno",
+      "RecuperaNoTurno":"novo teste no fim de cada turno",
+      "RecuperaDepois":"só sai com um minuto ou com ajuda",
+      "Lesao":"−{n} em Resistência",
+      "SemAlvo":"O alvo deste cartão não está mais em nenhuma cena.",
+      "Resolvido":"Já rolado. Segure Shift e clique para rolar de novo.",
+      "Impenetravel":"Impenetrável {n}: efeito de graduação {r} não passa",
+      "Penetrante":"Penetrante {n}"
     }
   }
 }

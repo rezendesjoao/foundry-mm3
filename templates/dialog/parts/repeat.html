@@ -22,6 +22,15 @@
             <span>{{localize 'MM3.EFFET.Rang'}} : </span>
             <input type="number" value="{{effet}}" min="0" />
         </label>
+
+        {{#if recup}}
+        <label class="rrecup" data-tooltip="{{localize 'MM3.AFLICAO.RecuperaHint'}}">
+            <span>{{localize 'MM3.AFLICAO.Recupera'}} : </span>
+            <select>
+                {{selectOptions recup.list selected=recup.selected blank=recup.blank valueAttr="key" labelAttr="label"}}
+            </select>
+        </label>
+        {{/if}}
     </div>
 
     <div class="data" style="display:grid;">

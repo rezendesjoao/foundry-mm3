@@ -20,7 +20,7 @@ export class QGActorSheet extends MM3ActorSheet {
       width: 980,
       height: 780,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "details"}],
-      dragDrop: [{dragSelector: [".draggable", ".item", ".reorder"], dropSelector: null}],
+      dragDrop: [{dragSelector: ".draggable, .item[data-item-id], .reorder", dropSelector: null}],
     });
   }
 

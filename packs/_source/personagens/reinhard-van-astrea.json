@@ -627,6 +627,9 @@
     },
     "bar1": {
       "attribute": "blessure"
+    },
+    "sight": {
+      "enabled": true
     }
   },
   "items": [
@@ -1286,14 +1289,17 @@
           "_key": "!actors.items.effects!3soLFZdBYvV832T9.h6cT0n5d7zbCYYQF.G9yXgmYf3HTuIbit",
           "name": "Corpo do Santo",
           "img": null,
-          "changes": [
-            {
-              "key": "system.defense.robustesse.ranks.h6cT0n5d7zbCYYQF",
-              "mode": 2,
-              "value": "1",
-              "priority": null
-            }
-          ],
+          "system": {
+            "changes": [
+              {
+                "key": "system.defense.robustesse.ranks.h6cT0n5d7zbCYYQF",
+                "type": "add",
+                "value": "1",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
           "disabled": false,
           "transfer": true,
           "flags": {
@@ -1631,14 +1637,17 @@
           "_key": "!actors.items.effects!3soLFZdBYvV832T9.GqanUhxpsAE3IX2Y.fmcp0HCXmJDjr4Ns",
           "name": "Iniciativa Aprimorada",
           "img": null,
-          "changes": [
-            {
-              "key": "system.initiative.ranks.GqanUhxpsAE3IX2Y",
-              "mode": 2,
-              "value": "4",
-              "priority": null
-            }
-          ],
+          "system": {
+            "changes": [
+              {
+                "key": "system.initiative.ranks.GqanUhxpsAE3IX2Y",
+                "type": "add",
+                "value": "4",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
           "disabled": false,
           "transfer": true,
           "flags": {

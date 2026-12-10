@@ -12,6 +12,7 @@
                     {{#if (isValue pwr.system.special 'alternatif')}}<span class="hx-tag alt" data-tooltip="{{pwr.hx.specialHint}}">{{localize "MM3.POUVOIR.Alternatif-short"}}</span>{{/if}}
                     {{#if (isValue pwr.system.special 'dynamique')}}<span class="hx-tag dyn" data-tooltip="{{pwr.hx.specialHint}}">{{localize "MM3.POUVOIR.Dynamique-short"}}</span>{{/if}}
                     {{#if pwr.mm3.quirk}}<span class="hx-tag quirk" data-tooltip="{{localize "MM3.QUIRK.FromQuirk" quirk=pwr.mm3.quirk}}"><i class="fa-solid fa-burst"></i></span>{{/if}}
+                    {{#if pwr.hx.group}}<span class="hx-tag group" data-tooltip="{{localize "MM3.POUVOIR.Grupo"}}: {{pwr.hx.group}} — {{localize "MM3.POUVOIR.GrupoHint"}}"><i class="fa-solid fa-link"></i>{{pwr.hx.group}}</span>{{/if}}
                 </span>
                 {{#if pwr.system.effetsprincipaux}}<span class="effect">{{pwr.system.effetsprincipaux}}</span>{{/if}}
                 <span class="facts">

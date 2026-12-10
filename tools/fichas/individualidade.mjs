@@ -6,7 +6,12 @@
  *  slug, nome, img, descricao (blocos HTML),
  *  pericias: { "Nome da perícia de combate": "distancia" | "corpoACorpo" },
  *  estagios: [{ nome, arco, np, descricao, poderes, vantagens, equipamentos, ataques,
+ *               contadores: [{ chave, nome, max, inicio, dica, cheio }],
  *               forma: { nome, np, pp, descricao, poderes, vantagens, equipamentos, ataques } }]
+ *
+ * Contadores são o que o personagem conta em jogo (marcas, cargas, usos por dia): aparecem no cartão da
+ * Individualidade, com botões de mais e menos. `max` 0 é sem teto; `cheio` é o aviso que vai ao chat
+ * quando o contador chega ao máximo. Um ataque pode crescer com um contador (`escala` do ataque).
  *
  * Os ataques citam perícias pelo nome: no item ficam como "@skill:Nome", e a ficha cria a
  * perícia (graduação 0) no personagem que ainda não a tiver.
@@ -29,7 +34,10 @@ function semChaves(valor) {
   return valor;
 }
 
-/** PP do que uma parte dá (alternativos custam 1, como no sistema). */
+/**
+ * PP do que uma parte dá (alternativos custam 1, como no sistema). Equipamento não custa PP por si:
+ * quem paga é a vantagem Equipamento (5 pontos por graduação), que a parte precisa trazer junto.
+ */
 export function custoDaParte(parte) {
   const poderes = (parte.poderes ?? []).reduce((s, p) => {
     if (p.modo === "alternativo") return s + 1;
@@ -37,8 +45,53 @@ export function custoDaParte(parte) {
     return s + custoDoPoder(p);
   }, 0);
   const vantagens = (parte.vantagens ?? []).reduce((s, [, grad = 1]) => s + grad, 0);
-  const equipamentos = Math.ceil((parte.equipamentos ?? []).reduce((s, [, pts = 1]) => s + pts, 0) / 5);
-  return poderes + vantagens + equipamentos;
+  const pontos = (parte.equipamentos ?? []).reduce((s, [, pts = 1]) => s + pts, 0);
+  const pagos = 5 * ((parte.vantagens ?? []).find(([n]) => n === "Equipamento")?.[1] ?? 0);
+  if (pontos > pagos) throw new Error(`equipamento de ${pontos} pontos sem a vantagem Equipamento suficiente (${pagos} pontos).`);
+  return poderes + vantagens;
+}
+
+/** Contadores de um estágio, no formato do item. */
+function montarContadores(def, n, lista = []) {
+  const chaves = new Set();
+
+  return lista.map(c => {
+    if (!c.chave || /[^a-z0-9-]/.test(c.chave)) {
+      throw new Error(`${def.nome} (estágio ${n}): a chave do contador usa só minúsculas, números e hífen ("${c.chave}").`);
+    }
+    if (chaves.has(c.chave)) throw new Error(`${def.nome} (estágio ${n}): contador "${c.chave}" repetido.`);
+    chaves.add(c.chave);
+
+    return { key: c.chave, label: c.nome ?? c.chave, max: c.max ?? 0, start: c.inicio ?? 0, hint: c.dica ?? "", full: c.cheio ?? "" };
+  });
+}
+
+/** Ataque que cresce com um contador precisa do contador no mesmo estágio. */
+function conferirEscalas(def, n, parte, contadores) {
+  for (const a of parte?.ataques ?? []) {
+    if (a.escala?.fonte !== "contador") continue;
+    if (!contadores.some(c => c.key === a.escala.chave)) {
+      throw new Error(`${def.nome} (estágio ${n}): o ataque "${a.nome}" cresce com o contador "${a.escala.chave}", que o estágio não tem.`);
+    }
+  }
+}
+
+/**
+ * Avisos de um estágio que não impedem montar o item: efeito de área ou de percepção acima do NP.
+ * `acimaDoTeto: true` no ataque cala o aviso (para o efeito que passa do teto de propósito).
+ */
+function avisosDeTeto(def, n, parte, np, rotulo = "") {
+  const avisos = [];
+
+  for (const a of parte?.ataques ?? []) {
+    if (!a.semAtaque || a.acimaDoTeto) continue;
+    const p = (parte.poderes ?? []).find(x => x.nome === a.poder);
+    const grad = typeof a.dano === "number" ? a.dano : (typeof a.aflicao === "number" ? a.aflicao : (p?.grad ?? 0));
+
+    if (grad > np) avisos.push(`E${n}${rotulo}: "${a.nome}" não tem teste de ataque e tem graduação ${grad}, acima do NP ${np}.`);
+  }
+
+  return avisos;
 }
 
 function montarParte(def, escopo, parte, catalogo) {
@@ -85,7 +138,9 @@ export function individualidade(def, catalogo, sort = 1000) {
 
   const itemId = id("item", "quirk", def.slug);
   const contas = [];
+  const avisos = [];
   let npAnterior = 0;
+  let custoAnterior = null;
 
   const stages = def.estagios.map((e, i) => {
     const n = i + 1;
@@ -94,6 +149,30 @@ export function individualidade(def, catalogo, sort = 1000) {
 
     const custo = custoDaParte(e);
     const conta = { n, nome: e.nome, np: e.np, custo };
+    const counters = montarContadores(def, n, e.contadores);
+
+    conferirEscalas(def, n, e, counters);
+    conferirEscalas(def, n, e.forma, counters);
+    avisos.push(...avisosDeTeto(def, n, e, e.np));
+    if (e.forma) avisos.push(...avisosDeTeto(def, n, e.forma, e.np + (e.forma.np ?? 0), ` (${e.forma.nome})`));
+
+    // Quirk de PdM sem orçamento (custa mais do que os PP do NP já no primeiro estágio): as contas de PP não valem.
+    const semOrcamento = def.pdm ?? (contas.length ? contas[0].custo : custo) > (contas.length ? contas[0].np : e.np) * 15;
+
+    // O estágio dá 15 PP por NP que sobe: a quirk não pode levar mais do que isso (e convém sobrar para a ficha).
+    if (custoAnterior !== null) {
+      const ganho = 15 * Math.max(1, e.np - contas.at(-1).np);
+      const salto = custo - custoAnterior;
+
+      conta.salto = salto;
+      if (semOrcamento) { /* PdM: sem aviso de PP */ }
+      else if (salto > ganho) avisos.push(`E${n}: a quirk custa ${salto} PP a mais que no estágio anterior, e o estágio só dá ${ganho} PP.`);
+      else if (salto > ganho - 2) avisos.push(`E${n}: a quirk leva ${salto} dos ${ganho} PP do estágio; sobra pouco para perícias e defesas.`);
+    }
+    custoAnterior = custo;
+
+    const peso = Math.round((100 * custo) / (e.np * 15));
+    if (peso > 45 && !semOrcamento) avisos.push(`E${n}: a quirk pesa ${peso}% dos PP do NP (a mesa mira em 10 a 45%).`);
 
     let form = { name: "", npBonus: 0, ppBonus: 0, description: "", items: [], attacks: [] };
     if (e.forma) {
@@ -119,6 +198,7 @@ export function individualidade(def, catalogo, sort = 1000) {
       np: e.np,
       description: e.descricao ?? "",
       ...montarParte(def, `e${n}`, e, catalogo),
+      counters,
       form,
     };
   });
@@ -134,6 +214,7 @@ export function individualidade(def, catalogo, sort = 1000) {
       description: html(def.descricao),
       stage: 0,
       formActive: false,
+      counters: {},
       stages,
     },
     effects: [],
@@ -141,5 +222,5 @@ export function individualidade(def, catalogo, sort = 1000) {
     ownership: { default: 0 },
   };
 
-  return { doc, contas };
+  return { doc, contas, avisos };
 }

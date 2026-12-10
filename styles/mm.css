@@ -2184,6 +2184,14 @@
   background: color-mix(in oklab, var(--mm3-warn) 14%, transparent);
   color: color-mix(in oklab, var(--mm3-warn) 80%, #000);
 }
+.mm3.sheet form.hx .hx-tag.note.on {
+  background: var(--mm3-accent-soft);
+  color: var(--mm3-accent-ink);
+}
+.mm3.sheet form.hx .hx-tag.note.cost {
+  background: color-mix(in oklab, var(--mm3-danger) 11%, transparent);
+  color: color-mix(in oklab, var(--mm3-danger) 85%, #000);
+}
 .mm3.sheet form.hx .hx-tag.outline {
   height: 20px;
   background: transparent;
@@ -2436,6 +2444,32 @@
 }
 .mm3.sheet form.hx .hx-def .hx-edit-row input[type=number] {
   width: 52px;
+}
+.mm3.sheet form.hx .hx-def .hx-edit-row.extra {
+  justify-content: flex-start;
+  padding-top: 0;
+}
+.mm3.sheet form.hx .hx-def .hx-edit-row.extra label {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.mm3.sheet form.hx .hx-def .dc.imp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--mm3-accent-soft);
+  color: var(--mm3-accent-ink);
+}
+.mm3.sheet form.hx .hx-def .dc.imp i {
+  font-size: 8px;
+}
+.mm3.sheet form.hx .hx-pill.minion {
+  cursor: pointer;
+}
+.mm3.sheet form.hx .hx-pill.minion.on {
+  background: #fff;
+  color: var(--mm3-ink);
 }
 .mm3.sheet form.hx .hx-conds {
   display: flex;
@@ -5261,6 +5295,134 @@
   font-size: 12px;
   line-height: 1.5;
 }
+.mm3.sheet form.hx .hx-quirk .counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.mm3.sheet form.hx .hx-quirk .counter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 10px;
+  flex: 1 1 210px;
+  min-width: 0;
+  padding: 7px 8px 8px 12px;
+  border: 1px solid var(--mm3-line);
+  border-radius: var(--mm3-radius);
+  background: var(--mm3-surface);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.mm3.sheet form.hx .hx-quirk .counter .lbl {
+  font-family: var(--mm3-font-ui);
+  font-size: 10px;
+  font-weight: 650;
+  font-style: normal;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mm3-text-3);
+  grid-column: 1/-1;
+  white-space: normal;
+  line-height: 1.25;
+  color: var(--mm3-text-2);
+}
+.mm3.sheet form.hx .hx-quirk .counter .ctl {
+  grid-column: 2;
+  grid-row: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.mm3.sheet form.hx .hx-quirk .counter .val {
+  min-width: 46px;
+  text-align: center;
+  white-space: nowrap;
+}
+.mm3.sheet form.hx .hx-quirk .counter .val b {
+  font-family: var(--mm3-font-display);
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.015em;
+  color: var(--mm3-text);
+}
+.mm3.sheet form.hx .hx-quirk .counter .val small {
+  margin-left: 1px;
+  color: var(--mm3-text-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+.mm3.sheet form.hx .hx-quirk .counter .step {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--mm3-surface-2);
+  color: var(--mm3-text-2);
+  font-size: 10px;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s, transform 0.1s;
+}
+.mm3.sheet form.hx .hx-quirk .counter .step:hover {
+  background: var(--mm3-accent);
+  color: var(--mm3-on-accent);
+}
+.mm3.sheet form.hx .hx-quirk .counter .step:active {
+  transform: scale(0.9);
+}
+.mm3.sheet form.hx .hx-quirk .counter .step.reset {
+  margin-left: 3px;
+  background: transparent;
+  color: var(--mm3-text-3);
+}
+.mm3.sheet form.hx .hx-quirk .counter .step.reset:hover {
+  background: var(--mm3-surface-2);
+  color: var(--mm3-text);
+}
+.mm3.sheet form.hx .hx-quirk .counter .pips {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  display: flex;
+  gap: 3px;
+}
+.mm3.sheet form.hx .hx-quirk .counter .pips i {
+  flex: 1 1 0;
+  max-width: 30px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--mm3-line);
+  transform: skewX(var(--mm3-skew));
+  transition: background-color 0.15s;
+}
+.mm3.sheet form.hx .hx-quirk .counter .pips i.on {
+  background: var(--mm3-accent-mark);
+}
+.mm3.sheet form.hx .hx-quirk .counter .full {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--mm3-danger);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.mm3.sheet form.hx .hx-quirk .counter .full i {
+  font-size: 10px;
+}
+.mm3.sheet form.hx .hx-quirk .counter.at-max {
+  border-color: color-mix(in oklab, var(--mm3-danger) 45%, var(--mm3-line));
+  background: color-mix(in oklab, var(--mm3-danger) 5%, var(--mm3-surface));
+}
+.mm3.sheet form.hx .hx-quirk .counter.at-max .val b {
+  color: var(--mm3-danger);
+}
+.mm3.sheet form.hx .hx-quirk .counter.at-max .pips i.on {
+  background: var(--mm3-danger);
+}
 .mm3.sheet form.hx .hx-quirk .actions {
   display: flex;
   align-items: center;
@@ -5471,6 +5633,31 @@
 .mm3.sheet form.hx .hx-quirk.form-on .desc {
   color: rgba(255, 255, 255, 0.82);
 }
+.mm3.sheet form.hx .hx-quirk.form-on .counter {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+}
+.mm3.sheet form.hx .hx-quirk.form-on .counter .lbl,
+.mm3.sheet form.hx .hx-quirk.form-on .counter .val small {
+  color: rgba(255, 255, 255, 0.68);
+}
+.mm3.sheet form.hx .hx-quirk.form-on .counter .val b {
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-quirk.form-on .counter .step {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.mm3.sheet form.hx .hx-quirk.form-on .counter .step.reset {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+}
+.mm3.sheet form.hx .hx-quirk.form-on .counter .pips i {
+  background: rgba(255, 255, 255, 0.2);
+}
+.mm3.sheet form.hx .hx-quirk.form-on .counter .pips i.on {
+  background: #fff;
+}
 .mm3.sheet form.hx .hx-quirk.form-on .hx-btn {
   color: rgba(255, 255, 255, 0.75);
 }
@@ -5581,6 +5768,61 @@
   font-family: var(--mm3-font-prose);
   font-size: 12.5px;
   line-height: 1.45;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-counters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-counters li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62px 62px 18px;
+  align-items: end;
+  gap: 6px 8px;
+  padding: 8px 9px;
+  border: 1px solid var(--mm3-line);
+  border-radius: var(--mm3-radius-s);
+  background: var(--mm3-surface);
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-counters label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-counters label > span {
+  font-family: var(--mm3-font-ui);
+  font-size: 10px;
+  font-weight: 650;
+  font-style: normal;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mm3-text-3);
+  font-size: 9.5px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-counters label.full {
+  grid-column: 1/-1;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-counters input {
+  height: 28px;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-counters .np input {
+  font-weight: 750;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-counters .delete-entry {
+  align-self: center;
+  color: var(--mm3-text-3);
+  font-size: 11px;
+  cursor: pointer;
+}
+.mm3.sheet form.hx.hx-quirk-sheet .hx-stage-counters .delete-entry:hover {
+  color: var(--mm3-danger);
 }
 .mm3.sheet form.hx.hx-quirk-sheet .hx-stage-cols {
   display: grid;
@@ -6207,6 +6449,13 @@
   height: 30px;
   font-weight: 600;
 }
+.mm3.window-app.dialog-edit section.body > label.withselect {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.mm3.window-app.dialog-edit section.body > label.withselect select {
+  height: 30px;
+  min-width: 0;
+}
 .mm3.window-app.dialog-edit div.repeat {
   grid-column: 1/-1;
   border: 1px solid var(--mm3-line);
@@ -6282,6 +6531,14 @@
 .mm3.window-app.dialog-edit div.repeat .innerData label input[type=number] {
   height: 28px;
   font-weight: 600;
+}
+.mm3.window-app.dialog-edit div.repeat .innerData label.rrecup {
+  grid-column: 1/-1;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.mm3.window-app.dialog-edit div.repeat .innerData label.rrecup select {
+  height: 30px;
+  min-width: 0;
 }
 .mm3.window-app.dialog-edit div.repeat .data {
   grid-template-columns: 1fr;
@@ -6894,6 +7151,60 @@
 .mm3-rollpwr div.btn button:active,
 .mm3-msgdata div.btn button:active {
   transform: translateY(1px);
+}
+.mm3-roll div.btn button.is-resolved,
+.mm3-rollpwr div.btn button.is-resolved,
+.mm3-msgdata div.btn button.is-resolved {
+  border-style: dashed;
+  border-color: rgba(0, 0, 0, 0.26);
+  background: transparent;
+  color: #6a665c;
+  box-shadow: none;
+}
+.mm3-roll div.btn button.is-resolved .dc,
+.mm3-rollpwr div.btn button.is-resolved .dc,
+.mm3-msgdata div.btn button.is-resolved .dc {
+  background: #6a665c;
+}
+.mm3-roll div.btn button.is-resolved::after,
+.mm3-rollpwr div.btn button.is-resolved::after,
+.mm3-msgdata div.btn button.is-resolved::after {
+  content: "\f00c";
+  font-family: var(--font-awesome, "Font Awesome 7 Pro"), "Font Awesome 6 Pro";
+  font-size: 12px;
+  font-weight: 900;
+  color: #0a6b4d;
+}
+.mm3-roll div.btn button.is-resolved:hover, .mm3-roll div.btn button.is-resolved:focus-visible,
+.mm3-rollpwr div.btn button.is-resolved:hover,
+.mm3-rollpwr div.btn button.is-resolved:focus-visible,
+.mm3-msgdata div.btn button.is-resolved:hover,
+.mm3-msgdata div.btn button.is-resolved:focus-visible {
+  border-color: rgba(0, 0, 0, 0.26);
+  background: rgba(0, 0, 0, 0.07);
+  color: #3b3932;
+}
+.mm3-roll div.btn button.is-resolved:hover i, .mm3-roll div.btn button.is-resolved:focus-visible i,
+.mm3-rollpwr div.btn button.is-resolved:hover i,
+.mm3-rollpwr div.btn button.is-resolved:focus-visible i,
+.mm3-msgdata div.btn button.is-resolved:hover i,
+.mm3-msgdata div.btn button.is-resolved:focus-visible i {
+  transform: none;
+}
+.mm3-roll div.btn.special button.is-resolved,
+.mm3-rollpwr div.btn.special button.is-resolved,
+.mm3-msgdata div.btn.special button.is-resolved {
+  border-color: rgba(0, 0, 0, 0.26);
+  background: transparent;
+  color: #6a665c;
+}
+.mm3-roll div.btn.special button.is-resolved:hover, .mm3-roll div.btn.special button.is-resolved:focus-visible,
+.mm3-rollpwr div.btn.special button.is-resolved:hover,
+.mm3-rollpwr div.btn.special button.is-resolved:focus-visible,
+.mm3-msgdata div.btn.special button.is-resolved:hover,
+.mm3-msgdata div.btn.special button.is-resolved:focus-visible {
+  background: rgba(0, 0, 0, 0.07);
+  color: #3b3932;
 }
 .mm3-roll div.btn.special button,
 .mm3-rollpwr div.btn.special button,

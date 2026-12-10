@@ -20,7 +20,7 @@ export class VehiculeActorSheet extends MM3ActorSheet {
       width: 980,
       height: 780,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "details"}],
-      dragDrop: [{dragSelector: [".draggable", ".reorder", ".item"], dropSelector: null}],
+      dragDrop: [{dragSelector: ".draggable, .item[data-item-id], .reorder", dropSelector: null}],
     });
   }
 

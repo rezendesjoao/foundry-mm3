@@ -708,6 +708,9 @@
     },
     "bar1": {
       "attribute": "blessure"
+    },
+    "sight": {
+      "enabled": true
     }
   },
   "items": [
@@ -864,14 +867,17 @@
           "_key": "!actors.items.effects!Z0E7rtvwyuti48BK.FzTPPJAQvHZo4ISK.kLAnKd5S4yMYkE5Y",
           "name": "Corpo Reforçado",
           "img": null,
-          "changes": [
-            {
-              "key": "system.defense.robustesse.ranks.FzTPPJAQvHZo4ISK",
-              "mode": 2,
-              "value": "1",
-              "priority": null
-            }
-          ],
+          "system": {
+            "changes": [
+              {
+                "key": "system.defense.robustesse.ranks.FzTPPJAQvHZo4ISK",
+                "type": "add",
+                "value": "1",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
           "disabled": false,
           "transfer": true,
           "flags": {
@@ -1512,14 +1518,17 @@
           "_key": "!actors.items.effects!Z0E7rtvwyuti48BK.LtbY5hgSnoldn2QE.jhU0MAtFGeEbzIAA",
           "name": "Iniciativa Aprimorada",
           "img": null,
-          "changes": [
-            {
-              "key": "system.initiative.ranks.LtbY5hgSnoldn2QE",
-              "mode": 2,
-              "value": "4",
-              "priority": null
-            }
-          ],
+          "system": {
+            "changes": [
+              {
+                "key": "system.initiative.ranks.LtbY5hgSnoldn2QE",
+                "type": "add",
+                "value": "4",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
           "disabled": false,
           "transfer": true,
           "flags": {

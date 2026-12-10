@@ -241,6 +241,16 @@
                 height: 30px;
                 font-weight: 600;
             }
+
+            // Lista com rótulo (efeito que cresce, custo de quem usa): o rótulo ocupa o espaço que couber.
+            &.withselect {
+                grid-template-columns: auto minmax(0, 1fr);
+
+                select {
+                    height: 30px;
+                    min-width: 0;
+                }
+            }
         }
     }
 
@@ -323,6 +333,17 @@
                 input[type="number"] {
                     height: 28px;
                     font-weight: 600;
+                }
+
+                // Como o alvo se livra da aflição: a linha inteira, com a lista no lugar do número.
+                &.rrecup {
+                    grid-column: 1 / -1;
+                    grid-template-columns: auto minmax(0, 1fr);
+
+                    select {
+                        height: 30px;
+                        min-width: 0;
+                    }
                 }
             }
         }

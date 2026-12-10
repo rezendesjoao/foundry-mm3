@@ -1,3 +1,4 @@
+import { nomeDaCondicao } from "./ui.mjs";
 import {
     getDataSubSkill,
     listFont,
@@ -179,94 +180,7 @@ export const RegisterHandlebars = function () {
     });
 
     Handlebars.registerHelper('translateStatues', function(str) {
-        let result = str;
-
-        if(!result.includes('MM3')) {
-            switch(result) {
-                case 'Dead':
-                case 'dead':
-                    result = `EFFECT.StatusDead`;
-                    break;
-
-                case 'Impaired':
-                    result = `MM3.STATUS.Decreased`;
-                    break;
-
-                case 'Fatigued':
-                    result = `MM3.STATUS.Tired`;
-                    break;
-
-                case 'Immobile':
-                    result = `MM3.STATUS.Stuck`;
-                    break;
-
-                case 'Unaware':
-                    result = `MM3.STATUS.Insensitive`;
-                    break;
-
-                case 'Debilitated':
-                    result = `MM3.STATUS.Invalid`;
-                    break;
-
-                case 'Vulnerable':
-                    result = `MM3.STATUS.Vulnerability`;
-                    break;
-
-                case 'Staggered':
-                    result = `MM3.STATUS.Chanceling`;
-                    break;
-
-                case 'Entranced':
-                    result = `MM3.STATUS.Enthralled`;
-                    break;
-
-                case 'Compelled':
-                    result = `MM3.STATUS.Influenced`;
-                    break;
-
-                case 'Bound':
-                    result = `MM3.STATUS.Tied`;
-                    break;
-
-                case 'Incapacitated':
-                    result = `MM3.STATUS.Neutralized`;
-                    break;
-
-                case 'Weakened':
-                    result = `MM3.STATUS.Downgrade`;
-                    break;
-
-                case 'Paralyzed':
-                    result = `MM3.STATUS.Paralysis`;
-                    break;
-
-                case 'Restrain':
-                case 'restrain':
-                    result = `MM3.STATUS.Restrained`;
-                    break;
-
-                case 'Sleep':
-                case 'sleep':
-                    result = `MM3.STATUS.Asleep`;
-                    break;
-
-                case 'Eye':
-                case 'eye':
-                    result = `MM3.STATUS.Influenced`;
-                    break;
-
-                case 'Stun':
-                    result = `MM3.STATUS.Stunned`;
-                    break;
-
-                default:
-                    result = `MM3.STATUS.${str.charAt(0).toUpperCase() + str.slice(1)}`;
-                    break;
-
-            }
-        }
-
-        return game.i18n.localize(result);
+        return nomeDaCondicao(str);
     });
 
     Handlebars.registerHelper('numRepeat', function(num) {
@@ -311,7 +225,4 @@ export const RegisterHandlebars = function () {
         return powerIcon(kind, key);
     });
 
-    Handlebars.registerHelper('log', function(element) {
-        console.log(element)
-    });
 }
