@@ -11,6 +11,8 @@ export class EquipementItemSheet extends MM3ItemSheet {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: sheetClasses(["mm3", "sheet", "item", "equipement"]),
       template: "systems/mutants-and-masterminds-3e/templates/equipement-item-sheet.html",
+      // A ficha é redesenhada a cada valor alterado: a rolagem fica onde estava.
+      scrollY: [".sheet-body"],
       width: 520,
       height: 440,
       tabs: [],

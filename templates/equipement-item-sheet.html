@@ -1,15 +1,22 @@
 <form class="{{cssClass}} hx hx-item {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
     <header class="hx-banner compact">
         <div class="hx-portrait">
-            <div class="frame">
-                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
+            <span class="disc"></span>
+            <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
+        </div>
+
+        <div class="hx-top">
+            <div class="hx-kicker">
+                <span class="tag"><i class="fa-solid fa-toolbox"></i>{{localize "TYPES.Item.equipement"}}</span>
+            </div>
+            <div class="hx-tools">
+                <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                    <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+                </a>
             </div>
         </div>
 
         <div class="hx-id">
-            <div class="hx-kicker">
-                <span class="tag"><i class="fa-solid fa-toolbox"></i>{{localize "TYPES.Item.equipement"}}</span>
-            </div>
             <input name="name" class="hx-name mainName" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
         </div>
 
@@ -18,12 +25,6 @@
                 <input type="number" name="system.cout" value="{{systemData.cout}}" min="0" />
                 <small>{{localize "MM3.Cout"}}</small>
             </label>
-        </div>
-
-        <div class="hx-tools">
-            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
-                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
-            </a>
         </div>
     </header>
 

@@ -17,6 +17,8 @@ export class TalentItemSheet extends MM3ItemSheet {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: sheetClasses(["mm3", "sheet", "item", "talent"]),
       template: "systems/mutants-and-masterminds-3e/templates/talent-item-sheet.html",
+      // A ficha é redesenhada a cada valor alterado: a rolagem fica onde estava.
+      scrollY: [".sheet-body"],
       width: 560,
       height: 520,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "talent"}],

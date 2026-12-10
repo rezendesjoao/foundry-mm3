@@ -1,16 +1,23 @@
 <form class="{{cssClass}} hx hx-item hx-quirk-sheet {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
     <header class="hx-banner compact">
         <div class="hx-portrait">
-            <div class="frame">
-                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
-            </div>
+            <span class="disc"></span>
+            <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
         </div>
 
-        <div class="hx-id">
+        <div class="hx-top">
             <div class="hx-kicker">
                 <span class="tag"><i class="fa-solid fa-burst"></i>{{localize "TYPES.Item.quirk"}}</span>
                 {{#if hxq.embedded}}<span class="hx-pill accent">{{localize "MM3.QUIRK.Applied"}}: {{localize "MM3.QUIRK.Stage"}} {{hxq.stage}}</span>{{/if}}
             </div>
+            <div class="hx-tools">
+                <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                    <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hx-id">
             <input name="name" class="hx-name" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
         </div>
 
@@ -18,12 +25,6 @@
             {{#if (and hxq.embedded hxq.gm)}}
             <a class="hx-add" data-reapply data-tooltip="{{localize "MM3.QUIRK.ReapplyHint"}}"><i class="fa-solid fa-rotate"></i>{{localize "MM3.QUIRK.Reapply"}}</a>
             {{/if}}
-        </div>
-
-        <div class="hx-tools">
-            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
-                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
-            </a>
         </div>
     </header>
 
@@ -43,7 +44,7 @@
                         <span>{{localize "MM3.QUIRK.Stage"}} {{st.n}}</span>
                         <b class="count">{{localize "MM3.Puissance-short"}} {{st.np}}</b>
                         <span class="hx-stage-name">{{st.name}}</span>
-                        {{#if st.applied}}<span class="hx-pill accent">{{localize "MM3.QUIRK.Applied"}}</span>{{/if}}
+                        {{#if st.applied}}<span class="hx-chip accent">{{localize "MM3.QUIRK.Applied"}}</span>{{/if}}
                         <span class="grow"></span>
                         <span class="hx-stage-count" data-tooltip="{{localize "MM3.QUIRK.Content"}} · {{localize "MM3.Attaques"}}"><i class="fa-solid fa-bolt"></i>{{st.items.length}} <i class="fa-solid fa-dice-d20"></i>{{st.attacks.length}}</span>
                         <i class="fa-solid fa-chevron-down caret"></i>

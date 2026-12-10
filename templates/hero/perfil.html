@@ -1,13 +1,16 @@
 <div class="tab informations hx-tab" data-group="primary" data-tab="informations">
     <div class="hx-cols profile">
         <div class="hx-stack">
-            <section class="hx-panel hx-analysis">
-                <h3 class="hx-title"><span>{{localize "MM3.HX.PROFILE.Analysis"}}</span></h3>
-                <p class="hx-hint lead">{{localize "MM3.HX.PROFILE.AnalysisHint"}}</p>
+            <section class="hx-panel card hx-analysis">
+                <h3 class="hx-title">
+                    <span>{{localize "MM3.HX.PROFILE.Analysis"}}</span>
+                    <span class="grow"></span>
+                    <i class="fa-solid fa-circle-info hx-info" data-tooltip="{{localize "MM3.HX.PROFILE.AnalysisHint"}}"></i>
+                </h3>
                 <div class="hx-radar">{{{hx.radar}}}</div>
             </section>
 
-            <section class="hx-panel">
+            <section class="hx-panel card">
                 <h3 class="hx-title"><span>{{localize "MM3.Details"}}</span></h3>
                 <div class="mm3-fields hx-fields">
                     <label><span>{{localize "MM3.Genre"}}</span><input name="system.genre" type="text" value="{{systemData.genre}}" /></label>
@@ -21,17 +24,17 @@
         </div>
 
         <div class="hx-stack">
-            <section class="hx-panel">
+            <section class="hx-panel card">
                 <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
                 {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
             </section>
 
-            <section class="hx-panel">
+            <section class="hx-panel card">
                 <h3 class="hx-title"><span>{{localize "MM3.Historique"}}</span></h3>
                 {{editor systemData.historique target="system.historique" button=true owner=owner editable=editable}}
             </section>
 
-            <section class="hx-panel complications">
+            <section class="hx-panel card complications">
                 <h3 class="hx-title">
                     <span>{{localize "MM3.Complications"}}</span>
                     <span class="grow"></span>

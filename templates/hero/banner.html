@@ -1,17 +1,16 @@
     <header class="hx-banner">
-        <div class="hx-portrait">
-            <div class="frame">
-                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
-            </div>
+        <div class="hx-portrait {{#if hx.cutout}}is-cutout{{/if}}" data-hx-portrait>
+            <span class="disc"></span>
+            <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
             <label class="hx-np" data-tooltip="{{localize "MM3.HX.NPHint"}}">
                 <span>{{localize "MM3.Puissance-short"}}</span>
                 <input name="system.puissance" type="number" value="{{systemData.puissance}}" min="0" />
             </label>
         </div>
 
-        <div class="hx-id">
+        <div class="hx-top">
             <div class="hx-kicker">
-                <span class="tag"><i class="fa-solid fa-id-badge"></i>{{localize "MM3.HX.Licence"}}</span>
+                <span class="tag"><i class="fa-solid fa-id-badge"></i><span>{{localize "MM3.HX.Licence"}}</span></span>
                 {{#if systemData.identite.secret}}
                 <span class="switchIdentite hx-pill" data-value="true" data-tooltip="{{localize "MM3.TYPEIDENTITE.CliquePublique"}}">
                     <i class="fa-solid fa-user-secret"></i>{{localize "MM3.TYPEIDENTITE.Secrete"}}
@@ -27,19 +26,42 @@
                 </span>
                 {{/each}}
             </div>
-            <input name="name" class="hx-name" type="text" style="--hx-name-size: {{hx.nameSize}}px" value="{{data.name}}" placeholder="{{localize "MM3.HX.HeroName"}}" spellcheck="false" />
+            <div class="hx-tools">
+                <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                    <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+                </a>
+                {{#if hx.editable}}
+                <a class="hx-tool mode" data-hx-mode data-tooltip="{{localize "MM3.HX.MODE.Hint"}}">
+                    <i class="fa-solid fa-pen to-edit"></i><span class="to-edit">{{localize "MM3.HX.MODE.Edit"}}</span>
+                    <i class="fa-solid fa-play to-play"></i><span class="to-play">{{localize "MM3.HX.MODE.Play"}}</span>
+                </a>
+                {{/if}}
+                <i class="fa-solid fa-question hx-tool help" data-tooltip-html="{{#if (hasOptShift)}}<p>{{localize "MM3.ASTUCE.Shift"}}</p>{{/if}}<p>{{localize "MM3.ASTUCE.Alt"}}</p>" data-tooltip-direction="LEFT"></i>
+            </div>
+        </div>
+
+        <div class="hx-id">
+            <input name="name" class="hx-name" type="text" style="--hx-name-len: {{hx.nameLen}}" value="{{data.name}}" placeholder="{{localize "MM3.HX.HeroName"}}" spellcheck="false" />
             <input name="system.identite.name" class="hx-civil" type="text" value="{{systemData.identite.name}}" placeholder="{{localize "MM3.HX.CivilName"}}" />
         </div>
 
         <div class="hx-stats">
-            <label class="hx-stat heroic" data-tooltip="{{localize "MM3.HX.HeroPointsHint"}}">
-                <span class="burst"><input type="number" name="system.heroisme" value="{{systemData.heroisme}}" min="0" /></span>
+            <div class="hx-gauge heroic" data-tooltip="{{localize "MM3.HX.HeroPointsHint"}}">
+                <i class="fa-solid fa-star ic"></i>
+                <input type="number" name="system.heroisme" value="{{systemData.heroisme}}" min="0" aria-label="{{localize "MM3.Heroisme"}}" />
                 <span class="k">{{localize "MM3.Heroisme"}}</span>
-            </label>
+                {{#if hx.editable}}
+                <span class="steps">
+                    <a data-hx-step="1" data-field="system.heroisme" aria-label="+1"><i class="fa-solid fa-plus"></i></a>
+                    <a data-hx-step="-1" data-field="system.heroisme" aria-label="−1"><i class="fa-solid fa-minus"></i></a>
+                </span>
+                {{/if}}
+            </div>
 
             {{#if systemData.stackeddmg}}
-            <div class="hx-stat hurt double" data-tooltip="{{localize "MM3.HX.InjuryHint"}}">
-                <span class="burst">
+            <div class="hx-gauge hurt double {{#if (or systemData.blessure systemData.blessureNL)}}hit{{/if}}" data-tooltip="{{localize "MM3.HX.InjuryHint"}}">
+                <i class="fa-solid fa-heart-crack ic"></i>
+                <span class="pair">
                     <input type="number" name="system.blessure" value="{{systemData.blessure}}" min="0" data-tooltip="{{localize "MM3.BlessuresL"}}" />
                     <span class="sep">/</span>
                     <input type="number" name="system.blessureNL" value="{{systemData.blessureNL}}" min="0" data-tooltip="{{localize "MM3.BlessuresNL"}}" />
@@ -47,28 +69,35 @@
                 <span class="k">{{localize "MM3.BlessuresStacked"}}</span>
             </div>
             {{else}}
-            <label class="hx-stat hurt {{#if systemData.blessure}}hit{{/if}}" data-tooltip="{{localize "MM3.HX.InjuryHint"}}">
-                <span class="burst"><input type="number" name="system.blessure" value="{{systemData.blessure}}" min="0" /></span>
+            <div class="hx-gauge hurt {{#if systemData.blessure}}hit{{/if}}" data-tooltip="{{localize "MM3.HX.InjuryHint"}}">
+                <i class="fa-solid fa-heart-crack ic"></i>
+                <input type="number" name="system.blessure" value="{{systemData.blessure}}" min="0" aria-label="{{localize "MM3.Blessures"}}" />
                 <span class="k">{{localize "MM3.Blessures"}}</span>
-            </label>
+                {{#if hx.editable}}
+                <span class="steps">
+                    <a data-hx-step="1" data-field="system.blessure" aria-label="+1"><i class="fa-solid fa-plus"></i></a>
+                    <a data-hx-step="-1" data-field="system.blessure" aria-label="−1"><i class="fa-solid fa-minus"></i></a>
+                </span>
+                {{/if}}
+            </div>
             {{/if}}
 
             <div class="hx-pp totalpp {{#if (isHigherThan systemData.pp.used systemData.pp.total)}}over{{/if}}">
-                <details>
+                <details data-hx-pop="pp">
                     <summary data-tooltip="{{localize "MM3.HX.PPHint"}}">
-                        <span class="k">{{localize "MM3.PP.Total"}}</span>
+                        <span class="k">{{localize "MM3.HX.PP.Label"}}</span>
+                        <i class="fa-solid fa-chevron-down caret"></i>
                         <span class="values">
                             <span class="score">{{systemData.pp.used}}</span><span class="separation">/</span><span class="max">{{systemData.pp.total}}</span>
                         </span>
-                        <span class="bar"><span style="width: {{ppPercent}}%"></span></span>
                         <span class="left">
                             {{#if (isHigherThan systemData.pp.used systemData.pp.total)}}
                             {{localize "MM3.HX.PP.Over"}}
                             {{else}}
                             {{hx.ppLeft}} {{localize "MM3.HX.PP.Left"}}
                             {{/if}}
-                            <i class="fa-solid fa-chevron-down caret"></i>
                         </span>
+                        <span class="bar"><span style="width: {{ppPercent}}%"></span></span>
                     </summary>
                     <div class="lines">
                         <div class="line"><span class="label">{{localize "MM3.Caracteristiques"}}</span><span class="score">{{systemData.pp.caracteristiques}}</span></div>
@@ -95,16 +124,4 @@
             </div>
         </div>
 
-        <div class="hx-tools">
-            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
-                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
-            </a>
-            {{#if hx.editable}}
-            <a class="hx-tool mode" data-hx-mode data-tooltip="{{localize "MM3.HX.MODE.Hint"}}">
-                <i class="fa-solid fa-pen to-edit"></i><span class="to-edit">{{localize "MM3.HX.MODE.Edit"}}</span>
-                <i class="fa-solid fa-play to-play"></i><span class="to-play">{{localize "MM3.HX.MODE.Play"}}</span>
-            </a>
-            {{/if}}
-            <i class="fa-regular fa-circle-question hx-tool help" data-tooltip-html="{{#if (hasOptShift)}}<p>{{localize "MM3.ASTUCE.Shift"}}</p>{{/if}}<p>{{localize "MM3.ASTUCE.Alt"}}</p>" data-tooltip-direction="LEFT"></i>
-        </div>
     </header>

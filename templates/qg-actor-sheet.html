@@ -1,27 +1,36 @@
 <form class="{{cssClass}} hx hx-vehicle {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
     <header class="hx-banner">
         <div class="hx-portrait">
-            <div class="frame">
-                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
-            </div>
+            <span class="disc"></span>
+            <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
         </div>
 
-        <div class="hx-id">
+        <div class="hx-top">
             <div class="hx-kicker">
                 <span class="tag"><i class="fa-solid fa-building-shield"></i>{{localize "TYPES.Actor.qg"}}</span>
                 {{#if systemData.taille}}<span class="hx-pill">{{localize "MM3.TailleQV"}}: {{translate 'qgtailles' systemData.taille}}</span>{{/if}}
             </div>
-            <input name="name" class="hx-name" type="text" style="--hx-name-size: {{hx.nameSize}}px" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
+            <div class="hx-tools">
+                <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                    <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+                </a>
+                <i class="fa-regular fa-circle-question hx-tool help" data-tooltip-html="{{#if (hasOptShift)}}<p>{{localize "MM3.ASTUCE.Shift"}}</p>{{/if}}<p>{{localize "MM3.ASTUCE.Alt"}}</p>" data-tooltip-direction="LEFT"></i>
+            </div>
+        </div>
+
+        <div class="hx-id">
+            <input name="name" class="hx-name" type="text" style="--hx-name-len: {{hx.nameLen}}" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
             <span class="hx-sub">{{localize "MM3.HX.QG.Tagline"}}</span>
         </div>
 
         <div class="hx-stats">
             <div class="hx-pp totalpp">
-                <details>
+                <details data-hx-pop="pp">
                     <summary data-tooltip="{{localize "MM3.HX.VEHICLE.CostHint"}}">
                         <span class="k">{{localize "MM3.Couttotal"}}</span>
+                        <i class="fa-solid fa-chevron-down caret"></i>
                         <span class="values"><span class="score">{{systemData.cout.total}}</span><span class="max">{{localize "MM3.PP.Short"}}</span></span>
-                        <span class="left">{{localize "MM3.HX.VEHICLE.CostOpen"}}<i class="fa-solid fa-chevron-down caret"></i></span>
+                        <span class="left">{{localize "MM3.HX.VEHICLE.CostOpen"}}</span>
                     </summary>
                     <div class="lines">
                         <div class="line"><span class="label">{{localize "MM3.TailleQV"}}</span><span class="score">{{systemData.cout.taille}}</span></div>
@@ -36,13 +45,6 @@
                 </details>
             </div>
         </div>
-
-        <div class="hx-tools">
-            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
-                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
-            </a>
-            <i class="fa-regular fa-circle-question hx-tool help" data-tooltip-html="{{#if (hasOptShift)}}<p>{{localize "MM3.ASTUCE.Shift"}}</p>{{/if}}<p>{{localize "MM3.ASTUCE.Alt"}}</p>" data-tooltip-direction="LEFT"></i>
-        </div>
     </header>
 
     <div class="hx-body">
@@ -54,10 +56,7 @@
                     <div class="mm3-def hx-def vc-robustesse">
                         <span class="roll static">
                             <i class="fa-solid fa-shield ic"></i>
-                            <span class="txt">
-                                <span class="name">{{localize "MM3.DEFENSE.Robustesse"}}</span>
-                                <span class="hx-hint">{{localize "MM3.HX.QG.robustesse"}}</span>
-                            </span>
+                            <span class="name" data-tooltip="{{localize "MM3.HX.QG.robustesse"}}">{{localize "MM3.DEFENSE.Robustesse"}}</span>
                             <span class="score">{{systemData.robustesse}}</span>
                         </span>
                         <div class="hx-edit-row">
@@ -95,7 +94,7 @@
                         <div class="hx-stack">
 {{> systems/mutants-and-masterminds-3e/templates/hero/velocidade.html}}
 
-                            <section class="hx-panel particularite">
+                            <section class="hx-panel card particularite">
                                 <h3 class="hx-title">
                                     <span>{{localize "MM3.Particularites"}}</span>
                                     <span class="grow"></span>
@@ -114,7 +113,7 @@
 {{> systems/mutants-and-masterminds-3e/templates/hero/poderes.html}}
 
                 <div class="tab informations hx-tab" data-group="primary" data-tab="informations">
-                    <section class="hx-panel description grow">
+                    <section class="hx-panel card description grow">
                         <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
                         {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
                     </section>

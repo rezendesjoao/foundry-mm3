@@ -1254,12 +1254,11 @@ Hooks.on('renderChatMessageHTML', (message, element, data) => {
     }
   }
 
-  html.find('.mm3-roll div.dice-result').click(ev => {
-    const tgt = $(ev.currentTarget);
+  // Clique no cartão: abre ou fecha o detalhe dos dados, como nas rolagens nativas do Foundry.
+  html.find('.mm3-roll div.dice-result, .mm3-rollpwr div.dice-result').click(ev => {
+    if(ev.target.closest('button, a')) return;
 
-    tgt.find('div.dice-tooltip').toggle({
-        complete: () => {},
-    });
+    ev.currentTarget.closest('.dice-roll')?.classList.toggle('expanded');
   });
 
   html.find('button.btnRoll').click(async ev => {
@@ -1351,7 +1350,46 @@ Hooks.on('renderChatMessageHTML', (message, element, data) => {
     diceResult.after(diceBottom);
     diceFormula.remove();
   }
+
+  decorarMensagem(message, element, speaker);
 });
+
+/** Imagem de quem fala na mensagem: o token (se tiver arte própria) ou o retrato do ator. */
+function imagemDoOrador(message, actor) {
+  const sp = message?.speaker ?? {};
+  const token = sp.token ? (game.scenes.get(sp.scene) ?? canvas?.scene)?.tokens?.get(sp.token) : null;
+  const video = src => /\.(webm|mp4|m4v|ogv)(\?|$)/i.test(src ?? '');
+  const padrao = src => !src || src === CONST.DEFAULT_TOKEN || video(src);
+
+  const arte = [token?.texture?.src, actor?.prototypeToken?.texture?.src].find(src => !padrao(src));
+  if(arte && arte !== actor?.img) return {src:arte, token:true};
+  if(actor?.img && !video(actor.img)) return {src:actor.img, token:false};
+
+  return null;
+}
+
+/**
+ * Mensagem com cartão do sistema: ganha o fio na cor do herói (classe mm3-msg; a cor vem de
+ * --mm3-accent-user, posta por accessibility) e o retrato de quem rolou no cabeçalho.
+ */
+function decorarMensagem(message, element, actor) {
+  if(!element?.querySelector?.('.mm3-roll, .mm3-rollpwr, .mm3-msgdata')) return;
+
+  element.classList.add('mm3-msg');
+
+  const header = element.querySelector('.message-header');
+  if(!header || header.querySelector('.mm3-avatar')) return;
+
+  const imagem = imagemDoOrador(message, actor);
+  if(!imagem) return;
+
+  const img = document.createElement('img');
+  img.className = imagem.token ? 'mm3-avatar is-token' : 'mm3-avatar';
+  img.src = imagem.src;
+  img.alt = '';
+  img.loading = 'lazy';
+  header.prepend(img);
+}
 
 Hooks.on('userConnected', (User, boolean) => {
   const whatMenu = game.settings.get("mutants-and-masterminds-3e", "menu");

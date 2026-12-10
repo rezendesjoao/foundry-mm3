@@ -4,6 +4,11 @@
 // As fichas são sempre claras (o modo escuro foi desligado de propósito), e a
 // cor de destaque pode ser trocada por usuário ou por personagem
 // (--mm3-accent-user, definida por JS).
+//
+// Linguagem visual "arquivo de herói": papel claro e limpo, tinta só no texto,
+// fios finos no lugar de contornos grossos, sombras suaves. O que lembra a
+// escola de heróis fica em poucos lugares: a faixa na cor do herói com retícula,
+// os títulos e números em itálico condensado e as marcas inclinadas (//).
 // -----------------------------------------------------------------------------
 
 @font-face {
@@ -24,35 +29,52 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-$font-stack: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+// Barlow Condensed: títulos, nomes e números (itálico condensado, como as
+// legendas de apresentação dos heróis).
+@each $weight in (600, 700, 800) {
+    @each $style in (normal, italic) {
+        @font-face {
+            font-family: "Barlow Condensed";
+            font-style: $style;
+            font-display: swap;
+            font-weight: $weight;
+            src: url("../assets/fonts/barlow-condensed-latin-#{$weight}-#{$style}.woff2") format("woff2");
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+    }
+}
 
-// Paleta "herói": papel creme, tinta preta de mangá, painéis brancos e as cores
-// primárias dos uniformes. A cor de destaque (amarelo por padrão) é a cor do
-// herói e pode ser trocada por personagem nas opções da ficha.
+$font-stack: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$display-stack: "Barlow Condensed", "Arial Narrow", "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+// Paleta: papel claro levemente quente, tinta fria e as cores dos uniformes
+// usadas só como sinal (dano, aflição, tipo de poder). A cor de destaque
+// (amarelo por padrão) é a cor do herói.
 @mixin light {
-    --mm3-bg: #fbf6ea;
+    --mm3-bg: #f4f3ef;
     --mm3-surface: #ffffff;
-    --mm3-surface-2: #f5efe0;
-    --mm3-surface-3: #ebe3cd;
-    --mm3-line: #e3dac4;
-    --mm3-line-strong: #c8bc9f;
-    --mm3-text: #17140f;
-    --mm3-text-2: #4a4339;
-    --mm3-text-3: #847a6a;
-    --mm3-ink: #17140f;
-    --mm3-paper-dot: rgba(23, 20, 15, 0.075);
+    --mm3-surface-2: #f6f5f1;
+    --mm3-surface-3: #ebe9e2;
+    --mm3-line: #e5e2da;
+    --mm3-line-strong: #cdc9bd;
+    --mm3-text: #181a20;
+    --mm3-text-2: #4e525d;
+    --mm3-text-3: #8a8d97;
+    --mm3-ink: #14161b;
+    --mm3-paper-dot: rgba(20, 22, 27, 0.06);
     --mm3-accent-base: #ffc21a;
-    --mm3-red: #e5252b;
-    --mm3-blue: #1f43b5;
-    --mm3-green: #0f9f76;
-    --mm3-danger: #d91e26;
-    --mm3-warn: #df7b06;
-    --mm3-ok: #0f9a72;
-    --mm3-alt: #df7b06;
-    --mm3-dyn: #7444d8;
-    --mm3-shadow-sm: 2px 2px 0 var(--mm3-ink);
-    --mm3-shadow: 3px 3px 0 var(--mm3-ink);
-    --mm3-window-shadow: 0 0 0 2px #17140f, 7px 7px 0 rgba(23, 20, 15, 0.9), 0 26px 60px rgba(23, 20, 15, 0.35);
+    --mm3-red: #e5383b;
+    --mm3-blue: #2b5fd9;
+    --mm3-green: #0c9f72;
+    --mm3-danger: #dc2f34;
+    --mm3-warn: #e2780a;
+    --mm3-ok: #0c9f72;
+    --mm3-alt: #e2780a;
+    --mm3-dyn: #7048e8;
+    --mm3-shadow-xs: 0 1px 2px rgba(20, 22, 27, 0.06);
+    --mm3-shadow-sm: 0 1px 2px rgba(20, 22, 27, 0.05), 0 2px 6px rgba(20, 22, 27, 0.06);
+    --mm3-shadow: 0 2px 4px rgba(20, 22, 27, 0.05), 0 10px 28px rgba(20, 22, 27, 0.12);
+    --mm3-window-shadow: 0 0 0 1px rgba(0, 0, 0, 0.62), 0 20px 56px rgba(0, 0, 0, 0.46);
 }
 
 // Os tokens claros valem na raiz e em cada janela e cartão do sistema, mesmo
@@ -70,23 +92,33 @@ $font-stack: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
 .mm3-roll,
 .mm3-rollpwr,
 .mm3-msgdata,
+.chat-message.mm3-msg,
 #hotbar.mm3-hotbar {
-    --mm3-accent: var(--mm3-accent-user, var(--mm3-accent-base));
+    --mm3-accent: var(--mm3-accent-user, var(--mm3-accent-base, #ffc21a));
     // Tinta legível derivada do destaque (texto/ícones), texto sobre o destaque
     // (preto ou branco, conforme a claridade da cor) e fundos suaves.
-    --mm3-accent-ink: color-mix(in oklab, var(--mm3-accent) 52%, var(--mm3-text));
-    --mm3-on-accent: var(--mm3-ink);
-    --mm3-accent-soft: color-mix(in oklab, var(--mm3-accent) 18%, transparent);
-    --mm3-accent-line: color-mix(in oklab, var(--mm3-accent) 60%, var(--mm3-ink));
+    --mm3-accent-ink: color-mix(in oklab, var(--mm3-accent) 52%, #181a20);
+    --mm3-on-accent: #14161b;
+    --mm3-accent-soft: color-mix(in oklab, var(--mm3-accent) 14%, transparent);
+    --mm3-accent-tint: color-mix(in oklab, var(--mm3-accent) 7%, #ffffff);
+    --mm3-accent-line: color-mix(in oklab, var(--mm3-accent) 55%, #cdc9bd);
+    --mm3-accent-deep: color-mix(in oklab, var(--mm3-accent) 80%, #000000);
+    // Cor das marcas sobre o papel (//, sublinhado da aba): o destaque, escurecido se for claro demais.
+    --mm3-accent-mark: var(--mm3-accent);
+    // O destaque clareado, para ícones sobre a tinta.
+    --mm3-accent-bright: color-mix(in oklab, var(--mm3-accent) 70%, #fff);
 
     --mm3-font: #{$font-stack};
     --mm3-font-ui: var(--mm3-font-user, var(--mm3-font));
     --mm3-font-prose: var(--mm3-font-prose-user, var(--mm3-font-ui));
+    // Quem escolhe uma fonte de acessibilidade vê essa fonte também nos títulos.
+    --mm3-font-display: var(--mm3-font-user, #{$display-stack});
 
-    --mm3-radius-s: 4px;
-    --mm3-radius: 6px;
-    --mm3-radius-l: 8px;
+    --mm3-radius-s: 5px;
+    --mm3-radius: 8px;
+    --mm3-radius-l: 12px;
     --mm3-gap: 14px;
+    --mm3-skew: -14deg;
 }
 
 // Com cor relativa (Chromium 119+), o texto sobre o destaque escolhe sozinho
@@ -96,9 +128,12 @@ $font-stack: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
     .mm3-roll,
     .mm3-rollpwr,
     .mm3-msgdata,
+    .chat-message.mm3-msg,
     #hotbar.mm3-hotbar {
-        --mm3-on-accent: oklch(from var(--mm3-accent) clamp(0, (0.72 - l) * 1000, 1) 0 0);
-        --mm3-accent-ink: oklch(from var(--mm3-accent) min(l, 0.5) c h);
+        --mm3-on-accent: oklch(from var(--mm3-accent) clamp(0.14, (0.72 - l) * 1000, 1) 0 0);
+        --mm3-accent-ink: oklch(from var(--mm3-accent) min(l, 0.48) c h);
+        --mm3-accent-mark: oklch(from var(--mm3-accent) min(l, 0.84) c h);
+        --mm3-accent-bright: oklch(from var(--mm3-accent) max(l, 0.8) c h);
     }
 }
 

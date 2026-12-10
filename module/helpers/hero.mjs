@@ -5,6 +5,7 @@
  */
 
 import { atkSaves, areaInfo } from "./common.mjs";
+import { CONDICOES, GRUPOS } from "./condicoes.mjs";
 
 const SYSTEM = "mutants-and-masterminds-3e";
 const L = key => game.i18n.localize(key);
@@ -27,6 +28,26 @@ export const DEFENSE_ICONS = {
   vigueur: "fa-heart-pulse",
   robustesse: "fa-shield",
   volonte: "fa-brain",
+};
+
+/** Um ícone por perícia: ajuda a achar a linha de relance (na ficha e na barra de macros). */
+export const SKILL_ICONS = {
+  acrobaties: "fa-person-running",
+  athletisme: "fa-dumbbell",
+  duperie: "fa-masks-theater",
+  perspicacite: "fa-user-check",
+  intimidation: "fa-skull",
+  investigation: "fa-magnifying-glass",
+  perception: "fa-binoculars",
+  persuasion: "fa-comments",
+  habilete: "fa-hand-sparkles",
+  discretion: "fa-user-ninja",
+  technologie: "fa-microchip",
+  soins: "fa-kit-medical",
+  vehicules: "fa-car-side",
+  combatcontact: "fa-hand-back-fist",
+  combatdistance: "fa-crosshairs",
+  expertise: "fa-book",
 };
 
 const TYPE_ICONS = {
@@ -89,11 +110,47 @@ export function readModes(doc, editable, { alwaysEdit = false } = {}) {
   return { editing, hints, editable };
 }
 
-/** Liga os botões de modo e de dicas, sem redesenhar a ficha. */
-export function activateModes(html, actor) {
+/**
+ * Liga os botões de modo e de dicas, sem redesenhar a ficha, e as janelinhas que
+ * abrem por cima dela (detalhe dos PP, lista de condições).
+ * @param {HTMLElement|jQuery} html
+ * @param {Document} actor
+ * @param {Application} [app]   A ficha, para lembrar o que estava aberto entre um desenho e outro.
+ */
+export function activateModes(html, actor, app = null) {
   const root = html?.[0] ?? html;
   const form = root?.closest?.("form") ?? root?.querySelector?.("form") ?? root;
   if (!form) return;
+
+  activatePopovers(root, app);
+
+  // Clique numa rolagem: uma faísca na cor do herói marca o ponto do clique.
+  if (form.classList?.contains("hx")) {
+    root.addEventListener("click", ev => {
+      const roll = ev.target.closest?.("a.roll, a.rollPwr, [data-hx-initiative]");
+      if (!roll || form.classList.contains("locked") || ev.target.closest("input, select, textarea, [data-no-roll]")) return;
+      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
+      const box = form.getBoundingClientRect();
+      const spark = document.createElement("span");
+      spark.className = "hx-impact";
+      spark.style.left = `${ev.clientX - box.left}px`;
+      spark.style.top = `${ev.clientY - box.top}px`;
+      form.appendChild(spark);
+      spark.addEventListener("animationend", () => spark.remove(), { once: true });
+    });
+  }
+
+  // Atalhos que abrem uma seção recolhida e levam a ficha até ela.
+  root.querySelectorAll("[data-hx-goto]").forEach(link => {
+    link.addEventListener("click", ev => {
+      ev.preventDefault();
+      const target = root.querySelector(`details[data-fold="${link.dataset.hxGoto}"]`);
+      if (!target) return;
+      target.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
 
   root.querySelectorAll("[data-hx-mode]").forEach(button => {
     button.addEventListener("click", ev => {
@@ -111,6 +168,178 @@ export function activateModes(html, actor) {
       form.classList.toggle("hx-nohints", off);
       writeStore(HINTS_KEY, off ? "0" : "1");
     });
+  });
+}
+
+/* -------------------------------------------- */
+/*  Janelinhas (detalhe dos PP, condições)      */
+/* -------------------------------------------- */
+
+/**
+ * <details data-hx-pop="chave"> abre por cima da ficha: fecha ao clicar fora ou com Esc e,
+ * se a ficha for redesenhada enquanto está aberto (um valor mudou lá dentro), volta aberto.
+ */
+function activatePopovers(root, app) {
+  const pops = [...root.querySelectorAll("details[data-hx-pop]")];
+  if (!pops.length) return;
+
+  const open = app ? (app._hxPops ??= new Set()) : new Set();
+
+  for (const pop of pops) {
+    const key = pop.dataset.hxPop;
+    if (open.has(key)) pop.open = true;
+    pop.addEventListener("toggle", () => {
+      if (pop.open) open.add(key);
+      else open.delete(key);
+    });
+  }
+
+  // A janela inteira escuta (barra de título inclusive). Ela sobrevive aos redesenhos da ficha,
+  // então cada desenho troca os ouvintes do anterior em vez de empilhar.
+  const frame = root.closest?.(".window-app") ?? root;
+  app?._hxPopAbort?.abort();
+  const abort = new AbortController();
+  if (app) app._hxPopAbort = abort;
+
+  frame.addEventListener("pointerdown", ev => {
+    for (const pop of pops) if (pop.open && !pop.contains(ev.target)) pop.open = false;
+  }, { signal: abort.signal });
+  frame.addEventListener("keydown", ev => {
+    if (ev.key !== "Escape") return;
+    for (const pop of pops) if (pop.open) { pop.open = false; ev.stopPropagation(); }
+  }, { signal: abort.signal });
+}
+
+/* -------------------------------------------- */
+/*  Retrato                                     */
+/* -------------------------------------------- */
+
+/** Imagens já examinadas: endereço → é recorte (fundo transparente)? */
+const cutouts = new Map();
+
+/** O retrato é um recorte? Só responde depois de a imagem ter sido vista uma vez. */
+export function isCutout(src) {
+  return cutouts.get(src) === true;
+}
+
+/**
+ * Um busto de fundo transparente tem os dois cantos de cima vazios e a maior parte da
+ * primeira linha transparente. Imagem de outro domínio não deixa ler os pontos: fica na moldura.
+ */
+function sampleCutout(img) {
+  try {
+    const size = 24;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, size, size);
+    const data = ctx.getImageData(0, 0, size, size).data;
+    const alpha = (x, y) => data[((y * size) + x) * 4 + 3];
+
+    let clear = 0;
+    for (let x = 0; x < size; x++) if (alpha(x, 0) < 24) clear++;
+    return alpha(0, 0) < 24 && alpha(size - 1, 0) < 24 && clear >= size * 0.6;
+  } catch (e) {
+    return false;
+  }
+}
+
+/**
+ * Retrato recortado sai da moldura: fica solto na frente do medalhão, da altura da faixa,
+ * como a cabeça saindo do aro nos tokens.
+ */
+export function activatePortrait(html) {
+  const root = html?.[0] ?? html;
+  const holder = root?.querySelector?.("[data-hx-portrait]");
+  const img = holder?.querySelector("img.profile-img");
+  if (!img) return;
+
+  const src = img.getAttribute("src");
+  const apply = () => {
+    if (!cutouts.has(src)) cutouts.set(src, sampleCutout(img));
+    holder.classList.toggle("is-cutout", cutouts.get(src));
+  };
+
+  if (cutouts.has(src) || (img.complete && img.naturalWidth)) apply();
+  else img.addEventListener("load", apply, { once: true });
+}
+
+/* -------------------------------------------- */
+/*  Contadores e condições                      */
+/* -------------------------------------------- */
+
+/** Botões − e + dos contadores da faixa (pontos heroicos, lesões). */
+export function activateSteppers(html, actor) {
+  const root = html?.[0] ?? html;
+
+  root.querySelectorAll("[data-hx-step]").forEach(button => {
+    button.addEventListener("click", ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const field = button.dataset.field;
+      const current = Number(foundry.utils.getProperty(actor, field)) || 0;
+      const next = Math.max(0, current + Number(button.dataset.hxStep));
+      if (next !== current) actor.update({ [field]: next });
+    });
+  });
+}
+
+/** Condições ligadas no ator (por efeitos ativos não desativados). */
+function activeStatuses(actor) {
+  const ids = new Set();
+  for (const effect of actor.effects ?? []) {
+    if (effect.disabled) continue;
+    for (const id of effect.statuses ?? []) ids.add(id);
+  }
+  return ids;
+}
+
+/**
+ * Condições para a coluna lateral: as que estão valendo e a lista completa, agrupada
+ * por gravidade, para marcar outra sem ir ao token.
+ */
+export function prepareConditions(actor) {
+  const on = activeStatuses(actor);
+  const order = Object.keys(GRUPOS);
+
+  const all = (CONFIG.statusEffects ?? []).filter(status => status?.id).map(status => ({
+    id: status.id,
+    label: L(status.name ?? status.label ?? status.id),
+    img: status.img ?? status.icon ?? "icons/svg/aura.svg",
+    group: CONDICOES[status.id] ?? "leve",
+    active: on.has(status.id),
+  }));
+
+  return {
+    active: all.filter(c => c.active),
+    groups: order.map(key => ({ key, list: all.filter(c => c.group === key) })).filter(g => g.list.length),
+  };
+}
+
+/** Clique numa condição: liga ou desliga, como no menu do token. */
+export function activateConditions(html, actor) {
+  const root = html?.[0] ?? html;
+
+  root.querySelectorAll("[data-hx-cond]").forEach(button => {
+    button.addEventListener("click", async ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (button.dataset.busy) return;
+      button.dataset.busy = "1";
+      try { await actor.toggleStatusEffect(button.dataset.hxCond); }
+      finally { delete button.dataset.busy; }
+    });
+  });
+}
+
+/** Clique na iniciativa: rola no combate ativo (Shift rola de novo). */
+export function activateInitiative(html, actor) {
+  const root = html?.[0] ?? html;
+
+  root.querySelector("[data-hx-initiative]")?.addEventListener("click", ev => {
+    if (ev.target.closest("[data-no-roll], input, select")) return;
+    ev.preventDefault();
+    actor.rollInitiative({ createCombatants: true, rerollInitiative: ev.shiftKey });
   });
 }
 
@@ -157,6 +386,7 @@ export function decorateSkills(list) {
     if (skill.new) continue;
     const hint = `MM3.HX.SKILL.${key}`;
     skill.hint = game.i18n.has(hint) ? L(hint) : "";
+    skill.icon = SKILL_ICONS[key] ?? "fa-dice-d20";
     skill.untrained = !(Number(skill.rang) > 0);
     skill.carLabel = L(CONFIG.MM3.caracteristiquesshort[skill.car] ?? "");
 

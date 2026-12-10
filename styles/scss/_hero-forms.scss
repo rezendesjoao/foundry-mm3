@@ -1,23 +1,24 @@
 // -----------------------------------------------------------------------------
-// Estilo herói nas outras fichas: editores de item (poder, vantagem,
-// equipamento, modificador) e fichas de veículo e QG. Reaproveita as peças de
-// _hero.scss (faixa, painéis, abas) e acrescenta só o que é próprio de cada uma.
+// As outras fichas na mesma linguagem: editores de item (poder, vantagem,
+// equipamento, modificador) e fichas de veículo e QG. Reaproveitam as peças de
+// _hero.scss (faixa, painéis, abas) e acrescentam só o que é próprio de cada uma.
 // -----------------------------------------------------------------------------
 
+@use "sass:map";
 @use "mixins" as *;
-@use "hero" as *;
+@use "hero" as hero;
 
 // --- Cores por tipo de poder (também no editor) ------------------------------
 
 .mm3.sheet form.hx {
     --t: var(--mm3-blue);
+    --t-ink: color-mix(in oklab, var(--t) 84%, #000);
 
-    &.t-attaque { --t: #e5252b; }
-    &.t-defense { --t: #1f43b5; }
-    &.t-mouvement { --t: #0f9f76; }
-    &.t-generaux { --t: #6b4fd0; }
-    &.t-sensoriels { --t: #0b97bd; }
-    &.t-controle { --t: #df7b06; }
+    @each $key, $color in hero.$type-colors {
+        &.t-#{$key} {
+            --t: #{$color};
+        }
+    }
 }
 
 // --- Fichas de item -------------------------------------------------------------
@@ -29,52 +30,45 @@
 
 .mm3.sheet.item form.hx {
     .hx-banner.compact {
-        --hx-name-size: 26px;
-
-        grid-template-columns: 76px minmax(0, 1fr) auto;
-        column-gap: 18px;
-        row-gap: 4px;
-        padding: 10px 14px 14px 18px;
-
-        &::before {
-            background: repeating-conic-gradient(from 0deg at 56px 50%, rgba(255, 255, 255, 0.5) 0deg 1.4deg, transparent 1.4deg 6.5deg);
-            -webkit-mask: radial-gradient(circle at 56px 50%, transparent 46px, #000 110px, rgba(0, 0, 0, 0.55) 70%);
-            mask: radial-gradient(circle at 56px 50%, transparent 46px, #000 110px, rgba(0, 0, 0, 0.55) 70%);
-        }
+        grid-template-columns: 78px minmax(0, 1fr) auto;
+        column-gap: 14px;
+        row-gap: 6px;
+        min-height: 92px;
+        padding: 10px 14px 10px 14px;
 
         .hx-portrait {
-            width: 72px;
-            height: 72px;
+            width: 92px;
+            margin: -10px 0 -10px -14px;
 
-            .frame {
-                border-width: 2px;
-                box-shadow: 4px 4px 0 var(--mm3-ink);
+            .disc,
+            img.profile-img {
+                width: 66px;
+                height: 66px;
             }
 
-            img {
-                padding: 8px;
+            .disc {
+                background:
+                    radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.6px) 0 0 / 7px 7px,
+                    var(--mm3-ink);
+                box-shadow: 0 0 0 3px #fff, 0 6px 16px rgba(0, 0, 0, 0.26);
+            }
+
+            img.profile-img {
+                padding: 11px;
+                border-radius: 50%;
                 object-fit: contain;
+                object-position: 50% 50%;
             }
         }
 
         input.hx-name {
-            height: 40px;
-            @include ink-text(2px, 3px);
-        }
-
-        input.hx-name:focus {
-            color: var(--mm3-text);
-            text-shadow: none;
+            height: 38px;
+            font-size: clamp(20px, calc((100cqi - 14px) / (var(--hx-name-len, 16) * 0.55)), 30px);
         }
 
         input.hx-civil {
             width: 100%;
-            font-size: 13px;
-        }
-
-        .hx-tools {
-            grid-column: 3;
-            grid-row: 1;
+            font-size: 12.5px;
         }
     }
 
@@ -82,99 +76,112 @@
         grid-column: 3;
         grid-row: 2;
         justify-self: end;
+        align-self: end;
         display: flex;
-        align-items: center;
-        gap: 10px;
+        align-items: stretch;
+        gap: 7px;
     }
 
-    .hx-rankbadge {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 56px;
-        height: 56px;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 50%;
-        background: var(--t);
-        color: #fff;
-        box-shadow: 3px 3px 0 var(--mm3-ink);
-        cursor: help;
-
-        small {
-            margin-bottom: -2px;
-            @include tag;
-            font-size: 8px;
-        }
-
-        b {
-            @include display(23px);
-            line-height: 1;
-            @include number;
-        }
-    }
-
+    // Graduação e custo: as mesmas placas translúcidas dos contadores do herói.
+    .hx-rankbadge,
     .hx-costbox {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        min-width: 66px;
-        height: 56px;
-        padding: 0 8px;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 6px;
-        background: var(--mm3-surface);
-        color: var(--mm3-text);
-        box-shadow: 3px 3px 0 var(--mm3-ink);
+        gap: 1px;
+        min-width: 62px;
+        height: 50px;
+        padding: 0 10px;
+        border-radius: 10px;
+        background: var(--hx-glass);
+        box-shadow: inset 0 0 0 1px var(--hx-glass-line);
+        color: inherit;
         cursor: help;
 
         b {
-            @include display(24px);
-            line-height: 1;
+            @include display(25px, 800);
             @include number;
+            line-height: 1;
         }
 
         small {
-            @include tag;
+            @include label;
             font-size: 8.5px;
-            color: var(--mm3-text-3);
+            color: inherit;
+            opacity: 0.8;
         }
+    }
 
-        &.input {
-            width: 84px;
-            cursor: text;
+    .hx-rankbadge {
+        flex-direction: column-reverse;
+    }
 
-            input[type="number"] {
-                width: 100%;
-                height: 28px;
-                padding: 0;
-                border: 0;
-                background: transparent;
-                @include display(22px);
-                text-align: center;
+    .hx-costbox.input {
+        width: 78px;
+        cursor: text;
 
-                &:focus {
-                    box-shadow: none;
-                    background: var(--mm3-accent-soft);
-                }
+        input[type="number"] {
+            width: 100%;
+            height: 26px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            @include display(24px, 800);
+            color: inherit;
+            text-align: center;
+
+            &:hover:not(:disabled, :focus) {
+                border-color: transparent;
+            }
+
+            &:focus {
+                box-shadow: none;
+                background: var(--hx-glass-hover);
             }
         }
     }
 
-    .hx-pill.type {
-        border-color: var(--mm3-ink);
-        background: var(--t);
-        color: #fff;
+    .hx-banner .hx-pill.type {
+        background: var(--mm3-on-accent);
+        box-shadow: none;
+        color: var(--mm3-accent-ink);
         cursor: help;
     }
 
-    section.sheet-body {
-        padding-top: 30px;
+    .hx-banner .hx-tag {
+        background: var(--hx-glass);
+        box-shadow: inset 0 0 0 1px var(--hx-glass-line);
+        color: inherit;
+    }
+
+    .hx-banner a.hx-add {
+        align-self: center;
+        background: var(--mm3-on-accent);
+        color: var(--mm3-accent-ink);
+
+        i {
+            color: inherit;
+        }
+
+        &:hover {
+            background: var(--mm3-ink);
+            color: #fff;
+        }
+    }
+
+    // Nos editores todo painel é um cartão.
+    .hx-panel {
+        padding: 12px 14px 14px;
+        @include card(var(--mm3-radius-l));
+    }
+
+    section.sheet-body > .tab.active {
+        gap: 14px;
     }
 
     .hx-tab > .hx-hint.lead:first-child {
-        margin: -12px 0 30px;
+        margin: 0;
     }
 
     .description .editor {
@@ -195,23 +202,28 @@
             display: flex;
             align-items: flex-start;
             justify-content: flex-start;
-            gap: 9px;
+            gap: 10px;
             height: auto;
             min-height: 58px;
-            padding: 9px 10px;
-            border: 2px solid var(--mm3-ink);
-            border-radius: 6px;
+            padding: 10px 11px;
+            border: 1px solid var(--mm3-line);
+            border-radius: var(--mm3-radius);
             background: var(--mm3-surface);
             color: var(--mm3-text);
             text-align: left;
             white-space: normal;
-            box-shadow: 2px 2px 0 var(--mm3-ink);
-            transition: transform 0.08s, box-shadow 0.08s, background-color 0.12s;
+            transition: transform 0.1s, box-shadow 0.14s, background-color 0.12s, border-color 0.12s;
 
             > i {
-                margin-top: 2px;
-                color: var(--t);
-                font-size: 15px;
+                display: grid;
+                place-items: center;
+                flex: 0 0 28px;
+                width: 28px;
+                height: 28px;
+                border-radius: 7px;
+                background: color-mix(in oklab, var(--t) 11%, transparent);
+                color: var(--t-ink);
+                font-size: 12.5px;
             }
 
             .txt {
@@ -222,8 +234,8 @@
             }
 
             b {
-                @include display(12px);
-                letter-spacing: 0.03em;
+                @include display(14.5px, 700);
+                letter-spacing: 0.05em;
                 text-transform: uppercase;
             }
 
@@ -232,24 +244,23 @@
             }
 
             &:hover {
-                transform: translate(-1px, -1px);
-                box-shadow: 4px 4px 0 var(--mm3-ink);
+                border-color: var(--mm3-accent-line);
+                box-shadow: var(--mm3-shadow-sm);
+                transform: translateY(-1px);
             }
 
             &.selected {
-                background: var(--mm3-accent);
-                color: var(--mm3-on-accent);
+                border-color: var(--mm3-accent-ink);
+                background: var(--mm3-accent-tint);
+                box-shadow: 0 0 0 2px var(--mm3-accent-soft);
+                font-weight: inherit;
 
-                > i,
-                .hx-hint {
-                    color: inherit;
+                > i {
+                    background: var(--mm3-accent);
+                    color: var(--mm3-on-accent);
                 }
             }
         }
-    }
-
-    .hx-cols.power {
-        margin-top: 30px;
     }
 
     // Os quatro campos de "Como funciona", cada um com a explicação da escolha.
@@ -258,12 +269,16 @@
         grid-template-columns: 104px minmax(0, 1fr);
         align-items: center;
         gap: 3px 10px;
-        padding: 8px 0;
-        border-top: 2px dashed var(--mm3-line);
+        padding: 9px 0;
+        border-top: 1px solid var(--mm3-line);
 
         &:first-of-type {
             border-top: 0;
-            padding-top: 2px;
+            padding-top: 0;
+        }
+
+        &:last-of-type {
+            padding-bottom: 0;
         }
 
         .k {
@@ -271,11 +286,11 @@
             align-items: center;
             gap: 7px;
             font-size: 12px;
-            font-weight: 800;
+            font-weight: 700;
 
             i {
                 width: 16px;
-                color: var(--t);
+                color: var(--t-ink);
                 text-align: center;
             }
         }
@@ -291,7 +306,7 @@
         display: flex;
         flex-wrap: wrap;
         align-items: stretch;
-        gap: 6px;
+        gap: 7px;
         margin: 0 0 12px;
         cursor: help;
 
@@ -300,46 +315,45 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-width: 54px;
-            padding: 5px 8px;
-            border: 2px solid var(--mm3-ink);
-            border-radius: 6px;
+            gap: 1px;
+            min-width: 58px;
+            padding: 6px 9px;
+            border-radius: var(--mm3-radius);
             background: var(--mm3-surface-2);
 
             b {
-                @include display(20px);
-                line-height: 1.05;
+                @include display(22px, 800);
                 @include number;
+                line-height: 1.05;
             }
 
             small {
-                @include tag;
+                @include label;
                 font-size: 8.5px;
-                color: var(--mm3-text-3);
                 text-align: center;
             }
 
             &.total {
                 background: var(--mm3-ink);
                 color: #fff;
-                box-shadow: 2px 2px 0 var(--mm3-accent);
 
                 small {
-                    color: rgba(255, 255, 255, 0.7);
+                    color: rgba(255, 255, 255, 0.68);
                 }
             }
         }
 
         .op {
             align-self: center;
-            @include display(18px);
+            @include display(18px, 700);
+            color: var(--mm3-text-3);
         }
     }
 
     .hx-costgrid {
         overflow: hidden;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 6px;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
         background: var(--mm3-surface);
 
         .line {
@@ -358,8 +372,8 @@
                 display: flex;
                 flex-direction: column;
                 font-size: 12px;
-                font-weight: 700;
-                line-height: 1.25;
+                font-weight: 650;
+                line-height: 1.3;
 
                 .hx-hint {
                     font-size: 10.5px;
@@ -369,7 +383,7 @@
             .score {
                 min-width: 50px;
                 font-size: 13px;
-                font-weight: 800;
+                font-weight: 700;
                 text-align: center;
                 @include number;
             }
@@ -378,7 +392,6 @@
                 flex: 0 0 54px;
                 width: 54px;
                 height: 28px;
-                font-weight: 800;
             }
 
             &.strong {
@@ -386,17 +399,16 @@
             }
 
             &.total {
-                background: var(--mm3-accent);
-                color: var(--mm3-on-accent);
+                background: var(--mm3-accent-tint);
 
                 .label,
                 .score {
-                    color: inherit;
-                    font-weight: 900;
+                    font-weight: 750;
                 }
 
                 .score {
-                    font-size: 17px;
+                    @include display(19px, 800);
+                    color: var(--mm3-accent-ink);
                 }
             }
         }
@@ -423,9 +435,9 @@
             align-items: center;
             height: 28px;
             padding: 0 2px 0 4px;
-            border: 1.5px solid var(--mm3-ink);
             border-radius: 999px;
-            background: var(--mm3-surface);
+            background: var(--mm3-surface-2);
+            box-shadow: inset 0 0 0 1px var(--mm3-line);
 
             input[type="text"] {
                 width: auto;
@@ -437,7 +449,7 @@
                 border-radius: 999px;
                 background: transparent;
                 font-size: 12px;
-                font-weight: 700;
+                font-weight: 600;
                 field-sizing: content;
             }
 
@@ -451,10 +463,6 @@
     }
 
     // Extras (verde) e falhas (vermelho).
-    .hx-modcols {
-        margin-top: 30px;
-    }
-
     .hx-modpanel {
         --m: var(--mm3-ok);
 
@@ -462,19 +470,27 @@
             --m: var(--mm3-danger);
         }
 
-        > .hx-title > span:first-child {
-            box-shadow: 3px 3px 0 var(--m);
+        > .hx-title > span:first-child::before {
+            background: var(--m);
+            box-shadow: 6px 0 0 color-mix(in oklab, var(--m) 38%, transparent);
         }
+    }
+
+    .hx-chip.cost {
+        background: color-mix(in oklab, var(--m, var(--mm3-ok)) 13%, transparent);
+        color: color-mix(in oklab, var(--m, var(--mm3-ok)) 68%, #000);
+        font-weight: 750;
+        @include number;
     }
 
     .hx-moditem {
         overflow: hidden;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 6px;
+        border: 1px solid var(--mm3-line);
+        border-radius: var(--mm3-radius);
         background: var(--mm3-surface);
 
         & + .hx-moditem {
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         > summary {
@@ -483,7 +499,7 @@
             gap: 6px;
             min-height: 38px;
             padding: 3px 4px 3px 10px;
-            background: color-mix(in oklab, var(--m) 11%, var(--mm3-surface));
+            box-shadow: inset 3px 0 0 var(--m);
             list-style: none;
             cursor: pointer;
 
@@ -498,20 +514,11 @@
                 border-color: transparent;
                 background: transparent;
                 font-size: 13px;
-                font-weight: 800;
+                font-weight: 700;
 
                 &:focus {
                     background: var(--mm3-surface);
                 }
-            }
-
-            .hx-pill {
-                height: 20px;
-                padding: 0 7px;
-                background: var(--m);
-                color: #fff;
-                font-size: 10.5px;
-                @include number;
             }
         }
 
@@ -528,7 +535,8 @@
             flex-direction: column;
             gap: 8px;
             padding: 10px;
-            border-top: 2px solid var(--mm3-ink);
+            border-top: 1px solid var(--mm3-line);
+            background: var(--mm3-surface-2);
         }
 
         .extcout {
@@ -542,15 +550,14 @@
                 gap: 3px;
 
                 span {
-                    @include tag;
+                    @include label;
                     font-size: 9px;
-                    color: var(--mm3-text-3);
                 }
 
                 input[type="number"] {
                     width: 58px;
                     height: 28px;
-                    font-weight: 800;
+                    background: var(--mm3-surface);
                 }
             }
 
@@ -575,7 +582,6 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        margin: 0 0 30px;
 
         a.hx-toggle {
             flex: 0 0 auto;
@@ -588,20 +594,23 @@
     .hx-seg {
         display: flex;
         overflow: hidden;
-        padding: 0;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 6px;
-        background: var(--mm3-surface);
+        padding: 2px;
+        border-radius: var(--mm3-radius-s);
+        background: var(--mm3-surface-3);
+        gap: 2px;
 
         a.btn {
             flex: 1 1 0;
-            height: 28px;
+            height: 24px;
             border: 0;
-            border-radius: 0;
+            border-radius: 4px;
+            background: transparent;
             box-shadow: none;
 
-            & + a.btn {
-                border-left: 2px solid var(--mm3-ink);
+            &.selected {
+                background: var(--mm3-surface);
+                color: var(--mm3-text);
+                box-shadow: var(--mm3-shadow-xs);
             }
         }
     }
@@ -610,10 +619,6 @@
     .tabeffects {
         .hx-toolbar a.btnEdit {
             height: 26px;
-        }
-
-        .effects.single > .header > span {
-            @include tag;
         }
     }
 }
@@ -627,29 +632,39 @@
 }
 
 .mm3.sheet form.hx-vehicle {
-    .hx-sub {
-        font-size: 13.5px;
-        font-weight: 700;
-        opacity: 0.85;
+    .hx-banner {
+        min-height: 104px;
     }
 
-    .hx-portrait img {
-        object-fit: cover;
-    }
+    .hx-portrait {
+        .disc {
+            background:
+                radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.6px) 0 0 / 7px 7px,
+                var(--mm3-ink);
+        }
 
-    .vc-force { --c: #e5252b; }
-    .vc-vitesse { --c: #0f9f76; }
-    .vc-defense { --c: #1f43b5; }
-    .vc-robustesse { --c: #ef7d0b; }
+        .disc,
+        img.profile-img {
+            width: 84px;
+            height: 84px;
+        }
+
+        img.profile-img {
+            object-position: 50% 50%;
+        }
+    }
 
     .hx-def > .roll.static {
         cursor: default;
+    }
 
+    .hx-def:has(> .roll.static) {
         &:hover,
         &:active {
-            transform: none;
-            box-shadow: var(--hx-shadow-s);
+            border-color: var(--mm3-line);
             background: var(--mm3-surface);
+            box-shadow: var(--mm3-shadow-xs);
+            transform: none;
         }
     }
 
@@ -657,7 +672,7 @@
     .hx-edit-row {
         align-items: flex-end;
         gap: 10px;
-        padding-left: 6px;
+        padding-left: 42px;
 
         label,
         .carac {
@@ -676,31 +691,37 @@
         margin-top: 12px;
     }
 
-    .hx-pp .values .max {
-        margin-left: 5px;
+    .hx-side .hx-fields.wide {
+        max-width: none;
     }
 
-    // Custo das particularidades, em cima da borda do painel.
+    .hx-pp {
+        width: 190px;
+
+        .values .max {
+            margin-left: 4px;
+        }
+    }
+
+    // Custo das particularidades, na linha do título.
     .hx-inline-cost {
         display: inline-flex;
         align-items: center;
         gap: 6px;
         height: 26px;
-        padding: 0 3px 0 8px;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 4px;
-        background: var(--mm3-surface);
+        padding: 0 3px 0 9px;
+        border-radius: var(--mm3-radius-s);
+        background: var(--mm3-surface-2);
 
         small {
-            @include tag;
+            @include label;
             font-size: 9px;
-            color: var(--mm3-text-3);
         }
 
         input[type="number"] {
             width: 44px;
             height: 20px;
-            font-weight: 800;
+            background: var(--mm3-surface);
         }
     }
 

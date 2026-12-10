@@ -1,50 +1,113 @@
 // -----------------------------------------------------------------------------
-// Cartões no chat em estilo herói de mangá: faixa de título na cor do herói com
-// linhas de velocidade, total numa caixa preta inclinada, veredito em faixa
-// ("Acertou!" / "Errou"), CDs de resistência em linhas e botões de rolagem.
+// Cartões no chat, no visual nativo do Foundry.
+// O cartão não tem moldura própria: assenta direto na mensagem de pergaminho do
+// Foundry e usa a letra, as caixas e os botões dele. Do sistema entram só o
+// retrato de quem rolou, um fio na cor do herói na borda da mensagem, o título
+// em itálico condensado com a marca "//" e o total em destaque.
 // Vale também para mensagens antigas (as classes dos elementos são as mesmas).
 // -----------------------------------------------------------------------------
 
+@use "sass:map";
 @use "mixins" as *;
+@use "hero" as hero;
 
-$star5: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+// Tons de tinta sobre o pergaminho (os mesmos do chat nativo).
+$ink-1: #191813;
+$ink-2: #3b3932;
+$ink-3: #6a665c;
+$rule: rgba(0, 0, 0, 0.14);
+$box-bg: rgba(0, 0, 0, 0.07);
+$box-line: rgba(0, 0, 0, 0.26);
+$ok: #0a6b4d;
+$ok-bg: rgba(12, 159, 114, 0.15);
+$ok-line: rgba(12, 159, 114, 0.5);
+$bad: #a31f24;
+$bad-bg: rgba(220, 47, 52, 0.12);
+$bad-line: rgba(220, 47, 52, 0.45);
 
-@mixin chat-display($size) {
-    font-family: var(--mm3-font-ui);
-    font-size: $size;
-    font-weight: 900;
-    font-style: italic;
-}
-
-@mixin chat-tag {
-    font-size: 9.5px;
-    font-weight: 900;
-    letter-spacing: 0.06em;
+@mixin chat-label {
+    font-family: var(--font-body, "Signika", sans-serif);
+    font-size: 10.5px;
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0.07em;
+    line-height: 1.2;
     text-transform: uppercase;
+    color: $ink-3;
 }
+
+@mixin chat-display($size, $weight: 800) {
+    font-family: var(--mm3-font-display, "Barlow Condensed", "Arial Narrow", sans-serif);
+    font-size: $size;
+    font-weight: $weight;
+    font-style: italic;
+    letter-spacing: 0.02em;
+}
+
+// --- A mensagem ---------------------------------------------------------------
+
+// Mensagem que traz um cartão do sistema: fio na cor do herói e retrato no cabeçalho.
+.chat-message.mm3-msg {
+    box-shadow: inset 4px 0 0 var(--mm3-accent);
+    padding-left: 12px;
+
+    .message-header {
+        align-items: center;
+        gap: 0 8px;
+    }
+
+    .mm3-avatar {
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.12);
+        box-shadow: 0 0 0 2px var(--mm3-accent), 0 1px 3px rgba(0, 0, 0, 0.3);
+        object-fit: cover;
+        object-position: 50% 12%;
+
+        // Arte de token (já vem com o próprio aro): inteira, sem recorte nem aro por cima.
+        &.is-token {
+            flex-basis: 36px;
+            width: 36px;
+            height: 36px;
+            margin: -3px 0;
+            border-radius: 0;
+            background: none;
+            box-shadow: none;
+            object-fit: contain;
+            object-position: 50% 50%;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+        }
+    }
+
+    .message-sender {
+        color: $ink-1;
+        font-weight: 600;
+    }
+}
+
+// --- O cartão -------------------------------------------------------------------
 
 .mm3-roll,
 .mm3-rollpwr,
 .mm3-msgdata {
-    --t: var(--mm3-accent);
+    --t: var(--mm3-accent-ink);
 
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0;
-    margin: 2px 0 0;
-    padding: 0 10px 10px;
-    overflow: hidden;
-    border: 2px solid var(--mm3-ink);
-    border-radius: var(--mm3-radius);
-    background:
-        radial-gradient(var(--mm3-paper-dot) 1px, transparent 1.4px) 0 0 / 8px 8px,
-        var(--mm3-surface);
-    color: var(--mm3-text);
-    box-shadow: 3px 3px 0 var(--mm3-ink);
-    font-family: var(--mm3-font-ui);
-    font-size: 13px;
-    line-height: 1.4;
+    gap: 6px;
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $ink-1;
+    box-shadow: none;
+    font-family: var(--font-body, "Signika", sans-serif);
+    font-size: 14px;
+    line-height: 1.35;
 
     .dice-result {
         display: flex;
@@ -54,109 +117,110 @@ $star5: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32
     }
 
     h4 {
+        flex: none;
         margin: 0;
         padding: 0;
         border: 0;
         background: none;
         box-shadow: none;
-        font-family: var(--mm3-font-ui);
-        font-size: 13px;
-        font-weight: 600;
+        font-family: var(--font-body, "Signika", sans-serif);
+        font-size: 14px;
+        font-weight: 400;
         line-height: 1.35;
         text-align: center;
-        color: var(--mm3-text);
+        color: $ink-1;
+        word-break: normal;
 
-        // Faixa de título: cor do herói, linhas de velocidade e contorno de tinta.
+        // Título: itálico condensado, com a marca "//" na cor do herói.
         &.flavor {
-            position: relative;
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 7px;
-            margin: 0 -10px 4px;
-            padding: 9px 12px 8px;
-            border-bottom: 2px solid var(--mm3-ink);
-            background:
-                repeating-conic-gradient(from 0deg at 50% 120%, rgba(255, 255, 255, 0.4) 0deg 2deg, transparent 2deg 9deg),
-                var(--t);
-            color: var(--mm3-on-accent);
-            @include chat-display(15px);
-            letter-spacing: 0.03em;
-            line-height: 1.15;
+            padding: 0 0 5px;
+            border-bottom: 1px solid $rule;
+            @include chat-display(19px);
+            line-height: 1.1;
+            text-align: left;
             text-transform: uppercase;
+            color: $ink-1;
+
+            &::before {
+                content: "";
+                flex: 0 0 auto;
+                width: 4px;
+                height: 14px;
+                margin-right: 5px;
+                border-radius: 1px;
+                background: var(--t);
+                box-shadow: 6px 0 0 color-mix(in oklab, var(--t) 40%, transparent);
+                transform: skewX(-14deg);
+            }
 
             i {
-                font-size: 13px;
+                color: var(--t);
+                font-size: 14px;
                 font-style: normal;
             }
         }
 
         &.header {
-            margin-top: 4px;
+            margin-top: 2px;
             text-align: left;
-            @include chat-tag;
-            color: var(--mm3-text-3);
+            @include chat-label;
         }
 
         &.formula {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            color: var(--mm3-text-3);
-            @include number;
+            font-size: 12px;
+            color: $ink-3;
+            font-variant-numeric: tabular-nums;
 
             &.tgtName {
-                font-size: 11.5px;
-                color: var(--mm3-text-2);
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 13px;
+                text-align: left;
                 text-transform: none;
+                color: $ink-2;
 
                 b {
-                    color: var(--mm3-text);
-                    font-weight: 900;
+                    color: $ink-1;
+                    font-weight: 700;
                 }
 
                 i {
-                    margin-right: 2px;
-                    font-size: 10px;
-                    color: var(--mm3-red);
+                    font-size: 11px;
+                    color: $bad;
                 }
             }
         }
 
-        // Total: caixa preta inclinada com sombra na cor do herói.
+        // Total.
         &.result {
-            align-self: center;
-            min-width: 72px;
-            margin: 4px 0;
-            padding: 3px 16px;
-            border-radius: 4px;
-            background: var(--mm3-ink);
-            color: #fff;
-            box-shadow: 3px 3px 0 var(--t);
-            @include chat-display(30px);
-            letter-spacing: 0;
-            line-height: 1.15;
-            transform: skewX(-8deg);
-            @include number;
+            @include chat-display(32px);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            color: $ink-1;
 
             &.critique {
-                align-self: flex-start;
-                min-width: 0;
-                margin: 0;
-                padding: 3px 10px;
-                background: var(--mm3-red);
-                box-shadow: 2px 2px 0 var(--mm3-ink);
-                font-size: 12px;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 3px 9px 3px 8px;
+                border-radius: 4px;
+                background: var(--mm3-red, #e5383b);
+                color: #fff;
+                font-size: 13px;
                 letter-spacing: 0.08em;
                 text-transform: uppercase;
-                transform: rotate(-4deg);
+                clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
             }
         }
 
         // Veredito do ataque ou do teste.
         &.attack {
             font-size: 13px;
-            font-weight: 800;
+            font-weight: 600;
 
             &.success,
             &.failure {
@@ -164,40 +228,42 @@ $star5: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32
                 align-items: center;
                 justify-content: center;
                 gap: 7px;
-                margin: 2px 0;
-                padding: 6px 10px;
-                border: 2px solid var(--mm3-ink);
+                padding: 5px 10px;
+                border: 1px solid;
                 border-radius: 4px;
-                color: #fff;
-                box-shadow: 2px 2px 0 var(--mm3-ink);
-                @include chat-display(14px);
-                letter-spacing: 0.05em;
+                @include chat-display(15.5px, 700);
+                letter-spacing: 0.07em;
+                line-height: 1.15;
                 text-transform: uppercase;
-                transform: skewX(-6deg);
 
                 i {
+                    font-size: 12px;
                     font-style: normal;
                 }
             }
 
             &.success {
-                background: var(--mm3-ok);
+                border-color: $ok-line;
+                background: $ok-bg;
+                color: $ok;
             }
 
             &.failure {
-                background: var(--mm3-danger);
+                border-color: $bad-line;
+                background: $bad-bg;
+                color: $bad;
             }
 
             &.marge {
-                font-size: 12px;
-                font-weight: 700;
-                color: var(--mm3-text-2);
+                font-size: 13px;
+                font-weight: 600;
+                color: $ink-2;
             }
         }
 
         &.rank {
-            font-size: 11.5px;
-            color: var(--mm3-text-3);
+            font-size: 12px;
+            color: $ink-3;
         }
 
         &.bottom {
@@ -205,75 +271,107 @@ $star5: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32
         }
     }
 
-    // Linha do total: caixa à esquerda, fórmula e crítico à direita.
+    // Caixa do total, como a caixa de total das rolagens nativas: fórmula à
+    // esquerda, número ao centro, crítico à direita.
     .hx-total {
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         align-items: center;
-        justify-content: center;
-        gap: 12px;
-        margin: 2px 0;
+        gap: 8px;
+        min-height: 44px;
+        padding: 4px 9px;
+        border: 1px solid $box-line;
+        border-radius: 5px;
+        background: $box-bg;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+        transition: background-color 0.12s, border-color 0.12s;
 
         h4.result {
-            margin: 0;
+            grid-column: 2;
+            grid-row: 1;
         }
 
         .side {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 4px;
-            min-width: 0;
+            display: contents;
 
             h4.formula {
+                grid-column: 1;
+                grid-row: 1;
                 text-align: left;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            h4.result.critique {
+                grid-column: 3;
+                grid-row: 1;
+                justify-self: end;
             }
         }
+    }
+
+    .dice-result:hover .hx-total {
+        border-color: rgba(0, 0, 0, 0.42);
+        background: rgba(0, 0, 0, 0.1);
     }
 
     .hx-chat-k {
         margin-top: 2px;
-        @include chat-tag;
-        color: var(--mm3-text-3);
+        @include chat-label;
     }
 
     .hx-summary {
-        font-size: 12px;
-        font-weight: 700;
-        text-align: center;
-        color: var(--mm3-text-2);
+        font-size: 13px;
+        font-weight: 600;
+        color: $ink-2;
     }
 
-    // Detalhe dos dados (abre ao clicar no cartão).
+    // Detalhe dos dados (abre ao clicar no cartão), como nas rolagens nativas.
     .dice-tooltip {
+        flex: none;
+        order: 0;
         margin: 0;
         padding: 0;
-        font-family: var(--mm3-font-ui);
+        font-family: var(--font-body, "Signika", sans-serif);
+
+        &:not(.dataAttack) {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 220ms ease;
+
+            > .wrapper {
+                overflow: hidden;
+            }
+        }
 
         .tooltip-part {
             margin: 0;
-            padding: 6px 8px;
-            border: 1.5px solid var(--mm3-ink);
-            border-radius: var(--mm3-radius-s);
-            background: var(--mm3-surface-2);
+            padding: 4px 8px 2px;
+            border: 1px solid $rule;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.35);
         }
 
         .part-header {
             margin: 0 0 4px;
-            border: 0;
-            font-size: 11.5px;
-            color: var(--mm3-text-2);
+            border-bottom: 1px solid $rule;
+            font-size: 12px;
+            color: $ink-2;
 
             .part-total {
                 flex: 0 0 auto;
                 padding: 0 6px;
-                border: 0;
-                border-radius: 999px;
-                background: var(--mm3-ink);
-                font-weight: 900;
-                color: #fff;
+                border: 1px solid $box-line;
+                border-bottom: 0;
+                border-radius: 3px 3px 0 0;
+                background: $box-bg;
+                font-weight: 700;
+                color: $ink-1;
             }
         }
 
+        // Dados do ataque (CD da defesa, graus): etiquetas discretas, sempre à vista.
         &.dataAttack {
             display: block;
 
@@ -282,24 +380,27 @@ $star5: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32
                 justify-content: center;
 
                 span {
-                    padding: 2px 10px;
-                    border: 1.5px solid var(--mm3-ink);
+                    padding: 1px 10px;
                     border-radius: 999px;
-                    background: var(--mm3-surface);
-                    font-size: 11.5px;
-                    font-weight: 800;
-                    color: var(--mm3-text);
-                    @include number;
+                    background: rgba(0, 0, 0, 0.07);
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: $ink-2;
+                    font-variant-numeric: tabular-nums;
                 }
             }
         }
     }
 
-    // CDs de resistência: uma linha por teste, com a CD em caixa preta.
+    &.expanded .dice-tooltip:not(.dataAttack) {
+        grid-template-rows: 1fr;
+    }
+
+    // CDs de resistência: uma linha por teste.
     .mm3-saves {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 4px;
         margin-top: 2px;
 
         .save {
@@ -307,117 +408,139 @@ $star5: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 5px 6px 5px 10px;
-            border: 2px solid var(--mm3-ink);
-            border-radius: var(--mm3-radius-s);
-            background: color-mix(in oklab, var(--mm3-accent) 16%, var(--mm3-surface));
+            min-height: 30px;
+            padding: 3px 5px 3px 9px;
+            border: 1px solid $rule;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.3);
 
             &.area {
-                background: color-mix(in oklab, var(--mm3-warn) 16%, var(--mm3-surface));
+                border-style: dashed;
             }
 
             .k {
                 display: inline-flex;
                 align-items: center;
-                gap: 6px;
-                @include chat-display(13px);
-                color: var(--mm3-text);
+                gap: 7px;
+                font-size: 14px;
+                font-weight: 600;
+                color: $ink-1;
 
                 i {
                     font-size: 11px;
-                    font-style: normal;
-                    color: var(--mm3-text-2);
+                    color: $ink-3;
                 }
             }
 
             b {
-                padding: 1px 7px;
-                border-radius: 4px;
-                background: var(--mm3-ink);
+                padding: 2px 8px;
+                border-radius: 3px;
+                background: $ink-1;
                 color: #fff;
-                font-size: 13px;
-                font-weight: 900;
+                font-size: 12px;
+                font-weight: 700;
                 white-space: nowrap;
-                @include number;
+                font-variant-numeric: tabular-nums;
             }
         }
     }
 
+    // Botões de salvamento: o botão nativo do chat, com a CD numa etiqueta.
     div.btn {
         display: flex;
         gap: 6px;
-        margin-top: 2px;
 
         button {
             flex: 1;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 7px;
+            justify-content: flex-start;
+            gap: 8px;
+            height: auto;
             min-height: 32px;
             margin: 0;
-            padding: 4px 8px;
-            border: 2px solid var(--mm3-ink);
-            border-radius: var(--mm3-radius-s);
-            background: var(--mm3-accent);
-            color: var(--mm3-on-accent);
-            font-family: var(--mm3-font-ui);
-            font-size: 12.5px;
-            font-weight: 900;
-            font-style: italic;
-            line-height: 1.1;
+            padding: 3px 5px 3px 10px;
+            border: 1px solid #5d5a52;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.08);
+            color: $ink-1;
+            font-family: var(--font-body, "Signika", sans-serif);
+            font-size: 14px;
+            font-weight: 600;
+            font-style: normal;
+            line-height: 1.15;
+            text-align: left;
             text-shadow: none;
-            white-space: nowrap;
-            box-shadow: 2px 2px 0 var(--mm3-ink);
+            white-space: normal;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
             cursor: pointer;
-            transition: transform 0.08s, box-shadow 0.08s;
+            transition: background-color 0.12s, border-color 0.12s, color 0.12s, transform 0.08s;
 
             i {
                 margin: 0;
-                font-size: 12px;
-                font-style: normal;
+                font-size: 13px;
+                color: $ink-3;
+                transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.12s;
             }
 
             .dc {
                 flex: 0 0 auto;
-                margin-left: 2px;
-                padding: 1px 6px;
+                margin-left: auto;
+                padding: 3px 8px;
                 border-radius: 3px;
-                background: var(--mm3-ink);
+                background: $ink-1;
                 color: #fff;
-                font-size: 11px;
-                font-style: normal;
+                font-size: 12px;
+                font-weight: 700;
+                white-space: nowrap;
+                font-variant-numeric: tabular-nums;
             }
 
-            &:hover {
-                transform: translate(-1px, -1px);
-                box-shadow: 3px 3px 0 var(--mm3-ink);
+            &:hover,
+            &:focus-visible {
+                border-color: var(--mm3-accent-ink, #5d5a52);
+                background: var(--mm3-accent, rgba(0, 0, 0, 0.16));
+                color: var(--mm3-on-accent, #{$ink-1});
+                box-shadow: none;
+                outline: none;
+
+                i {
+                    color: inherit;
+                    transform: rotate(-22deg) scale(1.15);
+                }
             }
 
             &:active {
-                transform: translate(1px, 1px);
-                box-shadow: none;
+                transform: translateY(1px);
             }
         }
 
         &.special button {
-            background: var(--mm3-red);
-            color: #fff;
+            justify-content: center;
+            border-color: $bad-line;
+            background: $bad-bg;
+            color: $bad;
+            text-align: center;
+
+            &:hover,
+            &:focus-visible {
+                border-color: $bad;
+                background: $bad;
+                color: #fff;
+            }
         }
     }
 
     span.text {
         display: block;
-        margin-top: 4px;
-        padding: 7px 9px;
-        border: 1.5px dashed var(--mm3-line-strong);
-        border-radius: var(--mm3-radius-s);
-        background: var(--mm3-surface);
-        font-family: var(--mm3-font-prose);
-        font-size: 12.5px;
-        line-height: 1.5;
+        margin-top: 2px;
+        padding: 6px 0 0;
+        border-top: 1px dashed rgba(0, 0, 0, 0.2);
+        font-family: var(--font-body, "Signika", sans-serif);
+        font-size: 13px;
+        line-height: 1.45;
         text-align: left;
-        color: var(--mm3-text-2);
+        color: $ink-2;
 
         p {
             margin: 0 0 0.45em;
@@ -430,20 +553,31 @@ $star5: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32
         table {
             width: 100%;
             margin: 0.4em 0;
+            border: 1px solid $rule;
             border-collapse: collapse;
-            font-size: 11.5px;
+            background: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+            // Palavra inteira: a coluna estreita cresce em vez de partir "Cardápi-o".
+            word-break: normal;
+            overflow-wrap: normal;
 
             th,
             td {
-                padding: 3px 5px;
-                border: 1px solid var(--mm3-line-strong);
+                padding: 3px 6px;
+                border: 1px solid $rule;
                 text-align: left;
                 vertical-align: top;
             }
 
             th {
-                background: var(--mm3-ink);
-                color: #fff;
+                background: rgba(0, 0, 0, 0.08);
+                color: $ink-1;
+                font-weight: 700;
+                text-shadow: none;
+            }
+
+            tr:nth-child(even) {
+                background: transparent;
             }
         }
 
@@ -453,111 +587,120 @@ $star5: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32
     }
 }
 
-// Crítico: o cartão ganha moldura vermelha e estrela no canto.
+// Crítico: a caixa do total acende na cor do herói.
 .mm3-roll.is-crit,
 .mm3-rollpwr.is-crit {
-    border-color: var(--mm3-red);
-    box-shadow: 3px 3px 0 var(--mm3-red);
-
-    &::after {
-        content: "";
-        position: absolute;
-        top: 4px;
-        right: 6px;
-        width: 22px;
-        height: 22px;
-        background: #fff;
-        clip-path: $star5;
-        opacity: 0.9;
-        pointer-events: none;
+    .hx-total {
+        border-color: var(--mm3-accent-ink, #{$box-line});
+        background:
+            radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1.4px) 0 0 / 6px 6px,
+            color-mix(in oklab, var(--mm3-accent, #ffc21a) 34%, transparent);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 0 2px color-mix(in oklab, var(--mm3-accent, #ffc21a) 35%, transparent);
     }
 }
 
-// Teste de poder: faixa na cor do tipo do poder.
+// Teste de poder: o título leva o ícone e a cor do tipo do poder.
 .mm3-rollpwr {
-    &.t-attaque { --t: #e5252b; }
-    &.t-defense { --t: #1f43b5; }
-    &.t-mouvement { --t: #0f9f76; }
-    &.t-generaux { --t: #6b4fd0; }
-    &.t-sensoriels { --t: #0b97bd; }
-    &.t-controle { --t: #df7b06; }
-
-    &[class*=" t-"] h4.flavor {
-        color: #fff;
+    @each $key, $color in hero.$type-colors {
+        &.t-#{$key} {
+            --t: #{color-mix(in oklab, $color 82%, #000)};
+        }
     }
 
     .data,
     .descripteurs {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 5px;
+        gap: 4px 12px;
 
         span {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            height: 22px;
-            padding: 0 8px;
-            border: 1.5px solid var(--mm3-ink);
-            border-radius: 999px;
-            background: var(--mm3-surface-2);
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--mm3-text);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: $ink-2;
 
             i {
-                font-size: 10px;
+                font-size: 10.5px;
                 color: var(--t);
             }
         }
     }
 
-    .descripteurs span {
-        border-width: 1px;
-        background: transparent;
-        font-weight: 600;
-        color: var(--mm3-text-2);
+    .descripteurs {
+        gap: 4px;
+
+        span {
+            padding: 0 8px;
+            border: 1px solid $box-line;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 500;
+            line-height: 18px;
+            color: $ink-3;
+        }
     }
 }
 
 // Vantagem ou equipamento enviado ao chat.
 .mm3-msgdata {
-    gap: 6px;
-
-    h4.flavor {
-        margin-bottom: 0;
-    }
-
     &.k-equipement {
-        --t: var(--mm3-blue);
-
-        h4.flavor {
-            color: #fff;
-        }
+        --t: #{color-mix(in oklab, map.get(hero.$type-colors, "defense") 82%, #000)};
     }
 
     h4.rank {
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 6px;
-        @include chat-tag;
+        gap: 7px;
+        text-align: left;
+        @include chat-label;
 
         b {
             min-width: 22px;
-            padding: 1px 7px;
-            border-radius: 4px;
-            background: var(--mm3-ink);
+            padding: 2px 8px;
+            border-radius: 3px;
+            background: $ink-1;
             color: #fff;
             font-size: 12px;
             letter-spacing: 0;
-            @include number;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
         }
+
+        // Sem graduação para mostrar, a linha some.
+        &:has(b:empty) {
+            display: none;
+        }
+    }
+
+    span.text {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
     }
 }
 
 // Rolagem de iniciativa (cartão do próprio Foundry, marcado pelo sistema).
-.chat-message .dice-roll.mm3-roll:not(:has(.dice-result > .flavor)) {
-    padding: 10px;
+.chat-message .dice-roll.mm3-roll:not(:has(.hx-total)) {
+    h4.dice-total.result {
+        align-self: stretch;
+        padding: 6px 9px;
+        border: 1px solid $box-line;
+        border-radius: 5px;
+        background: $box-bg;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+
+    h4.formula {
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mm3-roll *,
+    .mm3-rollpwr *,
+    .mm3-msgdata * {
+        transition: none !important;
+    }
 }

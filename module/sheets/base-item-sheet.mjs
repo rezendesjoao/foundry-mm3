@@ -1,5 +1,5 @@
 import { accessibility } from "../helpers/common.mjs";
-import { initFolds } from "../helpers/ui.mjs";
+import { initFolds, captureFocus, restoreFocus } from "../helpers/ui.mjs";
 import { readModes, activateModes } from "../helpers/hero.mjs";
 
 const { ItemSheet } = foundry.appv1.sheets;
@@ -9,6 +9,13 @@ const { ItemSheet } = foundry.appv1.sheets;
  * @extends {ItemSheet}
  */
 export class MM3ItemSheet extends ItemSheet {
+
+  /** @inheritdoc O campo em que o cursor estava continua com o foco depois de redesenhar. */
+  async _render(force, options) {
+    const focus = captureFocus(this);
+    await super._render(force, options);
+    restoreFocus(this, focus);
+  }
 
   /** @inheritdoc */
   getData() {

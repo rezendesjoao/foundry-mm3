@@ -1,8 +1,11 @@
 // Mixins compartilhados pelas parciais.
 
+// Rótulo pequeno em caixa alta (cabeçalhos de campo, legendas).
 @mixin label {
+    font-family: var(--mm3-font-ui);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 650;
+    font-style: normal;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--mm3-text-3);
@@ -13,10 +16,67 @@
     font-feature-settings: "tnum" 1, "cv01" 1, "ss03" 1;
 }
 
+// Itálico condensado: nomes, títulos e números de destaque.
+@mixin display($size: 15px, $weight: 700) {
+    font-family: var(--mm3-font-display);
+    font-size: $size;
+    font-weight: $weight;
+    font-style: italic;
+    letter-spacing: 0.015em;
+}
+
+// Etiqueta curta em caixa alta, no itálico condensado.
+@mixin tag {
+    font-family: var(--mm3-font-display);
+    font-size: 11.5px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
 @mixin focus-ring {
     outline: none;
     border-color: var(--mm3-accent-line);
     box-shadow: 0 0 0 3px var(--mm3-accent-soft);
+}
+
+// Cartão: superfície branca, fio fino e sombra quase invisível.
+@mixin card($radius: var(--mm3-radius)) {
+    border: 1px solid var(--mm3-line);
+    border-radius: $radius;
+    background: var(--mm3-surface);
+    box-shadow: var(--mm3-shadow-xs);
+}
+
+// Marca "//" na cor do herói, antes dos títulos de seção.
+@mixin slash($h: 12px, $w: 4px) {
+    content: "";
+    flex: 0 0 auto;
+    width: $w;
+    height: $h;
+    margin-right: $w + 6px;
+    border-radius: 1px;
+    background: var(--mm3-accent-mark, var(--mm3-accent));
+    box-shadow: #{$w + 2px} 0 0 color-mix(in oklab, var(--mm3-accent-mark, var(--mm3-accent)) 38%, transparent);
+    transform: skewX(var(--mm3-skew));
+}
+
+// Uma linha, com reticências.
+@mixin ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+// Até $n linhas, com reticências.
+@mixin clamp($n: 2) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: $n;
+    line-clamp: $n;
+    -webkit-box-orient: vertical;
 }
 
 @mixin scrollbar {

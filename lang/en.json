@@ -559,6 +559,7 @@
       "InjuryHint":"Injuries: each one gives −1 to your Toughness checks until you recover.",
       "PPHint":"Power Points (PP) spent / available. Click to see where they went.",
       "PP":{
+        "Label":"Power Points",
         "Left":"PP left",
         "Over":"PP over the limit!",
         "Hint":"Each ability rank costs 2 PP; defenses, skills (per 2 ranks) and advantages cost 1 PP; powers have their own cost."
@@ -699,7 +700,7 @@
       },
       "INIT":{
         "Short":"sets the turn order",
-        "Hint":"Initiative: d20 + this value at the start of combat; highest acts first."
+        "Hint":"Initiative: d20 + this value at the start of combat; highest acts first. Click to roll in the active combat (Shift rerolls)."
       },
       "SPEED":{
         "Hint":"Mark the movement in use. Distance per round comes from the rank.",
@@ -713,6 +714,17 @@
         "attaquepuissance":"less attack, more effect"
       },
       "CONDITIONS":"Note conditions (dazed, prone...) and scene reminders.",
+      "NOTES":{
+        "Title":"Notes",
+        "Hint":"Scene reminders: ongoing effects, targets, things to check with the GM."
+      },
+      "COND":{
+        "Title":"Conditions",
+        "Hint":"The conditions in effect, the same ones shown on the token. Click one to remove it; use + to apply another.",
+        "Add":"Apply or remove a condition",
+        "Remove":"click to remove",
+        "None":"No conditions"
+      },
       "ADV":{
         "Intro":"Advantages are special talents and tricks. Each rank costs 1 PP.",
         "EqIntro":"Equipment uses equipment points: each rank of the Equipment advantage grants 5.",

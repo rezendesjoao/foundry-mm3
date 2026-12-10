@@ -6,21 +6,23 @@
         <div class="body">
             <header>
                 <span class="kind"><i class="fa-solid fa-burst"></i>{{localize "MM3.QUIRK.Panel"}}</span>
-                <a class="name" data-quirk-action="open">{{q.name}}</a>
+                {{#if q.arc}}<span class="arc"><i class="fa-solid fa-book-open"></i>{{q.arc}}</span>{{/if}}
                 <span class="grow"></span>
                 {{#if q.np}}<span class="np" data-tooltip="{{localize "MM3.Puissance"}}"><small>{{localize "MM3.Puissance-short"}}</small><b>{{q.np}}</b></span>{{/if}}
             </header>
 
-            <div class="stage">
-                <span class="n">{{localize "MM3.QUIRK.Stage"}} <b>{{q.stage}}</b>/{{q.total}}</span>
-                <span class="sname">{{q.stageName}}</span>
-                {{#if q.arc}}<span class="arc"><i class="fa-solid fa-book-open"></i>{{q.arc}}</span>{{/if}}
+            <div class="title">
+                <a class="name" data-quirk-action="open">{{q.name}}</a>
+                <span class="stage">
+                    <span class="n">{{localize "MM3.QUIRK.Stage"}} <b>{{q.stage}}</b>/{{q.total}}</span>
+                    <span class="sname">{{q.stageName}}</span>
+                </span>
             </div>
 
             <ol class="track">
                 {{#each q.pips as | p |}}
                 <li class="pip {{p.state}}" data-tooltip="{{localize "MM3.QUIRK.Stage"}} {{p.n}} · {{p.name}}{{#if p.arc}} · {{p.arc}}{{/if}}{{#if p.np}} · {{localize "MM3.Puissance-short"}} {{p.np}}{{/if}}">
-                    <span class="dot">{{p.n}}</span>
+                    <span class="dot">{{#if (eq p.state 'locked')}}<i class="fa-solid fa-lock"></i>{{else}}{{p.n}}{{/if}}</span>
                     <span class="lbl">{{p.name}}</span>
                 </li>
                 {{/each}}
@@ -32,13 +34,13 @@
                 {{#if q.hasForm}}
                 <a class="form-btn {{#if q.formActive}}on{{/if}} {{#unless q.canForm}}disabled{{/unless}}" {{#if q.canForm}}data-quirk-action="form"{{/if}} data-tooltip="{{q.formDescription}}{{#if q.formDescription}} — {{/if}}{{localize "MM3.QUIRK.FormHint"}}">
                     <i class="fa-solid fa-moon"></i>
-                    {{#if q.formActive}}{{localize "MM3.QUIRK.FormOff"}}{{else}}{{localize "MM3.QUIRK.FormOn"}}{{/if}} {{q.formName}}
+                    <span>{{#if q.formActive}}{{localize "MM3.QUIRK.FormOff"}}{{else}}{{localize "MM3.QUIRK.FormOn"}}{{/if}} {{q.formName}}</span>
                     {{#if q.formNp}}<b>+{{q.formNp}} {{localize "MM3.Puissance-short"}}</b>{{/if}}
                 </a>
                 {{/if}}
                 <span class="grow"></span>
                 {{#if q.canRegress}}
-                <a class="hx-btn regress" data-quirk-action="regress" data-tooltip="{{localize "MM3.QUIRK.Regress"}}: {{localize "MM3.QUIRK.RegressHint"}}" aria-label="{{localize "MM3.QUIRK.Regress"}}"><i class="fa-solid fa-rotate-left"></i></a>
+                <a class="hx-btn ghost regress" data-quirk-action="regress" data-tooltip="{{localize "MM3.QUIRK.Regress"}}: {{localize "MM3.QUIRK.RegressHint"}}" aria-label="{{localize "MM3.QUIRK.Regress"}}"><i class="fa-solid fa-rotate-left"></i></a>
                 {{/if}}
                 {{#if q.canEvolve}}
                 <a class="evolve" data-quirk-action="evolve" data-tooltip="{{localize "MM3.QUIRK.EvolveHint"}}">
@@ -56,6 +58,6 @@
         </div>
     </article>
     {{else}}
-    <p class="hx-empty mini"><i class="fa-solid fa-burst"></i>{{localize "MM3.QUIRK.Empty"}}</p>
+    <p class="hx-empty mini hx-edit"><i class="fa-solid fa-burst"></i>{{localize "MM3.QUIRK.Empty"}}</p>
     {{/each}}
 </section>

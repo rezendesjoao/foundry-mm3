@@ -18,6 +18,17 @@
         overflow-y: auto;
     }
 
+    // Os diálogos não têm cartões: os campos ficam brancos para aparecer sobre o papel.
+    .window-content {
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            border-color: var(--mm3-line);
+            background-color: var(--mm3-surface);
+        }
+    }
+
     .dialog-content {
         flex: 1 1 auto;
         margin: 0;
@@ -47,43 +58,64 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            height: 32px;
+            gap: 7px;
+            height: 34px;
             margin: 0;
-            padding: 0 12px;
+            padding: 0 14px;
             border: 1px solid var(--mm3-line-strong);
             border-radius: var(--mm3-radius-s);
             background: var(--mm3-surface);
             color: var(--mm3-text);
             font-family: var(--mm3-font-ui);
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 650;
             line-height: 1;
             text-shadow: none;
-            box-shadow: none;
+            box-shadow: var(--mm3-shadow-xs);
             cursor: pointer;
-            transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+            transition: color 0.12s, border-color 0.12s, background-color 0.12s, transform 0.08s;
 
             i {
                 margin: 0;
                 font-size: 11px;
-                opacity: 0.8;
+                opacity: 0.85;
             }
 
             &:hover,
             &:focus-visible {
                 border-color: var(--mm3-accent-line);
-                background: var(--mm3-accent-soft);
+                background: var(--mm3-accent-tint);
                 color: var(--mm3-accent-ink);
-                box-shadow: none;
                 outline: none;
             }
 
+            &:active {
+                transform: translateY(1px);
+                box-shadow: none;
+            }
+
+            // A ação principal: tinta, com o ícone na cor do herói.
             &.default,
             &.bright {
-                border-color: var(--mm3-accent-line);
-                background: var(--mm3-accent-soft);
-                color: var(--mm3-accent-ink);
+                border-color: var(--mm3-ink);
+                background: var(--mm3-ink);
+                color: #fff;
+
+                i {
+                    color: var(--mm3-accent-bright);
+                    opacity: 1;
+                }
+
+                &:hover,
+                &:focus-visible {
+                    border-color: var(--mm3-accent-deep);
+                    background: var(--mm3-accent);
+                    color: var(--mm3-on-accent);
+
+                    i {
+                        color: inherit;
+                    }
+                }
             }
         }
     }
@@ -145,11 +177,9 @@
 
     section.header {
         input.label {
-            height: 36px;
+            height: 40px;
             padding: 0 10px;
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: -0.015em;
+            @include display(22px, 700);
         }
     }
 

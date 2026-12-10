@@ -10,39 +10,41 @@
     background: var(--mm3-bg);
     color: var(--mm3-text);
     border: 0;
-    border-radius: var(--mm3-radius-l);
+    border-radius: 10px;
     box-shadow: var(--mm3-window-shadow);
     font-family: var(--mm3-font-ui);
     overflow: hidden;
 
-    // Barra de título em tinta, com um fio da cor do herói embaixo.
+    // Barra de título em tinta: discreta, para a faixa do herói falar mais alto.
     .window-header {
-        flex: 0 0 34px;
+        flex: 0 0 32px;
         align-items: center;
         gap: 2px;
-        padding: 0 8px 0 14px;
+        padding: 0 6px 0 12px;
         background: var(--mm3-ink);
         border: 0;
-        border-bottom: 3px solid var(--mm3-accent);
-        color: #f7f1e1;
+        color: #f2f1ec;
         font-family: var(--mm3-font-ui);
         font-size: 12px;
-        line-height: 34px;
+        line-height: 32px;
         text-shadow: none;
 
         .window-title {
+            display: flex;
+            align-items: center;
             margin: 0;
-            font-family: var(--mm3-font-ui);
-            font-size: 12.5px;
-            font-weight: 900;
-            font-style: italic;
-            letter-spacing: 0.04em;
+            @include display(14.5px, 700);
+            letter-spacing: 0.09em;
             text-transform: uppercase;
-            color: #f7f1e1;
-            line-height: 34px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            color: #f2f1ec;
+            line-height: 32px;
+            @include ellipsis;
+
+            &::before {
+                @include slash(10px, 3px);
+                display: inline-block;
+                vertical-align: -1px;
+            }
         }
 
         a,
@@ -51,22 +53,23 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            height: 24px;
+            height: 22px;
             margin: 0;
             padding: 0 7px;
             border: 0;
             border-radius: var(--mm3-radius-s);
             background: transparent;
-            color: rgba(247, 241, 225, 0.68);
+            color: rgba(242, 241, 236, 0.6);
+            font-family: var(--mm3-font-ui);
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 550;
             line-height: 1;
             text-shadow: none;
             transition: color 0.12s, background-color 0.12s;
 
             &:hover {
                 color: #fff;
-                background: rgba(255, 255, 255, 0.14);
+                background: rgba(255, 255, 255, 0.12);
                 text-shadow: none;
             }
 
@@ -79,16 +82,13 @@
         .document-id-link {
             padding: 0 5px;
             margin-left: 4px;
-            opacity: 0.6;
+            opacity: 0.55;
         }
     }
 
-    // Papel com retícula de mangá.
     .window-content {
         padding: 0;
-        background:
-            radial-gradient(var(--mm3-paper-dot) 1px, transparent 1.4px) 0 0 / 9px 9px,
-            var(--mm3-bg);
+        background: var(--mm3-bg);
         color: var(--mm3-text);
         font-family: var(--mm3-font-ui);
         font-size: 13px;
@@ -105,16 +105,23 @@
         background: transparent;
         border: 0;
         color: var(--mm3-text-3);
-        opacity: 0.55;
+        opacity: 0.5;
 
         i {
             font-size: 10px;
         }
     }
+}
 
-    &.minimized .window-header {
-        border-bottom: 0;
-    }
+// Janelas sem faixa (diálogos): um fio na cor do herói fecha a barra de título.
+.mm3.window-app.dialog .window-header,
+.mm3.window-app.dialog-edit .window-header,
+.mm3.window-app.mm3-import-all .window-header {
+    box-shadow: inset 0 -2px 0 var(--mm3-accent);
+}
+
+.mm3.window-app.minimized .window-header {
+    box-shadow: none;
 }
 
 // --- Elementos ---------------------------------------------------------------
@@ -183,6 +190,7 @@
         line-height: 1.3;
         text-align: left;
         box-shadow: none;
+        outline: none;
         transition: border-color 0.12s, box-shadow 0.12s, background-color 0.12s;
 
         &::placeholder {
@@ -190,7 +198,8 @@
             opacity: 0.8;
         }
 
-        &:hover:not(:disabled):not(:focus) {
+        // :not() com lista pesa como um seletor só: as fichas conseguem sobrepor.
+        &:hover:not(:disabled, :focus) {
             border-color: var(--mm3-line-strong);
         }
 
@@ -210,6 +219,7 @@
     input[type="number"] {
         padding: 0 2px;
         text-align: center;
+        font-weight: 600;
         @include number;
         -moz-appearance: textfield;
 
@@ -221,10 +231,10 @@
     }
 
     select {
-        padding: 0 22px 0 8px;
+        padding: 0 24px 0 8px;
         appearance: none;
         background-image: linear-gradient(45deg, transparent 50%, var(--mm3-text-3) 50%), linear-gradient(135deg, var(--mm3-text-3) 50%, transparent 50%);
-        background-position: calc(100% - 12px) 50%, calc(100% - 8px) 50%;
+        background-position: calc(100% - 13px) 50%, calc(100% - 9px) 50%;
         background-size: 4px 4px, 4px 4px;
         background-repeat: no-repeat;
         cursor: pointer;
@@ -245,13 +255,15 @@
 
     input[type="range"] {
         width: 100%;
-        height: 16px;
+        height: 18px;
         margin: 0;
         padding: 0;
         border: 0;
         background: transparent;
         accent-color: var(--mm3-accent);
         cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
 
         &::-webkit-slider-runnable-track {
             height: 4px;
@@ -263,13 +275,18 @@
 
         &::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 14px;
-            height: 14px;
-            margin-top: -5px;
-            border: 2px solid var(--mm3-surface);
+            width: 16px;
+            height: 16px;
+            margin-top: -6px;
+            border: 3px solid var(--mm3-surface);
             border-radius: 50%;
-            background: var(--mm3-accent);
-            box-shadow: 0 0 0 1px var(--mm3-accent-line);
+            background: var(--mm3-accent-ink);
+            box-shadow: 0 0 0 1px var(--mm3-accent-line), 0 1px 3px rgba(20, 22, 27, 0.25);
+            transition: transform 0.1s;
+        }
+
+        &:hover::-webkit-slider-thumb {
+            transform: scale(1.12);
         }
 
         &::-moz-range-track {
@@ -282,9 +299,9 @@
         &::-moz-range-thumb {
             width: 10px;
             height: 10px;
-            border: 2px solid var(--mm3-surface);
+            border: 3px solid var(--mm3-surface);
             border-radius: 50%;
-            background: var(--mm3-accent);
+            background: var(--mm3-accent-ink);
         }
     }
 
@@ -333,28 +350,22 @@
 // --- Peças reutilizáveis -----------------------------------------------------
 
 .mm3.window-app {
-    // Título de seção: rótulo pequeno, caixa alta, com ações à direita.
-    .mm3-title {
+    // Título de seção: itálico condensado com a marca "//" e ações à direita.
+    // (.window-content na frente: precisa vencer a regra geral dos h3.)
+    .window-content .mm3-title {
         display: flex;
         align-items: center;
         gap: 8px;
-        min-height: 20px;
-        margin: 0 0 8px;
-        @include label;
-        font-size: 11px;
-        font-weight: 900;
-        font-style: italic;
-        letter-spacing: 0.06em;
+        min-height: 22px;
+        margin: 0 0 10px;
+        @include display(14.5px, 700);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
         color: var(--mm3-text);
 
         &::before {
-            content: "";
-            flex: 0 0 auto;
-            width: 10px;
-            height: 10px;
-            background: var(--mm3-accent);
-            border: 2px solid var(--mm3-ink);
-            transform: skewX(-12deg);
+            @include slash(12px, 4px);
+            margin-right: 2px;
         }
 
         > .grow {
@@ -362,7 +373,10 @@
         }
 
         .count {
+            font-family: var(--mm3-font-ui);
+            font-size: 11.5px;
             font-weight: 500;
+            font-style: normal;
             letter-spacing: 0;
             text-transform: none;
             color: var(--mm3-text-3);
@@ -370,7 +384,7 @@
 
             &.over {
                 color: var(--mm3-danger);
-                font-weight: 600;
+                font-weight: 650;
             }
         }
     }
@@ -379,12 +393,12 @@
         margin-top: 18px;
     }
 
-    // Cartão.
     .mm3-card {
-        background: var(--mm3-surface);
-        border: 2px solid var(--mm3-ink);
-        border-radius: var(--mm3-radius);
-        box-shadow: var(--mm3-shadow-sm);
+        @include card;
+
+        &.padded {
+            padding: 12px 14px;
+        }
     }
 
     // Botões.
@@ -396,52 +410,64 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        height: 26px;
-        padding: 0 10px;
-        border: 2px solid var(--mm3-ink);
+        height: 28px;
+        padding: 0 11px;
+        border: 1px solid var(--mm3-line-strong);
         border-radius: var(--mm3-radius-s);
         background: var(--mm3-surface);
         color: var(--mm3-text);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 650;
         letter-spacing: 0;
         text-transform: none;
         line-height: 1;
         white-space: nowrap;
         cursor: pointer;
-        box-shadow: var(--mm3-shadow-sm);
-        transition: color 0.12s, background-color 0.12s, transform 0.08s, box-shadow 0.08s;
+        box-shadow: var(--mm3-shadow-xs);
+        transition: color 0.12s, background-color 0.12s, border-color 0.12s, box-shadow 0.12s, transform 0.08s;
 
         i {
-            font-size: 10px;
+            font-size: 10.5px;
             opacity: 0.9;
         }
 
         &:hover {
-            color: var(--mm3-on-accent);
-            background: var(--mm3-accent);
-            transform: translate(-1px, -1px);
-            box-shadow: 3px 3px 0 var(--mm3-ink);
+            border-color: var(--mm3-accent-line);
+            background: var(--mm3-accent-tint);
+            color: var(--mm3-accent-ink);
+        }
+
+        &:active {
+            transform: translateY(1px);
+            box-shadow: none;
         }
 
         &.ghost {
             border-color: transparent;
             background: transparent;
             box-shadow: none;
+            color: var(--mm3-text-2);
+
+            &:hover {
+                border-color: transparent;
+                background: var(--mm3-surface-3);
+                color: var(--mm3-text);
+            }
         }
 
         &.wide {
             display: flex;
             width: 100%;
             border-style: dashed;
-            border-color: var(--mm3-line-strong);
             background: transparent;
             color: var(--mm3-text-3);
             box-shadow: none;
 
             &:hover {
                 border-style: solid;
-                border-color: var(--mm3-ink);
+                border-color: var(--mm3-accent-line);
+                background: var(--mm3-accent-tint);
+                color: var(--mm3-accent-ink);
             }
         }
     }
@@ -467,11 +493,11 @@
         align-items: center;
         justify-content: center;
         flex: 0 0 auto;
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
         border-radius: var(--mm3-radius-s);
         color: var(--mm3-text-3);
-        font-size: 11px;
+        font-size: 11.5px;
         cursor: pointer;
         transition: color 0.12s, background-color 0.12s;
 
@@ -484,17 +510,18 @@
     i.delete:hover,
     i.item-delete:hover {
         color: var(--mm3-danger);
-        background: color-mix(in oklab, var(--mm3-danger) 14%, transparent);
+        background: color-mix(in oklab, var(--mm3-danger) 12%, transparent);
     }
 
     // Botão "adicionar" só com ícone, usado nos títulos de seção.
     a.add.mm3-iconbtn {
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
         padding: 0;
         border: 0;
         background: transparent;
         color: var(--mm3-text-3);
+        box-shadow: none;
 
         i {
             font-size: 11px;
@@ -525,10 +552,10 @@
         height: 20px;
         padding: 0 8px;
         border-radius: 999px;
-        background: var(--mm3-surface-2);
+        background: var(--mm3-surface-3);
         color: var(--mm3-text-2);
         font-size: 11px;
-        font-weight: 500;
+        font-weight: 550;
         line-height: 1;
         white-space: nowrap;
 
@@ -543,24 +570,23 @@
         }
 
         &.alt {
-            background: color-mix(in oklab, var(--mm3-alt) 16%, transparent);
+            background: color-mix(in oklab, var(--mm3-alt) 14%, transparent);
             color: var(--mm3-alt);
         }
 
         &.dyn {
-            background: color-mix(in oklab, var(--mm3-dyn) 16%, transparent);
+            background: color-mix(in oklab, var(--mm3-dyn) 14%, transparent);
             color: var(--mm3-dyn);
         }
 
         b {
-            font-weight: 650;
+            font-weight: 700;
             color: var(--mm3-text);
             @include number;
         }
     }
 
-    a.mm3-chip,
-    span.switchIdentite {
+    a.mm3-chip {
         cursor: pointer;
         transition: color 0.12s, background-color 0.12s;
 
@@ -579,9 +605,9 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        height: 26px;
-        padding: 0 10px;
-        border: 2px solid var(--mm3-line-strong);
+        height: 28px;
+        padding: 0 11px;
+        border: 1px solid var(--mm3-line-strong);
         border-radius: var(--mm3-radius-s);
         background: var(--mm3-surface);
         color: var(--mm3-text-2);
@@ -593,16 +619,15 @@
         transition: color 0.12s, border-color 0.12s, background-color 0.12s;
 
         &:hover {
-            border-color: var(--mm3-ink);
+            border-color: var(--mm3-accent-line);
             color: var(--mm3-text);
         }
 
         &.selected {
-            border-color: var(--mm3-ink);
+            border-color: var(--mm3-accent-deep);
             background: var(--mm3-accent);
             color: var(--mm3-on-accent);
-            font-weight: 800;
-            box-shadow: var(--mm3-shadow-sm);
+            font-weight: 700;
         }
     }
 
@@ -623,7 +648,7 @@
     .mm3-prose,
     .editor-content {
         p {
-            margin: 0 0 0.5em;
+            margin: 0 0 0.55em;
 
             &:last-child {
                 margin-bottom: 0;
@@ -634,9 +659,9 @@
         h2,
         h3,
         h4 {
-            margin: 0.8em 0 0.35em;
+            margin: 0.9em 0 0.35em;
             font-family: var(--mm3-font-prose);
-            font-weight: 650;
+            font-weight: 700;
             line-height: 1.25;
             color: var(--mm3-text);
             border: 0;
@@ -661,7 +686,7 @@
 
         ul,
         ol {
-            margin: 0 0 0.5em;
+            margin: 0 0 0.55em;
             padding-left: 1.3em;
         }
 
@@ -679,29 +704,42 @@
         blockquote {
             margin: 0.5em 0;
             padding: 2px 0 2px 12px;
-            border-left: 3px solid var(--mm3-line-strong);
+            border-left: 3px solid var(--mm3-accent);
             color: var(--mm3-text-2);
         }
 
         table {
             width: 100%;
-            margin: 0.5em 0;
+            margin: 0.55em 0;
             border: 1px solid var(--mm3-line);
-            border-collapse: collapse;
-            background: transparent;
+            border-radius: var(--mm3-radius-s);
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            background: var(--mm3-surface);
             font-size: 12px;
 
             th,
             td {
-                padding: 5px 8px;
-                border: 1px solid var(--mm3-line);
+                padding: 6px 9px;
+                border: 0;
+                border-bottom: 1px solid var(--mm3-line);
                 text-align: left;
                 vertical-align: top;
             }
 
+            th + th,
+            td + td {
+                border-left: 1px solid var(--mm3-line);
+            }
+
+            tr:last-child > td {
+                border-bottom: 0;
+            }
+
             th {
                 background: var(--mm3-surface-2);
-                font-weight: 600;
+                font-weight: 700;
                 text-shadow: none;
                 color: var(--mm3-text-2);
             }
@@ -714,7 +752,7 @@
         code {
             padding: 1px 4px;
             border-radius: 4px;
-            background: var(--mm3-surface-2);
+            background: var(--mm3-surface-3);
             font-size: 12px;
         }
     }
@@ -757,10 +795,13 @@
             border-radius: var(--mm3-radius-s);
             background: var(--mm3-surface);
             color: var(--mm3-text-3);
-            box-shadow: var(--mm3-shadow-sm);
+            box-shadow: var(--mm3-shadow-xs);
             font-size: 11px;
+            opacity: 0.75;
+            transition: opacity 0.12s, color 0.12s, border-color 0.12s;
 
             &:hover {
+                opacity: 1;
                 color: var(--mm3-accent-ink);
                 border-color: var(--mm3-accent-line);
             }

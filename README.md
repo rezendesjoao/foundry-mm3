@@ -2,21 +2,25 @@
 
 Fork de [Zakarik/foundry-mm3](https://github.com/Zakarik/foundry-mm3), o sistema não oficial de Mutants & Masterminds 3E (Mutantes & Malfeitores) para Foundry VTT.
 
-As regras e a automação são as do sistema original. O que muda aqui é a ficha: visual de herói de mangá (faixa na cor do personagem com linhas de velocidade, painéis com contorno de tinta) e explicações curtas em cada parte, para quem nunca jogou M&M entender o que cada número e cada poder fazem.
+As regras e a automação são as do sistema original. O que muda aqui é a ficha: um arquivo de herói limpo (faixa na cor do personagem com retícula e o retrato num medalhão, cartões brancos de fio fino, títulos e números em itálico condensado) e explicações curtas em cada parte, para quem nunca jogou M&M entender o que cada número e cada poder fazem. Os cartões do chat e a barra de macros seguem o visual nativo do Foundry.
 
-*This is a fork of the unofficial M&M 3E system with a manga hero sheet (per-character color banner, ink-outlined panels, light and dark themes) and short newcomer tips on every ability, defense, skill, attack and power. The rules engine is unchanged. English, French, Spanish, Italian and Brazilian Portuguese are supported.*
+*This is a fork of the unofficial M&M 3E system with a clean "hero file" sheet (per-character color banner with halftone and a medallion portrait, light cards, condensed italic titles and numbers) and short newcomer tips on every ability, defense, skill, attack and power. Chat cards and the macro bar follow Foundry's native look. The rules engine is unchanged. English, French, Spanish, Italian and Brazilian Portuguese are supported.*
 
 ## Capturas
 
-| Aba Combate, tema claro | Aba Perícias, tema escuro |
+| Aba Combate | Aba Perícias |
 |---|---|
-| ![Ficha de Tamaki Amajiki na aba Combate, faixa roxa, ataques mostrando para acertar, efeito e a CD de resistência](docs/ficha-combate-claro.png) | ![Ficha de Reinhard van Astrea na aba Perícias, tema escuro com faixa vermelha](docs/ficha-pericias-escuro.png) |
+| ![Ficha de Tamaki Amajiki na aba Combate: faixa roxa com o retrato num medalhão, habilidades e defesas na lateral e ataques mostrando para acertar, efeito e a CD de resistência](docs/ficha-combate.png) | ![Ficha de Reinhard van Astrea na aba Perícias, faixa vermelha, cada perícia com ícone, habilidade e total](docs/ficha-pericias.png) |
 
 | Aba Poderes | Editor de poder |
 |---|---|
-| ![Poderes de Satoru Gojo em cartões com tipo, graduação, custo, ação, alcance e duração](docs/ficha-poderes-claro.png) | ![Editor do poder Vazio Roxo com tipo de efeito, como funciona e a conta do custo](docs/editor-poder.png) |
+| ![Poderes de Satoru Gojo em cartões com tipo, graduação, custo, ação, alcance e duração; o primeiro aberto em "Como funciona"](docs/ficha-poderes.png) | ![Editor do poder Vazio Roxo com tipo de efeito, como funciona e a conta do custo](docs/editor-poder.png) |
 
-![Cartão de ataque crítico no chat, com o veredito e o botão de resistência já com a CD](docs/chat-critico.png)
+![Cartão da Individualidade Dark Shadow na aba Poderes, com a trilha dos cinco estágios e o botão de evoluir](docs/individualidade.png)
+
+| Chat | Barra de macros |
+|---|---|
+| ![Dois cartões no chat sobre o pergaminho do Foundry: um ataque crítico com o botão de resistência já com a CD, e o salvamento que falhou](docs/chat.png) | ![Barra de macros com o retrato do herói, os espaços escuros do Foundry e o nome de cada macro](docs/barra-macros.png) |
 
 A cor da faixa é escolhida por personagem (aba Opções) ou por usuário; os cartões do chat usam a cor de quem rolou.
 
@@ -24,15 +28,17 @@ A cor da faixa é escolhida por personagem (aba Opções) ou por usuário; os ca
 
 **Ficha**
 
-- Faixa do herói com retrato, selo do NP, Pontos Heroicos, Lesões e medidor de Pontos de Poder.
-- Habilidades e defesas sempre à vista na lateral, com ícone e uma linha dizendo para que servem.
+- Faixa do herói com retrato, NP, Pontos Heroicos e Lesões (com − e + para um clique) e medidor de Pontos de Poder. Retrato de fundo transparente sai da moldura e fica solto na frente do medalhão.
+- Habilidades, defesas e condições sempre à vista na lateral. As condições são as do token: marque e tire sem sair da ficha.
 - Modos Jogar e Editar: em jogo somem os campos de montagem; o botão Dicas liga ou desliga as explicações.
 - Ataques como um caminho: para acertar (contra qual defesa) → efeito → com o que o alvo resiste e a CD.
 - Poderes em cartões com tipo, graduação e custo à vista; ao abrir, "Como funciona", extras e falhas separados e a conta do custo.
 - Editor de poder que explica cada escolha (tipo de efeito, ação, alcance, duração) e mostra o custo em blocos.
-- Fichas de veículo e QG, editores de vantagem, equipamento e modificador e cartões do chat no mesmo estilo.
+- Fichas de veículo e QG e editores de vantagem, equipamento e modificador no mesmo estilo.
+- Cartões do chat no visual nativo do Foundry: assentam no pergaminho da mensagem, com o retrato de quem rolou e um fio na cor do herói.
+- Barra de macros nativa do Foundry com uma barra por personagem, o retrato do herói e o nome de cada macro.
 - Individualidades (quirks) em 5 estágios: arraste uma para o personagem e ela entra no estágio 1; o mestre evolui pelo cartão da aba Poderes e o personagem troca tudo o que tinha da individualidade pelo que o novo estágio dá, com o NP e os PP do estágio. A forma especial (como o Breu) é solta e recolhida no mesmo cartão.
-- Sempre no tema claro, mesmo com o Foundry no modo escuro. Fonte Inter embutida: nada é baixado para a ficha abrir.
+- Sempre no tema claro, mesmo com o Foundry no modo escuro. Fontes Inter e Barlow Condensed embutidas: nada é baixado para a ficha abrir.
 
 **Compêndios (em português)**
 
@@ -84,7 +90,7 @@ As vantagens ficam em `tools/fichas/vantagens.mjs`. Os retratos dos exemplos sã
 
 ### Estilos
 
-`styles/scss/_tokens.scss` concentra cores, fonte e raios. A ficha de personagem fica em `_hero.scss` (templates em `templates/hero/`), editores de item, veículo e QG em `_hero-forms.scss` e os cartões do chat em `_chat.scss`. As dicas e o "como funciona" de ataques e poderes são montados em `module/helpers/hero.mjs`, com os textos em `MM3.HX` nos arquivos de idioma.
+`styles/scss/_tokens.scss` concentra cores, fontes e raios, e `_mixins.scss` as peças repetidas (cartão, rótulo, itálico condensado, a marca `//`). A ficha de personagem fica em `_hero.scss` (templates em `templates/hero/`), o cartão e a ficha da Individualidade em `_quirk.scss`, editores de item, veículo e QG em `_hero-forms.scss`, os cartões do chat em `_chat.scss` e a barra de macros em `_hotbar.scss`. As dicas e o "como funciona" de ataques e poderes são montados em `module/helpers/hero.mjs`, com os textos em `MM3.HX` nos arquivos de idioma.
 
 ## Créditos
 
@@ -92,6 +98,7 @@ As vantagens ficam em `tools/fichas/vantagens.mjs`. Os retratos dos exemplos sã
 - Traduções: reBanuHaqim (inglês, português, espanhol, italiano), HellSong46 (italiano).
 - Imagens do sistema original: Devioushearts e reBanuHaqim.
 - Fonte [Inter](https://rsms.me/inter/), de Rasmus Andersson, sob a SIL Open Font License 1.1 (`assets/fonts/Inter-OFL.txt`).
+- Fonte [Barlow Condensed](https://github.com/jpt/barlow), de Jeremy Tribby, sob a SIL Open Font License 1.1 (`assets/fonts/BarlowCondensed-OFL.txt`).
 
 ## Mentions légales
 

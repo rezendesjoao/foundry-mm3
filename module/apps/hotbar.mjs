@@ -1,6 +1,7 @@
 /**
- * Barra de macros no estilo da ficha de herói: painel de papel com contorno de tinta,
- * espaços em quadrinhos, número de atalho em etiqueta inclinada e a cor do herói.
+ * Barra de macros com a cara da barra nativa do Foundry (mesma estrutura, mesmos estilos),
+ * mais o retrato do herói dono da barra, o nome de cada macro no pé do espaço e a cor do herói
+ * nos realces.
  *
  * Cada personagem tem a própria barra, guardada no ator (flag "hotbar", 50 espaços):
  * - o jogador vê sempre a barra do personagem dele, selecione o token que for;
@@ -15,6 +16,7 @@
  */
 
 import { getAccent } from "../helpers/ui.mjs";
+import { ABILITY_ICONS, DEFENSE_ICONS, SKILL_ICONS } from "../helpers/hero.mjs";
 
 const SYSTEM = "mutants-and-masterminds-3e";
 const FLAG = "hotbar";
@@ -23,15 +25,42 @@ const Hotbar = foundry.applications.ui.Hotbar;
 
 /**
  * De quem é a barra agora.
- * @returns {{tipo: "ator"|"usuario"|"vazio", actor: Actor|null}}
+ * @returns {{tipo: "ator"|"usuario"|"vazio", actor: Actor|null, token: Token|null}}
  */
 export function donoDaBarra() {
   if (!game.user?.isGM) {
     const personagem = game.user?.character ?? null;
-    return personagem ? { tipo: "ator", actor: personagem } : { tipo: "usuario", actor: null };
+    return personagem ? { tipo: "ator", actor: personagem, token: null } : { tipo: "usuario", actor: null, token: null };
   }
   const token = canvas?.ready ? canvas.tokens?.controlled?.at(-1) : null;
-  return token?.actor ? { tipo: "ator", actor: token.actor } : { tipo: "vazio", actor: null };
+  return token?.actor ? { tipo: "ator", actor: token.actor, token } : { tipo: "vazio", actor: null, token: null };
+}
+
+/** Imagem do herói na barra: a arte do token, se ele tiver uma própria; senão o retrato. */
+function retratoDaBarra(dono) {
+  const actor = dono.actor;
+  if (!actor) return null;
+  const video = src => /\.(webm|mp4|m4v|ogv)(\?|$)/i.test(src ?? "");
+  const arte = [dono.token?.document?.texture?.src, actor.prototypeToken?.texture?.src]
+    .find(src => src && (src !== CONST.DEFAULT_TOKEN) && !video(src));
+  if (arte && (arte !== actor.img)) return { name: actor.name, img: arte, token: true };
+  return { name: actor.name, img: actor.img, token: false };
+}
+
+const ROLAGEM = /game\.mm3\.RollMacro\(\s*"[^"]*"\s*,\s*"[^"]*"\s*,\s*"[^"]*"\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"/;
+const SEM_IMAGEM = /assets\/icons\/dice\.svg$/;
+
+/**
+ * Macro de rolagem arrastada da ficha sem imagem própria (habilidade, defesa, perícia): em vez
+ * do dado genérico, o ícone do que ela rola. Ataques e poderes ficam com a imagem que têm.
+ */
+function glifoDaMacro(macro) {
+  if (!macro || !SEM_IMAGEM.test(macro.img ?? "")) return null;
+  const [, type, what] = ROLAGEM.exec(macro.command ?? "") ?? [];
+  if (type === "caracteristique") return ABILITY_ICONS[what] ?? null;
+  if (type === "defense") return DEFENSE_ICONS[what] ?? null;
+  if (type === "competence") return SKILL_ICONS[what] ?? "fa-list-check";
+  return null;
 }
 
 /** Os 50 espaços da barra de um ator: id da macro ou null. */
@@ -48,6 +77,7 @@ function espaco(slot, macro) {
     macro,
     key: i < 9 ? i + 1 : 0,
     img: macro?.img ?? null,
+    glyph: glifoDaMacro(macro),
     cssClass: macro ? "full" : "open",
     tooltip: macro?.name ?? null,
     ariaLabel: macro?.name ?? game.i18n.localize("HOTBAR.Empty")
@@ -75,7 +105,7 @@ export class MM3Hotbar extends Hotbar {
   };
 
   /** Dono da barra na última renderização. */
-  #dono = { tipo: "vazio", actor: null };
+  #dono = { tipo: "vazio", actor: null, token: null };
 
   /** Espaços da página mostrada. */
   #espacos = [];
@@ -112,11 +142,13 @@ export class MM3Hotbar extends Hotbar {
         return espaco(slot, id ? (game.macros.get(id) ?? null) : null);
       });
     }
+    // Barra pessoal do Foundry (jogador sem personagem): os mesmos ícones por tipo de rolagem.
+    else for (const slot of context.slots) slot.glyph = glifoDaMacro(slot.macro);
     this.#espacos = context.slots;
 
     const heroi = dono.actor;
     context.vazio = dono.tipo === "vazio";
-    context.hero = heroi ? { name: heroi.name, img: heroi.img } : null;
+    context.hero = retratoDaBarra(dono);
     context.heroLabel = heroi ? game.i18n.format("MM3.HOTBAR.OpenSheet", { name: heroi.name })
       : game.i18n.localize(context.vazio ? "MM3.HOTBAR.PickToken" : "MM3.HOTBAR.NoHero");
     return context;
@@ -142,7 +174,7 @@ export class MM3Hotbar extends Hotbar {
     this.aplicarCor();
     this.#ajustarNomes();
 
-    // Clique num espaço com macro: o quadrinho dá um "pop" com linhas de ação.
+    // Clique num espaço com macro: um pulso curto na cor do herói.
     for (const slot of this.element.querySelectorAll(".slot")) {
       slot.addEventListener("click", () => {
         if (!slot.classList.contains("full")) return;
@@ -151,7 +183,7 @@ export class MM3Hotbar extends Hotbar {
         slot.classList.add("is-fired");
       });
       slot.addEventListener("animationend", ev => {
-        if (ev.animationName === "mm3hb-pop") slot.classList.remove("is-fired");
+        if (ev.animationName === "mm3hb-fire") slot.classList.remove("is-fired");
       });
     }
   }
@@ -327,43 +359,21 @@ export class MM3Hotbar extends Hotbar {
     else el.style.removeProperty("--mm3-accent-user");
   }
 
-  /** Redesenha se o dono da barra mudou; senão basta repintar. */
+  /** Redesenha se o dono da barra (ou o token dele) mudou; senão basta repintar. */
   atualizarHeroi() {
     if (!this.rendered) return;
     const dono = donoDaBarra();
-    if ((dono.tipo !== this.#dono.tipo) || (dono.actor !== this.#dono.actor)) this.render();
+    const mudou = (dono.tipo !== this.#dono.tipo) || (dono.actor !== this.#dono.actor) || (dono.token !== this.#dono.token);
+    if (mudou) this.render();
     else this.aplicarCor();
   }
 
   /**
    * @override
-   * Os botões de som e de trava trocam o ícone de dentro e o estado, sem as classes de
-   * ícone no próprio botão (que é como a barra do Foundry faz).
+   * Os botões de som e de trava são os do Foundry; a barra só marca que está travada.
    */
   _updateToggles() {
-    const estados = {
-      mute: {
-        on: game.audio.globalMute,
-        icon: ["fa-volume-xmark", "fa-volume"],
-        tooltip: ["HOTBAR.ACTIONS.Unmute", "HOTBAR.ACTIONS.Mute"]
-      },
-      lock: {
-        on: this.locked,
-        icon: ["fa-lock", "fa-lock-open"],
-        tooltip: ["HOTBAR.ACTIONS.Unlock", "HOTBAR.ACTIONS.Lock"]
-      }
-    };
-    for (const [action, estado] of Object.entries(estados)) {
-      const button = this.element?.querySelector(`button[data-action="${action}"]`);
-      if (!button) continue;
-      const i = estado.on ? 0 : 1;
-      const icone = button.querySelector("i");
-      icone?.classList.remove(...estado.icon);
-      icone?.classList.add(estado.icon[i]);
-      button.classList.toggle("active", estado.on);
-      button.dataset.tooltip = estado.tooltip[i];
-      button.setAttribute("aria-label", game.i18n.localize(estado.tooltip[i]));
-    }
+    super._updateToggles();
     this.element?.classList.toggle("is-locked", this.locked);
   }
 

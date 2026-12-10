@@ -1,457 +1,241 @@
 // -----------------------------------------------------------------------------
-// Barra de macros em estilo herói de mangá (module/apps/hotbar.mjs).
-// Painel de papel pontilhado com contorno de tinta; à esquerda o retrato do herói
-// numa faixa na cor dele com linhas de velocidade; espaços em quadrinhos com o número
-// de atalho numa etiqueta inclinada; páginas e ferramentas à direita.
+// Barra de macros (module/apps/hotbar.mjs) no visual nativo do Foundry.
+// A estrutura e os estilos são os da barra do Foundry (espaços escuros de canto
+// redondo, número do atalho no canto, botões de controle): ela acompanha o tema
+// da interface. Do sistema entram só o retrato do herói dono da barra, o nome de
+// cada macro no pé do espaço e a cor do herói nos realces (contorno do retrato,
+// número dos espaços ocupados, contorno ao passar o mouse).
 // A cor vem de --mm3-accent-user, que o JS põe com a cor da ficha do herói.
 // -----------------------------------------------------------------------------
 
-@use "mixins" as *;
+@keyframes mm3hb-fire {
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in oklab, var(--mm3-accent) 75%, transparent);
+        transform: scale(0.93);
+    }
 
-@keyframes mm3hb-pop {
-    0% { transform: scale(1); }
-    30% { transform: scale(1.14) rotate(-2deg); }
-    60% { transform: scale(0.95) rotate(1deg); }
-    100% { transform: scale(1); }
-}
+    60% {
+        transform: scale(1.03);
+    }
 
-@keyframes mm3hb-burst {
-    0% { opacity: 1; transform: scale(0.55) rotate(0deg); }
-    100% { opacity: 0; transform: scale(1.35) rotate(12deg); }
-}
-
-@keyframes mm3hb-drop {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    25% { transform: translateY(-2px) rotate(-2deg); }
-    75% { transform: translateY(-2px) rotate(2deg); }
+    100% {
+        box-shadow: 0 0 0 12px transparent;
+        transform: scale(1);
+    }
 }
 
 #hotbar.mm3-hotbar {
-    --mm3hb-size: 54px;
-    --mm3hb-gap: 6px;
-    --mm3hb-tool: 22px;
-    --mm3hb-speed: repeating-conic-gradient(from 0deg at 50% 115%, rgba(255, 255, 255, 0.45) 0deg 2.2deg, transparent 2.2deg 9deg);
-
-    height: auto;
-    gap: 0;
-    margin: 0 0 14px;
-    align-items: flex-end;
-    font-family: var(--mm3-font-ui);
-    color: var(--mm3-text);
-
-    &.sm,
-    &.md.offset,
-    &.compact {
-        --mm3hb-size: 46px;
-        --mm3hb-gap: 5px;
-        height: auto;
-    }
-
-    &.min {
-        --mm3hb-size: 40px;
-        --mm3hb-gap: 4px;
-        --mm3hb-tool: 19px;
-    }
-
-    // Painel de papel com contorno e sombra de tinta, filete na cor do herói embaixo.
-    .mm3hb-panel {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        padding: 7px 8px 8px 7px;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 11px;
-        background:
-            radial-gradient(var(--mm3-paper-dot) 1px, transparent 1.4px) 0 0 / 8px 8px,
-            var(--mm3-bg);
-        box-shadow:
-            inset 0 -4px 0 var(--mm3-accent),
-            inset 0 -6px 0 var(--mm3-ink),
-            4px 4px 0 var(--mm3-ink),
-            0 12px 28px rgba(0, 0, 0, 0.38);
-        pointer-events: all;
-    }
+    // Cor do herói clareada, para ler sobre o fundo escuro dos espaços.
+    --mm3hb-accent: var(--mm3-accent-bright, var(--mm3-accent));
 
     // ------------------------------------------------------------------ Herói
     .mm3hb-hero {
         position: relative;
         flex: none;
-        width: var(--mm3hb-size);
-        height: var(--mm3hb-size);
+        display: grid;
+        place-items: center;
+        width: var(--hotbar-size);
+        height: var(--hotbar-size);
         min-height: 0;
-        margin: 0 3px 0 0;
+        margin: 0;
         padding: 0;
         overflow: hidden;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 8px;
-        background: var(--mm3hb-speed), var(--mm3-accent);
-        color: var(--mm3-on-accent);
-        box-shadow: 2px 2px 0 var(--mm3-ink);
+        border: 2px solid var(--mm3hb-accent);
+        border-radius: 10px;
+        background: var(--slot-color, var(--color-cool-5-90));
+        color: var(--key-text-color, var(--color-light-1));
+        box-shadow: none;
+        opacity: 1;
+        pointer-events: all;
         cursor: var(--cursor-pointer, pointer);
-        transform: skewX(-6deg);
-        transition: transform 0.12s ease, box-shadow 0.12s ease;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 
         img {
             width: 100%;
             height: 100%;
             border: 0;
+            border-radius: 0;
             object-fit: cover;
-            transform: skewX(6deg) scale(1.12);
+            object-position: 50% 8%;
             pointer-events: none;
+            transition: transform 0.2s ease;
+        }
+
+        // Arte de token (redonda, com aro próprio): inteira, com um respiro.
+        &.is-token img {
+            padding: 3px;
+            object-fit: contain;
+            object-position: 50% 50%;
         }
 
         i {
-            font-size: calc(var(--mm3hb-size) * 0.42);
-            transform: skewX(6deg);
-            filter: drop-shadow(2px 2px 0 var(--mm3-ink));
-            color: #fff;
+            font-size: 20px;
+            opacity: 0.55;
         }
 
-        // Brilho fino por dentro da moldura
-        &::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 6px;
-            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
-            pointer-events: none;
+        &.is-empty {
+            border: 2px dashed var(--color-cool-3, #584a75);
         }
 
         &:hover {
-            transform: skewX(-6deg) translate(-2px, -2px);
-            box-shadow: 4px 4px 0 var(--mm3-ink);
+            box-shadow: 0 0 0 3px color-mix(in oklab, var(--mm3-accent) 32%, transparent), 0 8px 18px rgb(0 0 0 / 45%);
+            transform: translateY(-2px);
+
+            img {
+                transform: scale(1.06);
+            }
         }
 
         &:active {
-            transform: skewX(-6deg) translate(1px, 1px);
-            box-shadow: 1px 1px 0 var(--mm3-ink);
+            transform: none;
         }
 
         &:focus-visible {
-            outline: 3px solid var(--mm3-accent);
+            outline: 2px solid var(--mm3hb-accent);
             outline-offset: 2px;
         }
     }
 
     // ------------------------------------------------------------------ Espaços
-    #action-bar.mm3hb-slots {
-        display: flex;
-        flex: none;
-        flex-wrap: nowrap;
-        gap: var(--mm3hb-gap);
-        width: auto;
-        height: auto;
-        margin: 0;
-        padding: 0 0 0 11px;
-        justify-content: flex-start;
-        list-style: none;
-        border-left: 2px solid var(--mm3-line-strong);
+    #action-bar {
+        position: relative;
 
         .slot {
-            position: relative;
-            flex: none;
-            width: var(--mm3hb-size);
-            height: var(--mm3hb-size);
-            border: 2px solid var(--mm3-ink);
-            border-radius: 8px;
-            // Fundo escuro tingido da cor do herói: os ícones brancos do Foundry e do
-            // sistema aparecem, e as imagens cheias cobrem tudo.
-            background:
-                radial-gradient(circle at 30% 22%, color-mix(in oklab, var(--mm3-accent) 42%, var(--mm3-ink)), var(--mm3-ink) 78%);
-            box-shadow: 2px 2px 0 var(--mm3-ink);
-            cursor: var(--cursor-pointer, pointer);
-            transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+            overflow: hidden;
+            transition: border-color 0.12s ease, transform 0.12s ease;
 
             .slot-icon {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-                border: 0;
-                border-radius: 6px;
                 object-fit: cover;
-                pointer-events: none;
             }
 
-            // Ícones desenhados (SVG) ficam com respiro, acima do nome
+            // Ícones desenhados (SVG) ficam com respiro, acima do nome.
             &.full .slot-icon[src$=".svg"] {
-                inset: 5px 7px 15px;
-                width: auto;
-                height: auto;
+                padding: 7px 12px 17px;
                 object-fit: contain;
-                filter: drop-shadow(1.5px 1.5px 0 rgba(0, 0, 0, 0.6));
             }
 
-            // Número do atalho: etiqueta inclinada pendurada no canto
-            .key {
+            // Macro de rolagem sem imagem própria: o ícone do que ela rola.
+            .slot-glyph {
                 position: absolute;
-                z-index: 2;
-                top: -7px;
-                left: -7px;
+                inset: 9px 0 18px;
+                display: grid;
+                place-items: center;
+                // Os ícones do Foundry têm largura fixa: aqui ocupam o espaço todo, para centralizar.
                 width: auto;
-                min-width: 17px;
-                height: 17px;
-                padding: 0 4px;
-                border: 2px solid var(--mm3-ink);
-                border-radius: 4px;
-                background: var(--mm3-accent);
-                color: var(--mm3-on-accent);
-                font-size: 10.5px;
-                font-weight: 900;
-                font-style: italic;
-                line-height: 13px;
-                text-align: center;
-                transform: skewX(-10deg);
-                box-shadow: 1.5px 1.5px 0 var(--mm3-ink);
+                color: var(--key-text-color, var(--color-light-1));
+                font-size: 20px;
+                opacity: 0.92;
                 pointer-events: none;
-                @include number;
             }
 
-            // Nome da macro em até duas linhas, sobre um degradê de tinta no pé do quadrinho
+            // Nome da macro em até duas linhas, no pé do espaço.
             .mm3hb-name {
                 position: absolute;
                 z-index: 1;
-                left: 0;
                 right: 0;
                 bottom: 0;
+                left: 0;
                 display: -webkit-box;
                 overflow: hidden;
-                padding: 8px 2px 2px;
-                border-radius: 0 0 6px 6px;
-                background: linear-gradient(transparent, rgba(23, 20, 15, 0.82) 45%, rgba(23, 20, 15, 0.95));
-                color: #fff;
-                font-size: 8.5px;
-                font-weight: 800;
-                letter-spacing: -0.01em;
-                line-height: 9px;
+                padding: 9px 3px 3px;
+                // Some para cima, sem recortar o ícone numa caixa.
+                background: linear-gradient(to bottom, transparent, var(--key-bg-color-full, var(--color-cool-5)) 58%);
+                color: var(--key-text-color, var(--color-light-1));
+                font-family: var(--font-body, "Signika", sans-serif);
+                font-size: 9.5px;
+                font-weight: 400;
+                letter-spacing: 0;
+                line-height: 10px;
                 text-align: center;
-                // Palavra longa não quebra no meio: o JS diminui a letra até caber
+                // Palavra longa não quebra no meio: o JS diminui a letra até caber.
                 overflow-wrap: normal;
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 2;
                 line-clamp: 2;
+                opacity: 0.94;
                 pointer-events: none;
             }
 
+            .key {
+                z-index: 2;
+            }
+
+            // Espaço ocupado: o número do atalho na cor do herói.
+            &.full .key {
+                color: var(--mm3hb-accent);
+                font-weight: 700;
+            }
+
+            &:hover {
+                border-color: var(--mm3hb-accent);
+            }
+
             &.full:hover {
-                transform: translate(-2px, -2px);
-                box-shadow: 4px 4px 0 var(--mm3-accent), 4px 4px 0 2px var(--mm3-ink);
+                transform: translateY(-2px);
             }
 
             &.full:active {
-                transform: translate(1px, 1px);
-                box-shadow: 1px 1px 0 var(--mm3-ink);
+                transform: none;
             }
 
-            // Vazio: contorno tracejado, número apagado e um "+" ao passar o mouse
-            &.open {
-                border: 2px dashed var(--mm3-line-strong);
-                background: color-mix(in oklab, var(--mm3-surface-3) 45%, transparent);
-                box-shadow: none;
-
-                .key {
-                    border-color: var(--mm3-line-strong);
-                    background: var(--mm3-bg);
-                    color: var(--mm3-text-3);
-                    box-shadow: none;
-                }
-
-                &::after {
-                    content: "+";
-                    position: absolute;
-                    inset: 0;
-                    display: grid;
-                    place-items: center;
-                    color: var(--mm3-text-3);
-                    font-size: calc(var(--mm3hb-size) * 0.42);
-                    font-weight: 300;
-                    opacity: 0;
-                    transition: opacity 0.12s ease;
-                    pointer-events: none;
-                }
-
-                &:hover {
-                    border-color: var(--mm3-accent-line);
-                    background: var(--mm3-accent-soft);
-
-                    &::after { opacity: 1; }
-                }
-            }
-
-            // Alvo de arrastar e soltar
             &.drop-target {
-                border: 2px dashed var(--mm3-ink);
-                background: var(--mm3-accent-soft);
-                animation: mm3hb-drop 0.5s ease-in-out infinite;
+                border-color: var(--mm3hb-accent);
             }
 
-            // Disparo: o quadrinho pula e linhas de ação estouram atrás
+            // Disparo: um pulso curto na cor do herói.
             &.is-fired {
-                z-index: 3;
-                animation: mm3hb-pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1);
-
-                &::before {
-                    content: "";
-                    position: absolute;
-                    z-index: -1;
-                    inset: -16px;
-                    border-radius: 50%;
-                    background: repeating-conic-gradient(var(--mm3-accent) 0deg 7deg, transparent 7deg 20deg);
-                    -webkit-mask: radial-gradient(circle, transparent 42%, #000 44%, transparent 72%);
-                    mask: radial-gradient(circle, transparent 42%, #000 44%, transparent 72%);
-                    animation: mm3hb-burst 0.42s ease-out forwards;
-                    pointer-events: none;
-                }
+                animation: mm3hb-fire 0.38s ease-out;
             }
         }
-    }
 
-    // Mestre sem token selecionado: espaços apagados e o aviso por cima
-    .mm3hb-panel.is-vazio {
-        #action-bar.mm3hb-slots {
-            position: relative;
-
-            .slot { opacity: 0.45; }
+        // Mestre sem token selecionado: espaços apagados e o aviso por cima.
+        &.is-vazio .slot {
+            opacity: 0.4;
         }
     }
 
     .mm3hb-empty-note {
         position: absolute;
         top: 50%;
-        left: calc(50% + 6px);
+        left: 50%;
+        z-index: 3;
         display: flex;
         align-items: center;
-        gap: 7px;
-        padding: 5px 12px;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 5px;
-        background: var(--mm3-ink);
-        color: #fff;
-        box-shadow: 3px 3px 0 var(--mm3-accent);
-        font-size: 11px;
-        font-weight: 900;
-        font-style: italic;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        gap: 8px;
+        padding: 6px 14px;
+        border: 1px solid var(--color-cool-3, #584a75);
+        border-radius: 999px;
+        background: var(--color-cool-5-90, rgb(11 10 19 / 90%));
+        color: var(--color-light-2, #efe6d8);
+        font-family: var(--font-body, "Signika", sans-serif);
+        font-size: 13px;
+        line-height: 1.2;
         white-space: nowrap;
-        transform: translate(-50%, -50%) skewX(-8deg);
+        transform: translate(-50%, -50%);
         pointer-events: none;
 
-        i { color: var(--mm3-accent); font-style: normal; }
-    }
-
-    // ------------------------------------------------------------------ Controles
-    .mm3hb-controls {
-        display: flex;
-        flex: none;
-        align-items: center;
-        gap: 7px;
-        padding-left: 9px;
-        border-left: 2px solid var(--mm3-line-strong);
-    }
-
-    .mm3hb-pages {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 2px;
-    }
-
-    .mm3hb-page {
-        min-width: 24px;
-        padding: 1px 5px;
-        border-radius: 4px;
-        background: var(--mm3-ink);
-        color: #fff;
-        box-shadow: 2px 2px 0 var(--mm3-accent);
-        font-size: 15px;
-        font-weight: 900;
-        font-style: italic;
-        line-height: 18px;
-        text-align: center;
-        transform: skewX(-8deg);
-        @include number;
-    }
-
-    button.mm3hb-page-btn {
-        width: 24px;
-        height: 13px;
-        min-height: 0;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        background: none;
-        color: var(--mm3-text-2);
-        font-size: 14px;
-        line-height: 13px;
-        box-shadow: none;
-        cursor: var(--cursor-pointer, pointer);
-
-        &:hover {
-            color: var(--mm3-ink);
-            transform: scale(1.2);
+        i {
+            color: var(--mm3hb-accent);
         }
-    }
-
-    .mm3hb-tools {
-        display: grid;
-        grid-template-columns: repeat(2, var(--mm3hb-tool));
-        gap: 5px;
-    }
-
-    button.mm3hb-tool {
-        display: grid;
-        place-items: center;
-        width: var(--mm3hb-tool);
-        height: var(--mm3hb-tool);
-        min-height: 0;
-        margin: 0;
-        padding: 0;
-        border: 2px solid var(--mm3-ink);
-        border-radius: 5px;
-        background: var(--mm3-surface);
-        color: var(--mm3-ink);
-        box-shadow: 1.5px 1.5px 0 var(--mm3-ink);
-        font-size: 10px;
-        line-height: 1;
-        opacity: 1;
-        cursor: var(--cursor-pointer, pointer);
-        transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
-
-        &:hover {
-            background: var(--mm3-accent);
-            color: var(--mm3-on-accent);
-            transform: translate(-1px, -1px);
-            box-shadow: 2.5px 2.5px 0 var(--mm3-ink);
-        }
-
-        &:active {
-            transform: translate(1px, 1px);
-            box-shadow: 0.5px 0.5px 0 var(--mm3-ink);
-        }
-
-        // Ligado (trava fechada, som mudo): tinta com ícone na cor do herói
-        &.active {
-            background: var(--mm3-ink);
-            color: var(--mm3-accent);
-        }
-    }
-
-    // Barra travada: as etiquetas dos números ficam em tinta
-    &.is-locked #action-bar.mm3hb-slots .slot.full .key {
-        background: var(--mm3-ink);
-        color: var(--mm3-accent);
     }
 
     @media (prefers-reduced-motion: reduce) {
         .slot,
         .mm3hb-hero,
-        button.mm3hb-tool {
+        .mm3hb-hero img {
             transition: none !important;
             animation: none !important;
         }
+    }
+}
 
-        #action-bar.mm3hb-slots .slot.is-fired::before { display: none; }
+// Interface clara do Foundry: a cor do herói escurece para ler sobre os espaços claros,
+// e os ícones desenhados em branco viram tinta.
+.theme-light #hotbar.mm3-hotbar,
+#hotbar.mm3-hotbar.theme-light {
+    --mm3hb-accent: var(--mm3-accent-ink, var(--mm3-accent));
+
+    #action-bar .slot.full .slot-icon[src$=".svg"] {
+        filter: invert(1);
     }
 }

@@ -187,6 +187,38 @@ export function activateAccentControls(html, doc) {
 }
 
 /* -------------------------------------------- */
+/*  Foco do teclado                             */
+/* -------------------------------------------- */
+
+/**
+ * As fichas são redesenhadas inteiras a cada valor alterado, e o campo em que o cursor estava
+ * deixava de existir: quem preenchia com Tab tinha de clicar de novo a cada campo.
+ * captureFocus (antes de desenhar) e restoreFocus (depois) devolvem o foco ao mesmo campo.
+ * @returns {{name: string}|null}
+ */
+export function captureFocus(app) {
+  const root = app?.element?.[0];
+  const el = document.activeElement;
+  if (!root || !el || !root.contains(el) || !el.matches?.("input, select, textarea")) return null;
+
+  const name = el.getAttribute("name");
+  return name ? { name } : null;
+}
+
+export function restoreFocus(app, state) {
+  if (!state) return;
+
+  const el = app?.element?.[0]?.querySelector(`[name="${CSS.escape(state.name)}"]`);
+  if (!el || el.disabled || (el.offsetParent === null)) return;
+
+  el.focus({ preventScroll: true });
+  // Como o Tab do navegador faz: o valor já vem selecionado, pronto para ser trocado.
+  if (el.matches('input[type="text"], input[type="number"]')) {
+    try { el.select(); } catch (e) { /* tipo de campo sem seleção */ }
+  }
+}
+
+/* -------------------------------------------- */
 /*  Seções recolhíveis                          */
 /* -------------------------------------------- */
 

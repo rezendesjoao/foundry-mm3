@@ -1,51 +1,50 @@
 <div class="tab pouvoirs hx-tab" data-group="primary" data-tab="pouvoirs" data-fold-scope>
-    <div class="hx-toolbar">
-        <h3 class="hx-title">
-            <span>{{localize "MM3.Pouvoirs"}}</span>
-            <b class="count">{{#if (eq actor.type 'personnage')}}{{systemData.pp.pouvoirs}}{{else}}{{systemData.cout.pouvoir}}{{/if}} {{localize "MM3.PP.Short"}}</b>
-        </h3>
-        <span class="grow"></span>
-        <a class="hx-btn ghost openAll" data-fold-all="open"><i class="fa-solid fa-angles-down"></i>{{localize "MM3.SPECIAL.DeplierTout"}}</a>
-        <a class="hx-btn ghost closeAll" data-fold-all="close"><i class="fa-solid fa-angles-up"></i>{{localize "MM3.SPECIAL.ReplierTout"}}</a>
-    </div>
-
     {{#if (eq actor.type 'personnage')}}
 {{> systems/mutants-and-masterminds-3e/templates/hero/quirks.html}}
     {{/if}}
 
-    <div class="hx-guide">
-        <p>{{localize "MM3.HX.POWER.Intro"}}</p>
-        <ul class="hx-key">
-            <li><i class="fa-solid fa-bolt"></i><b>{{localize "MM3.POUVOIR.ACTION.Label"}}</b>{{localize "MM3.HX.POWER.KeyAction"}}</li>
-            <li><i class="fa-solid fa-bullseye"></i><b>{{localize "MM3.POUVOIR.PORTEE.Label"}}</b>{{localize "MM3.HX.POWER.KeyRange"}}</li>
-            <li><i class="fa-solid fa-hourglass-half"></i><b>{{localize "MM3.POUVOIR.DUREE.Label"}}</b>{{localize "MM3.HX.POWER.KeyDuration"}}</li>
-            <li><span class="rk">10</span><b>{{localize "MM3.Rang"}}</b>{{localize "MM3.HX.POWER.KeyRank"}}</li>
-        </ul>
-    </div>
+    <section class="hx-panel hx-powers-panel">
+        <h3 class="hx-title">
+            <span>{{localize "MM3.Pouvoirs"}}</span>
+            <b class="count">{{#if (eq actor.type 'personnage')}}{{systemData.pp.pouvoirs}}{{else}}{{systemData.cout.pouvoir}}{{/if}} {{localize "MM3.PP.Short"}}</b>
+            <span class="grow"></span>
+            <a class="hx-btn ghost openAll" data-fold-all="open" data-tooltip="{{localize "MM3.SPECIAL.DeplierTout"}}" aria-label="{{localize "MM3.SPECIAL.DeplierTout"}}"><i class="fa-solid fa-angles-down"></i></a>
+            <a class="hx-btn ghost closeAll" data-fold-all="close" data-tooltip="{{localize "MM3.SPECIAL.ReplierTout"}}" aria-label="{{localize "MM3.SPECIAL.ReplierTout"}}"><i class="fa-solid fa-angles-up"></i></a>
+            <a class="item-create hx-add" data-type="pouvoir"><i class="fa-solid fa-plus"></i>{{localize "MM3.BTN.AddPwr"}}</a>
+        </h3>
 
-    <div class="lPouvoirs item-list hx-powers">
-        {{#each powerGroups as | grp |}}
-            {{#if grp.isGroup}}
-            <div class="mm3-pwrgroup hx-pgroup g-{{grp.kind}}">
-                <header>
-                    <span class="kind"><i class="fa-solid {{#if (eq grp.kind 'array')}}fa-layer-group{{else}}fa-link{{/if}}"></i>{{grp.label}}</span>
-                    <span class="name">{{grp.main.name}}</span>
-                    <span class="grow"></span>
-                    <span class="cost"><b>{{grp.total}}</b> {{localize "MM3.PP.Short"}}</span>
-                </header>
-                <p class="hx-hint lead">{{grp.hint}}</p>
+        <div class="hx-guide">
+            <p>{{localize "MM3.HX.POWER.Intro"}}</p>
+            <ul class="hx-key">
+                <li><i class="fa-solid fa-bolt"></i><b>{{localize "MM3.POUVOIR.ACTION.Label"}}</b>{{localize "MM3.HX.POWER.KeyAction"}}</li>
+                <li><i class="fa-solid fa-bullseye"></i><b>{{localize "MM3.POUVOIR.PORTEE.Label"}}</b>{{localize "MM3.HX.POWER.KeyRange"}}</li>
+                <li><i class="fa-solid fa-hourglass-half"></i><b>{{localize "MM3.POUVOIR.DUREE.Label"}}</b>{{localize "MM3.HX.POWER.KeyDuration"}}</li>
+                <li><span class="rk">10</span><b>{{localize "MM3.Rang"}}</b>{{localize "MM3.HX.POWER.KeyRank"}}</li>
+            </ul>
+        </div>
+
+        <div class="lPouvoirs item-list hx-powers">
+            {{#each powerGroups as | grp |}}
+                {{#if grp.isGroup}}
+                <div class="mm3-pwrgroup hx-pgroup g-{{grp.kind}}">
+                    <header data-tooltip="{{grp.hint}}">
+                        <span class="kind"><i class="fa-solid {{#if (eq grp.kind 'array')}}fa-layer-group{{else}}fa-link{{/if}}"></i>{{grp.label}}</span>
+                        <span class="name">{{grp.main.name}}</span>
+                        <span class="grow"></span>
+                        <span class="cost"><b>{{grp.total}}</b> {{localize "MM3.PP.Short"}}</span>
+                    </header>
+                    <p class="hx-hint lead">{{grp.hint}}</p>
 {{> systems/mutants-and-masterminds-3e/templates/hero/poder.html pwr=grp.main child=false}}
-                {{#each grp.members as | member |}}
+                    {{#each grp.members as | member |}}
 {{> systems/mutants-and-masterminds-3e/templates/hero/poder.html pwr=member child=true}}
-                {{/each}}
-            </div>
-            {{else}}
+                    {{/each}}
+                </div>
+                {{else}}
 {{> systems/mutants-and-masterminds-3e/templates/hero/poder.html pwr=grp.main child=false}}
-            {{/if}}
-        {{else}}
-        <p class="hx-empty"><i class="fa-solid fa-bolt"></i>{{localize "MM3.HX.POWER.Empty"}}</p>
-        {{/each}}
-
-        <a class="item-create hx-add wide" data-type="pouvoir"><i class="fa-solid fa-plus"></i>{{localize "MM3.BTN.AddPwr"}}</a>
-    </div>
+                {{/if}}
+            {{else}}
+            <p class="hx-empty"><i class="fa-solid fa-bolt"></i>{{localize "MM3.HX.POWER.Empty"}}</p>
+            {{/each}}
+        </div>
+    </section>
 </div>

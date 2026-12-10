@@ -1,3 +1,32 @@
+## Version 1.48.0 (fork: arquivo de herói, visual novo da ficha, do chat e da barra)
+
+### Ficha
+- Visual refeito: sai o quadrinho de contorno grosso e sombra dura, entra um arquivo de herói limpo. Papel claro, cartões brancos de fio fino, títulos e números em itálico condensado (fonte Barlow Condensed, embutida) e a marca `//` na cor do herói. A cor do personagem continua mandando na faixa, nos realces e na aba ativa.
+- Faixa do herói: retrato num medalhão com retícula e o NP numa etiqueta. Retrato de fundo transparente (busto recortado) sai da moldura e fica solto na frente do medalhão, da altura da faixa.
+- Pontos Heroicos e Lesões ganharam − e +: um clique gasta ou anota, sem digitar. Lesão anotada deixa o contador vermelho.
+- Habilidades em duas colunas e defesas em linhas compactas: tudo cabe na lateral sem rolar. As explicações de cada uma ficam na dica ao passar o mouse.
+- Condições na lateral: mostra as condições que estão valendo (as mesmas do token), tira com um clique e marca outra pelo +, sem ir ao token.
+- Ataques mais baixos e leves: botão Rolar na cor do tipo (dano, aflição, efeito) e o caminho para acertar → efeito → resistência numa faixa só.
+- Perícias em lista, cada uma com o seu ícone; no modo Editar a lista vira uma coluna, com espaço para os campos.
+- Poderes: tipo num selo colorido, graduação num aro, interruptor de ligado e desligado. Itens que vêm da Individualidade levam só um selo, com a origem na dica.
+- Cartão da Individualidade redesenhado: emblema, trilha dos cinco estágios com os próximos trancados, e o cartão anoitece com a forma solta.
+- Clicar na Iniciativa rola a iniciativa no combate ativo (Shift rola de novo). Clicar em Manobras abre o painel.
+- O modo Editar fica marcado por uma fita listrada embaixo da faixa.
+- A ficha não volta mais para o topo a cada valor alterado, e o campo em que o cursor estava continua com o foco: dá para preencher com Tab.
+- O detalhe dos Pontos de Poder e a lista de condições fecham ao clicar fora ou com Esc, e continuam abertos enquanto você mexe neles.
+- Fichas de veículo, QG, poder, vantagem, equipamento, modificador e Individualidade, diálogos e ficha limitada no mesmo visual.
+
+### Chat
+- Os cartões agora assentam direto na mensagem de pergaminho do Foundry, com a letra, as caixas e os botões dele. Do sistema ficam o retrato de quem rolou (o token, se tiver arte própria), um fio na cor do herói, o título e o total em destaque.
+- Clicar no cartão abre e fecha o detalhe dos dados, como nas rolagens nativas.
+- Crítico acende a caixa do total na cor do herói. Mensagens antigas ganham o visual novo sem precisar rolar de novo.
+
+### Barra de macros
+- Voltou a ter a cara da barra nativa do Foundry: espaços escuros, número do atalho no canto, botões de som, menu, páginas, trava e limpar nos lugares de sempre. Acompanha o tema claro ou escuro da interface.
+- Continuam do sistema a barra por personagem, o retrato do herói (abre a ficha) e o nome de cada macro. A cor do herói aparece no contorno do retrato e nos números dos espaços ocupados.
+- Rolagem de habilidade, defesa ou perícia arrastada sem imagem mostra o ícone do que rola, em vez do dado genérico.
+- O ícone do dado perdeu o fundo preto.
+
 ## Version 1.47.0 (fork: aflições, críticos e condições)
 
 ### Combate

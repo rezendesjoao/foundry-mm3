@@ -9,6 +9,8 @@ import {
   prepareActorItems,
   activateAccentControls,
   appearanceContext,
+  captureFocus,
+  restoreFocus,
 } from "../helpers/ui.mjs";
 
 import { soltarQuirk } from "../helpers/quirk.mjs";
@@ -62,6 +64,20 @@ export class MM3ActorSheet extends ActorSheet {
     return this.options.template;
   }
 
+  /** @inheritdoc O campo em que o cursor estava continua com o foco depois de redesenhar. */
+  async _render(force, options) {
+    const focus = captureFocus(this);
+    await super._render(force, options);
+    restoreFocus(this, focus);
+  }
+
+  /** @inheritdoc Ao fechar, as janelinhas abertas por cima da ficha (PP, condições) não ficam lembradas. */
+  async close(options) {
+    this._hxPops?.clear();
+    this._hxPopAbort?.abort();
+    return super.close(options);
+  }
+
   /** @inheritdoc */
   getData() {
     const context = super.getData();
@@ -74,8 +90,9 @@ export class MM3ActorSheet extends ActorSheet {
     // Estilo herói: dicas, modo de edição e o "como funciona" de ataques e poderes.
     context.hx = {
       ...readModes(this.actor, this.isEditable, {alwaysEdit: this.constructor.ALWAYS_EDIT}),
-      // O nome encolhe para caber inteiro na faixa (≈ 0,8 em por letra).
-      nameSize: Math.clamp(Math.floor(440 / (Math.max(1, (this.actor.name ?? "").length) * 0.8)), 20, 36),
+      // O nome encolhe para caber inteiro na faixa: a folha de estilos faz a conta com a
+      // largura real e este número de letras.
+      nameLen: Math.max(6, (this.actor.name ?? "").length),
     };
     context.attacksByPower = prepareAttacks(context, this.actor);
     decoratePowers(context, context.attacksByPower);
@@ -98,7 +115,7 @@ export class MM3ActorSheet extends ActorSheet {
 
     initFolds(this, html);
     accessibility(this.actor, html);
-    activateModes(html, this.actor);
+    activateModes(html, this.actor, this);
 
     // Everything below here is only needed if the sheet is editable
     if ( !this.isEditable ) return;
@@ -106,6 +123,20 @@ export class MM3ActorSheet extends ActorSheet {
     html.find('.item-create').click(this._onItemCreate.bind(this));
     commonHTML(html, this.actor, this.constructor.COMMON_HTML);
     activateAccentControls(html, this.actor);
+  }
+
+  /* -------------------------------------------- */
+
+  /** A aba aberta entra com um movimento curto (só na troca, não a cada valor alterado). */
+  _onChangeTab(event, tabs, active) {
+    super._onChangeTab(event, tabs, active);
+
+    const tab = this.element?.[0]?.querySelector(`.sheet-body > .tab[data-tab="${active}"]`);
+    if (!tab) return;
+    tab.classList.remove("hx-tab-in");
+    void tab.offsetWidth;
+    tab.classList.add("hx-tab-in");
+    tab.addEventListener("animationend", () => tab.classList.remove("hx-tab-in"), { once: true });
   }
 
   /* -------------------------------------------- */

@@ -1,18 +1,25 @@
 <form class="{{cssClass}} hx hx-item hx-power t-{{hxp.type}} {{systemData.special}} {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
     <header class="hx-banner compact">
         <div class="hx-portrait">
-            <div class="frame">
-                <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
-            </div>
+            <span class="disc"></span>
+            <img class="profile-img" src="{{data.img}}" data-edit="img" alt="{{data.name}}" />
         </div>
 
-        <div class="hx-id">
+        <div class="hx-top">
             <div class="hx-kicker">
                 <span class="tag"><i class="fa-solid fa-bolt"></i>{{localize "TYPES.Item.pouvoir"}}</span>
                 <span class="hx-pill type" data-tooltip="{{hxp.typeHint}}"><i class="fa-solid {{hxp.typeIcon}}"></i>{{hxp.typeLabel}}</span>
                 {{#if (isValue systemData.special 'alternatif')}}<span class="hx-tag alt">{{localize "MM3.POUVOIR.Alternatif"}}</span>{{/if}}
                 {{#if (isValue systemData.special 'dynamique')}}<span class="hx-tag dyn">{{localize "MM3.POUVOIR.Dynamique"}}</span>{{/if}}
             </div>
+            <div class="hx-tools">
+                <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
+                    <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hx-id">
             <input name="name" class="hx-name" type="text" value="{{data.name}}" placeholder="{{localize "MM3.Nom"}}" spellcheck="false" />
             <input class="hx-civil systemEffect" name="system.effetsprincipaux" type="text" value="{{systemData.effetsprincipaux}}" placeholder="{{localize "MM3.HX.EDITOR.EffectPlaceholder"}}" />
         </div>
@@ -26,12 +33,6 @@
                 <b>{{costShown}}</b>
                 <small>{{localize "MM3.PP.Short"}}</small>
             </span>
-        </div>
-
-        <div class="hx-tools">
-            <a class="hx-tool hints" data-hx-hints data-tooltip="{{localize "MM3.HX.HINTS.Toggle"}}">
-                <i class="fa-solid fa-graduation-cap"></i><span>{{localize "MM3.HX.HINTS.Label"}}</span>
-            </a>
         </div>
     </header>
 
@@ -209,7 +210,7 @@
                         <summary>
                             <i class="fa-solid fa-chevron-right caret"></i>
                             <input name="system.extras.{{ext}}.name" type="text" value="{{key.name}}" placeholder="{{localize "MM3.Nom"}}" />
-                            {{#if key.data.cout.value}}<span class="hx-pill">+{{key.data.cout.value}}{{#unless key.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</span>{{/if}}
+                            {{#if key.data.cout.value}}<span class="hx-chip cost">+{{key.data.cout.value}}{{#unless key.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</span>{{/if}}
                             <i class="fa-solid fa-trash delete" data-id="{{ext}}" data-type="extras"></i>
                         </summary>
 
@@ -248,7 +249,7 @@
                         <summary>
                             <i class="fa-solid fa-chevron-right caret"></i>
                             <input name="system.defauts.{{ext}}.name" type="text" value="{{key.name}}" placeholder="{{localize "MM3.Nom"}}" />
-                            {{#if key.data.cout.value}}<span class="hx-pill">−{{key.data.cout.value}}{{#unless key.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</span>{{/if}}
+                            {{#if key.data.cout.value}}<span class="hx-chip cost">−{{key.data.cout.value}}{{#unless key.data.cout.fixe}}/{{localize "MM3.Rang-short"}}{{/unless}}</span>{{/if}}
                             <i class="fa-solid fa-trash delete" data-id="{{ext}}" data-type="defauts"></i>
                         </summary>
 

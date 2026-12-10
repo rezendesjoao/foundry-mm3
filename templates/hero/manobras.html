@@ -1,13 +1,8 @@
-    <section class="strategie hx-panel hx-maneuvers-panel">
+    <section class="strategie hx-panel card hx-maneuvers-panel">
         <details data-fold="strategie">
             <summary class="hx-title">
                 <span>{{localize "MM3.Strategies"}}</span>
                 <span class="grow"></span>
-                <span class="totals">
-                    <span class="hx-pill {{#if systemData.strategie.total.attaque}}accent{{/if}}">{{localize "MM3.ATTAQUE.Label"}} <b>{{numberFormat systemData.strategie.total.attaque decimals=0 sign=true}}</b></span>
-                    <span class="hx-pill {{#if systemData.strategie.total.defense}}accent{{/if}}">{{localize "MM3.DEFENSE.Label"}} <b>{{numberFormat systemData.strategie.total.defense decimals=0 sign=true}}</b></span>
-                    <span class="hx-pill {{#if systemData.strategie.total.effet}}accent{{/if}}">{{localize "MM3.EFFET.Label"}} <b>{{numberFormat systemData.strategie.total.effet decimals=0 sign=true}}</b></span>
-                </span>
                 <i class="fa-solid fa-chevron-down caret"></i>
             </summary>
             <p class="hx-hint lead">{{localize "MM3.HX.MANEUVERS.Hint"}}</p>

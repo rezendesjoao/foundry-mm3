@@ -25,6 +25,7 @@
                         <span class="hx-tag kind">{{a.kindLabel}}</span>
                         {{#if a.area}}<span class="hx-tag area" data-tooltip="{{localize "MM3.HX.ATTACK.Area"}}"><i class="fa-solid fa-burst"></i>{{localize "MM3.HX.ATTACK.AreaShort"}}</span>{{/if}}
                     </span>
+                    <span class="grow"></span>
                     <span class="icons">
                         <i class="fa-solid fa-sliders editAtk" data-label="" data-id="{{a.data._id}}" data-value="{{a.data.edit}}" data-tooltip="{{localize "MM3.Editadvanced"}}"></i>
                         <i class="fa-solid fa-grip-vertical reorder" data-sort="{{a.key}}" data-type="attaque"></i>
@@ -36,17 +37,18 @@
                     {{#if a.auto}}
                     <div class="step hit auto">
                         <span class="k">{{localize "MM3.HX.ATTACK.Auto"}}</span>
-                        <span class="v"><i class="fa-solid fa-check"></i></span>
-                        <span class="s">{{localize "MM3.HX.ATTACK.AutoHint"}}</span>
+                        <span class="row"><span class="v"><i class="fa-solid fa-check"></i></span><span class="s">{{localize "MM3.HX.ATTACK.AutoHint"}}</span></span>
                     </div>
                     {{else}}
                     <div class="step hit">
                         <span class="k">{{localize "MM3.HX.ATTACK.ToHit"}}</span>
-                        <span class="v">
-                            <span class="hx-play">{{numberFormat a.toHit decimals=0 sign=true}}</span>
-                            {{#if a.atkEditable}}<input class="hx-edit" type="number" name="system.attaque.{{a.key}}.attaque" value="{{a.data.attaque}}" />{{else}}<span class="hx-edit">{{numberFormat a.toHit decimals=0 sign=true}}</span>{{/if}}
+                        <span class="row">
+                            <span class="v">
+                                <span class="hx-play">{{numberFormat a.toHit decimals=0 sign=true}}</span>
+                                {{#if a.atkEditable}}<input class="hx-edit" type="number" name="system.attaque.{{a.key}}.attaque" value="{{a.data.attaque}}" />{{else}}<span class="hx-edit">{{numberFormat a.toHit decimals=0 sign=true}}</span>{{/if}}
+                            </span>
+                            <span class="s">{{a.versus}}</span>
                         </span>
-                        <span class="s">{{a.versus}}</span>
                     </div>
                     {{/if}}
 
@@ -54,28 +56,36 @@
 
                     <div class="step eff">
                         <span class="k">{{localize "MM3.EFFET.Label"}}</span>
-                        <span class="v">
-                            <span class="hx-play">{{a.effect}}</span>
-                            {{#if a.effEditable}}<input class="hx-edit" type="number" name="system.attaque.{{a.key}}.{{a.effField}}" value="{{a.effValue}}" min="0" />{{else}}<span class="hx-edit">{{a.effect}}</span>{{/if}}
+                        <span class="row">
+                            <span class="v">
+                                <span class="hx-play">{{a.effect}}</span>
+                                {{#if a.effEditable}}<input class="hx-edit" type="number" name="system.attaque.{{a.key}}.{{a.effField}}" value="{{a.effValue}}" min="0" />{{else}}<span class="hx-edit">{{a.effect}}</span>{{/if}}
+                            </span>
+                            {{#unless (eq a.kind 'other')}}<span class="s">{{a.kindLabel}}</span>{{/unless}}
                         </span>
-                        {{#unless (eq a.kind 'other')}}<span class="s">{{a.kindLabel}}</span>{{/unless}}
                     </div>
 
                     <i class="arrow fa-solid fa-chevron-right"></i>
 
                     <div class="step save">
                         <span class="k">{{localize "MM3.HX.ATTACK.Resist"}}</span>
-                        {{#each a.saves as | sv |}}
-                        <span class="v2"><b>{{sv.label}}</b><em>{{localize "MM3.ROLL.DD"}} {{sv.dc}}</em></span>
-                        {{/each}}
-                        {{#if a.area}}<span class="s">{{localize "MM3.HX.ATTACK.AreaDodge"}} {{localize "MM3.ROLL.DD"}} {{a.area.dc}}</span>{{/if}}
+                        <span class="row">
+                            {{#each a.saves as | sv |}}
+                            <span class="v2"><b>{{sv.label}}</b><em>{{localize "MM3.ROLL.DD"}} {{sv.dc}}</em></span>
+                            {{/each}}
+                            {{#if a.area}}<span class="s area">{{localize "MM3.HX.ATTACK.AreaDodge"}} {{localize "MM3.ROLL.DD"}} {{a.area.dc}}</span>{{/if}}
+                        </span>
                     </div>
 
                     {{#unless a.data.settings.nocrit}}
-                    <div class="crit" data-tooltip="{{a.critTip}}">
+                    <div class="step crit" data-tooltip="{{a.critTip}}">
                         <span class="k">{{localize "MM3.ROLL.Critique"}}</span>
-                        <span class="hx-play">{{a.crit}}</span>
-                        <input class="hx-edit" type="number" name="system.attaque.{{a.key}}.critique" value="{{a.data.critique}}" min="0" />
+                        <span class="row">
+                            <span class="v">
+                                <span class="hx-play">{{a.crit}}</span>
+                                <input class="hx-edit" type="number" name="system.attaque.{{a.key}}.critique" value="{{a.data.critique}}" min="0" />
+                            </span>
+                        </span>
                     </div>
                     {{/unless}}
                 </div>

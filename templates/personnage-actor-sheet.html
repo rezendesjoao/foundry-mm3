@@ -1,4 +1,4 @@
-<form class="{{cssClass}} hx {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
+<form class="{{cssClass}} hx hx-hero {{#if hx.editing}}hx-editing{{/if}} {{#unless hx.hints}}hx-nohints{{/unless}}" autocomplete="off">
 {{> systems/mutants-and-masterminds-3e/templates/hero/banner.html}}
 
     <div class="hx-body">
@@ -11,6 +11,7 @@
                 <a class="item" data-tab="pouvoirs"><i class="fa-solid fa-bolt"></i><span>{{localize "MM3.Pouvoirs"}}</span><b class="badge">{{counts.pouvoirs}}</b></a>
                 <a class="item" data-tab="talents" data-tooltip="{{localize "MM3.TABS.TalentsEquipements"}}"><i class="fa-solid fa-star"></i><span>{{localize "MM3.HX.TABS.Advantages"}}</span><b class="badge">{{counts.talents}}</b></a>
                 <a class="item" data-tab="informations"><i class="fa-solid fa-id-card"></i><span>{{localize "MM3.TABS.Profil"}}</span></a>
+                <span class="grow"></span>
                 <a class="item icon-only" data-tab="options" data-tooltip="{{localize "MM3.TABS.Options"}}" aria-label="{{localize "MM3.TABS.Options"}}"><i class="fa-solid fa-gear"></i></a>
             </nav>
 

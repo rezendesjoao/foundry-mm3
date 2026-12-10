@@ -12,6 +12,12 @@ import {
   decorateSkills,
   decorateTalents,
   abilityRadar,
+  prepareConditions,
+  isCutout,
+  activatePortrait,
+  activateSteppers,
+  activateConditions,
+  activateInitiative,
 } from "../helpers/hero.mjs";
 import { contextoQuirks, ativarPainelQuirks } from "../helpers/quirk.mjs";
 import { MM3ActorSheet } from "./base-actor-sheet.mjs";
@@ -32,6 +38,8 @@ export class PersonnageActorSheet extends MM3ActorSheet {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: sheetClasses(["mm3", "sheet", "actor", "personnage"]),
       template: "systems/mutants-and-masterminds-3e/templates/personnage-actor-sheet.html",
+      // A ficha é redesenhada a cada valor alterado: a rolagem fica onde estava.
+      scrollY: [".sheet-body", ".hx-side"],
       width: 1000,
       height: 820,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "caracteristiques"}],
@@ -61,10 +69,12 @@ export class PersonnageActorSheet extends MM3ActorSheet {
     decorateSkills(context.systemData.competence.list);
     decorateTalents(context.actor.talents, context.actor.equipements);
     context.quirks = contextoQuirks(this.actor, this.isEditable);
+    context.conditions = prepareConditions(this.actor);
     context.hx = {
       ...context.hx,
       radar: abilityRadar(context.abilities),
       ppLeft: (Number(pp.total) || 0) - (Number(pp.used) || 0),
+      cutout: isCutout(this.actor.img),
     };
 
     return context;
@@ -79,8 +89,15 @@ export class PersonnageActorSheet extends MM3ActorSheet {
     // Painel de Individualidade: abrir vale para todos; forma e estágio checam permissão.
     ativarPainelQuirks(html, this.actor);
 
+    // Retrato recortado (fundo transparente) fica solto na frente do medalhão.
+    activatePortrait(html);
+
     // Everything below here is only needed if the sheet is editable
     if ( !this.isEditable ) return;
+
+    activateSteppers(html, this.actor);
+    activateConditions(html, this.actor);
+    activateInitiative(html, this.actor);
 
     html.find('.pwrActivate').click(async ev => {
       ev.preventDefault();

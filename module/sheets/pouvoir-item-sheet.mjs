@@ -21,6 +21,8 @@ export class PouvoirItemSheet extends MM3ItemSheet {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: sheetClasses(["mm3", "sheet", "item", "pouvoir"]),
       template: "systems/mutants-and-masterminds-3e/templates/pouvoir-item-sheet.html",
+      // A ficha é redesenhada a cada valor alterado: a rolagem fica onde estava.
+      scrollY: [".sheet-body"],
       width: 860,
       height: 800,
       tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "pouvoirs"}],

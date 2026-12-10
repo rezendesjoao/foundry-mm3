@@ -1,7 +1,7 @@
 <div class="mm3-pwr hx-pwr summary item t-{{pwr.hx.type}} {{pwr.system.special}} {{#if child}}child{{/if}} {{#if pwr.hx.toggles}}{{#unless pwr.system.activate}}off{{/unless}}{{/if}}" data-item-id="{{pwr._id}}">
     <details data-fold="pwr-{{pwr._id}}">
         <summary>
-            <span class="ribbon" data-tooltip="{{pwr.hx.typeLabel}}: {{pwr.hx.typeHint}}">
+            <span class="type" data-tooltip="{{pwr.hx.typeLabel}}: {{pwr.hx.typeHint}}">
                 <i class="fa-solid {{pwr.hx.typeIcon}}"></i>
                 <span>{{pwr.hx.typeLabel}}</span>
             </span>
@@ -11,7 +11,7 @@
                     <span class="name">{{pwr.name}}</span>
                     {{#if (isValue pwr.system.special 'alternatif')}}<span class="hx-tag alt" data-tooltip="{{pwr.hx.specialHint}}">{{localize "MM3.POUVOIR.Alternatif-short"}}</span>{{/if}}
                     {{#if (isValue pwr.system.special 'dynamique')}}<span class="hx-tag dyn" data-tooltip="{{pwr.hx.specialHint}}">{{localize "MM3.POUVOIR.Dynamique-short"}}</span>{{/if}}
-                    {{#if pwr.mm3.quirk}}<span class="hx-tag quirk" data-tooltip="{{localize "MM3.QUIRK.FromQuirk" quirk=pwr.mm3.quirk}}"><i class="fa-solid fa-burst"></i>{{pwr.mm3.quirk}}</span>{{/if}}
+                    {{#if pwr.mm3.quirk}}<span class="hx-tag quirk" data-tooltip="{{localize "MM3.QUIRK.FromQuirk" quirk=pwr.mm3.quirk}}"><i class="fa-solid fa-burst"></i></span>{{/if}}
                 </span>
                 {{#if pwr.system.effetsprincipaux}}<span class="effect">{{pwr.system.effetsprincipaux}}</span>{{/if}}
                 <span class="facts">
@@ -22,23 +22,25 @@
             </span>
 
             <span class="nums">
-                <span class="rank" data-tooltip="{{localize "MM3.Rang"}}"><small>{{localize "MM3.HX.POWER.Rank"}}</small><b>{{pwr.hx.rank}}</b></span>
+                <span class="rank" data-tooltip="{{localize "MM3.Rang"}}"><b>{{pwr.hx.rank}}</b><small>{{localize "MM3.HX.POWER.Rank"}}</small></span>
                 <span class="cost" data-tooltip="{{pwr.hx.costLine}}{{#if pwr.hx.costNote}} · {{pwr.hx.costNote}}{{/if}}"><b>{{pwr.hx.cost}}</b><small>{{localize "MM3.PP.Short"}}</small></span>
             </span>
 
             <span class="actions">
                 {{#if (eq @root.actor.type 'personnage')}}
                 {{#if pwr.hx.toggles}}
-                <a class="btn btnHeader pwrActivate hx-switch {{#if pwr.system.activate}}selected{{/if}}" data-tooltip="{{localize "MM3.HX.POWER.ActivateHint"}}">
-                    <i class="fa-solid fa-power-off"></i>
+                <a class="pwrActivate hx-switch {{#if pwr.system.activate}}selected{{/if}}" role="switch" aria-checked="{{#if pwr.system.activate}}true{{else}}false{{/if}}" data-tooltip="{{#if pwr.system.activate}}{{localize "MM3.HX.POWER.Active"}}{{else}}{{localize "MM3.HX.POWER.Inactive"}}{{/if}} — {{localize "MM3.HX.POWER.ActivateHint"}}">
+                    <span class="knob"></span>
                     <span class="on">{{localize "MM3.HX.POWER.Active"}}</span>
                     <span class="off">{{localize "MM3.HX.POWER.Inactive"}}</span>
                 </a>
                 {{/if}}
                 {{/if}}
-                <a class="rollPwr oneRoll draggable" data-id="{{pwr._id}}" data-type="pouvoir" data-name="{{pwr.name}}" data-tooltip="{{localize "MM3.ROLL.Testeffet"}}"><i class="fa-solid fa-dice-d20"></i></a>
-                <i class="fa-solid fa-pen-to-square item-edit" data-tooltip="{{localize "MM3.HX.Edit"}}"></i>
-                <i class="fa-solid fa-trash item-delete" data-tooltip="{{localize "MM3.HX.Delete"}}"></i>
+                <span class="icons">
+                    <a class="rollPwr oneRoll draggable" data-id="{{pwr._id}}" data-type="pouvoir" data-name="{{pwr.name}}" data-tooltip="{{localize "MM3.ROLL.Testeffet"}}"><i class="fa-solid fa-dice-d20"></i></a>
+                    <i class="fa-solid fa-pen-to-square item-edit" data-tooltip="{{localize "MM3.HX.Edit"}}"></i>
+                    <i class="fa-solid fa-trash item-delete" data-tooltip="{{localize "MM3.HX.Delete"}}"></i>
+                </span>
                 <i class="fa-solid fa-chevron-down caret"></i>
             </span>
         </summary>

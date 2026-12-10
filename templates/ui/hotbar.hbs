@@ -1,49 +1,54 @@
 <aside id="hotbar">
-    <div class="mm3hb-panel {{#if vazio}}is-vazio{{/if}}">
-        <button type="button" class="mm3hb-hero {{#unless hero}}is-empty{{/unless}}" data-action="hero"
-                data-tooltip="{{heroLabel}}" data-tooltip-direction="UP" aria-label="{{heroLabel}}">
-            {{#if hero}}
-            <img src="{{hero.img}}" alt="">
+    {{!-- A mesma estrutura da barra nativa do Foundry (os estilos e os botões são os dele),
+         com o retrato do herói à esquerda dos espaços e o nome de cada macro no pé do espaço. --}}
+    <div id="hotbar-controls-left" class="hotbar-controls flexcol" data-tooltip-direction="LEFT">
+        <button type="button" class="ui-control fa-solid fa-volume icon" data-action="mute" data-tooltip
+                aria-label="{{localize "HOTBAR.ACTIONS.Mute"}}"></button>
+        <button type="button" class="ui-control fa-solid fa-bars icon" data-action="menu" data-tooltip
+                aria-label="{{localize "HOTBAR.ACTIONS.Menu"}}"></button>
+    </div>
+
+    <button type="button" class="mm3hb-hero {{#unless hero}}is-empty{{/unless}} {{#if hero.token}}is-token{{/if}}" data-action="hero"
+            data-tooltip-text="{{heroLabel}}" data-tooltip-direction="UP" aria-label="{{heroLabel}}">
+        {{#if hero}}
+        <img src="{{hero.img}}" alt="">
+        {{else}}
+        <i class="fa-solid {{#if vazio}}fa-hand-pointer{{else}}fa-user{{/if}}" inert></i>
+        {{/if}}
+    </button>
+
+    <menu id="action-bar" class="flexrow {{#if vazio}}is-vazio{{/if}}" data-tooltip-direction="UP">
+        {{#each slots as |slot|}}
+        <li class="slot {{slot.cssClass}}" role="button" data-action="execute" data-slot="{{slot.slot}}"
+            style="{{slot.style}}" aria-label="{{slot.ariaLabel}}"
+            {{#if slot.tooltip}}data-tooltip-text="{{slot.tooltip}}"{{/if}}>
+            {{#if slot.glyph}}
+            <i class="slot-glyph fa-solid {{slot.glyph}}" inert></i>
             {{else}}
-            <i class="fa-solid fa-star" inert></i>
+            {{#if slot.img}}<img class="slot-icon" src="{{slot.img}}" alt="">{{/if}}
             {{/if}}
-        </button>
+            {{#if slot.macro}}<span class="mm3hb-name">{{slot.tooltip}}</span>{{/if}}
+            <span class="key">{{slot.key}}</span>
+        </li>
+        {{/each}}
+        {{#if vazio}}<li class="mm3hb-empty-note" aria-hidden="true"><i class="fa-solid fa-hand-pointer" inert></i>{{localize "MM3.HOTBAR.PickToken"}}</li>{{/if}}
+    </menu>
 
-        <menu id="action-bar" class="mm3hb-slots" data-tooltip-direction="UP">
-            {{#each slots as |slot|}}
-            <li class="slot {{slot.cssClass}}" role="button" data-action="execute" data-slot="{{slot.slot}}"
-                style="{{slot.style}}" aria-label="{{slot.ariaLabel}}"
-                {{#if slot.tooltip}}data-tooltip-text="{{slot.tooltip}}"{{/if}}>
-                {{#if slot.img}}<img class="slot-icon" src="{{slot.img}}" alt="">{{/if}}
-                {{#if slot.macro}}<span class="mm3hb-name">{{slot.tooltip}}</span>{{/if}}
-                <span class="key">{{slot.key}}</span>
-            </li>
-            {{/each}}
-            {{#if vazio}}<li class="mm3hb-empty-note" aria-hidden="true"><i class="fa-solid fa-hand-pointer" inert></i>{{localize "MM3.HOTBAR.PickToken"}}</li>{{/if}}
-        </menu>
-
-        <div class="mm3hb-controls">
-            <nav class="mm3hb-pages" data-tooltip-direction="RIGHT">
-                <button type="button" class="mm3hb-page-btn" data-action="page" data-direction="1"
-                        data-tooltip="HOTBAR.ACTIONS.PageNext" aria-label="{{localize "HOTBAR.ACTIONS.PageNext"}}">
-                    <i class="fa-solid fa-caret-up" inert></i>
-                </button>
-                <span class="mm3hb-page">{{page}}</span>
-                <button type="button" class="mm3hb-page-btn" data-action="page" data-direction="-1"
-                        data-tooltip="HOTBAR.ACTIONS.PagePrev" aria-label="{{localize "HOTBAR.ACTIONS.PagePrev"}}">
-                    <i class="fa-solid fa-caret-down" inert></i>
-                </button>
-            </nav>
-            <div class="mm3hb-tools" data-tooltip-direction="UP">
-                <button type="button" class="mm3hb-tool" data-action="lock" data-tooltip="HOTBAR.ACTIONS.Lock"
-                        aria-label="{{localize "HOTBAR.ACTIONS.Lock"}}"><i class="fa-solid fa-lock-open" inert></i></button>
-                <button type="button" class="mm3hb-tool" data-action="clear" data-tooltip="HOTBAR.ACTIONS.Clear"
-                        aria-label="{{localize "HOTBAR.ACTIONS.Clear"}}"><i class="fa-solid fa-trash" inert></i></button>
-                <button type="button" class="mm3hb-tool" data-action="mute" data-tooltip="HOTBAR.ACTIONS.Mute"
-                        aria-label="{{localize "HOTBAR.ACTIONS.Mute"}}"><i class="fa-solid fa-volume" inert></i></button>
-                <button type="button" class="mm3hb-tool" data-action="menu" data-tooltip="HOTBAR.ACTIONS.Menu"
-                        aria-label="{{localize "HOTBAR.ACTIONS.Menu"}}"><i class="fa-solid fa-bars" inert></i></button>
-            </div>
+    <div id="hotbar-controls-right" class="hotbar-controls flexrow" data-tooltip-direction="RIGHT">
+        <nav id="hotbar-page-controls" class="flexcol">
+            <button type="button" class="plain hotbar-page-control page-next fa-solid fa-triangle icon"
+                    data-action="page" data-direction="1" data-tooltip aria-label="{{localize "HOTBAR.ACTIONS.PageNext"}}">
+            </button>
+            <span class="hotbar-page-number">{{page}}</span>
+            <button type="button" class="plain hotbar-page-control page-prev fa-solid fa-triangle icon"
+                    data-action="page" data-direction="-1" data-tooltip aria-label="{{localize "HOTBAR.ACTIONS.PagePrev"}}">
+            </button>
+        </nav>
+        <div class="flexcol">
+            <button type="button" class="ui-control fa-solid fa-lock-open icon" data-action="lock" data-tooltip
+                    aria-label="{{localize "HOTBAR.ACTIONS.Lock"}}"></button>
+            <button type="button" class="ui-control fa-solid fa-trash icon" data-action="clear" data-tooltip
+                    aria-label="{{localize "HOTBAR.ACTIONS.Clear"}}"></button>
         </div>
     </div>
 </aside>
