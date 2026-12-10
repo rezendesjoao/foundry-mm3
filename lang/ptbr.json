@@ -35,6 +35,7 @@
     },
     "STATUS":{
       "Controlled":"Controlado",
+      "Anulado":"Quirk anulada",
       "Decreased":"Prejudicado",
       "Tired":"Fatigado",
       "Disabled":"Desabilitado",
@@ -785,6 +786,13 @@
         "AnalysisHint":"As oito habilidades num gráfico: quanto mais longe do centro, maior o valor.",
         "Complications":"Complicações são problemas do herói (segredos, rivais, fraquezas). Quando atrapalham a cena, você ganha Pontos Heroicos."
       }
+    },
+    "ACERTO":{
+      "Critico":"crítico: +5 na CD",
+      "Multiataque":"multiataque: +{n} na CD"
+    },
+    "AFLICAO":{
+      "Cumulativa":"aflição cumulativa: {n}º grau"
     }
   }
 }

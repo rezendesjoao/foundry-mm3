@@ -35,6 +35,7 @@
     },
     "STATUS":{
       "Controlled":"Controlled",
+      "Anulado":"Quirk nullified",
       "Decreased":"Impaired",
       "Tired":"Fatigued",
       "Disabled":"Disabled",
@@ -785,6 +786,13 @@
         "AnalysisHint":"The eight abilities in one chart: the farther from the center, the higher.",
         "Complications":"Complications are the hero's troubles (secrets, rivals, weaknesses). When they get in the way, you earn Hero Points."
       }
+    },
+    "ACERTO":{
+      "Critico":"critical: +5 DC",
+      "Multiataque":"multiattack: +{n} DC"
+    },
+    "AFLICAO":{
+      "Cumulativa":"cumulative affliction: degree {n}"
     }
   }
 }

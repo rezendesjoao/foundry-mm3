@@ -1,3 +1,18 @@
+## Version 1.47.0 (fork: aflições, críticos e condições)
+
+### Combate
+- Aflição com o extra Cumulativa soma os graus de falha: dois salvamentos falhos de 1 grau levam à condição do 2º grau, e assim até o 3º. A conta fica no alvo, por atacante e ataque, e recomeça quando ele se livra da condição. O cartão do salvamento mostra o grau somado.
+- Graus de falha seguem a regra: falhar por 5 já são dois graus (antes, falhar por exatamente 5, 10 ou 15 dava um grau a menos).
+- Acerto crítico soma +5 na CD do efeito.
+- Multiataque soma +2 na CD com dois graus de sucesso no ataque e +5 com três ou mais.
+- Na área, a Esquiva bem-sucedida corta pela metade a graduação já com o ajuste das manobras.
+- Nova condição Quirk anulada, para efeitos de Anular.
+
+### Correções
+- O ajuste de efeito de um ataque entrava duas vezes quando ele tinha habilidade e poder ligados.
+- Tirar uma condição combinada (Amarrado, Restrito...) apagava também a condição de mesmo tipo aplicada direto por outro efeito. Agora sai só o que a combinada criou.
+- Com mestre e jogador conectados, as condições de uma condição combinada podiam ser criadas em dobro.
+
 ## Version 1.46.0 (fork: barra de macros por personagem)
 
 ### Barra de macros

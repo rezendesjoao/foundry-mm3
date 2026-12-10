@@ -52,6 +52,7 @@ export const CONDICOES = {
   dead: "morte",          // Morto
   // Mente
   controlled: "mente",    // Controlado
+  anulado: "mente",       // Quirk anulada
   eye: "mente",           // Compelido
   enthralled: "mente",    // Transe
   transformed: "mente",   // Transformado

@@ -166,6 +166,14 @@ Hooks.once('init', async function() {
     origin:'status'
   },
   {
+    // Quirk anulada (Folha em Branco e outros efeitos de Anular): a individualidade do alvo para enquanto durar.
+    id:'anulado',
+    name:'MM3.STATUS.Anulado',
+    label:'MM3.STATUS.Anulado',
+    img:'icons/svg/silenced.svg',
+    origin:'status'
+  },
+  {
     id:'controlled',
     name:'MM3.STATUS.Controlled',
     label:'MM3.STATUS.Controlled',
@@ -1354,44 +1362,35 @@ Hooks.on('userConnected', (User, boolean) => {
   $("div#sidebar.app").addClass(whatMenu);
 });
 
-Hooks.on("deleteActiveEffect", async (effect) => {
-  if(effect.parent.permission !== 3) return;
+// Condição combinada removida: tira as condições que ela tinha criado (marcadas com origin "status"), menos as
+// que outra condição que continua no ator também dá. Só o cliente que fez a mudança age, para não duplicar com
+// mestre e jogador conectados.
+Hooks.on("deleteActiveEffect", async (effect, options, userId) => {
+  if(userId !== game.user.id) return;
+  const actor = effect.parent;
+  if(!(actor instanceof Actor)) return;
+  const combinadas = id => (CONFIG.statusEffects.find(se => se.id === id)?.changes ?? []).map(c => c.key);
+  const restantes = actor.effects.filter(e => e.id !== effect.id);
+  const dadasPorOutras = new Set(restantes.flatMap(e => [...e.statuses].flatMap(combinadas)));
+  const apagar = [];
 
-  effect.statuses.forEach(itm => {
-    const status = CONFIG.statusEffects.find(status => status.id === itm);
-
-    if(status) {
-      const changes = status.changes;
-
-      if(changes) {
-        const changes = status.changes;
-
-        if(changes !== undefined) {
-          let effectData = [];
-
-          for(let c of changes) {
-            const idSE = c.key;
-            const exist = effect.parent.statuses.has(idSE);
-            const tSE = CONFIG.statusEffects.find((se) => se.id === idSE);
-
-            if(exist && tSE) {
-              effectData.push(effect.parent.effects.find(itm => itm.statuses.has(idSE)).id);
-            }
-          }
-
-          if(effectData.length !== 0) effect.parent.deleteEmbeddedDocuments("ActiveEffect", effectData);
-      }
+  for(const id of effect.statuses) {
+    for(const sub of combinadas(id)) {
+      if(dadasPorOutras.has(sub)) continue;
+      // Criada pela combinação: o Foundry 14 guarda o origin "status" em flags.core.originText.
+      const fx = restantes.find(e => e.statuses.has(sub) && (e.origin === 'status' || e.flags?.core?.originText === 'status'));
+      if(fx && !apagar.includes(fx.id)) apagar.push(fx.id);
     }
-  }});
-})
+  }
 
-Hooks.on("createActiveEffect", async (effect, data, id) => {
-  if(effect.parent.permission !== 3) return;
-  let statuses;
+  if(apagar.length !== 0) await actor.deleteEmbeddedDocuments("ActiveEffect", apagar);
+});
 
-  statuses = effect.statuses;
+Hooks.on("createActiveEffect", async (effect, data, userId) => {
+  if(userId !== game.user.id) return;
+  if(!(effect.parent instanceof Actor)) return;
 
-  setCombinedEffects(effect.parent, statuses, true);
+  setCombinedEffects(effect.parent, effect.statuses, true);
 });
 
 Hooks.on("updateActor", async (actor, data, id) => {

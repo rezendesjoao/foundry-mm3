@@ -1857,7 +1857,8 @@ export function atkSave(atk, kind, strEffet = 0, {half = false} = {}) {
 
   return {
     rank:rank,
-    dc:half ? Math.max(Math.floor((rank / 2) + eff + base), 1) : rank + eff + base,
+    // Esquiva bem-sucedida na área: metade da graduação, já com o ajuste das manobras.
+    dc:half ? Math.max(Math.floor((rank + eff) / 2) + base, 1) : rank + eff + base,
     type:save.type ?? (kind === 'affliction' ? 'volonte' : 'robustesse'),
   };
 }
@@ -2165,7 +2166,8 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
   const isCritique = saveDices === Number(optDices.critique) ? true : false;
   const margeBrut = vs-saveTotal;
   const hasMarge = margeBrut > 0 && !isCritique ? true : false;
-  const marge = margeBrut > 0 && !isCritique ? Math.ceil(margeBrut / 5) : false;
+  // Graus de falha: 1 por falhar, mais 1 a cada 5 pontos abaixo da CD (falhar por 5 já são dois graus).
+  let marge = margeBrut > 0 && !isCritique ? Math.floor(margeBrut / 5) + 1 : false;
   const dataAtk = data.atk;
   const dataStr = data.str;
   const token = data.tkn;
@@ -2227,6 +2229,13 @@ export async function rollVs(actor, name, score, vs, data={}, dataKey={}) {
     if(typeAtk === 'affliction') {
       let valueDmg = 0;
       let status = [];
+
+      // Cumulativa: os graus de falha se somam aos que o alvo já tem dessa aflição (enquanto a condição dela durar).
+      const cumul = dataAtk?.cumulativa ? await somarCumulativa(token.actor, dataAtk, marge) : null;
+      if(cumul) {
+        marge = cumul;
+        pRollSave.flavor = `${pRollSave.flavor} · ${game.i18n.format('MM3.AFLICAO.Cumulativa', { n: cumul })}`;
+      }
 
       if(marge >= 1 && marge <= dataAtk.repeat.affliction.length) {
         status = dataAtk.repeat.affliction[marge-1].status;
@@ -2500,8 +2509,14 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
       });
     }
 
+    // Crítico: +5 na CD do efeito. Multiataque: +2 com dois graus de sucesso, +5 com três ou mais.
+    const extraCD = bonusDeAcerto(actor, dataCbt, {crit:result.crit, graus:dSuccess, area:isArea});
+    if(extraCD.bonus) {
+      for(const b of btn) if(b.typeAtk !== 'area') b.vs = Number(b.vs) + extraCD.bonus;
+    }
+
     pRoll = {
-      flavor:name === "" ? " - " : `${name}`,
+      flavor:name === "" ? " - " : `${name}${extraCD.nota ? ` · ${extraCD.nota}` : ''}`,
       tooltip:await roll.getTooltip(),
       formula:formula,
       result:roll.total,
@@ -2513,7 +2528,7 @@ export async function rollAtkTgt(actor, name, score, data, tgt, dataKey={}) {
       type:traType,
       text:dataCbt.text,
       tgtName:token.actor.name,
-      dataAtk:JSON.stringify(dataCbt),
+      dataAtk:JSON.stringify(marcarCumulativa(actor, dataCbt)),
       dataStr:JSON.stringify(dataStr),
       btn:btn,
     };
@@ -2600,7 +2615,7 @@ export async function rollTgt(actor, name, data, tgt) {
     isSuccess:true,
     text:dataCbt.text,
     tgtName:actTgt.name,
-    dataAtk:JSON.stringify(dataCbt),
+    dataAtk:JSON.stringify(marcarCumulativa(actor, dataCbt)),
     dataStr:JSON.stringify(dataStr),
     btn:btn
   };
@@ -3945,4 +3960,65 @@ export async function loadEffectsClose(item) {
       updateVarianteName(item, id, variante, value)
     }
   }
+}
+
+
+/* -------------------------------------------- */
+/*  Aflição cumulativa                          */
+/* -------------------------------------------- */
+
+/** O ataque é de uma aflição com o extra Cumulativa (no poder ligado ou no texto do ataque)? */
+export function ehCumulativa(actor, atk) {
+  if(!atk?.isAffliction) return false;
+  const pwr = actor?.items?.get(atk?.links?.pwr ?? '');
+  const extras = Object.values(pwr?.system?.extras ?? {}).map(e => e?.name ?? '');
+  return extras.some(n => /cumulativ/i.test(n)) || /cumulativ/i.test(atk?.text ?? '');
+}
+
+/** Cópia do ataque com o que o salvamento precisa para somar os graus: quem atacou e se é cumulativa. */
+function marcarCumulativa(actor, atk) {
+  if(!ehCumulativa(actor, atk)) return atk;
+  return { ...atk, cumulativa: true, atacante: actor?.id ?? '' };
+}
+
+/**
+ * Soma os graus de uma aflição cumulativa no alvo e devolve o total (no máximo o último grau da aflição).
+ * O total fica numa marca do alvo por atacante e ataque; ele só vale enquanto o alvo ainda tiver a condição do
+ * grau guardado (recuperou-se, a conta recomeça).
+ */
+async function somarCumulativa(target, atk, marge) {
+  if(!target || !marge) return null;
+  const graus = atk?.repeat?.affliction ?? [];
+  const max = Math.min(graus.filter(g => (g?.status ?? []).length).length || 3, 3);
+  const chave = `${atk.atacante ?? 'x'}-${atk._id ?? atk.label ?? 'atk'}`;
+  const todas = foundry.utils.deepClone(target.getFlag('mutants-and-masterminds-3e', 'aflicoes') ?? {});
+  let antes = Number(todas[chave] ?? 0);
+  const statusAntes = graus[antes - 1]?.status ?? [];
+  if(antes > 0 && !statusAntes.every(s => target.statuses?.has(s))) antes = 0;
+  const total = Math.min(antes + Number(marge), max);
+  todas[chave] = total;
+  await target.setFlag('mutants-and-masterminds-3e', 'aflicoes', todas);
+  return total;
+}
+
+
+/** O ataque tem o extra Multiataque (no poder ligado ou no texto)? */
+export function ehMultiataque(actor, atk) {
+  const pwr = actor?.items?.get(atk?.links?.pwr ?? '');
+  const extras = Object.values(pwr?.system?.extras ?? {}).map(e => e?.name ?? '');
+  return extras.some(n => /multiataque|multiattack/i.test(n)) || /multiataque|multiattack/i.test(atk?.text ?? '');
+}
+
+/** Bônus na CD do salvamento por acerto crítico (+5) e por Multiataque (+2 com 2 graus, +5 com 3 ou mais). */
+function bonusDeAcerto(actor, atk, {crit = false, graus = 1, area = false} = {}) {
+  if(area) return {bonus:0, nota:''};
+  const partes = [];
+  let bonus = 0;
+  if(crit) { bonus += 5; partes.push(game.i18n.localize('MM3.ACERTO.Critico')); }
+  if(ehMultiataque(actor, atk) && graus >= 2) {
+    const b = graus >= 3 ? 5 : 2;
+    bonus += b;
+    partes.push(game.i18n.format('MM3.ACERTO.Multiataque', {n:b}));
+  }
+  return {bonus, nota:partes.join(' · ')};
 }

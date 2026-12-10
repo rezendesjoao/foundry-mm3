@@ -945,9 +945,8 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                     (!atkData.isDmg && atkData.isAffliction) ||
                     (!atkData.isDmg && !atkData.isAffliction)) {
 
-                    let modEff = Number(atkData?.mod?.eff ?? 0);
-
-                    effet += Number(this.caracteristique[ability].total)+modEff;
+                    // O ajuste de efeito do ataque entra uma vez só, mesmo com habilidade e poder ligados.
+                    effet += Number(this.caracteristique[ability].total)+Number(atkData?.mod?.eff ?? 0);
                 }
             }
 
@@ -957,7 +956,7 @@ export class PersonnageDataModel extends foundry.abstract.TypeDataModel {
                     (!atkData.isDmg && !atkData.isAffliction)) {
 
                     let rang = Number(dataPwr?.system?.cout?.rang ?? 1)
-                    let modEff = Number(atkData?.mod?.eff ?? 0);
+                    const modEff = ability !== '' ? 0 : Number(atkData?.mod?.eff ?? 0);
 
                     if(dataPwr?.system.special === 'dynamique') rang = this.pwr?.[pwr]?.cout?.rang ?? 0;
 
