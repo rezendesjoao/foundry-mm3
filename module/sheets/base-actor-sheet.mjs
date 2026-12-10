@@ -339,7 +339,7 @@ export class MM3ActorSheet extends FichaMM3(HandlebarsApplicationMixin(ActorShee
 
   /** @override */
   async _onDrop(event) {
-    const data = TextEditor.getDragEventData(event);
+    const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
     const actor = this.actor;
     const allowed = Hooks.call("dropActorSheetData", actor, this, data);
     if ( allowed === false ) return;

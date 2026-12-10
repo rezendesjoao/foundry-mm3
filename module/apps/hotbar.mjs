@@ -433,7 +433,7 @@ export class MM3Hotbar extends Hotbar {
     }
     const sheet = heroi.sheet;
     if (sheet.rendered) await sheet.close();
-    else await sheet.render(true);
+    else await sheet.render({ force: true });
   }
 }
 

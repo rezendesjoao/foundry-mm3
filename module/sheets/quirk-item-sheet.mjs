@@ -158,7 +158,7 @@ export class QuirkItemSheet extends MM3ItemSheet {
     const alvo = event.target.closest("[data-drop]");
     if (!alvo || !this.isEditable) return;
 
-    const data = TextEditor.getDragEventData(event);
+    const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
     if (data?.type !== "Item") return;
 
     const item = await Item.implementation.fromDropData(data);

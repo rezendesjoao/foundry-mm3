@@ -704,7 +704,7 @@ export function ativarPainelQuirks(html, actor) {
       if (!quirk) return;
 
       const acao = botao.dataset.quirkAction;
-      if (acao === "open") return quirk.sheet.render(true);
+      if (acao === "open") return quirk.sheet.render({ force: true });
 
       if (acao === "form") return alternarForma(actor, quirk);
 

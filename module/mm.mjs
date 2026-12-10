@@ -559,49 +559,49 @@ Hooks.once('init', async function() {
 
   // Register sheet application classes. O Foundry 14 não traz ficha padrão de ator nem de item; "themes: null"
   // deixa o seletor de tema da configuração da ficha sem opções (as fichas são sempre claras).
-  Actors.registerSheet("mutants-and-masterminds-3e", PersonnageActorSheet, {
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, "mutants-and-masterminds-3e", PersonnageActorSheet, {
     types: ["personnage"],
     makeDefault: true,
     themes: null
   });
 
-  Actors.registerSheet("mutants-and-masterminds-3e", VehiculeActorSheet, {
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, "mutants-and-masterminds-3e", VehiculeActorSheet, {
     types: ["vehicule"],
     makeDefault: true,
     themes: null
   });
 
-  Actors.registerSheet("mutants-and-masterminds-3e", QGActorSheet, {
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, "mutants-and-masterminds-3e", QGActorSheet, {
     types: ["qg"],
     makeDefault: true,
     themes: null
   });
 
-  Items.registerSheet("mutants-and-masterminds-3e", ModificateurItemSheet, {
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "mutants-and-masterminds-3e", ModificateurItemSheet, {
     types: ["modificateur"],
     makeDefault: true,
     themes: null
   });
 
-  Items.registerSheet("mutants-and-masterminds-3e", PouvoirItemSheet, {
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "mutants-and-masterminds-3e", PouvoirItemSheet, {
     types: ["pouvoir"],
     makeDefault: true,
     themes: null
   });
 
-  Items.registerSheet("mutants-and-masterminds-3e", TalentItemSheet, {
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "mutants-and-masterminds-3e", TalentItemSheet, {
     types: ["talent"],
     makeDefault: true,
     themes: null
   });
 
-  Items.registerSheet("mutants-and-masterminds-3e", EquipementItemSheet, {
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "mutants-and-masterminds-3e", EquipementItemSheet, {
     types: ["equipement"],
     makeDefault: true,
     themes: null
   });
 
-  Items.registerSheet("mutants-and-masterminds-3e", QuirkItemSheet, {
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "mutants-and-masterminds-3e", QuirkItemSheet, {
     types: ["quirk"],
     makeDefault: true,
     themes: null

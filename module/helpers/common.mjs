@@ -1881,14 +1881,10 @@ export function limiarDeCritico(valor, optDices = getDices()) {
 
 /**
  * Cria uma mensagem de chat respeitando a visibilidade escolhida pelo usuário
- * (pública, só para o mestre, às cegas...). A API mudou no Foundry v14.
+ * (pública, só para o mestre, às cegas...).
  */
 export async function createMessage(data) {
-  if(typeof ChatMessage.applyMode === 'function') return ChatMessage.create(ChatMessage.applyMode(data));
-
-  const rollMode = game.settings.get("core", "rollMode");
-
-  return ChatMessage.create(ChatMessage.applyRollMode(data, rollMode), {rollMode:rollMode});
+  return ChatMessage.create(ChatMessage.applyMode(data));
 }
 
 export function isStackedDmg() {
@@ -3082,7 +3078,7 @@ export function commonHTML(html, origin, data={}) {
 
   if(hasItm) {
     html.find('.item-edit').click(ev => {
-      itemDaLinha(ev)?.sheet.render(true);
+      itemDaLinha(ev)?.sheet.render({ force: true });
     });
 
     html.find('.item-delete').click(async ev => {

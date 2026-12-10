@@ -1,3 +1,12 @@
+## Version 1.50.1 (fork: últimos restos da V1)
+
+Requer Foundry VTT 14. Limpeza do que sobrava do formato antigo depois da 1.50.0; nada muda no uso nem na aparência, e as fichas existentes continuam como estão.
+
+- As fichas são registradas por `DocumentSheetConfig.registerSheet`, não mais pelas coleções globais `Actors` e `Items`.
+- Arrastar e soltar nas fichas de personagem, de poder e de Individualidade usa `foundry.applications.ux.TextEditor`, sem a global antiga.
+- As fichas abrem com `render({ force: true })`, a forma da ApplicationV2.
+- Mensagens de chat usam só `ChatMessage.applyMode`; o caminho para versões do Foundry anteriores à 14 saiu.
+
 ## Version 1.50.0 (fork: fichas e diálogos em ApplicationV2)
 
 Requer Foundry VTT 14. As fichas de personagem, veículo e QG, as fichas de item e todos os diálogos do sistema saíram do formato antigo de janela (Application V1, que o Foundry retira na versão 16) para o ApplicationV2. A aparência e o uso continuam os mesmos, e os avisos de "V1 Application framework is deprecated" somem do console.

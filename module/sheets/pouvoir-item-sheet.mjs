@@ -157,7 +157,7 @@ export class PouvoirItemSheet extends MM3ItemSheet {
   }
 
   async _onDrop(event) {
-    const data = TextEditor.getDragEventData(event);
+    const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
     const cls = getDocumentClass(data?.type);
     if ( !cls || !(cls.collectionName in Adventure.contentFields) ) return;
     const document = await cls.fromDropData(data);
