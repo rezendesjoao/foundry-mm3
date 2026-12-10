@@ -1,10 +1,10 @@
 import toggler from './toggler.js';
-import { applyAppearance, themeClasses, nomeDaCondicao } from './ui.mjs';
+import { applyAppearance, nomeDaCondicao } from './ui.mjs';
 import { apagarCampo, trocarCampo } from './dados.mjs';
+import { DialogoMM3 } from '../apps/dialogo.mjs';
 
 // Referências explícitas: os atalhos globais destas APIs saem do Foundry na v15.
 const { renderTemplate } = foundry.applications.handlebars;
-const Dialog = foundry.appv1.api.Dialog;
 
 export class editAtk {
     /*
@@ -422,28 +422,30 @@ export class editAtk {
         else if(dataAtk.isAffliction) this.type = 'affliction';
         else if(dataAtk.isDmg) this.type = 'dmg';
 
-        new Dialog({
-            title:dataAtk.label,
-            content:await renderTemplate('systems/mutants-and-masterminds-3e/templates/dialog/edit.html', this.html),
-            buttons:{
-                one: {
-                    icon: null,
-                    label: game.i18n.localize("MM3.SaveEdit"),
-                    callback: (html) => this.#validate(html),
+        const dialogo = new DialogoMM3({
+            window:{title:dataAtk.label, resizable:true},
+            classes:['dialog-edit'],
+            classeDialog:false,
+            position:{width:520, height:560},
+            content:DialogoMM3.conteudo(await renderTemplate('systems/mutants-and-masterminds-3e/templates/dialog/edit.html', this.html)),
+            buttons:[{
+                action:'one',
+                label:"MM3.SaveEdit",
+                default:true,
+                // A janela fecha logo; a gravação segue por conta própria.
+                callback:(event, button, dialog) => {
+                    this.#validate($(dialog.element));
+                    return true;
                 },
-                two: {
-                    icon: null,
-                    label: game.i18n.localize("MM3.Annuler"),
-                }
             },
-            default:'one',
-            render:html => this.#render(html)
-        }, {
-            classes:['dialog-edit', ...themeClasses()],
-            height:560,
-            width:520,
-            resizable:true,
-        }).render(true);
+            {
+                action:'two',
+                label:"MM3.Annuler",
+            }],
+        });
+
+        dialogo.addEventListener('render', () => this.#render($(dialogo.element)));
+        dialogo.render({force:true});
     }
 
     async #validate(html) {

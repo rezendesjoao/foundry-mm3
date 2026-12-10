@@ -66,15 +66,14 @@ import { registrarTurnos } from "./helpers/turnos.mjs";
 import {
   applyAppearance,
   clearFolds,
-  themeClasses,
 } from "./helpers/ui.mjs";
+
+import { DialogoMM3 } from "./apps/dialogo.mjs";
 
 // Referências explícitas: os atalhos globais destas APIs saem do Foundry na v15.
 const { renderTemplate } = foundry.applications.handlebars;
 const { readTextFromFile } = foundry.utils;
 const { Actors, Items } = foundry.documents.collections;
-const { ActorSheet, ItemSheet } = foundry.appv1.sheets;
-const Dialog = foundry.appv1.api.Dialog;
 const SYS = "mutants-and-masterminds-3e";
 
 import { parseInput, } from "./parse_simple_character.mjs";
@@ -558,48 +557,54 @@ Hooks.once('init', async function() {
   // Barra de macros no estilo da ficha de herói, na cor do herói atual.
   registrarHotbar();
 
-  // Register sheet application classes
-  Actors.unregisterSheet("core", ActorSheet);
-  Items.unregisterSheet("core", ItemSheet);
-
+  // Register sheet application classes. O Foundry 14 não traz ficha padrão de ator nem de item; "themes: null"
+  // deixa o seletor de tema da configuração da ficha sem opções (as fichas são sempre claras).
   Actors.registerSheet("mutants-and-masterminds-3e", PersonnageActorSheet, {
     types: ["personnage"],
-    makeDefault: true
+    makeDefault: true,
+    themes: null
   });
 
   Actors.registerSheet("mutants-and-masterminds-3e", VehiculeActorSheet, {
     types: ["vehicule"],
-    makeDefault: true
+    makeDefault: true,
+    themes: null
   });
 
   Actors.registerSheet("mutants-and-masterminds-3e", QGActorSheet, {
     types: ["qg"],
-    makeDefault: true
+    makeDefault: true,
+    themes: null
   });
 
   Items.registerSheet("mutants-and-masterminds-3e", ModificateurItemSheet, {
     types: ["modificateur"],
-    makeDefault: true
+    makeDefault: true,
+    themes: null
   });
 
   Items.registerSheet("mutants-and-masterminds-3e", PouvoirItemSheet, {
     types: ["pouvoir"],
-    makeDefault: true
+    makeDefault: true,
+    themes: null
   });
 
   Items.registerSheet("mutants-and-masterminds-3e", TalentItemSheet, {
     types: ["talent"],
-    makeDefault: true
+    makeDefault: true,
+    themes: null
   });
 
   Items.registerSheet("mutants-and-masterminds-3e", EquipementItemSheet, {
     types: ["equipement"],
-    makeDefault: true
+    makeDefault: true,
+    themes: null
   });
 
   Items.registerSheet("mutants-and-masterminds-3e", QuirkItemSheet, {
     types: ["quirk"],
-    makeDefault: true
+    makeDefault: true,
+    themes: null
   });
 
   game.settings.register("mutants-and-masterminds-3e", "systemVersion", {
@@ -672,48 +677,50 @@ Hooks.on('renderActorDirectory', async function (app, elemento) {
       <input type="file" id="import-portfolio" name="import-portfolio" class="import-all" accept="text/xml">
     `;
 
-    const dOptions = {
-      classes: ["mm3-import-all", ...themeClasses()],
+    // A janela fecha logo; a importação segue por conta própria.
+    const importar = async dialog => {
+      try {
+        const target = dialog.element.querySelector('#import-portfolio').files[0];
+        const file = await readTextFromFile(target);
+        let temp = file.replace(/&quot;/g, '#quot;');
+        temp = temp.replace(/&[^;]+;/g, '');
+
+        if (temp[0] == "\"") { // Remove the wrapping doublequotes
+          temp = temp.substr(1, temp.length - 2);
+        }
+
+        const json = JSON.parse(xml2json(parseXML(temp), "\t"));
+        const data = json.document.public.character;
+
+        if(Array.isArray(data)) {
+          // Iterate over each character in the DC file and create a new   actor
+          for (const characterData of data) {
+            await processCharacterData(characterData);
+          }
+        } else {
+          await processCharacterData(data);
+        }
+
+      } catch (error) {
+        ui.notifications.error(game.i18n.localize('MM3.IMPORTATIONS.PortfolioError'));
+      }
     };
 
-    let d = new Dialog({
-      title: game.i18n.localize('MM3.IMPORTATIONS.Portfolio'),
-      content:html,
-      buttons: {
-        one: {
-         label: game.i18n.localize('MM3.IMPORTATIONS.Importer'),
-         callback: async (html) => {
-            try {
-              const target = html.find('#import-portfolio')[0].files[0];
-              const file = await readTextFromFile(target);
-              let temp = file.replace(/&quot;/g, '#quot;');
-              temp = temp.replace(/&[^;]+;/g, '');
-
-              if (temp[0] == "\"") { // Remove the wrapping doublequotes
-                temp = temp.substr(1, temp.length - 2);
-              }
-
-              const json = JSON.parse(xml2json(parseXML(temp), "\t"));
-              const data = json.document.public.character;
-
-              if(Array.isArray(data)) {
-                // Iterate over each character in the DC file and create a new   actor
-                for (const characterData of data) {
-                  await processCharacterData(characterData);
-                }
-              } else {
-                await processCharacterData(data);
-              }
-
-            } catch (error) {
-              ui.notifications.error(game.i18n.localize('MM3.IMPORTATIONS.PortfolioError'));
-            }
-          }
-        }
-      }
-    },
-    dOptions);
-    d.render(true);
+    new DialogoMM3({
+      window: {title: game.i18n.localize('MM3.IMPORTATIONS.Portfolio')},
+      classes: ["mm3-import-all"],
+      classeDialog: false,
+      position: {width: 400},
+      content: DialogoMM3.conteudo(html),
+      buttons: [{
+        action: "one",
+        label: 'MM3.IMPORTATIONS.Importer',
+        callback: (event, button, dialog) => {
+          importar(dialog);
+          return true;
+        },
+      }],
+    }).render({force: true});
   });
 
   addJabImportButtonToActorDirectory(setting, rodape);
@@ -750,15 +757,27 @@ function addJabImportButtonToActorDirectory(setting, rodape) {
       <textarea id="import-simple-text" name="import-simple-text" rows="40" cols="50"></textarea>
     `;
 
-    const dOptions = {
-      classes: ["mm3-import-all", ...themeClasses()],
-      width: 520,
+    // A janela fecha logo; a importação segue por conta própria.
+    const importar = async dialog => {
+      // Um texto que o leitor não entende avisa na tela em vez de falhar em silêncio.
+      try {
+        const text = dialog.element.querySelector('#import-simple-text').value;
+        const actorJson = parseInput(text);
+        let characterData = convertToProcessableCharacterData(actorJson)
+        await processCharacterData(characterData);
+      } catch (error) {
+        console.error('MM3 | importação de texto', error);
+        ui.notifications.error(game.i18n.localize('MM3.IMPORTATIONS.PortfolioError'));
+      }
     };
 
-    let d = new Dialog({
-      title: game.i18n.localize("MM3.IMPORTATIONS.JabsTitle"),
-      content:html,
-      buttons: {
+    new DialogoMM3({
+      window: {title: game.i18n.localize("MM3.IMPORTATIONS.JabsTitle")},
+      classes: ["mm3-import-all"],
+      classeDialog: false,
+      position: {width: 520},
+      content: DialogoMM3.conteudo(html),
+      buttons: [
       /* commented out as we don't want to open up web site crawling without the website's permission
         one: {
          label: "Start Import From Folder",
@@ -786,25 +805,16 @@ function addJabImportButtonToActorDirectory(setting, rodape) {
 
 
         },*/
-        two:{
-          label: game.i18n.localize("MM3.IMPORTATIONS.JabsValider"),
-          callback: async (html) => {
-            // Um texto que o leitor não entende avisa na tela em vez de falhar em silêncio.
-            try {
-              const text = html.find('#import-simple-text')[0].value;
-              const actorJson = parseInput(text);
-              let characterData = convertToProcessableCharacterData(actorJson)
-              await processCharacterData(characterData);
-            } catch (error) {
-              console.error('MM3 | importação de texto', error);
-              ui.notifications.error(game.i18n.localize('MM3.IMPORTATIONS.PortfolioError'));
-            }
-          }
+        {
+          action: "two",
+          label: "MM3.IMPORTATIONS.JabsValider",
+          callback: (event, button, dialog) => {
+            importar(dialog);
+            return true;
+          },
         }
-    }
-    },
-    dOptions);
-    d.render(true);
+      ],
+    }).render({force: true});
   });
 }
 

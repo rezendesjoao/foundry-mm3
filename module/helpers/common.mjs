@@ -13,9 +13,10 @@ import {
   proximaChave,
 } from "./dados.mjs";
 
+import { DialogoMM3 } from "../apps/dialogo.mjs";
+
 // Referências explícitas: os atalhos globais destas APIs saem do Foundry na v15.
 const { renderTemplate } = foundry.applications.handlebars;
-const Dialog = foundry.appv1.api.Dialog;
 
 export const listFont = {
   "Arial":"Arial",
@@ -2016,13 +2017,11 @@ export function accessibility(doc, html) {
 }
 
 export async function deletePrompt(actor, label) {
-  return Dialog.confirm({
-    title:game.i18n.localize("MM3.DIALOG.AskDelete"),
-    content:`<p>${Handlebars.escapeExpression(label ?? '')}</p>`,
-    render:html => applyAppearance(html.closest('.window-app'), actor),
-    options:{
-      classes:['dialog', 'mm3-dialog-delete', ...themeClasses()]
-    }
+  return DialogoMM3.confirmar({
+    window:{title:game.i18n.localize("MM3.DIALOG.AskDelete")},
+    classes:['mm3-dialog-delete'],
+    content:DialogoMM3.conteudo(`<p>${Handlebars.escapeExpression(label ?? '')}</p>`),
+    render:(event, dialog) => applyAppearance(dialog.element, actor),
   });
 }
 
@@ -2081,61 +2080,50 @@ export function setCombinedEffects(token, statusId, active) {
  * fecha a janela: quem chama não rola nada nesse caso.
  */
 export async function dialogAsk(data={}) {
-  return new Promise((resolve) => {
-    const askDD = data?.dd ?? false;
-    const askMod = data?.mod ?? false;
-    const askNiveauDialogOptions = {
-      classes: ["dialog", "mm3-dialog", ...themeClasses()],
-      width:420,
-    };
+  const askDD = data?.dd ?? false;
+  const askMod = data?.mod ?? false;
 
-    let title = '';
-    let html = '';
-    if(askDD) {
-      title += game.i18n.localize("MM3.DIALOG.AskDD");
-      html += `<span>${game.i18n.localize("MM3.DIALOG.DD")}</span><input type="number" class="dc" value="0" min="0"/>`;
-    }
-    if(askMod) {
-      title += title !== '' ? ` / ${game.i18n.localize("MM3.DIALOG.TitleMod")}` : game.i18n.localize("MM3.DIALOG.TitleMod");
-      // Sem mínimo: o ajuste pode ser uma penalidade.
-      html += `<span>${game.i18n.localize("MM3.DIALOG.AskMod")}</span><input type="number" class="mod" value="0"/>`;
-    }
+  let title = '';
+  let html = '';
+  if(askDD) {
+    title += game.i18n.localize("MM3.DIALOG.AskDD");
+    html += `<span>${game.i18n.localize("MM3.DIALOG.DD")}</span><input type="number" class="dc" value="0" min="0"/>`;
+  }
+  if(askMod) {
+    title += title !== '' ? ` / ${game.i18n.localize("MM3.DIALOG.TitleMod")}` : game.i18n.localize("MM3.DIALOG.TitleMod");
+    // Sem mínimo: o ajuste pode ser uma penalidade.
+    html += `<span>${game.i18n.localize("MM3.DIALOG.AskMod")}</span><input type="number" class="mod" value="0"/>`;
+  }
 
-    let resolvido = false;
-    const responder = valor => {
-      if(resolvido) return;
-      resolvido = true;
-      resolve(valor);
-    };
+  const resposta = await DialogoMM3.wait({
+    window: {title: title},
+    classes: ['mm3-dialog'],
+    position: {width: 420},
+    content: DialogoMM3.conteudo(html),
+    buttons: [{
+      action: 'button1',
+      label: "MM3.ROLL.Valider",
+      icon: 'fas fa-check',
+      default: true,
+      callback: (event, button, dialog) => {
+        const valor = classe => Number(dialog.element.querySelector(`.dialog-content input.${classe}`)?.value) || 0;
+        const result = {};
 
-    new Dialog({
-      title: title,
-      content: html,
-      buttons: {
-        button1: {
-          label: game.i18n.localize("MM3.ROLL.Valider"),
-          callback: async (dataHtml) => {
-            const ddfind = dataHtml?.find('.dc')?.val() ?? 0;
-            const modfind = dataHtml?.find('.mod')?.val() ?? 0;
+        if(askDD) result['dd'] = valor('dc');
+        if(askMod) result['mod'] = valor('mod');
 
-            let result = {};
-            if(askDD) result['dd'] = Number(ddfind) || 0;
-            if(askMod) result['mod'] = Number(modfind) || 0;
-
-            responder(result);
-          },
-          icon: `<i class="fas fa-check"></i>`
-        },
-        button2: {
-          label: game.i18n.localize("MM3.ROLL.Annuler"),
-          callback: async () => { responder(null); },
-          icon: `<i class="fas fa-times"></i>`
-        }
+        return result;
       },
-      default: 'button1',
-      close: () => responder(null),
-    }, askNiveauDialogOptions).render(true);
+    }, {
+      action: 'button2',
+      label: "MM3.ROLL.Annuler",
+      icon: 'fas fa-times',
+      callback: () => false,
+    }],
   });
+
+  // Cancelar (false) e fechar a janela (null) dão no mesmo: ninguém respondeu.
+  return resposta || null;
 }
 
 /**

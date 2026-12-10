@@ -9,8 +9,6 @@ import {
   prepareActorItems,
   activateAccentControls,
   appearanceContext,
-  captureFocus,
-  restoreFocus,
 } from "../helpers/ui.mjs";
 
 import { soltarQuirk } from "../helpers/quirk.mjs";
@@ -23,7 +21,10 @@ import {
   decoratePowers,
 } from "../helpers/hero.mjs";
 
-const { ActorSheet } = foundry.appv1.sheets;
+import { FichaMM3 } from "../apps/janela.mjs";
+
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ActorSheetV2 } = foundry.applications.sheets;
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
 
 const ITEM_ICONS = {
@@ -36,12 +37,17 @@ const ITEM_ICONS = {
 /**
  * Base das três fichas de ator (personagem, veículo e QG): tudo o que elas
  * têm em comum — itens, velocidade, arrastar e soltar, reordenação.
- * @extends {ActorSheet}
+ * @extends {ActorSheetV2}
  */
-export class MM3ActorSheet extends ActorSheet {
+export class MM3ActorSheet extends FichaMM3(HandlebarsApplicationMixin(ActorSheetV2)) {
 
-  /** Template usado quando o usuário só tem permissão limitada. */
-  static LIMITED_TEMPLATE = null;
+  /** @inheritDoc */
+  static DEFAULT_OPTIONS = {
+    classes: ["actor"],
+  };
+
+  /** @inheritDoc Só o que tem o que arrastar: as abas também têm a classe "item". */
+  static ARRASTAR = {dragSelector: ".draggable, .item[data-item-id], .reorder", dropSelector: null};
 
   /** Tipos de item que este ator não aceita ao soltar. */
   static REJECTED_ITEM_TYPES = ["modificateur"];
@@ -54,34 +60,41 @@ export class MM3ActorSheet extends ActorSheet {
 
   /* -------------------------------------------- */
 
-  /**
-   * Return a light sheet if in "limited" state
-   * @override
-   */
-  get template() {
-    const limited = this.constructor.LIMITED_TEMPLATE;
-
-    if (limited && !game.user.isGM && this.actor.limited) return limited;
-    return this.options.template;
+  /** @override O nome do personagem (com a marca de token, na ficha de um token sem vínculo). */
+  get title() {
+    if ( !this.actor.isToken ) return this.actor.name;
+    return `[${game.i18n.localize("DOCUMENT.Token")}] ${this.actor.name}`;
   }
 
-  /** @inheritdoc O campo em que o cursor estava continua com o foco depois de redesenhar. */
-  async _render(force, options) {
-    const focus = captureFocus(this);
-    await super._render(force, options);
-    restoreFocus(this, focus);
+  /** @inheritDoc A barra de título tem também o botão do token (ou do token protótipo). */
+  _getHeaderControls() {
+    const controles = super._getHeaderControls();
+    const podeConfigurar = game.user.isGM || (this.actor.isOwner && game.user.can("TOKEN_CONFIGURE"));
+
+    if ( this.actor.isOwner && podeConfigurar ) {
+      controles.push(this.token
+        ? {action: "configureToken", icon: "fa-solid fa-circle-user", label: "Token", classe: "configure-token"}
+        : {action: "configurePrototypeToken", icon: "fa-solid fa-circle-user", label: "TOKEN.TitlePrototype", classe: "configure-token"});
+    }
+
+    return controles;
   }
 
-  /** @inheritdoc Ao fechar, as janelinhas abertas por cima da ficha (PP, condições) não ficam lembradas. */
-  async close(options) {
+  /** @inheritDoc Ao fechar, as janelinhas abertas por cima da ficha (PP, condições) não ficam lembradas. */
+  _onClose(options) {
+    super._onClose(options);
     this._hxPops?.clear();
     this._hxPopAbort?.abort();
-    return super.close(options);
   }
 
-  /** @inheritdoc */
-  getData() {
-    const context = super.getData();
+  /** @inheritDoc */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+
+    context.actor = this.actor;
+    context.items = context.data.items;
+    context.items.sort((a, b) => (a.sort || 0) - (b.sort || 0));
+    context.effects = context.data.effects;
 
     prepareActorItems(context);
     this._prepareSpeed(context);
@@ -110,9 +123,11 @@ export class MM3ActorSheet extends ActorSheet {
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
-  activateListeners(html) {
-    super.activateListeners(html);
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+
+    const html = $(this.form);
 
     initFolds(this, html);
     accessibility(this.actor, html);
@@ -137,11 +152,11 @@ export class MM3ActorSheet extends ActorSheet {
 
   /* -------------------------------------------- */
 
-  /** A aba aberta entra com um movimento curto (só na troca, não a cada valor alterado). */
+  /** @inheritDoc A aba aberta entra com um movimento curto (só na troca, não a cada valor alterado). */
   _onChangeTab(event, tabs, active) {
     super._onChangeTab(event, tabs, active);
 
-    const tab = this.element?.[0]?.querySelector(`.sheet-body > .tab[data-tab="${active}"]`);
+    const tab = this.element?.querySelector(`.sheet-body > .tab[data-tab="${active}"]`);
     if (!tab) return;
     tab.classList.remove("hx-tab-in");
     void tab.offsetWidth;
@@ -231,6 +246,25 @@ export class MM3ActorSheet extends ActorSheet {
 
   /* -------------------------------------------- */
 
+  /** @override O que um efeito ativo está sobrepondo não é gravado como valor do ator. */
+  _dadosDoFormulario(formData, updateData) {
+    const dados = super._dadosDoFormulario(formData, updateData);
+
+    for ( const chave of Object.keys(foundry.utils.flattenObject(this.actor.overrides ?? {})) ) delete dados[chave];
+
+    return dados;
+  }
+
+  /* -------------------------------------------- */
+  /*  Arrastar e soltar                           */
+  /* -------------------------------------------- */
+
+  /** @override Só arrasta quem pode editar a ficha. */
+  _canDragStart(selector) {
+    return this.isEditable;
+  }
+
+  /** @override */
   _onDragStart(event) {
     const li = event.currentTarget;
     if ( event.target.classList.contains("content-link") ) return;
@@ -303,7 +337,7 @@ export class MM3ActorSheet extends ActorSheet {
     event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
   }
 
-  /** @inheritdoc */
+  /** @override */
   async _onDrop(event) {
     const data = TextEditor.getDragEventData(event);
     const actor = this.actor;
@@ -325,6 +359,66 @@ export class MM3ActorSheet extends ActorSheet {
       case "competence":
         return this._onDropReorder(event, data);
     }
+  }
+
+  /** @override Efeito ativo solto na ficha: o ator ganha uma cópia. */
+  async _onDropActiveEffect(event, data) {
+    const effect = await ActiveEffect.implementation.fromDropData(data);
+
+    if ( !this.actor.isOwner || !effect || (effect.target === this.actor) ) return false;
+    return ActiveEffect.implementation.create(effect.toObject(), {parent: this.actor});
+  }
+
+  /** @override Soltar um ator na ficha não faz nada. */
+  async _onDropActor(event, data) {
+    return false;
+  }
+
+  /** @override Item solto na ficha: muda de lugar, se já é dela; senão é criado nela. */
+  async _onDropItem(event, data) {
+    if ( !this.actor.isOwner ) return false;
+
+    const item = await Item.implementation.fromDropData(data);
+    const itemData = item.toObject();
+
+    if ( this.actor.uuid === item.parent?.uuid ) return this._onSortItem(event, itemData);
+    return this._onDropItemCreate(itemData, event);
+  }
+
+  /** @override Pasta de itens solta na ficha: todos os itens dela são criados na ficha. */
+  async _onDropFolder(event, data) {
+    if ( !this.actor.isOwner ) return [];
+
+    const folder = await Folder.implementation.fromDropData(data);
+    if ( folder.type !== "Item" ) return [];
+
+    const itens = await Promise.all(folder.contents.map(async item => {
+      if ( !(item instanceof Item) ) item = await foundry.utils.fromUuid(item.uuid);
+      return item.toObject();
+    }));
+
+    return this._onDropItemCreate(itens, event);
+  }
+
+  /** @override Item da própria ficha solto sobre outro: passa a vir logo depois dele na lista. */
+  _onSortItem(event, itemData) {
+    const items = this.actor.items;
+    const source = items.get(itemData._id);
+    const dropTarget = event.target.closest("[data-item-id]");
+    if ( !dropTarget ) return;
+
+    const target = items.get(dropTarget.dataset.itemId);
+    if ( source.id === target.id ) return;
+
+    const siblings = [];
+    for ( const el of dropTarget.parentElement.children ) {
+      const siblingId = el.dataset.itemId;
+      if ( siblingId && (siblingId !== source.id) ) siblings.push(items.get(siblingId));
+    }
+
+    const updates = foundry.utils.performIntegerSort(source, {target, siblings}).map(u => ({...u.update, _id: u.target._id}));
+
+    return this.actor.updateEmbeddedDocuments("Item", updates);
   }
 
   /**

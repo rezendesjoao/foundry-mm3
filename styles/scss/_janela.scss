@@ -1,0 +1,67 @@
+// -----------------------------------------------------------------------------
+// Moldura na ApplicationV2.
+// As janelas do sistema são ApplicationV2 montadas com a marcação das janelas
+// antigas (module/apps/janela.mjs e dialogo.mjs): a raiz continua `.mm3.window-app`.
+// Aqui fica a moldura (barra de título, conteúdo, alça). O estilo de partida dos
+// elementos de dentro, que o Foundry dava às janelas antigas, está em _padroes.scss.
+// -----------------------------------------------------------------------------
+
+.mm3.window-app.application {
+    // Altura da janela minimizada: os 32px da barra de título e mais 1, como nas janelas antigas.
+    --header-height: 33px;
+
+    // Fixa na tela, como as janelas antigas: o navegador a desenha numa camada própria e o texto
+    // sai com a mesma suavização de antes (absoluta, ele fica mais apagado).
+    position: fixed;
+    min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+    justify-content: flex-start;
+    line-height: normal;
+
+    // Minimizada fica só a barra: o tamanho mínimo da ficha deixa de valer.
+    &.minimizing,
+    &.minimized,
+    &.maximizing {
+        min-width: 0;
+        min-height: 0;
+    }
+
+    > .window-header {
+        position: static;
+        z-index: auto;
+        cursor: var(--cursor-pointer);
+
+        // Os controles de ícone do Foundry dão lugar aos botões de texto.
+        > button.header-control {
+            display: none;
+        }
+    }
+
+    > .window-content {
+        backdrop-filter: none;
+
+        // Nos diálogos o formulário só agrupa: texto e botões se arrumam direto no conteúdo.
+        > form.dialog-form {
+            display: contents;
+        }
+    }
+
+    // Alça de redimensionar: o ícone inclinado no canto, sem a imagem do Foundry.
+    > .window-resize-handle {
+        padding: 2px;
+        border-radius: 4px 0 0;
+        filter: none;
+        cursor: default;
+
+        i {
+            --fa-rotate-angle: 45deg;
+        }
+    }
+}
+
+// Diálogos (a moldura é um <dialog>): sem o respiro e a margem que o navegador dá ao elemento.
+dialog.mm3.window-app.application {
+    margin: 0;
+    padding: 0;
+}

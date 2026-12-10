@@ -1,4 +1,3 @@
-import { sheetClasses } from "../helpers/ui.mjs";
 import { definirEstagio, atualizarDaOrigem } from "../helpers/quirk.mjs";
 import { MM3ItemSheet } from "./base-item-sheet.mjs";
 
@@ -15,24 +14,31 @@ const ACEITOS = ["pouvoir", "talent", "equipement"];
  */
 export class QuirkItemSheet extends MM3ItemSheet {
 
-  /** @inheritdoc */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: sheetClasses(["mm3", "sheet", "item", "quirk"]),
+  /** @inheritDoc */
+  static DEFAULT_OPTIONS = {
+    classes: ["quirk"],
+    position: { width: 880, height: 820 },
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ficha: {
       template: "systems/mutants-and-masterminds-3e/templates/quirk-item-sheet.html",
-      width: 880,
-      height: 820,
-      tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "stages" }],
-      dragDrop: [{ dragSelector: null, dropSelector: null }],
-      scrollY: [".sheet-body"],
-    });
-  }
+      scrollable: [".sheet-body"],
+    },
+  };
+
+  /** @inheritDoc */
+  static ABAS = [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "stages" }];
+
+  /** @inheritDoc Nada é arrastado daqui; solta-se em qualquer ponto (a área do estágio decide). */
+  static ARRASTAR = { dragSelector: null, dropSelector: null };
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
-  getData() {
-    const context = super.getData();
+  /** @inheritDoc */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
     const system = this.item.system;
     const resumo = item => ({
       name: item.name,
@@ -77,12 +83,12 @@ export class QuirkItemSheet extends MM3ItemSheet {
     return this.item.update({ "system.stages": estagios });
   }
 
-  /** @inheritdoc */
-  activateListeners(html) {
-    super.activateListeners(html);
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
     if (!this.isEditable) return;
 
-    const root = html[0];
+    const root = this.form;
 
     root.querySelectorAll("[data-stage-field]").forEach(input => {
       input.addEventListener("change", ev => {

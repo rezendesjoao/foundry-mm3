@@ -191,13 +191,13 @@
                     <section class="hx-panel description">
                         <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
                         <p class="hx-hint lead">{{localize "MM3.HX.EDITOR.DescriptionHint"}}</p>
-                        {{editor systemData.notes target="system.notes" button=true owner=owner editable=editable}}
+                        {{mm3editor systemData.notes target="system.notes"}}
                     </section>
 
                     <section class="hx-panel description">
                         <h3 class="hx-title"><span>{{localize "MM3.Details"}}</span></h3>
                         <p class="hx-hint lead">{{localize "MM3.HX.EDITOR.DetailsHint"}}</p>
-                        {{editor systemData.effets target="system.effets" button=true owner=owner editable=editable}}
+                        {{mm3editor systemData.effets target="system.effets"}}
                     </section>
                 </div>
             </div>
@@ -233,7 +233,7 @@
                                 </a>
                             </div>
                             <div class="extdescription">
-                                {{editor key.data.description target=(mm3concat 'system.extras' ext 'data.description') button=true owner=@root.owner editable=@root.editable}}
+                                {{mm3editor key.data.description target=(mm3concat 'system.extras' ext 'data.description')}}
                             </div>
                         </section>
                     </details>
@@ -272,7 +272,7 @@
                                 </a>
                             </div>
                             <div class="extdescription">
-                                {{editor key.data.description target=(mm3concat 'system.defauts' ext 'data.description') button=true owner=@root.owner editable=@root.editable}}
+                                {{mm3editor key.data.description target=(mm3concat 'system.defauts' ext 'data.description')}}
                             </div>
                         </section>
                     </details>

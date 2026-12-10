@@ -5,7 +5,6 @@ import {
   processMinions,
 } from "../helpers/common.mjs";
 
-import { sheetClasses } from "../helpers/ui.mjs";
 import {
   decorateAbilities,
   prepareDefenses,
@@ -33,26 +32,29 @@ export class PersonnageActorSheet extends MM3ActorSheet {
 
   static ALWAYS_EDIT = false;
 
-  /** @inheritdoc */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: sheetClasses(["mm3", "sheet", "actor", "personnage"]),
+  /** @inheritDoc */
+  static DEFAULT_OPTIONS = {
+    classes: ["personnage"],
+    position: {width: 1000, height: 820},
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ficha: {
       template: "systems/mutants-and-masterminds-3e/templates/personnage-actor-sheet.html",
       // A ficha é redesenhada a cada valor alterado: a rolagem fica onde estava.
-      scrollY: [".sheet-body", ".hx-side"],
-      width: 1000,
-      height: 820,
-      tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "caracteristiques"}],
-      // Só o que tem o que arrastar: as abas também têm a classe "item".
-      dragDrop: [{dragSelector: ".draggable, .item[data-item-id], .reorder", dropSelector: null}],
-    });
-  }
+      scrollable: [".sheet-body", ".hx-side"],
+    },
+  };
+
+  /** @inheritDoc */
+  static ABAS = [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "caracteristiques"}];
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
-  getData() {
-    const context = super.getData();
+  /** @inheritDoc */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
     this.__preparePhisicalDescription(context);
     this._prepareCompetences(context);
@@ -83,9 +85,11 @@ export class PersonnageActorSheet extends MM3ActorSheet {
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
-  activateListeners(html) {
-    super.activateListeners(html);
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+
+    const html = $(this.form);
 
     // Painel de Individualidade: abrir vale para todos; forma e estágio checam permissão.
     ativarPainelQuirks(html, this.actor);

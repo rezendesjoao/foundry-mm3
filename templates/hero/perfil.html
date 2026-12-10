@@ -26,12 +26,12 @@
         <div class="hx-stack">
             <section class="hx-panel card">
                 <h3 class="hx-title"><span>{{localize "MM3.Description"}}</span></h3>
-                {{editor systemData.description target="system.description" button=true owner=owner editable=editable}}
+                {{mm3editor systemData.description target="system.description"}}
             </section>
 
             <section class="hx-panel card">
                 <h3 class="hx-title"><span>{{localize "MM3.Historique"}}</span></h3>
-                {{editor systemData.historique target="system.historique" button=true owner=owner editable=editable}}
+                {{mm3editor systemData.historique target="system.historique"}}
             </section>
 
             <section class="hx-panel card complications">
@@ -53,7 +53,7 @@
                                 <i class="fa-solid fa-trash delete" data-id="{{complication}}" data-type="complications"></i>
                             </span>
                         </summary>
-                        {{editor key.description target=(mm3concat 'system.complications' complication 'description') button=true owner=@root.owner editable=@root.editable}}
+                        {{mm3editor key.description target=(mm3concat 'system.complications' complication 'description')}}
                     </details>
                 </div>
                 {{/each}}

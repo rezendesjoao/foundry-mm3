@@ -1,4 +1,3 @@
-import { sheetClasses } from "../helpers/ui.mjs";
 import { MM3ItemSheet } from "./base-item-sheet.mjs";
 
 /**
@@ -6,17 +5,18 @@ import { MM3ItemSheet } from "./base-item-sheet.mjs";
  */
 export class EquipementItemSheet extends MM3ItemSheet {
 
-  /** @inheritdoc */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: sheetClasses(["mm3", "sheet", "item", "equipement"]),
+  /** @inheritDoc */
+  static DEFAULT_OPTIONS = {
+    classes: ["equipement"],
+    position: {width: 520, height: 440},
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ficha: {
       template: "systems/mutants-and-masterminds-3e/templates/equipement-item-sheet.html",
       // A ficha é redesenhada a cada valor alterado: a rolagem fica onde estava.
-      scrollY: [".sheet-body"],
-      width: 520,
-      height: 440,
-      tabs: [],
-      dragDrop: [{dragSelector: ".draggable", dropSelector: null}],
-    });
-  }
+      scrollable: [".sheet-body"],
+    },
+  };
 }

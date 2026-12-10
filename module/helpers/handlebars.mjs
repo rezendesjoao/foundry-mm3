@@ -39,6 +39,21 @@ export const RegisterHandlebars = function () {
     return `${base}.${id}.${last}`;
     });
 
+    // Texto rico de um campo do documento: o editor <prose-mirror> do Foundry, com o botão de editar.
+    // Sem permissão de edição fica só o texto. O conteúdo é mostrado como está gravado.
+    Handlebars.registerHelper('mm3editor', function(content, options) {
+        const raiz = options.data?.root ?? {};
+        const html = content ?? "";
+        const esc = Handlebars.escapeExpression;
+
+        if(!(options.hash.editable ?? raiz.editable ?? false)) {
+            return new Handlebars.SafeString(`<div class="editor"><div class="editor-content">${html}</div></div>`);
+        }
+
+        return new Handlebars.SafeString(
+            `<prose-mirror class="editor" name="${esc(options.hash.target)}" value="${esc(html)}" data-document-uuid="${esc(raiz.document?.uuid ?? "")}" toggled>${html}</prose-mirror>`);
+    });
+
     Handlebars.registerHelper('isHigherThan', function(base, compare) {
     return base > compare ? true : false;
     });

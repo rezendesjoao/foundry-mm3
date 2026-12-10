@@ -4,7 +4,6 @@ import {
   loadEffectsClose
 } from "../helpers/common.mjs";
 
-import { sheetClasses } from "../helpers/ui.mjs";
 import { MM3ItemSheet } from "./base-item-sheet.mjs";
 
 /**
@@ -12,25 +11,29 @@ import { MM3ItemSheet } from "./base-item-sheet.mjs";
  */
 export class TalentItemSheet extends MM3ItemSheet {
 
-  /** @inheritdoc */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: sheetClasses(["mm3", "sheet", "item", "talent"]),
+  /** @inheritDoc */
+  static DEFAULT_OPTIONS = {
+    classes: ["talent"],
+    position: {width: 560, height: 520},
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ficha: {
       template: "systems/mutants-and-masterminds-3e/templates/talent-item-sheet.html",
       // A ficha é redesenhada a cada valor alterado: a rolagem fica onde estava.
-      scrollY: [".sheet-body"],
-      width: 560,
-      height: 520,
-      tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "talent"}],
-      dragDrop: [{dragSelector: ".draggable", dropSelector: null}],
-    });
-  }
+      scrollable: [".sheet-body"],
+    },
+  };
+
+  /** @inheritDoc */
+  static ABAS = [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "talent"}];
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
-  getData() {
-    const context = super.getData();
+  /** @inheritDoc */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
     loadEffectsContext(context);
 
@@ -39,12 +42,14 @@ export class TalentItemSheet extends MM3ItemSheet {
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
-  activateListeners(html) {
-    super.activateListeners(html);
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
 
     // Everything below here is only needed if the sheet is editable
     if ( !this.isEditable ) return;
+
+    const html = $(this.form);
 
     loadEffectsHTML(html, this.item, true, true);
 
@@ -57,11 +62,9 @@ export class TalentItemSheet extends MM3ItemSheet {
     });
   }
 
-  /** @inheritdoc */
-  async close(options={}) {
-    loadEffectsClose(this.item);
-
-    await super.close(options);
-    delete this.object.apps?.[this.appId];
+  /** @inheritDoc Ao fechar, o que ficou digitado nos modificadores é gravado. */
+  async _preClose(options) {
+    if ( (options.submit !== false) && this.isEditable ) await loadEffectsClose(this.item);
+    await super._preClose(options);
   }
 }

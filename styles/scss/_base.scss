@@ -782,7 +782,8 @@
             color: var(--mm3-text);
         }
 
-        a.editor-edit {
+        a.editor-edit,
+        button.toggle {
             top: 6px;
             right: 6px;
             display: flex;
@@ -804,6 +805,30 @@
                 opacity: 1;
                 color: var(--mm3-accent-ink);
                 border-color: var(--mm3-accent-line);
+            }
+        }
+
+        // O botão do editor novo é um <button>: fica sem o que o Foundry dá a todo botão.
+        button.toggle {
+            z-index: auto;
+            flex: 0 1 auto;
+            gap: normal;
+            min-height: 0;
+            margin: 0;
+            font-family: inherit;
+            line-height: inherit;
+            text-align: start;
+            text-rendering: optimizeSpeed;
+            appearance: none;
+
+            i {
+                margin: 0;
+                pointer-events: auto;
+            }
+
+            // Some enquanto o editor está aberto (ele fica desligado).
+            &[disabled] {
+                display: none;
             }
         }
 
@@ -830,6 +855,25 @@
                 border-bottom: 1px solid var(--mm3-line);
                 border-radius: 0;
                 background: var(--mm3-surface-2);
+            }
+        }
+    }
+
+    // O editor é o elemento <prose-mirror> do Foundry: parado, tem a forma do bloco de texto de antes.
+    prose-mirror.editor {
+        unicode-bidi: isolate;
+
+        &.inactive {
+            display: block;
+            flex-direction: row;
+            gap: normal;
+
+            > .editor-content {
+                min-width: 0;
+                overflow-x: auto;
+                outline: none;
+                cursor: default;
+                user-select: none;
             }
         }
     }

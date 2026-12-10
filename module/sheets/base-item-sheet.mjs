@@ -1,40 +1,68 @@
 import { accessibility } from "../helpers/common.mjs";
-import { initFolds, captureFocus, restoreFocus } from "../helpers/ui.mjs";
+import { initFolds } from "../helpers/ui.mjs";
 import { readModes, activateModes } from "../helpers/hero.mjs";
+import { FichaMM3 } from "../apps/janela.mjs";
 
-const { ItemSheet } = foundry.appv1.sheets;
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ItemSheetV2 } = foundry.applications.sheets;
 
 /**
  * Base das fichas de item: dados comuns, aparência e seções recolhíveis.
- * @extends {ItemSheet}
+ * @extends {ItemSheetV2}
  */
-export class MM3ItemSheet extends ItemSheet {
+export class MM3ItemSheet extends FichaMM3(HandlebarsApplicationMixin(ItemSheetV2)) {
 
-  /** @inheritdoc O campo em que o cursor estava continua com o foco depois de redesenhar. */
-  async _render(force, options) {
-    const focus = captureFocus(this);
-    await super._render(force, options);
-    restoreFocus(this, focus);
+  /** @inheritDoc */
+  static DEFAULT_OPTIONS = {
+    classes: ["item"],
+  };
+
+  /** @override Só o nome do item. */
+  get title() {
+    return this.item.name;
   }
 
-  /** @inheritdoc */
-  getData() {
-    const context = super.getData();
+  /** @inheritDoc */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
+    context.item = this.item;
     context.systemData = context.data.system;
     context.hx = readModes(this.item, this.isEditable, {alwaysEdit: true});
 
     return context;
   }
 
-  /** @inheritdoc */
-  activateListeners(html) {
-    super.activateListeners(html);
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+
+    const html = $(this.form);
 
     initFolds(this, html);
     accessibility(this.item, html);
     activateModes(html, this.item);
   }
+
+  /* -------------------------------------------- */
+
+  /** @override Na ficha de um item só o mestre arrasta e solta, e cada ficha diz o que aceita. */
+  _canDragStart(selector) {
+    return game.user.isGM;
+  }
+
+  /** @override */
+  _canDragDrop(selector) {
+    return game.user.isGM;
+  }
+
+  /** @override */
+  async _onDragStart(event) {}
+
+  /** @override */
+  async _onDrop(event) {}
+
+  /* -------------------------------------------- */
 
   /**
    * Alterna o tipo de custo de um extra/falha: por graduação ou fixo (nunca os dois).

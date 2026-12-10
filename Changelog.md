@@ -1,3 +1,21 @@
+## Version 1.50.0 (fork: fichas e diálogos em ApplicationV2)
+
+Requer Foundry VTT 14. As fichas de personagem, veículo e QG, as fichas de item e todos os diálogos do sistema saíram do formato antigo de janela (Application V1, que o Foundry retira na versão 16) para o ApplicationV2. A aparência e o uso continuam os mesmos, e os avisos de "V1 Application framework is deprecated" somem do console.
+
+### O que muda no uso
+- O lápis de editar a descrição agora responde ao clique em toda a sua área.
+- No editor de texto aberto, os botões que não cabem na barra ficam recolhidos num menu, em vez de cortados (o de salvar inclusive).
+- O editor de ataque abre no topo, com o nome à vista.
+- Apertar um botão da barra de título não arrasta mais a janela.
+
+### Fichas que já existem
+- Nada precisa ser refeito: personagens, veículos, QGs e itens guardam os mesmos dados e abrem na janela nova.
+- Ao abrir o mundo, a migração apaga a escolha de ficha que aponte para uma ficha que não existe mais; o documento volta à ficha do sistema.
+
+### Para quem faz módulos e macros
+- Os ganchos das fichas V1 (`renderActorSheet`, `renderItemSheet`) não são mais chamados; use os da V2 (`renderActorSheetV2`, `renderItemSheetV2`, ou o do nome da classe, como `renderPersonnageActorSheet`). O `html` recebido é um elemento do DOM, não jQuery.
+- Os diálogos do sistema são `DialogV2`.
+
 ## Version 1.49.0 (fork: combate que se resolve sozinho, contadores de Individualidade e revisão geral)
 
 Requer Foundry VTT 14. Depois de atualizar, feche e abra o Foundry: o sistema passou a usar socket (o jogador pede ao mestre para marcar um cartão como resolvido).

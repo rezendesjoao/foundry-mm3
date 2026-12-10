@@ -4,7 +4,7 @@ import {
 import { apagarCampo, mudancasDoEfeito } from "./helpers/dados.mjs";
 
 export class MigrationMM3 {
-    static NEEDED_VERSION = "1.49.0";
+    static NEEDED_VERSION = "1.50.0";
 
     /**
      * Versão anotada no mundo depois de migrar: a do sistema ou, se ela estiver atrás da migração
@@ -80,10 +80,45 @@ export class MigrationMM3 {
             }
         }
 
+        // Fichas em ApplicationV2 (1.50.0): uma ficha escolhida à mão que não existe mais deixaria o documento sem janela.
+        if (options?.force || MigrationMM3.needUpdate("1.50.0")) {
+            const documentos = [
+                ...game.actors.contents,
+                ...game.actors.contents.flatMap(actor => actor.items.contents),
+                ...game.items.contents,
+            ];
+
+            for (const documento of documentos) {
+                try {
+                    await MigrationMM3._limparFichaEscolhida(documento);
+                } catch (err) {
+                    console.error(`Mutants & Masterminds 3E : falha ao conferir a ficha de ${documento.name}[${documento.id}]`, err);
+                }
+            }
+        }
+
         await game.settings.set("mutants-and-masterminds-3e", "systemVersion", MigrationMM3.versaoRegistrada());
 
         try { ui.notifications.remove(warning); } catch (err) { /* versões sem remoção de avisos */ }
         ui.notifications.info(game.i18n.format("MM3.MIGRATION.Done", { version: game.system.version }));
+    }
+
+    /**
+     * Apaga a escolha de ficha (flags.core.sheetClass) quando ela aponta para uma ficha que não está registrada
+     * para o tipo do documento: o Foundry volta a usar a ficha padrão do sistema.
+     */
+    static async _limparFichaEscolhida(documento) {
+        const escolhida = documento.getFlag("core", "sheetClass");
+
+        if (!escolhida) return false;
+
+        const registradas = CONFIG[documento.documentName]?.sheetClasses?.[documento.type] ?? {};
+
+        if (escolhida in registradas) return false;
+
+        await documento.update(apagarCampo({}, "flags.core.sheetClass"));
+
+        return true;
     }
 
     static async _migrationActor(actor, options = { force:false }) {

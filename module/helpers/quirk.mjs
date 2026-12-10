@@ -14,11 +14,11 @@
  * ficam na quirk do personagem e um ataque pode crescer com eles (`escala` do ataque).
  */
 
-import { themeClasses, applyAppearance } from "./ui.mjs";
+import { applyAppearance } from "./ui.mjs";
 import { apagarCampo, trocarCampo, apontarGraduacoesPara, idEstavel } from "./dados.mjs";
+import { DialogoMM3 } from "../apps/dialogo.mjs";
 
 const SYSTEM = "mutants-and-masterminds-3e";
-const Dialog = foundry.appv1.api.Dialog;
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
 
@@ -495,18 +495,16 @@ export async function atualizarDaOrigem(actor, quirk, { perguntar = true } = {})
   if (perguntar) {
     const nomes = { quirk: foundry.utils.escapeHTML(quirk.name), actor: foundry.utils.escapeHTML(actor.name), source: foundry.utils.escapeHTML(origem.rotulo) };
     // Mesma janela (e os mesmos botões, na cor do personagem) de evoluir a Individualidade.
-    const sim = await new Promise(resolve => {
-      new Dialog({
-        title: L("MM3.QUIRK.UpdateTitle"),
-        content: `<div class="mm3-quirk-dialog"><p>${F("MM3.QUIRK.UpdateAsk", nomes)}</p><p class="itens">${L("MM3.QUIRK.UpdateKeeps")}</p></div>`,
-        buttons: {
-          yes: { icon: '<i class="fa-solid fa-cloud-arrow-down"></i>', label: L("MM3.QUIRK.Update"), callback: () => resolve(true) },
-          no: { icon: '<i class="fa-solid fa-xmark"></i>', label: L("MM3.QUIRK.Cancel"), callback: () => resolve(false) },
-        },
-        default: "no",
-        close: () => resolve(false),
-        render: html => applyAppearance(html.closest(".window-app"), actor),
-      }, { classes: ["dialog", "mm3-dialog-quirk", ...themeClasses()], width: 440 }).render(true);
+    const sim = await DialogoMM3.wait({
+      window: { title: L("MM3.QUIRK.UpdateTitle") },
+      classes: ["mm3-dialog-quirk"],
+      position: { width: 440 },
+      content: DialogoMM3.conteudo(`<div class="mm3-quirk-dialog"><p>${F("MM3.QUIRK.UpdateAsk", nomes)}</p><p class="itens">${L("MM3.QUIRK.UpdateKeeps")}</p></div>`),
+      buttons: [
+        { action: "yes", icon: "fa-solid fa-cloud-arrow-down", label: "MM3.QUIRK.Update", callback: () => true },
+        { action: "no", icon: "fa-solid fa-xmark", label: "MM3.QUIRK.Cancel", default: true, callback: () => false },
+      ],
+      render: (event, dialog) => applyAppearance(dialog.element, actor),
     });
 
     if (!sim) return false;
@@ -557,7 +555,7 @@ function resumoDoEstagio(estagio, n) {
 }
 
 /** Pergunta se aplica o estágio e se sobe o NP. Resolve {ajustarNP} ou null. */
-export function perguntarEstagio(actor, nomeQuirk, estagio, n, titulo, { baixar = false } = {}) {
+export async function perguntarEstagio(actor, nomeQuirk, estagio, n, titulo, { baixar = false } = {}) {
   const np = Number(estagio.np) || 0;
   const precisa = npMuda(actor, np, baixar);
 
@@ -567,19 +565,20 @@ export function perguntarEstagio(actor, nomeQuirk, estagio, n, titulo, { baixar 
     + (precisa ? `<label class="check"><input type="checkbox" name="ajustarNP" checked> ${F(baixar ? "MM3.QUIRK.LowerNP" : "MM3.QUIRK.RaiseNP", { np, pp: np * 15 })}</label>` : "")
     + `</div>`;
 
-  return new Promise(resolve => {
-    new Dialog({
-      title: titulo,
-      content,
-      buttons: {
-        yes: { icon: '<i class="fa-solid fa-check"></i>', label: L("MM3.QUIRK.Confirm"), callback: html => resolve({ ajustarNP: Boolean(html[0].querySelector('input[name="ajustarNP"]')?.checked ?? false) }) },
-        no: { icon: '<i class="fa-solid fa-xmark"></i>', label: L("MM3.QUIRK.Cancel"), callback: () => resolve(null) },
-      },
-      default: "yes",
-      close: () => resolve(null),
-      render: html => applyAppearance(html.closest(".window-app"), actor),
-    }, { classes: ["dialog", "mm3-dialog-quirk", ...themeClasses()], width: 440 }).render(true);
+  const resposta = await DialogoMM3.wait({
+    window: { title: titulo },
+    classes: ["mm3-dialog-quirk"],
+    position: { width: 440 },
+    content: DialogoMM3.conteudo(content),
+    buttons: [
+      { action: "yes", icon: "fa-solid fa-check", label: "MM3.QUIRK.Confirm", default: true, callback: (event, button, dialog) => ({ ajustarNP: Boolean(dialog.element.querySelector('input[name="ajustarNP"]')?.checked ?? false) }) },
+      { action: "no", icon: "fa-solid fa-xmark", label: "MM3.QUIRK.Cancel", callback: () => false },
+    ],
+    render: (event, dialog) => applyAppearance(dialog.element, actor),
   });
+
+  // Cancelar (false) e fechar a janela (null) dão no mesmo.
+  return resposta || null;
 }
 
 /** Solta uma individualidade num ator: cria o item e aplica o estágio 1. */

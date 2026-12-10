@@ -5,7 +5,6 @@ import {
   loadEffectsClose,
 } from "../helpers/common.mjs";
 
-import { sheetClasses } from "../helpers/ui.mjs";
 import { apagarCampo } from "../helpers/dados.mjs";
 import { powerGuide } from "../helpers/hero.mjs";
 import { MM3ItemSheet } from "./base-item-sheet.mjs";
@@ -17,25 +16,29 @@ const TextEditor = foundry.applications.ux.TextEditor.implementation;
  */
 export class PouvoirItemSheet extends MM3ItemSheet {
 
-  /** @inheritdoc */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: sheetClasses(["mm3", "sheet", "item", "pouvoir"]),
+  /** @inheritDoc */
+  static DEFAULT_OPTIONS = {
+    classes: ["pouvoir"],
+    position: {width: 860, height: 800},
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ficha: {
       template: "systems/mutants-and-masterminds-3e/templates/pouvoir-item-sheet.html",
       // A ficha é redesenhada a cada valor alterado: a rolagem fica onde estava.
-      scrollY: [".sheet-body"],
-      width: 860,
-      height: 800,
-      tabs: [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "pouvoirs"}],
-      dragDrop: [{dragSelector: ".draggable", dropSelector: null}],
-    });
-  }
+      scrollable: [".sheet-body"],
+    },
+  };
+
+  /** @inheritDoc */
+  static ABAS = [{navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "pouvoirs"}];
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
-  getData() {
-    const context = super.getData();
+  /** @inheritDoc */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
 
     prepareEffects(this.item, context);
     loadEffectsContext(context);
@@ -68,12 +71,14 @@ export class PouvoirItemSheet extends MM3ItemSheet {
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
-  activateListeners(html) {
-    super.activateListeners(html);
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
 
     // Everything below here is only needed if the sheet is editable
     if ( !this.isEditable ) return;
+
+    const html = $(this.form);
 
     loadEffectsHTML(html, this.item);
 
@@ -197,23 +202,21 @@ export class PouvoirItemSheet extends MM3ItemSheet {
     context.systemData = foundry.utils.mergeObject(context.systemData, toAdd);
   }
 
-  /** @inheritdoc */
+  /** @inheritDoc */
   _canDragStart(selector) {
     return this.isEditable;
   }
 
   /* -------------------------------------------- */
 
-  /** @inheritdoc */
+  /** @inheritDoc */
   _canDragDrop(selector) {
     return this.isEditable;
   }
 
-  /** @inheritdoc */
-  async close(options={}) {
-    loadEffectsClose(this.item);
-
-    await super.close(options);
-    delete this.object.apps?.[this.appId];
+  /** @inheritDoc Ao fechar, o que ficou digitado nos modificadores é gravado. */
+  async _preClose(options) {
+    if ( (options.submit !== false) && this.isEditable ) await loadEffectsClose(this.item);
+    await super._preClose(options);
   }
 }
