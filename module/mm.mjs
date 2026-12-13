@@ -1416,7 +1416,9 @@ function decorarMensagem(message, element, actor) {
   img.className = imagem.token ? 'mm3-avatar is-token' : 'mm3-avatar';
   img.src = imagem.src;
   img.alt = '';
-  img.loading = 'lazy';
+  // Sem loading="lazy": o ChatLog espera todas as imagens do registro (waitForImages) antes de
+  // rolar até o fim, e uma imagem preguiçosa fora da tela nunca carrega. A renderização do chat
+  // ficava pendurada e travava a barra lateral inteira (abas sem resposta ao clique).
   header.prepend(img);
 }
 
